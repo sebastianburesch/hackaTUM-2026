@@ -1,9 +1,11 @@
-"""BE-23 · LLM-Schicht (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26).
+"""BE-23 · LLM layer (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26).
 
-The LLM sits on top of facts: it judges the deterministic top-K findings, names modules and reports its cost.
-It never computes metrics, never ranks and is fully optional (``NullLlmClient`` → text blocks and previews)."""
+The LLM sits on top of facts: it judges the deterministic top-K findings, names modules, derives the top actions
+from the findings and reports its cost. It never computes metrics, never ranks and is fully optional
+(``NullLlmClient`` → text blocks, deterministic grouping and previews)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.judge.actions import ActionsViewStep
 from app.steps.judge.llm import JudgeLlmStep
 from app.steps.judge.module_labels import JudgeModuleLabelsStep
 from app.steps.judge.packets import JudgePacketsStep
@@ -18,4 +20,5 @@ STEPS: tuple[type[PipelineStep], ...] = (
     JudgeValidateStep,
     JudgeModuleLabelsStep,
     LlmUsageViewStep,
+    ActionsViewStep,
 )

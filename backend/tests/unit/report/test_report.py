@@ -11,7 +11,7 @@ from app.contracts.artifacts import Key
 from app.contracts.plugins import RenderAssets
 from app.domain.models.findings import FindingList, RankedFingerprints
 from app.domain.models.report import Report
-from app.domain.models.views import MethodologyView, OverviewView, SecurityView, TimelineView
+from app.domain.models.views import ActionsView, OverviewView, SecurityView
 from app.renderers.report import (
     HtmlReportRenderer,
     MarkdownReportRenderer,
@@ -28,17 +28,16 @@ HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{3,8}\b|rgba?\(")
 
 
 def _inputs() -> tuple[Report, ReportContext, RenderAssets]:
-    keys = [Key.REPORT, Key.FINDINGS_ALL, Key.REPORT_TOP_FINDINGS, Key.VIEW_OVERVIEW, Key.VIEW_TIMELINE]
-    keys += [Key.VIEW_SECURITY, Key.VIEW_METHODOLOGY]
+    keys = [Key.REPORT, Key.FINDINGS_ALL, Key.REPORT_TOP_FINDINGS, Key.VIEW_OVERVIEW]
+    keys += [Key.VIEW_SECURITY, Key.VIEW_ACTIONS]
     a = load_fixture_artifacts(FIXTURE, keys)
     report, findings, ranked = a[Key.REPORT], a[Key.FINDINGS_ALL], a[Key.REPORT_TOP_FINDINGS]
     assert isinstance(report, Report) and isinstance(findings, FindingList)
     assert isinstance(ranked, RankedFingerprints)
-    overview, timeline = a[Key.VIEW_OVERVIEW], a[Key.VIEW_TIMELINE]
-    security, method = a[Key.VIEW_SECURITY], a[Key.VIEW_METHODOLOGY]
-    assert isinstance(overview, OverviewView) and isinstance(timeline, TimelineView)
-    assert isinstance(security, SecurityView) and isinstance(method, MethodologyView)
-    context = ReportContext(findings.findings, ranked, overview, timeline, security, method)
+    overview, security, actions = a[Key.VIEW_OVERVIEW], a[Key.VIEW_SECURITY], a[Key.VIEW_ACTIONS]
+    assert isinstance(overview, OverviewView) and isinstance(security, SecurityView)
+    assert isinstance(actions, ActionsView)
+    context = ReportContext(findings.findings, ranked, overview, security, actions)
     tokens = json.loads(
         (BACKEND_DIR.parent / "packages" / "design-tokens" / "tokens.json").read_text("utf-8")
     )
@@ -54,7 +53,7 @@ def test_fixture_report_renders_html_markdown_and_one_page_pdf(tmp_path: Path) -
     report, context, assets = _inputs()
 
     html = HtmlReportRenderer(context).render(report, assets, tmp_path / "html").path.read_text("utf-8")
-    assert report.overall.verdict in html and "Zuerst beheben" in html and "Anhang" in html
+    assert report.overall.verdict in html and "Fix first" in html and "Appendix" in html
     assert 'src="data:image/png;base64,' in html  # self-contained: embedded mini module map
     assert not re.search(r'(src|href)="(?!data:|https://)', html)  # no external/relative resources
     links = re.findall(r'href="([^"]+)"', html)
@@ -70,7 +69,7 @@ def test_fixture_report_renders_html_markdown_and_one_page_pdf(tmp_path: Path) -
     markdown = MarkdownReportRenderer(context).render(report, assets, tmp_path / "md").path.read_text("utf-8")
     md_links = re.findall(r"\]\((https?://[^)]+)\)", markdown)
     assert md_links and all(SHA in link for link in md_links)
-    assert "| 1 | [Module hängen im Kreis voneinander ab]" in markdown
+    assert "| 1 | [Modules depend on each other in a cycle]" in markdown
     # deterministic
     assert HtmlReportRenderer(context).render(report, assets, tmp_path / "h2").path.read_text("utf-8") == html
 

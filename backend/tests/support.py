@@ -140,8 +140,7 @@ def make_context(
             stubbed_keys=(),
             tool_versions={},
             pipeline_version="2.0.0",
-            locale="de",
-            product_name="RepoScope",
+            product_name="RepoMonitor",
         ),
         step_id=step.id,
     )

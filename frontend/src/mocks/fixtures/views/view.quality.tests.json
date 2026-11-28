@@ -1,52 +1,6 @@
 {
  "coevolution": 0.0,
- "importedCoverageLineRate": null,
- "importedCoverageSource": null,
  "modules": [
-  {
-   "entityId": "module:app",
-   "findingFingerprints": [],
-   "label": "app",
-   "values": {
-    "production_lines": 9.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:customer",
-   "findingFingerprints": [],
-   "label": "customer",
-   "values": {
-    "production_lines": 42.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:inventory/api",
-   "findingFingerprints": [],
-   "label": "inventory/api",
-   "values": {
-    "production_lines": 5.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:inventory/internal",
-   "findingFingerprints": [],
-   "label": "inventory/internal",
-   "values": {
-    "production_lines": 22.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
   {
    "entityId": "module:payment",
    "findingFingerprints": [],
@@ -54,29 +8,6 @@
    "values": {
     "production_lines": 101.0,
     "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:reporting",
-   "findingFingerprints": [],
-   "label": "reporting",
-   "values": {
-    "production_lines": 10.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:shipping",
-   "findingFingerprints": [],
-   "label": "shipping",
-   "values": {
-    "production_lines": 13.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
     "test_ratio": 0.0
    }
   },
@@ -87,12 +18,70 @@
    "values": {
     "production_lines": 80.0,
     "static_reference_share": 0.25,
-    "test_lines": 8.0,
     "test_ratio": 0.1
+   }
+  },
+  {
+   "entityId": "module:customer",
+   "findingFingerprints": [],
+   "label": "customer",
+   "values": {
+    "production_lines": 42.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:inventory/internal",
+   "findingFingerprints": [],
+   "label": "inventory/internal",
+   "values": {
+    "production_lines": 22.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:shipping",
+   "findingFingerprints": [],
+   "label": "shipping",
+   "values": {
+    "production_lines": 13.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:reporting",
+   "findingFingerprints": [],
+   "label": "reporting",
+   "values": {
+    "production_lines": 10.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:app",
+   "findingFingerprints": [],
+   "label": "app",
+   "values": {
+    "production_lines": 9.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:inventory/api",
+   "findingFingerprints": [],
+   "label": "inventory/api",
+   "values": {
+    "production_lines": 5.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
    }
   }
  ],
- "noCoverageNote": "Keine importierten Messdaten aus Testläufen. Gezeigt wird die statisch geschätzte Testreferenzierung: welche Produktivdateien Tests direkt oder über zwei Importe referenzieren – kein Maß dafür, welcher Code beim Testen tatsächlich ausgeführt wird.",
  "staticReference2HopShare": 0.25,
  "staticReferenceShare": 0.0625,
  "testRatio": 0.028369

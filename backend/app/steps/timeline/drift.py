@@ -11,6 +11,8 @@
 - Plausibility: a jump of the import resolution rate between two consecutive snapshots flags the later one;
   drift statements resting on a flagged snapshot get ``confidence = reduced``.
 - API stability: added/removed ``METHOD route`` between the cutoff snapshot and HEAD.
+- Drift score per snapshot: share (0–100) of the directional metrics with a baseline band whose value lies on the
+  worse side of the band at that snapshot.
 """
 
 from datetime import timedelta
@@ -31,6 +33,7 @@ from app.domain.models.timeline import (
     DriftStatus,
     MetricDrift,
     ModuleDrift,
+    SeriesPoint,
     SnapshotList,
     SnapshotRef,
     TimelineSeries,
@@ -138,6 +141,41 @@ def all_drifts(
     )
 
 
+def drift_score_series(
+    series_set: TimelineSeriesSet,
+    drifts: tuple[MetricDrift, ...],
+    rules: RuleCatalog,
+    usable: list[SnapshotRef],
+) -> tuple[SeriesPoint, ...]:
+    """Per snapshot: 100 × (metrics worse than their baseline band) / (metrics with a band and a value)."""
+    bands = {d.metric_id: d.band for d in drifts if d.band is not None}
+    tracked = [
+        (s, bands[s.metric_id], direction_of(s.metric_id, rules))
+        for s in drift_series(series_set)
+        if s.metric_id in bands and direction_of(s.metric_id, rules) is not Direction.NEUTRAL
+    ]
+    values = [{p.snapshot_sha: p.value for p in s.points} for s, _band, _direction in tracked]
+    points = []
+    for snap in usable:
+        considered = worse = 0
+        for (_series, band, direction), by_sha in zip(tracked, values, strict=True):
+            value = by_sha.get(snap.sha)
+            if value is None:
+                continue
+            considered += 1
+            higher_is_better = direction is Direction.HIGHER_IS_BETTER
+            if (value < band.lower) if higher_is_better else (value > band.upper):
+                worse += 1
+        points.append(
+            SeriesPoint(
+                snapshot_sha=snap.sha,
+                date=snap.date,
+                value=r6(100.0 * worse / considered) if considered else None,
+            )
+        )
+    return tuple(points)
+
+
 def before_snapshot(snapshots: SnapshotList, processed: set[str]) -> SnapshotRef | None:
     """The cutoff snapshot (marker ``cutoff``), else the last processed snapshot before the cutoff date."""
     cutoff = cutoff_datetime(snapshots.cutoff_date)
@@ -174,7 +212,7 @@ class DriftStep(PipelineStep):
     module_id: ClassVar[str] = "be-25"
     stage = Stage.ANALYZE
     scope = Scope.HISTORY
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("timeline.series", "repo.snapshots")
     snapshot_requires: ClassVar[tuple[str, ...]] = ("coverage.imports", "contracts.index")
     analysis_kinds: ClassVar[frozenset[str]] = frozenset({"repo"})
@@ -213,11 +251,13 @@ class DriftStep(PipelineStep):
                 new = {f"{e.method} {e.route}" for e in new_index.endpoints}
                 api = ApiStability(added=tuple(sorted(new - old)), removed=tuple(sorted(old - new)))
 
+        drifts = all_drifts(series_set, snapshots.cutoff_date, set(flagged), ctx.rules, params)
         report = DriftReport(
             cutoff_sha=before.sha if before is not None else None,
-            metrics=all_drifts(series_set, snapshots.cutoff_date, set(flagged), ctx.rules, params),
+            metrics=drifts,
             modules=module_drift(series_set, before.sha if before is not None else None, head),
             api_stability=api,
             flagged_snapshots=tuple(flagged),
+            score_series=drift_score_series(series_set, drifts, ctx.rules, usable),
         )
         return StepResult(artifacts={"timeline.drift": report})

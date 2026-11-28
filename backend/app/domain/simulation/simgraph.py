@@ -1,29 +1,14 @@
-"""Refactoring simulator on the compact file graph (BE-22 ``simulator.payload``) [POC: ``simulate.py``].
-
-This is a line-by-line port of ``frontend/src/features/simulator/sim.ts`` (FE-09): the browser recomputes arbitrary
-selections live with the very same procedure, and the shared vectors in
-``tests/fixtures/expected/simulation/simulator_vectors.json`` guarantee identical numbers in Python and TypeScript
-(Abschnitt 0.5: parity tests only for the simulator and rounding). Keep both files in lockstep and bump
-``ALGORITHM_VERSION`` on any change.
+"""Graph metrics of the impact model on the compact file graph (BE-22) [POC: ``simulate.py``].
 
 - Propagation cost (MacCormack et al. 2006): visibility matrix incl. the diagonal, ``Σ |reach(c)|·|c| / n²``.
-- Cycles = non-trivial SCCs (Tarjan, iterative, same visiting order as the TS version).
+- Cycles = non-trivial SCCs (Tarjan, iterative).
 - Module cycles = SCCs of the module graph induced by the remaining file edges.
-- ``fas_candidates`` = greedy feedback arc set (Eades, Lin & Smyth 1993) per cyclic component, module-crossing
-  edges first, then lighter edges (identical to ``candidates()`` in ``sim.ts``).
 """
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
-from app.domain.algorithms.fas import minimum_feedback_arc_set
-from app.domain.ids import edge_id
-from app.domain.models.graph import EdgeKind
-from app.domain.models.measures import SimCandidate, SimMetrics, SimScenario, SimulatorPayload
-
-ALGORITHM_VERSION = "be-22-sim-1"
-MAX_CANDIDATES = 400
-SCENARIO_KS: tuple[int, ...] = (10, 25, 50, 100)
+from app.domain.models.measures import SimMetrics
 
 Arc = tuple[int, int]
 
@@ -33,14 +18,6 @@ class SimGraph:
     n: int
     edges: tuple[tuple[int, int, float], ...]
     module_of: tuple[int, ...]
-
-
-@dataclass(frozen=True)
-class RawCandidate:
-    source: int
-    target: int
-    weight: float
-    cross_module: bool
 
 
 def adjacency(n: int, edges: Iterable[tuple[int, int, float]]) -> list[list[int]]:
@@ -151,143 +128,4 @@ def metrics(graph: SimGraph, removed: frozenset[Arc] | set[Arc] = frozenset()) -
         cycle_count=len(cyclic),
         files_in_cycles=len(files),
         modules_in_cycles=len(module_cycle_members(graph, removed)),
-    )
-
-
-def fas_candidates(graph: SimGraph, limit: int = MAX_CANDIDATES) -> list[RawCandidate]:
-    """Greedy FAS (Eades et al.) inside each cyclic component; ranked like ``candidates()`` in ``sim.ts``."""
-    adj = adjacency(graph.n, graph.edges)
-    weight = {(a, b): w for a, b, w in graph.edges}
-    out: list[RawCandidate] = []
-    for comp in scc(graph.n, adj):
-        if len(comp) < 2:
-            continue
-        members = set(comp)
-        succ = {v: {w for w in adj[v] if w in members} for v in comp}
-        pred: dict[int, set[int]] = {v: set() for v in comp}
-        for v, s in succ.items():
-            for w in s:
-                pred[w].add(v)
-        left: list[int] = []
-        right: list[int] = []
-        remaining = set(comp)
-
-        def drop(
-            v: int,
-            remaining: set[int] = remaining,
-            succ: dict[int, set[int]] = succ,
-            pred: dict[int, set[int]] = pred,
-        ) -> None:
-            remaining.discard(v)
-            for w in succ[v]:
-                pred[w].discard(v)
-            for w in pred[v]:
-                succ[w].discard(v)
-
-        while remaining:
-            changed = True
-            while changed:
-                changed = False
-                for v in sorted(remaining):
-                    if not succ[v]:
-                        right.insert(0, v)
-                        drop(v)
-                        changed = True
-                    elif not pred[v]:
-                        left.append(v)
-                        drop(v)
-                        changed = True
-            if not remaining:
-                break
-            best = min(remaining, key=lambda v: (-(len(succ[v]) - len(pred[v])), v))
-            left.append(best)
-            drop(best)
-        order = {v: i for i, v in enumerate([*left, *right])}
-        for v in comp:
-            for w in adj[v]:
-                if w not in members or order[w] > order[v]:
-                    continue
-                out.append(
-                    RawCandidate(v, w, weight.get((v, w), 1.0), graph.module_of[v] != graph.module_of[w])
-                )
-    out.sort(key=lambda c: (not c.cross_module, c.weight, c.source, c.target))
-    return out[:limit]
-
-
-def module_candidates(graph: SimGraph, modules: Sequence[str]) -> list[RawCandidate]:
-    """Module back-edges first: for every cyclic module SCC the weighted minimum FAS of the module graph
-    (``domain.algorithms.fas``, cost = number of import sites); all file edges realizing a cut module edge (lightest
-    first), larger knots first. Then the lightest file edge of every further module edge inside a module cycle."""
-    if graph.n == 0:
-        return []
-    weight = {(a, b): w for a, b, w in graph.edges if a != b}
-    realizing: dict[tuple[str, str], list[RawCandidate]] = {}
-    for (a, b), w in sorted(weight.items()):
-        ma, mb = modules[graph.module_of[a]], modules[graph.module_of[b]]
-        if ma != mb:
-            realizing.setdefault((ma, mb), []).append(RawCandidate(a, b, w, True))
-    for files in realizing.values():
-        files.sort(key=lambda c: (c.weight, c.source, c.target))
-    module_edges = [(ma, mb, sum(c.weight for c in files)) for (ma, mb), files in sorted(realizing.items())]
-    names = sorted(set(modules))
-    index = {m: i for i, m in enumerate(names)}
-    module_graph_adj = adjacency(len(names), [(index[s], index[t], w) for s, t, w in module_edges])
-    knots = [c for c in scc(len(names), module_graph_adj) if len(c) > 1]
-    knots.sort(key=lambda c: (-len(c), c))
-    cut_part: list[RawCandidate] = []
-    rest_part: list[RawCandidate] = []
-    for knot in knots:
-        members = {names[i] for i in knot}
-        inner = [e for e in module_edges if e[0] in members and e[1] in members]
-        cut = set(minimum_feedback_arc_set(members, inner))
-        for source, target, _w in inner:
-            files = realizing[(source, target)]
-            if (source, target) in cut:
-                cut_part.extend(files)
-            else:
-                rest_part.append(files[0])
-    return cut_part + rest_part
-
-
-def ranked_candidates(
-    graph: SimGraph, modules: Sequence[str], limit: int = MAX_CANDIDATES
-) -> list[RawCandidate]:
-    """Payload candidates: module back-edges first, then the file-level FAS (``fas_candidates``); deduplicated."""
-    seen: set[Arc] = set()
-    result: list[RawCandidate] = []
-    for cand in [*module_candidates(graph, modules), *fas_candidates(graph, limit)]:
-        if (cand.source, cand.target) in seen:
-            continue
-        seen.add((cand.source, cand.target))
-        result.append(cand)
-    return result[:limit]
-
-
-def build_payload(graph: SimGraph, paths: Sequence[str], modules: Sequence[str]) -> SimulatorPayload:
-    cands = ranked_candidates(graph, modules)
-    sim_cands = tuple(
-        SimCandidate(
-            source_index=c.source,
-            target_index=c.target,
-            weight=c.weight,
-            module_pair=(modules[graph.module_of[c.source]], modules[graph.module_of[c.target]])
-            if c.cross_module
-            else None,
-            edge_id=edge_id(EdgeKind.IMPORTS.value, f"file:{paths[c.source]}", f"file:{paths[c.target]}"),
-            rank=i,
-        )
-        for i, c in enumerate(cands, start=1)
-    )
-    scenarios: list[SimScenario] = []
-    for k in SCENARIO_KS:
-        if k < len(cands):
-            removed = frozenset((c.source, c.target) for c in cands[:k])
-            scenarios.append(SimScenario(k=k, metrics=metrics(graph, removed)))
-    all_removed = frozenset((c.source, c.target) for c in cands)
-    scenarios.append(SimScenario(k="all", metrics=metrics(graph, all_removed)))
-    return SimulatorPayload(
-        candidates=sim_cands,
-        baseline=metrics(graph),
-        scenarios=tuple(scenarios),
-        algorithm_version=ALGORITHM_VERSION,
     )

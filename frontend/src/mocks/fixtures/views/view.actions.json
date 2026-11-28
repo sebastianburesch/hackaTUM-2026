@@ -1,0 +1,63 @@
+{
+ "actions": [
+  {
+   "description": "Move the annotation to a public method of a Spring bean or use TransactionTemplate.",
+   "dimension": "modifiability",
+   "effort": "M",
+   "findingFingerprints": [
+    "f65d354d6415dc4a",
+    "7740781b00d27a68"
+   ],
+   "id": "a1",
+   "title": "Fix risky code patterns"
+  },
+  {
+   "description": "Invert dependencies through interfaces. Imports to cut: order → payment (1).",
+   "dimension": "modularity",
+   "effort": "S",
+   "findingFingerprints": [
+    "c9514daed081a9bc"
+   ],
+   "id": "a2",
+   "title": "Invert dependencies that run against the architecture"
+  },
+  {
+   "description": "Spread the knowledge of payment: pair programming, reviews by a second person and small changes by further team members.",
+   "dimension": "knowledge",
+   "effort": "L",
+   "findingFingerprints": [
+    "1b36d74157299337",
+    "eebd0050b586e0ef",
+    "2318e4405314d81f",
+    "4ffad8c138eeff09"
+   ],
+   "id": "a3",
+   "title": "Spread knowledge of single-owner code"
+  },
+  {
+   "description": "Align the call POST /check with the server API (path, method, prefix) or remove it if the endpoint was deliberately retired.",
+   "dimension": "modularity",
+   "effort": "S",
+   "findingFingerprints": [
+    "82a52fae16b64c2f"
+   ],
+   "id": "a4",
+   "title": "Fix broken API contracts between components"
+  },
+  {
+   "description": "Cover the most frequently changed classes of payment with first tests (characterization tests) before you change them.",
+   "dimension": "testability",
+   "effort": "S",
+   "findingFingerprints": [
+    "fc3a6fe3aeaf814b",
+    "60ea3980c2873b8e"
+   ],
+   "id": "a5",
+   "title": "Add characterization tests before refactoring"
+  }
+ ],
+ "findingsConsidered": 19,
+ "limit": 100,
+ "model": null,
+ "provenance": "template"
+}

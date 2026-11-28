@@ -92,15 +92,16 @@ export const handlers = [
       { status: 202 },
     );
   }),
-  http.get(`${API}/projects/:pid/compare-presets`, () => HttpResponse.json([])),
   http.get(`${API}/jobs/:jid`, () => serve("job")),
   http.get(`${API}/analyses/:aid`, ({ params }) => analysisFixture(String(params.aid), "analysis")),
   http.get(`${API}/analyses/:aid/events`, () => events()),
   http.get(`${API}/analyses/:aid/overview`, ({ params }) => analysisFixture(String(params.aid), "overview")),
-  http.get(`${API}/analyses/:aid/methodology`, ({ params }) => analysisFixture(String(params.aid), "methodology")),
-  http.get(`${API}/analyses/:aid/measures`, ({ params }) => analysisFixture(String(params.aid), "measures")),
-  http.get(`${API}/analyses/:aid/search`, ({ params }) => analysisFixture(String(params.aid), "search")),
-  http.get(`${API}/analyses/:aid/timeline`, ({ params }) => (params.aid === "demo-analysis" ? serve("timeline") : problem(404, "Not Found"))),
+  http.post(`${API}/analyses/:aid/actions`, ({ params }) => analysisFixture(String(params.aid), "actions")),
+  http.get(`${API}/analyses/:aid/compare/options`, ({ params }) => (params.aid === "demo-analysis" ? serve("compare-options") : problem(422, "Validation failed"))),
+  http.get(`${API}/analyses/:aid/compare`, ({ params }) => (params.aid === "demo-analysis" ? serve("compare") : problem(422, "Validation failed"))),
+  http.post(`${API}/analyses/:aid/findings/:fp/action`, ({ params }) =>
+    HttpResponse.json({ fingerprint: String(params.fp), title: "Resolve the finding", steps: ["Inspect the reported code.", "Apply the suggested fix."], provenance: "template", model: null }),
+  ),
   http.get(`${API}/analyses/:aid/findings`, ({ params, request }) => filterFindings(String(params.aid), new URL(request.url))),
   http.get(`${API}/analyses/:aid/findings/:fp`, ({ params }) => analysisFixture(String(params.aid), `finding/${String(params.fp)}`)),
   http.get(`${API}/analyses/:aid/views/:key`, ({ params }) => {
@@ -111,5 +112,5 @@ export const handlers = [
     const entity = decodeURIComponent(new URL(request.url).pathname.split("/entities/")[1] ?? "");
     return params.aid === "demo-analysis" && entity === "module:order" ? serve("entity.module-order") : problem(404, "Not Found", `entity ${entity}`);
   }),
-  http.get(`${API}/admin/llm-usage`, () => HttpResponse.json({ analyses: [], totals: { tokens: 0, costEur: 0 } })),
+  http.get(`${API}/admin/llm-usage`, () => serve("llm-usage")),
 ];

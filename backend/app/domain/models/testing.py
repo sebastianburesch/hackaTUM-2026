@@ -3,7 +3,7 @@
 
 from typing import Literal
 
-from pydantic import AwareDatetime, Field
+from pydantic import Field
 
 from app.domain.models.common import Model, NonEmptyStr
 
@@ -34,15 +34,6 @@ class ModuleTestStats(Model):
     static_reference_share: float | None = Field(default=None, ge=0.0, le=1.0)
 
 
-class ImportedCoverage(Model):
-    source: NonEmptyStr
-    """E.g. ``codecov``."""
-    commit_sha: NonEmptyStr
-    commits_behind: int = Field(ge=0)
-    line_rate: float = Field(ge=0.0, le=1.0)
-    fetched_at: AwareDatetime
-
-
 class TestSummary(Model):
     """Artifact ``tests.summary``."""
 
@@ -56,4 +47,3 @@ class TestSummary(Model):
     static_reference_share: float | None = Field(default=None, ge=0.0, le=1.0)
     static_reference_2hop_share: float | None = Field(default=None, ge=0.0, le=1.0)
     modules: tuple[ModuleTestStats, ...] = ()
-    imported_coverage: ImportedCoverage | None = None

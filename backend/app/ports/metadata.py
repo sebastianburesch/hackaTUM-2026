@@ -7,7 +7,6 @@ from datetime import datetime
 from typing import Any, Literal, Protocol
 
 from app.domain.models.findings import Finding, Snippet
-from app.domain.models.measures import Measure
 
 AnalysisStatus = Literal["queued", "running", "succeeded", "failed", "cancelled"]
 JobStatus = Literal[
@@ -19,12 +18,9 @@ JobType = Literal[
     "analyze",
     "parse_blobs",
     "system",
-    "compare",
     "export_pptx",
     "export_sarif",
     "export_report",
-    "judge_finding",
-    "robustness_check",
     "refresh_check",
 ]
 TERMINAL_JOB_STATUSES: frozenset[str] = frozenset({"succeeded", "failed", "cancelled", "deduplicated"})
@@ -79,7 +75,6 @@ class AnalysisRecord:
     coverage: dict[str, Any] | None
     tool_versions: dict[str, str] | None
     data_snapshots: list[dict[str, Any]] | None
-    robustness: dict[str, Any] | None
     error: dict[str, Any] | None
     created_at: datetime
     started_at: datetime | None
@@ -160,25 +155,12 @@ class FindingPage:
 
 
 @dataclass(frozen=True)
-class ComparisonRecord:
-    id: str
-    project_id: str
-    base_analysis_id: str
-    head_analysis_id: str
-    config_hash: str
-    status: AnalysisStatus
-    verdict: str | None
-    data: dict[str, Any] | None
-    created_at: datetime
-    finished_at: datetime | None
-    preset: str | None = None
-
-
-@dataclass(frozen=True)
 class ExportRecord:
     id: str
     analysis_id: str | None
-    comparison_id: str | None
+    base_sha: str | None
+    """Comparison exports: base and head snapshot of the analysis (``None`` for analysis exports)."""
+    head_sha: str | None
     type: Literal["pptx", "sarif", "report_html", "report_pdf", "report_md"]
     status: Literal["queued", "running", "succeeded", "failed"]
     path: str | None
@@ -190,7 +172,6 @@ class ExportRecord:
 class LlmCallRecord:
     id: str
     analysis_id: str | None
-    comparison_id: str | None
     purpose: str
     prompt_hash: str
     provider: str
@@ -288,7 +269,6 @@ class AnalysisRepository(Protocol):
         tool_versions: dict[str, str],
         data_snapshots: list[dict[str, Any]],
     ) -> None: ...
-    def set_robustness(self, analysis_id: str, robustness: dict[str, Any]) -> None: ...
     def set_job(self, analysis_id: str, job_id: str) -> None: ...
     def set_system(self, analysis_id: str, parts: tuple[SystemPart, ...], system_key: str) -> None: ...
 
@@ -378,11 +358,6 @@ class FindingRepository(Protocol):
     def get(self, analysis_id: str, fingerprint: str) -> tuple[int, Finding] | None: ...
 
 
-class MeasureRepository(Protocol):
-    def replace(self, analysis_id: str, measures: Sequence[tuple[int, Measure]]) -> None: ...
-    def list_for_analysis(self, analysis_id: str) -> Sequence[tuple[int, Measure]]: ...
-
-
 class SnippetRepository(Protocol):
     def put_many(self, analysis_id: str, snippets: Sequence[Snippet]) -> None: ...
     def find(self, analysis_id: str, repo: str, path: str, start: int, end: int) -> Snippet | None:
@@ -390,28 +365,15 @@ class SnippetRepository(Protocol):
         ...
 
 
-class ComparisonRepository(Protocol):
+class ExportRepository(Protocol):
     def create(
         self,
         *,
-        project_id: str,
-        base_analysis_id: str,
-        head_analysis_id: str,
-        config_hash: str,
-        preset: str | None,
-    ) -> ComparisonRecord: ...
-    def get(self, comparison_id: str) -> ComparisonRecord: ...
-    def find(
-        self, base_analysis_id: str, head_analysis_id: str, config_hash: str
-    ) -> ComparisonRecord | None: ...
-    def set_result(
-        self, comparison_id: str, status: str, verdict: str | None, data: dict[str, Any] | None
-    ) -> None: ...
-
-
-class ExportRepository(Protocol):
-    def create(
-        self, *, analysis_id: str | None, comparison_id: str | None, export_type: str, job_id: str | None
+        analysis_id: str,
+        export_type: str,
+        job_id: str | None,
+        base_sha: str | None = None,
+        head_sha: str | None = None,
     ) -> ExportRecord: ...
     def get(self, export_id: str) -> ExportRecord: ...
     def set_result(self, export_id: str, status: str, path: str | None) -> None: ...
@@ -440,9 +402,7 @@ class Metadata:
     step_cache: StepCacheRepository
     artifacts: ArtifactIndex
     findings: FindingRepository
-    measures: MeasureRepository
     snippets: SnippetRepository
-    comparisons: ComparisonRepository
     exports: ExportRepository
     llm_calls: LlmCallRepository
     data_snapshots: DataSnapshotRepository

@@ -1,5 +1,4 @@
-"""BE-26 acceptance (Abschnitt 26): the fixture comparison classifies erosion and refactoring correctly, the waterfall
-sums exactly, a grown cycle is ``changed`` (not "resolved + new"), the AI-era panel shows "Indiz" signals."""
+"""BE-26: a grown cycle is ``changed`` (not "resolved + new") and the waterfall sums exactly to the score delta."""
 
 import fnmatch
 from datetime import UTC, datetime
@@ -7,7 +6,7 @@ from typing import Any, TypeVar
 
 from pydantic import BaseModel
 
-from app.comparison import ComparisonContext, compare, presets
+from app.comparison import ComparisonContext, compare
 from app.domain.fingerprint import fingerprint, structural_anchor
 from app.domain.models.analysis import StructureSummary
 from app.domain.models.common import Dimension
@@ -15,8 +14,10 @@ from app.domain.models.findings import FindingList
 from app.domain.models.graph import CodeGraph
 from app.domain.models.history import RepoHead
 from app.domain.models.scores import ScoreSet
+from app.domain.models.timeline import SnapshotRef
+from app.pipeline.rules import load_rule_catalog
 from app.ports.artifacts import MissingArtifact
-from tests.support import load_fixture_artifacts
+from tests.support import BACKEND_DIR, load_fixture_artifacts
 
 T = TypeVar("T", bound=BaseModel)
 KEYS = (
@@ -28,7 +29,6 @@ KEYS = (
     "model.modules",
     "complexity.functions",
     "universal.files",
-    "duplication.near",
     "quality.style",
     "evolution.process",
     "evolution.survival",
@@ -149,27 +149,33 @@ def _with_cycle_state(
                 f = f.model_copy(
                     update={"entity_ids": ids, "fingerprint": fingerprint("ARCH-001", structural_anchor(ids))}
                 )
-            changed.append(f)
-        out["findings.all"] = FindingList(findings=tuple(changed))
+                changed.append(f)
+        out["findings/analyze.cycles"] = FindingList(findings=tuple(changed))
     return out
 
 
 def _run(base: dict[str, BaseModel], head: dict[str, BaseModel]) -> Any:
+    bh, hh = base["repo.head"], head["repo.head"]
+    assert isinstance(bh, RepoHead) and isinstance(hh, RepoHead)
     ctx = ComparisonContext(
         base=DictReader(base),
         head=DictReader(head),
-        base_analysis_id="base",
-        head_analysis_id="head",
+        analysis_id="analysis",
+        base_snapshot=SnapshotRef(sha=bh.sha, date=bh.committer_date),
+        head_snapshot=SnapshotRef(sha=hh.sha, date=hh.committer_date, is_head=True),
         git=None,
         links=NoLinks(),
-        preset="ai-march-2025",
+        rules=load_rule_catalog(BACKEND_DIR / "rules"),
         seed=7,
     )
     return compare(ctx)
 
 
 def _fixture() -> dict[str, BaseModel]:
-    art = load_fixture_artifacts("layered-java", KEYS)
+    art = dict(load_fixture_artifacts("layered-java", KEYS))
+    findings = art["findings.all"]
+    assert isinstance(findings, FindingList)
+    art["findings/analyze.cycles"] = FindingList(findings=tuple(f for f in findings.findings if f.rule_id == "ARCH-001"))
     return art
 
 
@@ -183,38 +189,15 @@ def _earlier(art: dict[str, BaseModel]) -> dict[str, BaseModel]:
     }
 
 
-def test_erosion_refactoring_waterfall_and_era() -> None:
-    head = _fixture()
-    base = _earlier(_with_cycle_state(head, cycle=False))
-
-    erosion = _run(base, head)
-    assert erosion.architecture.drift_class == "erosion"
-    assert erosion.architecture.new_cycles == ("order⇄payment",)
-    assert erosion.architecture.added_edges == ("module:payment→module:order",)
-    assert [f.rule_id for f in erosion.findings if f.status == "new"] == ["ARCH-001"]
-    assert erosion.verdict.kind == "worsened" and "Erosion" in erosion.verdict.reasoning
-    wf = erosion.waterfall
-    assert round(sum(i.contribution for i in wf.items), 9) == round(wf.head_rating - wf.base_rating, 9)
-    signals = {s.id: s for s in erosion.era.signals}
-    assert signals["ai_markers"].is_indication and signals["ai_markers"].after is not None
-
-    refactoring = _run(_earlier(head), _with_cycle_state(head, cycle=False))
-    assert refactoring.architecture.drift_class == "refactoring"
-    assert refactoring.architecture.resolved_cycles == ("order⇄payment",)
-    assert refactoring.verdict.kind == "improved"
-
-
 def test_grown_cycle_is_changed_not_resolved_and_new() -> None:
     base = _fixture()
     head = _with_cycle_state(base, cycle=True, extra_member="module:shipping")
     result = _run(_earlier(base), head)
     cycle = next(f for f in result.findings if f.rule_id == "ARCH-001")
     assert cycle.status == "changed" and cycle.base_fingerprint is not None
-    assert cycle.facts == ("hinzugekommene Module: shipping",)
+    assert cycle.facts == ("added modules: shipping",)
     assert not any(f.status in ("new", "resolved") for f in result.findings)
+    total = sum(i.contribution for i in result.waterfall.items)
+    assert round(total, 6) == round(result.waterfall.head_score - result.waterfall.base_score, 6)
 
 
-def test_presets_without_mirror_are_unavailable() -> None:
-    result = presets(None, None)
-    assert {p.id for p in result} == {"ai-march-2025", "last-6-months", "last-release", "tags"}
-    assert all(not p.available and p.reason for p in result)

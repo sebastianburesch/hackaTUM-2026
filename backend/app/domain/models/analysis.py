@@ -334,8 +334,6 @@ class DataFlow(Model):
     layers: tuple[FlowLayerFiles, ...]
     endpoints: tuple[str, ...] = ()
     http_calls: tuple[str, ...] = ()
-    entity_leaks: tuple[str, ...] = ()
-    """Resource files that expose the entity in endpoint signatures (D5)."""
     layer_edges: dict[str, int] = Field(default_factory=dict)
     """``<from>-><to>`` → edge count."""
 

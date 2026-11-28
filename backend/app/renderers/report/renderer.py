@@ -59,7 +59,7 @@ _MARKDOWN = _environment(autoescape=False)
 
 
 def _texts(model: Report | Comparison, assets: RenderAssets) -> Texts:
-    return Texts(model.meta.locale if isinstance(model, Report) else assets.locale)
+    return Texts()
 
 
 def render_html(

@@ -14,8 +14,6 @@ from app.api.dto import (
     RepositoryOut,
 )
 from app.bootstrap import Backend
-from app.comparison import presets
-from app.domain.models.comparison import ComparePreset
 from app.ports.metadata import ProjectRecord
 from app.services.analyses import RepoInput
 
@@ -106,16 +104,3 @@ def list_analyses(
     repository_id = backend.metadata.projects.repository(pid, repo_key).id if repo_key else None
     records = backend.metadata.analyses.list_for_project(pid, repository_id=repository_id, kind=kind)
     return [AnalysisSummaryOut.of(a, repos.get(a.repository_id or "")) for a in records]
-
-
-@router.get("/projects/{pid}/compare-presets", response_model=list[ComparePreset])
-def compare_presets(pid: str, backend: BackendDep, repo_key: str | None = None) -> list[ComparePreset]:
-    """Presets come from BE-26 (``app.comparison.presets``); empty until BE-26 is implemented."""
-    repos = list(backend.metadata.projects.repositories(pid))
-    repo = next((r for r in repos if r.key == repo_key), repos[0] if len(repos) == 1 else None)
-    if repo is None:
-        return list(presets(None, None))
-    mirror = backend.mirrors.path_for(backend.mirror_source(repo))
-    latest = backend.metadata.analyses.latest_succeeded(pid, repo.id)
-    git = backend.git(mirror) if (mirror / "HEAD").exists() else None
-    return list(presets(git, latest.commit_sha if latest else None))

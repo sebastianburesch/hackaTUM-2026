@@ -306,29 +306,6 @@ sub_ratings:
   - x: 0.9
     rating: 5.5
     source: heuristic:be-21
-- id: imported_line_rate
-  metric_id: grading.imported_line_rate
-  dimension: testability
-  kind: piecewise_linear
-  points:
-  - x: 0
-    rating: 0.5
-    source: heuristic:be-21
-  - x: 0.3
-    rating: 1.5
-    source: heuristic:be-21
-  - x: 0.5
-    rating: 2.5
-    source: heuristic:be-21
-  - x: 0.65
-    rating: 3.5
-    source: heuristic:be-21
-  - x: 0.8
-    rating: 4.5
-    source: heuristic:be-21
-  - x: 0.9
-    rating: 5.5
-    source: heuristic:be-21
 - id: vuln_exposure
   metric_id: grading.vuln_exposure
   dimension: security

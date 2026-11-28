@@ -1,126 +1,37 @@
-"""Report texts (de/en). Kept in the module: renderers do not read the rule templates (no pipeline access)."""
+"""Report texts (English). Kept in the module: renderers do not read the rule templates (no pipeline access)."""
 
 from app.domain.models.common import Dimension
 
-_DE: dict[str, str] = {
-    "title": "Qualitätsbericht",
-    "compare_title": "Vergleichsbericht",
-    "grade": "Gesamtnote",
-    "grade_col": "Note",
-    "commit": "Commit",
-    "date": "Datenstand",
-    "summary": "Management-Zusammenfassung",
-    "dimensions": "Sechs Dimensionen",
-    "not_iso": "nicht ISO/IEC 25010",
-    "top": "Zuerst beheben",
-    "rank": "#",
-    "finding": "Finding",
-    "dimension": "Dimension",
-    "impact": "Wirkung (Simulation)",
-    "effort": "Aufwand",
-    "location": "Code",
-    "no_findings": "Keine Findings.",
-    "map": "Modulkarte",
-    "map_missing": "Kein Modulgraph-Bild verfügbar.",
-    "architecture": "{style}, {modules} Module, Konfidenz {confidence}",
-    "drift": "Drift seit dem Stichtag",
-    "drift_summary": "{bad} Kennzahlen verschlechtert, {good} verbessert (seit {since}).",
-    "drift_missing": "Keine Drift-Auswertung verfügbar.",
-    "plan_teaser": "Maßnahmenplan",
-    "method": "Methodik",
-    "tools": "Tools",
-    "data": "Datenstand externer Daten",
-    "no_snapshots": "keine externen Daten",
-    "robustness": "Robustheit",
-    "robustness_value": "Top-10-Jaccard {jaccard}, Report-Hash gleich: {equal}",
-    "robustness_none": "nicht geprüft",
-    "ai_cost": "KI-Kosten",
-    "ai_value": "{calls} Aufrufe, {cost} € ({provider})",
-    "ai_off": "KI aus (Textbausteine)",
-    "coverage": "Abdeckung",
-    "no_code_run": "Es wurde kein Code des analysierten Repositorys ausgeführt.",
-    "stubbed": "Entwicklungsmodus: {count} Artefakte aus Fixtures – keine echte Analyse.",
-    "appendix": "Anhang",
-    "fix_first": "Vollständige Fix-First-Liste",
-    "bundled": "gebündelt",
-    "plan": "Maßnahmenplan",
-    "measure": "Maßnahme",
-    "expected": "erwartete Wirkung (Simulation)",
-    "assumptions": "Annahmen",
-    "no_measures": "Keine Maßnahmen nötig.",
-    "security": "Security",
-    "package": "Paket",
-    "vuln_id": "ID",
-    "severity": "Schwere",
-    "reach": "Erreichbarkeit",
-    "fixed_in": "Behoben in",
-    "no_vulns": "Keine bekannten Schwachstellen gefunden.",
-    "reach.declared": "deklariert",
-    "reach.imported": "importiert",
-    "reach.symbol_reached": "Symbol erreicht",
-    "candidate": "Kandidat",
-    "trend_noise": "im Rauschen",
-    "yes": "ja",
-    "no": "nein",
-    "verdict": "Urteil",
-    "significant": "signifikant",
-    "not_significant": "nicht signifikant",
-    "waterfall": "Beitrag je Dimension",
-    "contribution": "Beitrag",
-    "before": "vorher",
-    "after": "nachher",
-    "delta": "Δ",
-    "findings_delta": "Neue und behobene Findings",
-    "status": "Status",
-    "rule": "Regel",
-    "arch_diff": "Architektur-Diff",
-    "drift_class": "Drift-Klasse",
-    "era": "KI-Ära-Indikatoren (Indizien, keine Beweise)",
-    "signal": "Indiz",
-    "status.new": "neu",
-    "status.resolved": "behoben",
-    "status.persisting": "bestehend",
-    "status.changed": "verändert",
-    "verdict.improved": "verbessert",
-    "verdict.worsened": "verschlechtert",
-    "verdict.mixed": "gemischt",
-    "verdict.unchanged": "unverändert",
-    "arch.added": "neue Kanten",
-    "arch.removed": "entfernte Kanten",
-    "arch.new_cycles": "neue Zyklen",
-    "arch.resolved_cycles": "aufgelöste Zyklen",
-    "arch.new_violations": "neue Verstöße",
-    "arch.resolved_violations": "behobene Verstöße",
-    "generated": "Erzeugt von {product} {version} · Konfiguration {config}",
-}
-
-_EN: dict[str, str] = {
-    **_DE,
+_TEXTS: dict[str, str] = {
     "title": "Quality report",
     "compare_title": "Comparison report",
-    "grade": "Overall grade",
-    "grade_col": "Grade",
+    "score": "Overall score",
+    "commit": "Commit",
     "date": "Data as of",
-    "summary": "Management summary",
-    "dimensions": "Six dimensions",
+    "summary": "Summary",
+    "dimensions": "Six areas",
     "not_iso": "not ISO/IEC 25010",
     "top": "Fix first",
-    "impact": "Impact (simulation)",
+    "rank": "#",
+    "finding": "Finding",
+    "dimension": "Area",
+    "impact": "Expected impact",
     "effort": "Effort",
+    "location": "Code",
     "no_findings": "No findings.",
     "map": "Module map",
     "map_missing": "No module graph image available.",
     "architecture": "{style}, {modules} modules, confidence {confidence}",
-    "drift": "Drift since the cutoff",
-    "drift_summary": "{bad} metrics worse, {good} better (since {since}).",
+    "drift": "Drift",
+    "drift_value": "Drift score {value} (share of tracked metrics worse than their baseline).",
     "drift_missing": "No drift evaluation available.",
-    "plan_teaser": "Measure plan",
-    "method": "Methodology",
+    "actions": "Top actions",
+    "no_actions": "No actions needed.",
+    "action_findings": "{count} findings",
+    "method": "Method",
+    "tools": "Tools",
     "data": "External data as of",
     "no_snapshots": "no external data",
-    "robustness": "Robustness",
-    "robustness_value": "Top-10 Jaccard {jaccard}, report hash equal: {equal}",
-    "robustness_none": "not checked",
     "ai_cost": "AI cost",
     "ai_value": "{calls} calls, €{cost} ({provider})",
     "ai_off": "AI off (text templates)",
@@ -130,12 +41,9 @@ _EN: dict[str, str] = {
     "appendix": "Appendix",
     "fix_first": "Full fix-first list",
     "bundled": "bundled",
-    "plan": "Measure plan",
-    "measure": "Measure",
-    "expected": "expected impact (simulation)",
-    "assumptions": "Assumptions",
-    "no_measures": "No measures needed.",
+    "security": "Vulnerabilities",
     "package": "Package",
+    "vuln_id": "ID",
     "severity": "Severity",
     "reach": "Reachability",
     "fixed_in": "Fixed in",
@@ -145,12 +53,10 @@ _EN: dict[str, str] = {
     "reach.symbol_reached": "symbol reached",
     "candidate": "Candidate",
     "trend_noise": "within noise",
-    "yes": "yes",
-    "no": "no",
     "verdict": "Verdict",
     "significant": "significant",
     "not_significant": "not significant",
-    "waterfall": "Contribution per dimension",
+    "waterfall": "Contribution per area",
     "contribution": "Contribution",
     "before": "before",
     "after": "after",
@@ -177,38 +83,26 @@ _EN: dict[str, str] = {
     "generated": "Generated by {product} {version} · configuration {config}",
 }
 
-_DIMENSIONS: dict[str, dict[Dimension, str]] = {
-    "de": {
-        Dimension.MODULARITY: "Modularität",
-        Dimension.ANALYSABILITY: "Analysierbarkeit",
-        Dimension.MODIFIABILITY: "Änderbarkeit",
-        Dimension.TESTABILITY: "Testbarkeit",
-        Dimension.SECURITY: "Sicherheit",
-        Dimension.KNOWLEDGE: "Wissensverteilung",
-    },
-    "en": {
-        Dimension.MODULARITY: "Modularity",
-        Dimension.ANALYSABILITY: "Analysability",
-        Dimension.MODIFIABILITY: "Modifiability",
-        Dimension.TESTABILITY: "Testability",
-        Dimension.SECURITY: "Security",
-        Dimension.KNOWLEDGE: "Knowledge distribution",
-    },
+_DIMENSIONS: dict[Dimension, str] = {
+    Dimension.MODULARITY: "Modularity",
+    Dimension.ANALYSABILITY: "Analysability",
+    Dimension.MODIFIABILITY: "Modifiability",
+    Dimension.TESTABILITY: "Testability",
+    Dimension.SECURITY: "Security",
+    Dimension.KNOWLEDGE: "Knowledge distribution",
 }
 
 
 class Texts:
-    def __init__(self, locale: str) -> None:
-        self.locale = "en" if locale.startswith("en") else "de"
-        self._table = _EN if self.locale == "en" else _DE
+    locale = "en"
 
     def __call__(self, key: str, **values: object) -> str:
-        template = self._table.get(key, key)
+        template = _TEXTS.get(key, key)
         return template.format(**values) if values else template
 
     def dimension(self, dimension: Dimension | str) -> str:
         try:
-            return _DIMENSIONS[self.locale][Dimension(dimension)]
+            return _DIMENSIONS[Dimension(dimension)]
         except ValueError:
             return str(dimension)
 
@@ -216,8 +110,13 @@ class Texts:
         """``None`` is shown as "–" (never 0, Abschnitt 2.5)."""
         if value is None:
             return "–"
-        text = f"{value:.{digits}f}"
-        return text.replace(".", ",") if self.locale == "de" else text
+        return f"{value:.{digits}f}"
 
     def percent(self, value: float | None) -> str:
-        return "–" if value is None else f"{self.number(value * 100, 0)} %"
+        return "–" if value is None else f"{self.number(value * 100, 0)}%"
+
+    def score(self, value: float | None) -> str:
+        """Score on the 1–100 scale (rounded half up, never below 1)."""
+        if value is None:
+            return "–"
+        return str(max(1, min(100, int(value + 0.5))))

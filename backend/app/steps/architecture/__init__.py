@@ -10,7 +10,14 @@ from app.domain.models.facts import Fact
 from app.domain.models.findings import FindingList
 from app.domain.models.graph import CodeGraph, Edge, Entity, EntityKind, ModulePartition
 from app.domain.models.metrics import MetricRow, MetricTable
-from app.domain.models.views import ArchitectureLayersView, ArchitectureStyleView, LayerBand, StyleBanner
+from app.domain.models.timeline import TimelineSeriesSet
+from app.domain.models.views import (
+    ArchitectureLayersView,
+    ArchitectureStyleView,
+    LayerBand,
+    StyleBanner,
+    StylePoint,
+)
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
@@ -26,15 +33,15 @@ ADVICE = {
     (
         "application",
         "presentation",
-    ): "DTOs oder Konstanten in die Anwendungsschicht oder eine gemeinsame Schnittstelle verschieben.",
+    ): "Move DTOs or constants into the application layer or a shared interface.",
     (
         "domain",
         "infrastructure",
-    ): "Eine Schnittstelle in der Domain definieren und den Adapter in der Infrastruktur belassen.",
+    ): "Define an interface in the domain and keep the adapter in the infrastructure.",
     (
         "persistence",
         "presentation",
-    ): "Datenbankzugriff und Darstellung über einen Anwendungsdienst verbinden.",
+    ): "Connect database access and presentation through an application service.",
 }
 
 
@@ -166,7 +173,7 @@ class Conformance(ArchitectureStep):
                 template_vars={
                     "advice": ADVICE.get(
                         (source_layer, target_layer),
-                        "Den Zugriff auf eine erlaubte Schnittstelle verlagern oder die Abhängigkeit umkehren.",
+                        "Move the access to an allowed interface or invert the dependency.",
                     )
                 },
             )
@@ -233,7 +240,7 @@ class ApiBypass(ArchitectureStep):
                         "module_api_share",
                         module,
                         apis[module].api_share,
-                        "Anteil über die Modul-API",
+                        "Share via the module API",
                         self.source_ref(),
                         unit="ratio",
                     ),
@@ -248,11 +255,12 @@ class ArchitectureView(ArchitectureStep):
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
     requires = ("model.architecture",)
-    optional_requires = ("model.modules", "findings.ranked_input")
+    optional_requires = ("model.modules", "findings.ranked_input", "timeline.series")
     provides = ("view.architecture.style", "view.architecture.layers")
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         model = ctx.inputs.get("model.architecture", ArchitectureModel)
+        timeline = ctx.inputs.maybe("timeline.series", TimelineSeriesSet)
         modules = ctx.inputs.maybe("model.modules", ModulePartition)
         findings = ctx.inputs.maybe("findings.ranked_input", FindingList)
         applicable = (
@@ -268,12 +276,23 @@ class ArchitectureView(ArchitectureStep):
                 rule_source=model.rule_source,
                 alternatives=tuple((candidate.style, candidate.fit) for candidate in model.alternatives),
                 why=(
-                    "Schichtung aus dem Modulgraphen abgeleitet."
+                    "Layering derived from the module graph (no template fits)."
                     if model.style == "derived"
-                    else "Konformität gewichtet mit der Quadratwurzel der Dateirollen-Abdeckung."
+                    else "Fit = conformance of the dependencies × square root of the file-role coverage."
                 ),
             ),
             explicit_configs=model.explicit_configs,
+            history=tuple(
+                StylePoint(
+                    sha=s.snapshot_sha,
+                    date=s.date,
+                    style=s.style,
+                    confidence=s.confidence,
+                    runner_up=s.alternatives[0].style if s.alternatives else None,
+                    runner_up_fit=s.alternatives[0].fit if s.alternatives else None,
+                )
+                for s in (timeline.styles if timeline is not None else ())
+            ),
         )
         bands = []
         for layer in model.layer_order:

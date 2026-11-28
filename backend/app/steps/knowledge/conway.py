@@ -205,7 +205,7 @@ class ConwayStep(PipelineStep):
                     "module_congruence",
                     a,
                     r6(coverage),
-                    f"{pct(coverage)} von {len(pairs)} nötigen Abstimmungspaaren haben zeitnah im selben Modul "
+                    f"{pct(coverage)} of {len(pairs)} necessary coordination pairs worked on the same module close in time "
                     "gearbeitet",
                     unit="ratio",
                     spans=spans,

@@ -1,35 +1,35 @@
 - id: outdated_share
   module: be-08
-  name: Anteil mit Major-Rückstand
-  one_liner: Wie viele der überprüfbaren direkten Abhängigkeiten liegen zurück?
-  definition: Anteil der direkt deklarierten und messbaren Abhängigkeiten mit mindestens einer Hauptversion Rückstand.
+  name: Share with major-version lag
+  one_liner: How many of the checkable direct dependencies lag behind?
+  definition: Share of the directly declared, measurable dependencies that are at least one major version behind.
   unit: ratio
   direction: lower_is_better
   levels: [repo]
   source: heuristic:be-08
 - id: mean_major_lag
   module: be-08
-  name: Mittlerer Major-Rückstand
-  one_liner: Wie viele Hauptversionen fehlen im Mittel?
-  definition: Arithmetisches Mittel der Hauptversionsdifferenzen der messbaren direkten Abhängigkeiten.
+  name: Mean major-version lag
+  one_liner: How many major versions are missing on average?
+  definition: Arithmetic mean of the major-version differences of the measurable direct dependencies.
   unit: versions
   direction: lower_is_better
   levels: [repo]
   source: heuristic:be-08
 - id: major_version_lag
   module: be-08
-  name: Major-Rückstand
-  one_liner: Abstand zur aktuellen Hauptversion.
-  definition: Differenz zur aktuellen Hauptversion der öffentlichen Registry.
+  name: Major-version lag
+  one_liner: Distance to the current major version.
+  definition: Difference to the current major version of the public registry.
   unit: versions
   direction: lower_is_better
   levels: [file]
   source: heuristic:be-08
 - id: copyleft_license
   module: be-08
-  name: Copyleft-Lizenz
-  one_liner: Copyleft-Lizenz im Komponentenverzeichnis.
-  definition: Copyleft-Lizenzkennzeichnung aus den statisch erkannten Paket-Metadaten.
+  name: Copyleft license
+  one_liner: Copyleft license in the component inventory.
+  definition: Copyleft license marker from the statically recognized package metadata.
   direction: neutral
   levels: [file]
   source: heuristic:be-08

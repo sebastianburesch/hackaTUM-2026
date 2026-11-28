@@ -1,0 +1,75 @@
+{
+ "analysisId": "demo-analysis",
+ "presets": [
+  {
+   "baseSha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+   "headSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "id": "ai-era",
+   "label": "Before/after AI (2025-03-01)"
+  },
+  {
+   "baseSha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+   "headSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "id": "previous",
+   "label": "Previous snapshot → HEAD"
+  },
+  {
+   "baseSha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+   "headSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "id": "first",
+   "label": "Oldest snapshot → HEAD"
+  }
+ ],
+ "snapshots": [
+  {
+   "date": "2024-01-15T09:00:00Z",
+   "isHead": false,
+   "label": "2024-06-01",
+   "markers": [
+    "baseline"
+   ],
+   "score": 72.95366,
+   "sha": "119a28a3b63d055eac6fe50701863deeb56acf56"
+  },
+  {
+   "date": "2024-06-03T14:30:00Z",
+   "isHead": false,
+   "label": "2024-09-01",
+   "markers": [
+    "baseline"
+   ],
+   "score": 47.01986,
+   "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca"
+  },
+  {
+   "date": "2024-11-20T10:15:00Z",
+   "isHead": false,
+   "label": "2024-12-01",
+   "markers": [
+    "baseline"
+   ],
+   "score": 44.32422,
+   "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289"
+  },
+  {
+   "date": "2025-02-10T08:00:00Z",
+   "isHead": false,
+   "label": "2025-03-01",
+   "markers": [
+    "cutoff"
+   ],
+   "score": 44.32422,
+   "sha": "f3260865f22e9ccd4d68baf745d20d278b397274"
+  },
+  {
+   "date": "2025-05-05T16:45:00Z",
+   "isHead": true,
+   "label": null,
+   "markers": [
+    "head"
+   ],
+   "score": 57.93628,
+   "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d"
+  }
+ ]
+}

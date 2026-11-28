@@ -11,3 +11,11 @@ globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit) =>
 import { configure } from "@testing-library/react";
 
 configure({ asyncUtilTimeout: 10_000 });
+
+// jsdom has no ResizeObserver; Radix primitives and the charts observe their size.
+class NoopResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= NoopResizeObserver as unknown as typeof ResizeObserver;

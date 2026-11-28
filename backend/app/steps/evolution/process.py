@@ -208,7 +208,7 @@ class ChangeAmplificationStep(PipelineStep):
                 file_span(p, 1, ctx.commit_sha)
                 for p, _ in sorted(hot.items(), key=lambda i: (-i[1], i[0]))[:3]
             )
-            label = f"Kendalls τ = {trend.tau:.2f} über {len(medians)} Quartale (p = {trend.p:.3f})"
+            label = f"Kendall's τ = {trend.tau:.2f} over {len(medians)} quarters (p = {trend.p:.3f})"
             facts = (fact(self, "change_amplification_trend", REPO, r6(trend.tau), label, spans=evidence),)
             fb.add(
                 rule_id="EVO-003",
@@ -301,7 +301,7 @@ class ReworkStep(PipelineStep):
                     "rework_rate",
                     module,
                     rate,
-                    f"{pct(rate)} der neuen Zeilen innerhalb von {params.rework_days} Tagen umgeschrieben",
+                    f"{pct(rate)} of the new lines rewritten within {params.rework_days} days",
                     unit="ratio",
                 ),
             )

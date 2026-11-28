@@ -1,5 +1,5 @@
 {
- "explain": "Nur gemeldet, wenn im analysierten Umfang Client-Aufrufe erkannt wurden; externe Clients sind unsichtbar, daher Kandidat.",
+ "explain": "Only reported when client calls were recognized in the analysed scope; external clients are invisible, hence a candidate.",
  "finding": {
   "category": "contracts",
   "confidence": 0.7,
@@ -15,7 +15,7 @@
     "context": null,
     "entityId": "file:src/main/java/de/example/shop/payment/PaymentController.java",
     "id": "634ee8f1a664",
-    "label": "1 Endpunkt(e) ohne Aufrufer",
+    "label": "1 endpoint(s) without a caller",
     "metricId": "contracts.orphan_endpoints",
     "source": {
      "moduleId": "be-19",
@@ -81,9 +81,9 @@
   "ruleId": "CON-002",
   "scope": "repo",
   "severity": "low",
-  "summary": "GET /api/payments/stock wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+  "summary": "GET /api/payments/stock is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
   "tags": [],
-  "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/payment/PaymentController.java"
+  "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/payment/PaymentController.java"
  },
  "preview": null,
  "rank": 18,
@@ -93,8 +93,8 @@
   "id": "CON-002",
   "literature": [],
   "module": "be-19",
-  "oneLiner": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
-  "title": "Endpunkte, die niemand aufruft{% if path is defined %}: {{ n }} in {{ path }}{% endif %}"
+  "oneLiner": "These endpoints are not called by any known client.",
+  "title": "Endpoints nobody calls{% if path is defined %}: {{ n }} in {{ path }}{% endif %}"
  },
  "snippets": [
   {

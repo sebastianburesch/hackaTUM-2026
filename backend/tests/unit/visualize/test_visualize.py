@@ -12,12 +12,11 @@ from app.domain.canonical import canonical_json
 from app.domain.ids import edge_id, module_id
 from app.domain.models.common import BinaryArtifact
 from app.domain.models.graph import CodeGraph, Edge, EdgeKind, Entity, EntityKind, ModuleInfo, ModulePartition
-from app.domain.models.visual import CompactFileGraph, DsmView, GraphView, ImageSet, TreemapView
+from app.domain.models.visual import CompactFileGraph, GraphView, ImageSet, TreemapView
 from app.pipeline.step import NoParams, ToolUnavailableError
 from app.ports.tools import ToolInvocation, ToolName, ToolOutput
 from app.steps.visualize.layout import Box, dot_layout
 from app.steps.visualize.steps import (
-    DsmStep,
     FileGraphParams,
     FileGraphStep,
     ImageParams,
@@ -128,15 +127,6 @@ def test_dot_json_adapter(tmp_path: Path) -> None:
     assert (a.x, a.y, a.width, a.height) == (45.0, 0.0, 80.0, 40.0)
     assert b.y > a.y  # flipped to a top-left origin
     assert result.edges[("module:a", "module:b")][0] == (85.0, 103.9)
-
-
-def test_dsm_puts_the_cycle_on_both_sides_of_the_diagonal(tmp_path: Path) -> None:
-    step = DsmStep()
-    view = step.run(make_context(step, "layered-java", tmp=tmp_path), NoParams()).artifacts["view.dsm.module"]
-    assert isinstance(view, DsmView)
-    order, payment = view.entities.index("module:order"), view.entities.index("module:payment")
-    kinds = {(c.row, c.col): c.kind for c in view.cells}
-    assert kinds[(order, payment)] == kinds[(payment, order)] == "cycle"
 
 
 def test_treemap_sums_code_lines(tmp_path: Path) -> None:

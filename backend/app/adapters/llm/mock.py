@@ -60,14 +60,14 @@ def default_response(schema_name: str, data: dict[str, Any]) -> dict[str, Any]:
                 {
                     "module_id": module["module_id"],
                     "name": name.replace("_", " ").replace("-", " ").title(),
-                    "description": f"Bündelt den Code im Ordner {name}.",
+                    "description": f"Groups the code in the folder {name}.",
                 }
             )
         return {"labels": labels}
     packet = data.get("packet", {})
     facts = packet.get("facts") or []
     snippets = packet.get("snippets") or []
-    claim: dict[str, Any] = {"text": "Die gemessenen Fakten stützen den Befund.", "fact_ids": [], "spans": []}
+    claim: dict[str, Any] = {"text": "The measured facts support the finding.", "fact_ids": [], "spans": []}
     if facts:
         claim["fact_ids"] = [facts[0]["ref"]]
     elif snippets:
@@ -76,7 +76,7 @@ def default_response(schema_name: str, data: dict[str, Any]) -> dict[str, Any]:
     title = _DIGITS.sub("", str(packet.get("title", ""))).strip()
     return {
         "verdict": "confirmed",
-        "assessment": f"Der Befund „{title}“ ist durch Fakten und Code belegt.",
+        "assessment": f"The finding “{title}” is backed by facts and code.",
         "claims": [claim] if claim["fact_ids"] or claim["spans"] else [],
         "responsibilities": list(packet.get("responsibilities") or []),
         "confidence": "medium",

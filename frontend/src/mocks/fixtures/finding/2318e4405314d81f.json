@@ -1,5 +1,5 @@
 {
- "explain": "Truck Factor nach Avelino et al. 2016 (gierig, bis mehr als 50 % der Dateien verwaist sind).",
+ "explain": "Truck factor after Avelino et al. 2016 (greedy, until more than 50% of the files are orphaned).",
  "finding": {
   "category": "knowledge",
   "confidence": 1.0,
@@ -17,7 +17,7 @@
     "context": null,
     "entityId": "module:customer",
     "id": "a9343f7e5002",
-    "label": "Ohne eine Person wären 100 % der 3 Dateien ohne Wissensträger",
+    "label": "Without one person, 100% of the 3 files would have no knowledge holder",
     "metricId": "truck_factor",
     "source": {
      "moduleId": "be-15",
@@ -57,7 +57,7 @@
   "fix": {
    "actions": [],
    "pattern": "knowledge_transfer",
-   "text": "Verteile das Wissen über customer: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+   "text": "Spread the knowledge of customer: pair programming, reviews by a second person and small changes by further team members."
   },
   "impact": [
    {
@@ -123,9 +123,9 @@
   "ruleId": "KNO-002",
   "scope": "repo",
   "severity": "medium",
-  "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+  "summary": "Truck factor 1: without the most important person, 100% of the 3 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
   "tags": [],
-  "title": "Modul customer hängt an einer Person"
+  "title": "Module customer depends on a single person"
  },
  "preview": null,
  "rank": 10,
@@ -137,8 +137,8 @@
    "avelino2016"
   ],
   "module": "be-15",
-  "oneLiner": "Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-  "title": "Modul {{ name | default(\"\") }} hängt an einer Person"
+  "oneLiner": "If one person drops out, nobody knows this module any more.",
+  "title": "Module {{ name | default(\"\") }} depends on a single person"
  },
  "snippets": [
   {

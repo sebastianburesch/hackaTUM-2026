@@ -24,29 +24,21 @@
    "rank": null,
    "ruleId": "TST-001",
    "severity": "low",
-   "summary": "Keine der 4 Produktivdateien (59 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
-   "title": "owner ohne Testreferenzen",
+   "summary": "None of the 4 production files (59 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
+   "title": "owner without test references",
    "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.75,
+  "confidence": 1.0,
   "dimension": "testability",
   "grade": "E",
   "rating": 0.5,
-  "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 75 %.",
+  "reason": "Testability: 1 of 100, driven by Production code referenced by tests (0%).",
   "score": 0.0,
   "subRatings": [
-   {
-    "contributors": [],
-    "metricId": "grading.imported_line_rate",
-    "rating": null,
-    "source": "heuristic:be-21",
-    "value": null,
-    "weight": 1.0
-   },
    {
     "contributors": [],
     "metricId": "grading.static_reference_share",
@@ -87,38 +79,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Line Rate aus einer importierten Coverage-Quelle mit Commit-Bezug (tests.summary.imported_coverage).",
-    "direction": "higher_is_better",
-    "factTemplate": null,
-    "formula": null,
-    "id": "grading.imported_line_rate",
-    "levels": [
-     "repo"
-    ],
-    "literature": [],
-    "module": "be-21",
-    "name": "Importierte Coverage",
-    "oneLiner": "Welche Zeilenabdeckung meldet die externe Quelle?",
-    "source": "heuristic:be-21",
-    "status": "stable",
-    "tool": null,
-    "unit": "ratio",
-    "whyImportant": null
-   },
-   "percentile": null,
-   "rating": {
-    "contributors": [],
-    "metricId": "grading.imported_line_rate",
-    "rating": null,
-    "source": "heuristic:be-21",
-    "value": null,
-    "weight": 1.0
-   }
-  },
-  {
-   "contributors": [],
-   "definition": {
-    "definition": "Statisch geschätzter Anteil der Produktivdateien, die ein Test referenziert – keine Coverage (tests.summary).",
+    "definition": "Statically estimated share of the production files that a test references – not coverage (tests.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -128,8 +89,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Statische Testreferenzierung",
-    "oneLiner": "Wie viele Produktivdateien werden von einem Test erwähnt?",
+    "name": "Production code referenced by tests",
+    "oneLiner": "How many production files are mentioned by a test?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -149,7 +110,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der Produktiv-Commits, die auch Tests ändern (tests.summary).",
+    "definition": "Share of the production commits that also change tests (tests.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -159,8 +120,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Test-Koevolution",
-    "oneLiner": "Werden Tests zusammen mit dem Code geändert?",
+    "name": "Tests changed together with the code",
+    "oneLiner": "Are tests changed together with the code?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -199,7 +160,7 @@
     }
    ],
    "definition": {
-    "definition": "Testcodezeilen geteilt durch Produktivcodezeilen (tests.summary).",
+    "definition": "Test code lines divided by production code lines (tests.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -209,8 +170,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Test-Ratio",
-    "oneLiner": "Wie viel Testcode gibt es je Produktivcode?",
+    "name": "Test ratio",
+    "oneLiner": "How much test code is there per production code?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

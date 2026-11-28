@@ -13,6 +13,10 @@ LIST_PRICES_PER_MTOK: dict[str, tuple[float, float]] = {
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-sonnet-5": (2.0, 10.0),
     "claude-haiku-5-5": (0.10, 0.50),
+    # CHECK24 hackaTUM proxy (USD list prices of https://hackatum.check24.de/llm, used 1:1 as EUR); v4.1 is not
+    # listed there yet – the v4 flash price is used as the approximation.
+    "deepseek-v4-flash": (0.19, 0.51),
+    "deepseek-v4.1-flash": (0.19, 0.51),
 }
 
 

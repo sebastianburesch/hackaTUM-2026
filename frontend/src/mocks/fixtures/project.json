@@ -1,15 +1,15 @@
 {
  "archived": false,
- "createdAt": "2026-11-28T17:36:22.161484Z",
+ "createdAt": "2026-11-28T23:00:26.633687Z",
  "id": "demo-project",
  "latestAnalyses": [
   {
    "commitDate": "2025-05-05T16:45:00Z",
    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-   "createdAt": "2026-11-28T17:36:22.161515Z",
+   "createdAt": "2026-11-28T23:00:26.633687Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T17:36:29.164307Z",
+   "finishedAt": "2026-11-28T23:00:43.445859Z",
    "id": "demo-analysis",
    "jobId": "demo-job-1",
    "kind": "repo",
@@ -17,10 +17,18 @@
    "ref": null,
    "repoKey": "layered-java",
    "repositoryId": "demo-id-11",
-   "startedAt": "2026-11-28T17:36:22.161676Z",
+   "startedAt": "2026-11-28T23:00:26.634099Z",
    "status": "succeeded",
    "summary": {
     "capped": true,
+    "dimension_scores": {
+     "analysability": 88.79574,
+     "knowledge": 40.0,
+     "modifiability": 100.0,
+     "modularity": 28.60912,
+     "security": null,
+     "testability": 3.34418
+    },
     "dimensions": {
      "analysability": "A",
      "knowledge": "C",
@@ -64,5 +72,5 @@
   }
  ],
  "settings": {},
- "updatedAt": "2026-11-28T17:36:22.161484Z"
+ "updatedAt": "2026-11-28T23:00:26.633687Z"
 }

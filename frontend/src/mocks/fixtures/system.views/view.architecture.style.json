@@ -17,7 +17,8 @@
   "confidence": 0.0,
   "ruleSource": "derived",
   "style": "derived",
-  "why": "Schichtung aus dem Modulgraphen abgeleitet."
+  "why": "Layering derived from the module graph (no template fits)."
  },
- "explicitConfigs": []
+ "explicitConfigs": [],
+ "history": []
 }

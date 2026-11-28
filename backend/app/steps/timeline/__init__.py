@@ -3,6 +3,5 @@
 from app.pipeline.step import PipelineStep
 from app.steps.timeline.drift import DriftStep
 from app.steps.timeline.series import TimelineStep
-from app.steps.timeline.view import TimelineViewStep
 
-STEPS: tuple[type[PipelineStep], ...] = (TimelineStep, DriftStep, TimelineViewStep)
+STEPS: tuple[type[PipelineStep], ...] = (TimelineStep, DriftStep)

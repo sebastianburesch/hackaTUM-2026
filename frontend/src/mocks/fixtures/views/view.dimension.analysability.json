@@ -24,8 +24,8 @@
    "rank": null,
    "ruleId": "DES-003",
    "severity": "medium",
-   "summary": "Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.",
-   "title": "Klasse vermischt Verantwortlichkeiten",
+   "summary": "A class that touches several technical concerns changes for many reasons.",
+   "title": "Class mixes responsibilities",
    "verdict": null
   },
   {
@@ -52,8 +52,8 @@
    "rank": null,
    "ruleId": "DES-002",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
-   "title": "Klasse zerfällt in unabhängige Teile",
+   "summary": "Method groups without shared fields indicate several classes in one.",
+   "title": "Class falls apart into independent parts",
    "verdict": null
   },
   {
@@ -74,8 +74,8 @@
    "rank": null,
    "ruleId": "MNT-001",
    "severity": "low",
-   "summary": "1 Dateien (Customer.java) haben keine eingehende Abhängigkeit, keine Endpunkte und wurden seit 365 Tagen nicht geändert. Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
-   "title": "Kandidat für toten Code in customer",
+   "summary": "1 files (Customer.java) have no incoming dependency, no endpoints and were not changed for 365 days. These files seem to be used nowhere (candidate, please verify).",
+   "title": "Dead code candidate in customer",
    "verdict": null
   }
  ],
@@ -86,7 +86,7 @@
   "dimension": "analysability",
   "grade": "A",
   "rating": 4.939787,
-  "reason": "Analysierbarkeit: Note A, maßgeblich Konventions-Entropie (17 %). Konfidenz 60 %.",
+  "reason": "Analysability: 89 of 100, driven by Convention entropy (17%). Confidence 60%.",
   "score": 88.79574,
   "subRatings": [
    {
@@ -141,7 +141,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "McCabe-Komplexität pro Funktion (lizard).",
+    "definition": "McCabe complexity per function (lizard).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -153,8 +153,8 @@
      "mccabe1976"
     ],
     "module": "be-13",
-    "name": "Zyklomatische Komplexität",
-    "oneLiner": "Wie viele unabhängige Pfade hat die Funktion?",
+    "name": "Cyclomatic complexity",
+    "oneLiner": "How many independent paths does the function have?",
     "source": "mccabe1976",
     "status": "draft",
     "tool": "lizard",
@@ -174,7 +174,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Cognitive Complexity nach Campbell (2018) pro Funktion.",
+    "definition": "Cognitive complexity after Campbell (2018) per function.",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -186,8 +186,8 @@
      "campbell2018"
     ],
     "module": "be-13",
-    "name": "Cognitive Complexity",
-    "oneLiner": "Wie schwer ist die Funktion zu lesen?",
+    "name": "Cognitive complexity",
+    "oneLiner": "How hard is the function to read?",
     "source": "campbell2018",
     "status": "draft",
     "tool": null,
@@ -207,7 +207,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Normalisierte Entropie der Konventionen (quality.style).",
+    "definition": "Normalized entropy of the conventions (quality.style).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -219,8 +219,8 @@
      "shannon1948"
     ],
     "module": "be-21",
-    "name": "Konventions-Entropie",
-    "oneLiner": "Wie uneinheitlich sind Benennungen und Stil?",
+    "name": "Convention entropy",
+    "oneLiner": "How inconsistent are naming and style?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -240,7 +240,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Summe der Lint-Befunde je 1000 Codezeilen über alle Schweregrade (quality.lint, Baseline-Modus).",
+    "definition": "Sum of the lint findings per 1,000 lines of code over all severities (quality.lint, baseline mode).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -250,8 +250,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Lint-Dichte",
-    "oneLiner": "Wie viele Lint-Befunde gibt es je 1000 Zeilen?",
+    "name": "Lint density",
+    "oneLiner": "How many lint findings are there per 1,000 lines?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -271,7 +271,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Nach Codezeilen gewichteter Anteil der Dateien im dominanten Stil (quality.style).",
+    "definition": "Share of the files in the dominant style, weighted by code lines (quality.style).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -281,8 +281,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Stil-Konsistenz",
-    "oneLiner": "Ist der Code einheitlich formatiert?",
+    "name": "Style consistency",
+    "oneLiner": "Is the code formatted consistently?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

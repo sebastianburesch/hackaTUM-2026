@@ -1,15 +1,15 @@
 {
  "archived": false,
- "createdAt": "2026-11-28T17:36:22.161561Z",
+ "createdAt": "2026-11-28T23:00:26.634099Z",
  "id": "demo-system-project",
  "latestAnalyses": [
   {
    "commitDate": "2024-09-10T11:00:00Z",
    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-   "createdAt": "2026-11-28T17:36:22.161580Z",
+   "createdAt": "2026-11-28T23:00:26.634099Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T17:36:31.100131Z",
+   "finishedAt": "2026-11-28T23:00:48.674276Z",
    "id": "demo-system-part-1",
    "jobId": "demo-job-2",
    "kind": "repo",
@@ -17,10 +17,18 @@
    "ref": null,
    "repoKey": "backend",
    "repositoryId": "demo-id-12",
-   "startedAt": "2026-11-28T17:36:29.198444Z",
+   "startedAt": "2026-11-28T23:00:43.522731Z",
    "status": "succeeded",
    "summary": {
     "capped": true,
+    "dimension_scores": {
+     "analysability": 89.18294,
+     "knowledge": 60.0,
+     "modifiability": 100.0,
+     "modularity": 70.4024,
+     "security": null,
+     "testability": 0.0
+    },
     "dimensions": {
      "analysability": "A",
      "knowledge": "B",
@@ -51,10 +59,10 @@
   {
    "commitDate": "2024-09-11T09:30:00Z",
    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-   "createdAt": "2026-11-28T17:36:22.161595Z",
+   "createdAt": "2026-11-28T23:00:26.634099Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T17:36:32.392134Z",
+   "finishedAt": "2026-11-28T23:00:52.077356Z",
    "id": "demo-system-part-2",
    "jobId": "demo-job-3",
    "kind": "repo",
@@ -62,10 +70,18 @@
    "ref": null,
    "repoKey": "frontend",
    "repositoryId": "demo-id-13",
-   "startedAt": "2026-11-28T17:36:31.126447Z",
+   "startedAt": "2026-11-28T23:00:48.728758Z",
    "status": "succeeded",
    "summary": {
     "capped": true,
+    "dimension_scores": {
+     "analysability": 100.0,
+     "knowledge": 60.0,
+     "modifiability": 100.0,
+     "modularity": 55.55556,
+     "security": null,
+     "testability": 0.0
+    },
     "dimensions": {
      "analysability": "A",
      "knowledge": "B",
@@ -95,10 +111,10 @@
   {
    "commitDate": null,
    "commitSha": null,
-   "createdAt": "2026-11-28T17:36:22.161607Z",
+   "createdAt": "2026-11-28T23:00:26.634099Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T17:36:32.481454Z",
+   "finishedAt": "2026-11-28T23:00:52.774283Z",
    "id": "demo-system-analysis",
    "jobId": "demo-job-4",
    "kind": "system",
@@ -106,10 +122,18 @@
    "ref": null,
    "repoKey": null,
    "repositoryId": null,
-   "startedAt": "2026-11-28T17:36:32.418883Z",
+   "startedAt": "2026-11-28T23:00:52.128596Z",
    "status": "succeeded",
    "summary": {
     "capped": true,
+    "dimension_scores": {
+     "analysability": 90.9858,
+     "knowledge": null,
+     "modifiability": null,
+     "modularity": 64.70216,
+     "security": null,
+     "testability": 0.0
+    },
     "dimensions": {
      "analysability": "A",
      "knowledge": null,
@@ -163,5 +187,5 @@
   }
  ],
  "settings": {},
- "updatedAt": "2026-11-28T17:36:22.161561Z"
+ "updatedAt": "2026-11-28T23:00:26.634099Z"
 }

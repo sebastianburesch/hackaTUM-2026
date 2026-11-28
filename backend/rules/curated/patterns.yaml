@@ -9,12 +9,12 @@
 #   raw_fact: key of SyntaxFile.raw_facts (line numbers) produced by a language plugin
 # `production_only: true` skips tests, examples and tooling (rules/filters/non_production.yaml).
 - id: field-injection
-  title: Feldinjektion mit @Autowired
+  title: Field injection with @Autowired
   severity: medium
   dimension: testability
   languages: [java, kotlin]
-  rationale: Felder, die der Container per Reflection setzt, lassen sich im Test nur mit Framework oder Reflection befüllen und verstecken Abhängigkeiten.
-  fix: "Konstruktorinjektion: `private final OrderRepository repo;` plus Konstruktor-Parameter."
+  rationale: Fields that the container sets via reflection can only be filled in tests with a framework or reflection and hide dependencies.
+  fix: "Constructor injection: `private final OrderRepository repo;` plus a constructor parameter."
   source: heuristic:be-16
   production_only: true
   syntax: { kind: field_annotation, annotations: [Autowired, Inject] }
@@ -22,124 +22,124 @@
     pattern: '@(?:Autowired|Inject)\b(?:\([^)]*\))?\s+(?:@\w+(?:\([^)]*\))?\s+)*[A-Za-z_][^;(){}=\n]*(?:=[^;(){}\n]*)?(?:;|$)'
     file_must_match: '@(?:Autowired|Inject)\b'
 - id: transactional-private
-  title: "@Transactional auf privater Methode"
+  title: "@Transactional on a private method"
   severity: high
   dimension: modifiability
   languages: [java, kotlin]
-  rationale: Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet.
-  fix: Annotation auf eine öffentliche Methode einer Spring-Bean verschieben oder TransactionTemplate verwenden.
+  rationale: Spring proxies only apply to public calls from outside; the transaction is silently not opened.
+  fix: Move the annotation to a public method of a Spring bean or use TransactionTemplate.
   source: heuristic:be-16
   syntax: { kind: private_method_annotation, annotations: [Transactional] }
   regex:
     pattern: '@Transactional\b(?:\s*\([^)]*\))?\s+(?:@\w+(?:\([^)]*\))?\s+)*private\b'
 - id: empty-catch
-  title: Leerer catch-Block
+  title: Empty catch block
   severity: medium
   dimension: analysability
   languages: [java, kotlin, typescript, javascript]
-  rationale: Verschluckte Ausnahmen machen Fehler unsichtbar und Fehlersuche teuer.
-  fix: Ausnahme loggen, weiterwerfen oder den bewussten Verzicht kommentieren.
+  rationale: Swallowed exceptions make errors invisible and debugging expensive.
+  fix: Log the exception, rethrow it or comment why it is deliberately ignored.
   source: heuristic:be-16
   regex:
     pattern: '\bcatch\s*(?:\([^)]*\))?\s*\{\s*\}'
 - id: broad-catch
-  title: "Zu breiter catch (Exception/Throwable)"
+  title: "Too broad catch (Exception/Throwable)"
   severity: low
   dimension: analysability
   languages: [java, kotlin]
-  rationale: Ein catch auf Exception oder Throwable fängt auch Programmierfehler und verschleiert deren Ursache.
-  fix: Nur die erwarteten, konkreten Ausnahmetypen fangen.
+  rationale: A catch of Exception or Throwable also catches programming errors and hides their cause.
+  fix: Catch only the expected, concrete exception types.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: '\bcatch\s*\(\s*(?:final\s+)?(?:\w+\s*:\s*)?(?:java\.lang\.)?(?:Exception|Throwable)\b(?:\s+\w+)?\s*\)'
 - id: stdout-printstacktrace
-  title: System.out / printStackTrace statt Logging
+  title: System.out / printStackTrace instead of logging
   severity: low
   dimension: analysability
   languages: [java, kotlin]
-  rationale: Ausgaben auf stdout und printStackTrace umgehen Log-Level, Struktur und Korrelation.
-  fix: Einen Logger (SLF4J) mit passendem Level verwenden.
+  rationale: Output to stdout and printStackTrace bypasses log levels, structure and correlation.
+  fix: Use a logger (SLF4J) with a suitable level.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: '\bSystem\.(?:out|err)\.print|\.printStackTrace\s*\(\s*\)'
 - id: repository-in-controller
-  title: Repository direkt im Controller
+  title: Repository used directly in a controller
   severity: medium
   dimension: modularity
   languages: [java, kotlin]
-  rationale: Ein Controller, der Repositories direkt nutzt, überspringt die Service-Schicht und vermischt Web- und Persistenzlogik.
-  fix: Zugriff in einen Service auslagern und den Service in den Controller injizieren.
+  rationale: A controller that uses repositories directly skips the service layer and mixes web and persistence logic.
+  fix: Move the access into a service and inject the service into the controller.
   source: martin2002
   syntax: { kind: annotated_type_field, annotations: [Controller, RestController], type_pattern: 'Repository$' }
   regex:
     pattern: '^\s*(?:(?:private|protected|public|final)\s+)*\w*Repository(?:<[^>]*>)?\s+\w+\s*[;=]|\b(?:val|var)\s+\w+\s*:\s*\w*Repository\b'
     file_must_match: '@(?:Rest)?Controller\b'
 - id: ts-any-in-service
-  title: "`any` in TypeScript-Services"
+  title: "`any` in TypeScript services"
   severity: low
   dimension: analysability
   languages: [typescript]
-  rationale: "`any` schaltet die Typprüfung genau dort ab, wo Fachlogik und API-Verträge liegen."
-  fix: Konkrete Typen oder `unknown` mit Typprüfung verwenden.
+  rationale: "`any` switches off type checking exactly where business logic and API contracts live."
+  fix: Use concrete types or `unknown` with a type check.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: ':\s*any\b|\bas\s+any\b|<any>'
     paths: ['*.service.ts']
 - id: angular-direct-dom
-  title: Direkter DOM-Zugriff in Angular-Komponenten
+  title: Direct DOM access in Angular components
   severity: low
   dimension: modifiability
   languages: [typescript]
-  rationale: Direkter DOM-Zugriff umgeht Angulars Rendering, bricht Server-Side-Rendering und erschwert Tests.
-  fix: Template-Bindings, ViewChild mit Renderer2 oder Direktiven verwenden.
+  rationale: Direct DOM access bypasses Angular's rendering, breaks server-side rendering and makes testing harder.
+  fix: Use template bindings, ViewChild with Renderer2 or directives.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: '\bdocument\.(?:getElementById|querySelector(?:All)?|getElementsBy\w+|createElement)\b|\.nativeElement\.\w+'
     paths: ['*.component.ts']
 - id: console-log
-  title: console.log im Produktivcode
+  title: console.log in production code
   severity: info
   dimension: analysability
   languages: [typescript, javascript]
-  rationale: Debug-Ausgaben im Produktivcode verrauschen Logs und können Daten preisgeben.
-  fix: Entfernen oder einen konfigurierbaren Logger verwenden.
+  rationale: Debug output in production code clutters logs and can leak data.
+  fix: Remove it or use a configurable logger.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: '\bconsole\.(?:log|debug|trace)\s*\('
 - id: bare-except
-  title: "Nacktes `except:`"
+  title: "Bare `except:`"
   severity: medium
   dimension: analysability
   languages: [python]
-  rationale: Ein nacktes except fängt auch KeyboardInterrupt und SystemExit und verbirgt Fehlerursachen.
-  fix: "`except SpecificError:` oder mindestens `except Exception:` mit Logging."
+  rationale: A bare except also catches KeyboardInterrupt and SystemExit and hides error causes.
+  fix: "`except SpecificError:` or at least `except Exception:` with logging."
   source: heuristic:be-16
   regex:
     pattern: '^\s*except\s*:'
 - id: go-panic-library
-  title: panic in Go-Bibliothekscode
+  title: panic in Go library code
   severity: medium
   dimension: modifiability
   languages: [go]
-  rationale: Bibliotheken sollten Fehler zurückgeben; panic beendet den Prozess des Aufrufers.
-  fix: Einen error zurückgeben und den Aufrufer entscheiden lassen.
+  rationale: Libraries should return errors; panic terminates the caller's process.
+  fix: Return an error and let the caller decide.
   source: heuristic:be-16
   production_only: true
   regex:
     pattern: '\bpanic\s*\('
     file_must_not_match: '^package\s+main\b'
 - id: rxjs-unmanaged-subscribe
-  title: subscribe() ohne unsubscribe/takeUntil
+  title: subscribe() without unsubscribe/takeUntil
   severity: medium
   dimension: modifiability
   languages: [typescript]
-  rationale: Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus.
-  fix: takeUntilDestroyed(), async-Pipe oder explizites unsubscribe in ngOnDestroy.
+  rationale: Unfinished subscriptions keep components in memory and trigger effects after destruction.
+  fix: takeUntilDestroyed(), the async pipe or an explicit unsubscribe in ngOnDestroy.
   source: heuristic:be-16
   production_only: true
   raw_fact: rxjs_unmanaged_subscriptions

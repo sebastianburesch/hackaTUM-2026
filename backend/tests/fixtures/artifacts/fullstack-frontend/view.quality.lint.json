@@ -1,1 +1,1 @@
-{"convention_entropy":null,"curated_rule_fingerprints":["1c523925aa1ec1ee"],"declared_standards":[],"density_per_kloc":{},"mode":"baseline","tools_not_applicable":{"ruff":"keine Python-Dateien"},"top_rules":[]}
+{"density_per_kloc":{},"lint_density_per_kloc":0.0,"mode":"baseline","rules":[],"style_consistency":1.0,"tools":[],"tools_not_applicable":{"ruff":"no Python files"}}

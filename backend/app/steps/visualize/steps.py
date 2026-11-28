@@ -1,5 +1,5 @@
-"""BE-20 steps: ``visualize.layout``, ``visualize.dsm``, ``visualize.treemap``, ``visualize.filegraph`` and
-``visualize.images`` – server-side, deterministic, shared by UI and PowerPoint (Abschnitt 24)."""
+"""BE-20 steps: ``visualize.layout``, ``visualize.treemap``, ``visualize.filegraph`` and ``visualize.images`` –
+server-side, deterministic, shared by UI and PowerPoint (Abschnitt 24)."""
 
 from collections import defaultdict
 from collections.abc import Callable
@@ -20,8 +20,6 @@ from app.domain.models.visual import (
     MAX_VISIBLE_NODES,
     CoChangePartner,
     CompactFileGraph,
-    DsmCell,
-    DsmView,
     GraphLevel,
     GraphNode,
     GraphView,
@@ -222,48 +220,6 @@ class LayoutStep(PipelineStep):
                 reason="dot not installed: built-in layered layout",
             )
         return StepResult(artifacts=dict(sorted(views.items())), coverage=coverage)
-
-
-@register_step
-class DsmStep(PipelineStep):
-    """Module DSM sorted by layer, then name. Cell (i, j) = weight of the dependency of row i on column j;
-    allowed dependencies lie above the diagonal, entries below are backward dependencies."""
-
-    id: ClassVar[str] = "visualize.dsm"
-    module_id: ClassVar[str] = "be-20"
-    stage = Stage.VISUALIZE
-    scope = Scope.HEAD
-    version: ClassVar[str] = "1"
-    requires: ClassVar[tuple[str, ...]] = STRUCTURE_INPUTS
-    optional_requires: ClassVar[tuple[str, ...]] = ("model.architecture",)
-    provides: ClassVar[tuple[str, ...]] = ("view.dsm.module",)
-
-    def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        proj = projection(ctx, frozenset(self.optional_requires))
-        modules = sorted(
-            (m.id for m in proj.partition.modules),
-            key=lambda m: (
-                proj.layer_rank(proj.dominant_layer(m)) is None,
-                proj.layer_rank(proj.dominant_layer(m)) or 0,
-                proj.label(m),
-                m,
-            ),
-        )
-        index = {m: i for i, m in enumerate(modules)}
-        edges = {k: e for k, e in proj.module_edges.items() if k[0] in index and k[1] in index}
-        cycles = cycle_members(modules, edges.values())
-        cells = []
-        for (a, b), e in edges.items():
-            row, col = index[a], index[b]
-            in_cycle = a in cycles and cycles.get(a) == cycles.get(b)
-            kind = "cycle" if in_cycle else ("forward" if col > row else "backward")
-            cells.append(DsmCell(row=row, col=col, weight=round(e.weight, 6), kind=kind))  # type: ignore[arg-type]
-        view = DsmView(
-            entities=tuple(modules),
-            labels=tuple(proj.label(m) for m in modules),
-            cells=tuple(sorted(cells, key=lambda c: (c.row, c.col))),
-        )
-        return StepResult(artifacts={"view.dsm.module": view})
 
 
 @register_step

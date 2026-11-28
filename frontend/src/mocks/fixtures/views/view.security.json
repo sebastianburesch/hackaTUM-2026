@@ -1,8 +1,8 @@
 {
  "config": [],
  "coverageNotes": [
-  "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt)",
-  "OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten"
+  "maven: no transitive dependencies in the inventory (no lockfile recognized)",
+  "OSV not available (DataUnavailable): no vulnerability data"
  ],
  "dataSnapshots": [],
  "sast": [],

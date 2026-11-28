@@ -218,7 +218,7 @@ class DeadCodeStep(PipelineStep):
         coverage = None
         if changed is None:
             coverage = note(
-                self, "reduced", "ohne history.commits: Kriterium 'keine Änderung im Fenster' entfällt"
+                self, "reduced", "without history.commits: the criterion 'no change in the window' is dropped"
             )
         return StepResult(findings=findings, metrics=metric_table(self.id, rows), coverage=coverage)
 
@@ -246,7 +246,7 @@ class DeadCodeStep(PipelineStep):
                         "dead_code_candidates",
                         module,
                         len(items),
-                        f"{len(items)} Dateien ohne eingehende Abhängigkeit und ohne Änderung im Fenster",
+                        f"{len(items)} files without an incoming dependency and without a change in the window",
                         unit="files",
                         spans=occurrences[:5],
                     ),

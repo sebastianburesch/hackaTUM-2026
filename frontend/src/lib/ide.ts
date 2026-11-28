@@ -1,9 +1,8 @@
 /**
- * IDE deep links (FE-12) [POC: lib/ide.ts]. The local clone path per repository is entered once in `/settings`
- * (feature `ide`) and stored in localStorage under `IDE_STORAGE_KEY`; features may not import each other, so the
- * key and shape are duplicated in `features/ide/storage.ts` on purpose – keep them in sync.
+ * IDE deep links. The local clone path per repository is entered once in the settings
+ * and stored in localStorage under `IDE_STORAGE_KEY`.
  */
-export const IDE_STORAGE_KEY = "reposcope.ide.v1";
+export const IDE_STORAGE_KEY = "repomonitor.ide.v1";
 
 export type IdeId = "vscode" | "cursor" | "idea";
 export const IDES: IdeId[] = ["vscode", "cursor", "idea"];
@@ -36,4 +35,8 @@ export function ideUrl(ide: IdeId, root: string, path: string, line: number): st
   if (ide === "idea") return `idea://open?file=${encodeURIComponent(file)}&line=${line}`;
   const prefix = file.startsWith("/") ? "" : "/";
   return `${ide}://file${prefix}${encodeURI(file)}:${line}:1`;
+}
+
+export function writeIdeSettings(settings: IdeSettings): void {
+  localStorage.setItem(IDE_STORAGE_KEY, JSON.stringify(settings));
 }

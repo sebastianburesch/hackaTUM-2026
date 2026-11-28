@@ -5,7 +5,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { createQueryClient, Providers } from "../../app/providers";
 import { buildRoutes } from "../../app/router";
 import { server } from "../../mocks/server";
-import { IDE_STORAGE_KEY } from "./ide-links";
+import { IDE_STORAGE_KEY } from "../../lib/ide";
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => {
@@ -29,11 +29,11 @@ describe("FE-12 finding drawer", () => {
     localStorage.setItem(IDE_STORAGE_KEY, JSON.stringify({ paths: { "layered-java": "/home/me/shop" } }));
     const router = renderAt("/projects/demo-project/a/demo-analysis/findings?finding=c9514daed081a9bc");
     const dialog = await screen.findByRole("dialog");
-    expect(await within(dialog).findByText("Lösung")).toBeInTheDocument();
-    expect(within(dialog).getByText("Dependency Inversion")).toBeInTheDocument();
-    expect(within(dialog).getByText("Warum?")).toBeInTheDocument();
+    expect(await within(dialog).findByText("Fix")).toBeInTheDocument();
+    expect(within(dialog).getByText("Dependency inversion")).toBeInTheDocument();
+    expect(within(dialog).getByText("Why?")).toBeInTheDocument();
     expect(within(dialog).getByRole("link", { name: "VS Code" })).toHaveAttribute("href", "vscode://file/home/me/shop/src/main/java/de/example/shop/order/OrderService.java:4:1");
-    fireEvent.click(within(dialog).getByRole("button", { name: /Im Graph zeigen/ }));
+    fireEvent.click(within(dialog).getByRole("button", { name: /Show in graph/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/projects/demo-project/a/demo-analysis/architecture"));
     expect(router.state.location.search).toContain("finding=c9514daed081a9bc");
     expect(router.state.location.search).toContain("focus=");

@@ -77,8 +77,6 @@ class StyleFingerprint(Model):
 class UniversalFunction(Model):
     name: str
     span: LineSpan
-    minhash: tuple[int, ...] = ()
-    """MinHash signature over token shingles (``domain/algorithms/similarity.py``)."""
 
 
 class UniversalFile(Model):
@@ -93,8 +91,6 @@ class UniversalFile(Model):
 
 class UniversalIndex(Model):
     files: tuple[UniversalFile, ...]
-    minhash_permutations: int = Field(default=0, ge=0)
-    shingle_size: int = Field(default=0, ge=0)
 
 
 # --- deps.internal / deps.external_usage / coverage.imports (Backbone parse.imports) ----------------------

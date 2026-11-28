@@ -115,8 +115,6 @@ def derived_metrics(ctx: StepContext) -> tuple[dict[str, float | None], dict[str
         values["grading.test_ratio"] = tests.test_ratio
         values["grading.test_coevolution"] = tests.coevolution
         values["grading.static_reference_share"] = tests.static_reference_share
-        if tests.imported_coverage is not None:
-            values["grading.imported_line_rate"] = tests.imported_coverage.line_rate
         weakest = sorted(
             (m for m in tests.modules if m.production_lines), key=lambda m: (m.test_ratio or 0.0, m.module_id)
         )

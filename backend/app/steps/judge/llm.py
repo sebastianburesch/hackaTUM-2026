@@ -1,4 +1,4 @@
-"""``judge.llm`` (BE-23): one ``finding_judgement@3`` request per packet via ``ctx.llm``.
+"""``judge.llm`` (BE-23): one ``finding_judgement@4`` request per packet via ``ctx.llm``.
 
 - ``NullLlmClient`` (default): no calls; a **preview** per candidate (full request, model, estimated tokens/cost).
 - Real client: budget per call (≤ ``max_input_tokens_per_call``) and per analysis (``analysis_token_budget``,
@@ -56,12 +56,9 @@ class JudgeLlmParams(StepParams):
     """List price of ``claude-opus-5-5`` (USD per MTok, used as EUR approximation) for preview/cost estimates."""
 
 
-def judgement_request(
-    packet: EvidencePacket, locale: str, max_output_tokens: int, hint: str | None = None
-) -> LlmRequest:
+def judgement_request(packet: EvidencePacket, max_output_tokens: int, hint: str | None = None) -> LlmRequest:
     payload = JudgePayload(
-        instructions=instructions(JUDGEMENT_TEMPLATE, locale),
-        locale=locale,
+        instructions=instructions(JUDGEMENT_TEMPLATE),
         packet=packet,
         correction_hint=hint,
     )
@@ -83,10 +80,10 @@ class JudgeOutcome:
 
 
 def judge_packet(
-    llm: LlmClient, packet: EvidencePacket, locale: str, params: JudgeLlmParams, tokens_left: int
+    llm: LlmClient, packet: EvidencePacket, params: JudgeLlmParams, tokens_left: int
 ) -> JudgeOutcome:
     """One packet: call (plus at most one correction) or preview. Shared with the ``judge_finding`` job."""
-    request = judgement_request(packet, locale, params.max_output_tokens)
+    request = judgement_request(packet, params.max_output_tokens)
     estimate = estimate_request_tokens(request.payload)
 
     def skipped(reason: str) -> JudgeOutcome:
@@ -116,7 +113,7 @@ def judge_packet(
         return JudgeOutcome(LlmRawResult(fingerprint=packet.fingerprint, response=first), None, used)
     except Rejected as error:
         hint = str(error)
-    retry_request = judgement_request(packet, locale, params.max_output_tokens, hint)
+    retry_request = judgement_request(packet, params.max_output_tokens, hint)
     retry_estimate = estimate_request_tokens(retry_request.payload) + params.max_output_tokens
     second = llm.complete_json(retry_request) if retry_estimate <= tokens_left - used else None
     if second is not None:
@@ -145,7 +142,7 @@ class JudgeLlmStep(PipelineStep):
         previews: list[LlmPreview] = []
         tokens_left = params.analysis_token_budget
         for packet in packets:
-            outcome = judge_packet(ctx.llm, packet, ctx.run.locale, params, tokens_left)
+            outcome = judge_packet(ctx.llm, packet, params, tokens_left)
             tokens_left -= outcome.tokens_used
             results.append(outcome.raw)
             if outcome.preview is not None:

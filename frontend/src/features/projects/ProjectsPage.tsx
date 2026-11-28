@@ -3,10 +3,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 
-import type { Grade, ProjectOut } from "../../lib/api";
+import type { ProjectOut } from "../../lib/api";
 import { formatDate, shortSha } from "../../lib/format";
 import { useAnalysis, useProjects } from "../../lib/queries";
-import { Badge, Button, Card, EmptyState, ErrorState, GradeBadge, LoadingState, PageHeader, Sparkline, TrendIndicator } from "../../ui";
+import { Badge, Button, Card, EmptyState, ErrorState, ScoreBadge, LoadingState, PageHeader, Sparkline, TrendIndicator } from "../../ui";
 import { headline, runUrl, runUrlFor, useDeleteProject, useProjectAnalyses, useStartAnalysis, type AnalysisSummary } from "./api";
 import { EXAMPLES } from "./examples";
 
@@ -16,7 +16,7 @@ interface Trend {
   within_noise?: boolean;
 }
 
-/** Ebene 0 (FE-01, Abschnitt 29): one card per project with grade, trend, sparkline, status and actions. */
+/** Ebene 0 (FE-01, Abschnitt 29): one card per project with score, trend, sparkline, status and actions. */
 export default function ProjectsPage() {
   const { t } = useTranslation("projects");
   const navigate = useNavigate();
@@ -78,7 +78,7 @@ function ProjectCard({ project }: { project: ProjectOut }) {
   const latest = headline(project.latestAnalyses);
   const active = project.latestAnalyses.find((a) => a.status === "running" || a.status === "queued");
   const failed = !active && project.latestAnalyses.find((a) => a.status === "failed");
-  const grade = (latest?.summary?.grade as Grade | undefined) ?? null;
+  const score = (latest?.summary?.score as number | undefined) ?? null;
   const trend = (latest?.summary?.trend ?? {}) as Trend;
   const series = latest ? scoreSeries(history.data, latest.kind, latest.repoKey) : [];
 
@@ -92,7 +92,7 @@ function ProjectCard({ project }: { project: ProjectOut }) {
 
   return (
     <Card className="flex items-start gap-4">
-      <GradeBadge grade={grade} size="lg" capped={Boolean(latest?.summary?.capped)} />
+      <ScoreBadge score={score} size="lg" />
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <Link to={latest ? `/projects/${project.id}/a/${latest.id}` : `/projects/${project.id}`} className="text-h3 text-fg hover:underline">

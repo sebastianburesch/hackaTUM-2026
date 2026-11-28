@@ -140,7 +140,7 @@ def test_analyze_contracts_reports_con001_to_003(tmp_path: Path) -> None:
         ("CON-003", ("topic:visits.booked",)),
     ]
     con001 = next(f for f in found.findings if f.rule_id == "CON-001")
-    assert con001.title == "Aufruf ohne passenden Endpunkt: GET /api/vets"
+    assert con001.title == "Call without a matching endpoint: GET /api/vets"
     assert found.metrics is not None and found.metrics.repo_value("contracts.match_rate") == 0.75
     # as a system: the cross-repo break belongs to SYS-001 (BE-27), orphans are grouped per repo by BE-27
     sys_found = step.run(system_ctx(step, tmp_path / "s", {"contracts.index": index}), ContractsParams())
@@ -160,7 +160,6 @@ def test_dataflow_follows_entities_to_the_ui(tmp_path: Path) -> None:
     assert {shop + "order/OrderService.java", shop + "payment/PaymentService.java"} <= set(layers["service"])
     assert layers["resource"] == (shop + "order/OrderController.java",)
     assert order.endpoints == ("endpoint:GET:/api/orders/{}",)
-    assert order.entity_leaks == (shop + "order/OrderController.java",)  # returns the entity (D5)
 
     # system: an entity in the backend reaches the Angular component through the HTTP contract
     syntax = system_syntax()

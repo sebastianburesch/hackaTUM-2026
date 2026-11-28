@@ -1,1 +1,0 @@
-{"cells":[{"col":3,"kind":"backward","row":4,"weight":1.0}],"entities":["module:backend:owner","module:backend:shared-model","module:backend:visit","module:frontend:environments","module:frontend:owners"],"labels":["owner","shared-model","visit","environments","owners"],"ordering":"layer_then_name"}

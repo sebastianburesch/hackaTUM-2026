@@ -5,10 +5,8 @@ import { useView } from "../../lib/queries";
 export type Graph = Schemas["GraphView"];
 export type GraphNode = Schemas["GraphNode"];
 export type GraphEdge = Schemas["GraphViewEdge"];
-export type Dsm = Schemas["DsmView"];
 export type StyleView = Schemas["ArchitectureStyleView"];
 export type LayersView = Schemas["ArchitectureLayersView"];
-export type InsightsView = Schemas["ArchitectureInsightsView"];
 export type FileGraph = Schemas["CompactFileGraph"];
 export type FindingsIndex = Schemas["FindingsIndexView"];
 
@@ -24,8 +22,6 @@ export function graphKey(level: Level, scope: string): string {
 export const useGraph = (aid: string, level: Level, scope: string) => useView<Graph>(aid, graphKey(level, scope), { retry: false });
 export const useStyle = (aid: string) => useView<StyleView>(aid, "view.architecture.style", { retry: false });
 export const useLayers = (aid: string) => useView<LayersView>(aid, "view.architecture.layers", { retry: false });
-export const useInsights = (aid: string) => useView<InsightsView>(aid, "view.architecture.insights", { retry: false });
-export const useDsm = (aid: string) => useView<Dsm>(aid, "view.dsm.module", { retry: false });
 export const useFileGraph = (aid: string) => useView<FileGraph>(aid, "view.filegraph", { retry: false });
 export const useFindingsIndex = (aid: string) => useView<FindingsIndex>(aid, "view.findings_index", { retry: false });
 

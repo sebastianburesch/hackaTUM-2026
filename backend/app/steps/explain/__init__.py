@@ -7,7 +7,6 @@ from app.steps.explain.report import ReportStep
 from app.steps.explain.views import (
     DimensionViewsStep,
     FindingsIndexViewStep,
-    MethodologyViewStep,
     OverviewViewStep,
 )
 
@@ -18,5 +17,4 @@ STEPS: tuple[type[PipelineStep], ...] = (
     OverviewViewStep,
     FindingsIndexViewStep,
     DimensionViewsStep,
-    MethodologyViewStep,
 )

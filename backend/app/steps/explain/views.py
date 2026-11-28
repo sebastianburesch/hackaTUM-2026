@@ -1,5 +1,5 @@
-"""View models of BE-24 (Abschnitt 14.3): ``view.overview``, ``view.findings_index``, ``view.dimension.<d>`` and
-``view.methodology``. Pure projections of the report and the ranked findings – nothing is recomputed."""
+"""View models of BE-24 (Abschnitt 14.3): ``view.overview``, ``view.findings_index`` and ``view.dimension.<d>``.
+Pure projections of the report, the scores, the timeline and the ranked findings – nothing is recomputed."""
 
 from collections import Counter
 from collections.abc import Iterable
@@ -8,34 +8,35 @@ from typing import ClassVar
 from pydantic import Field
 
 from app.contracts.stages import Scope, Stage
-from app.domain.models.common import Dimension, Grade
-from app.domain.models.findings import Finding, FindingList, RankedFingerprints
+from app.domain.models.common import Dimension
+from app.domain.models.findings import Finding, FindingList
 from app.domain.models.graph import ModulePartition
+from app.domain.models.history import AuthorTable, CommitLog, RepoHead
 from app.domain.models.report import Report
 from app.domain.models.rules import RuleCatalog
-from app.domain.models.scores import ScoreSet
-from app.domain.models.timeline import DriftReport
+from app.domain.models.scores import DimensionScore, ScoreSet, score_from_rating
+from app.domain.models.timeline import DriftReport, SeriesPoint, TimelineSeriesSet
 from app.domain.models.views import (
+    DimensionSummary,
     DimensionView,
-    DriftTeaser,
     EntityRow,
     FacetCount,
     FindingCardData,
     FindingsIndexView,
-    Hero,
-    LiteratureView,
-    MethodologyView,
+    HistoryPoint,
+    LastCommit,
+    MetricContribution,
+    OverviewHistory,
     OverviewView,
-    PlanTeaser,
-    RuleSummary,
     SubMetricView,
-    ThresholdView,
 )
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import NoParams, PipelineStep, StepParams, StepResult
-from app.steps.explain.narrative import BAD_DRIFT, GOOD_DRIFT
-from app.steps.explain.texts import grade_label, text
+from app.steps.explain.texts import text
+
+REPO = "repo:"
+COGNITIVE_SERIES = "cognitive_complexity_mean"
 
 
 def card(finding: Finding, rank: int | None = None, bundled: tuple[str, ...] = ()) -> FindingCardData:
@@ -62,67 +63,126 @@ def ordered(findings: FindingList) -> list[Finding]:
     return sorted(findings.findings, key=lambda f: (-f.priority, f.fingerprint))
 
 
+def contributions(rules: RuleCatalog, dim: DimensionScore) -> tuple[MetricContribution, ...]:
+    """The metrics a dimension score aggregates: weighted mean of the available ratings (BE-21)."""
+    total = sum(s.weight for s in dim.sub_ratings) or 1.0
+    rows = []
+    for sub in dim.sub_ratings:
+        definition = rules.metrics.get(sub.metric_id)
+        rows.append(
+            MetricContribution(
+                metric_id=sub.metric_id,
+                name=definition.name if definition else sub.metric_id,
+                one_liner=definition.one_liner if definition else None,
+                definition=definition.definition if definition else None,
+                unit=definition.unit if definition else None,
+                direction=definition.direction if definition else None,
+                value=sub.value,
+                score=round(score_from_rating(sub.rating), 6) if sub.rating is not None else None,
+                weight=round(sub.weight / total, 6),
+            )
+        )
+    return tuple(sorted(rows, key=lambda r: (-r.weight, r.metric_id)))
+
+
+def history_points(points: Iterable[SeriesPoint]) -> tuple[HistoryPoint, ...]:
+    return tuple(HistoryPoint(sha=p.snapshot_sha, date=p.date, value=p.value) for p in points)
+
+
+def overview_history(series: TimelineSeriesSet | None, drift: DriftReport | None) -> OverviewHistory:
+    if series is None:
+        return OverviewHistory()
+    repo = {s.metric_id: s for s in series.series if s.entity_id == REPO}
+
+    def of(metric_id: str) -> tuple[HistoryPoint, ...]:
+        found = repo.get(metric_id)
+        return history_points(found.points) if found is not None else ()
+
+    cutoff = next((e.date for e in series.events if e.kind == "cutoff"), None)
+    return OverviewHistory(
+        overall=of("score:overall"),
+        dimensions={d: points for d in Dimension if (points := of(f"score:{d.value}"))},
+        drift_score=history_points(drift.score_series) if drift is not None else (),
+        cognitive_complexity=of(COGNITIVE_SERIES),
+        cutoff_date=cutoff,
+    )
+
+
+def last_commit(
+    ctx: StepContext,
+    report: Report,
+    head: RepoHead | None,
+    log: CommitLog | None,
+    authors: AuthorTable | None,
+) -> LastCommit:
+    repo = report.meta.repos[0] if report.meta.repos else None
+    sha = head.sha if head is not None else (repo.commit_sha if repo else ctx.commit_sha)
+    record = next((c for c in log.commits if c.sha == sha), None) if log is not None else None
+    names = {a.id: a.display_name for a in authors.authors} if authors is not None else {}
+    files = record.files if record is not None else ()
+    return LastCommit(
+        sha=sha,
+        date=head.committer_date if head is not None else report.meta.head_date,
+        author=names.get(record.author_id) if record is not None else None,
+        message=record.subject if record is not None and record.subject else None,
+        ref=(head.ref or head.default_branch) if head is not None else None,
+        files_changed=len(files) if record is not None else None,
+        lines_added=sum(f.added or 0 for f in files) if record is not None else None,
+        lines_deleted=sum(f.deleted or 0 for f in files) if record is not None else None,
+        commit_count=head.commit_count if head is not None else None,
+        url=ctx.links.commit_url(repo.key if repo else "", sha) if ctx.analysis.kind == "repo" else None,
+    )
+
+
 @register_step
 class OverviewViewStep(PipelineStep):
     id: ClassVar[str] = "explain.view.overview"
     module_id: ClassVar[str] = "be-24"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("report",)
     optional_requires: ClassVar[tuple[str, ...]] = (
-        "findings.ranked_input",
+        "scores",
+        "timeline.series",
         "timeline.drift",
-        "view.graph.*",
-        "report.top_findings",
+        "history.commits",
+        "history.authors",
+        "repo.head",
     )
     provides: ClassVar[tuple[str, ...]] = ("view.overview",)
     Params: ClassVar[type[StepParams]] = NoParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        locale = ctx.run.locale
         report = ctx.inputs.get("report", Report)
-        findings = ctx.inputs.maybe("findings.ranked_input", FindingList)
-        ranked = ctx.inputs.maybe("report.top_findings", RankedFingerprints)
-        drift = ctx.inputs.maybe("timeline.drift", DriftReport)
-        by_fp = {f.fingerprint: f for f in findings.findings} if findings else {}
-        bundles = {e.fingerprint: e.bundled for e in ranked.fix_first} if ranked else {}
-        cards = tuple(
-            card(by_fp[fp], i, bundles.get(fp, ()))
-            for i, fp in enumerate(report.top_findings, start=1)
-            if fp in by_fp
-        )
-        graph_keys = sorted(ctx.inputs.keys("view.graph.*"))
-        module_keys = [k for k in graph_keys if k.startswith("view.graph.module.")]
-        repo = report.meta.repos[0] if report.meta.repos else None
-        drift_teaser = None
-        if drift is not None and drift.metrics:
-            drift_teaser = DriftTeaser(
-                bad=sum(m.status in BAD_DRIFT for m in drift.metrics),
-                good=sum(m.status in GOOD_DRIFT for m in drift.metrics),
-                since_label=text(locale, "drift_since"),
-            )
-        plan = report.plan
+        scores = ctx.inputs.maybe("scores", ScoreSet)
+        weights = dict(scores.weights) if scores is not None else {}
+        total = sum(weights.values()) or 1.0
         view = OverviewView(
-            hero=Hero(
-                overall=report.overall,
-                grade_label=grade_label(locale, report.overall.grade),
-                management_summary=report.management_summary,
-                commit_sha=repo.commit_sha if repo else ctx.commit_sha,
-                commit_date=repo.commit_date if repo else report.meta.head_date,
-                coverage=report.meta.coverage,
+            overall=report.overall,
+            summary=report.summary,
+            last_commit=last_commit(
+                ctx,
+                report,
+                ctx.inputs.maybe("repo.head", RepoHead),
+                ctx.inputs.maybe("history.commits", CommitLog),
+                ctx.inputs.maybe("history.authors", AuthorTable),
             ),
-            dimensions=report.dimensions,
-            top_findings=cards,
-            plan_teaser=PlanTeaser(
-                statement=plan.statement,
-                from_grade=report.overall.grade,
-                to_grade=Grade(plan.grade_path[-1]) if plan.grade_path else None,
-                measure_count=len(plan.measures),
-                matrix=plan.matrix,
+            dimensions=tuple(
+                DimensionSummary(
+                    dimension=d.dimension,
+                    score=d.score,
+                    confidence=d.confidence,
+                    weight=round(weights.get(d.dimension, 0.0) / total, 6),
+                    metrics=contributions(ctx.rules, d),
+                )
+                for d in report.dimensions
             ),
-            mini_map_view_key=(module_keys or graph_keys)[0] if graph_keys else None,
-            drift_teaser=drift_teaser,
+            history=overview_history(
+                ctx.inputs.maybe("timeline.series", TimelineSeriesSet),
+                ctx.inputs.maybe("timeline.drift", DriftReport),
+            ),
+            coverage=report.meta.coverage,
         )
         return StepResult(artifacts={"view.overview": view})
 
@@ -179,7 +239,7 @@ class DimensionViewsStep(PipelineStep):
     module_id: ClassVar[str] = "be-24"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("scores",)
     optional_requires: ClassVar[tuple[str, ...]] = ("findings.ranked_input", "report")
     provides: ClassVar[tuple[str, ...]] = ("view.dimension.*",)
@@ -210,79 +270,7 @@ class DimensionViewsStep(PipelineStep):
                 score=dim,
                 sub_metrics=subs,
                 findings=cards,
-                not_iso_note=None if dim.dimension.is_iso25010 else text(ctx.run.locale, "not_iso"),
+                not_iso_note=None if dim.dimension.is_iso25010 else text("not_iso"),
             )
         assert set(artifacts) == {f"view.dimension.{d.value}" for d in Dimension}
         return StepResult(artifacts=artifacts)
-
-
-def thresholds(rules: RuleCatalog) -> tuple[ThresholdView, ...]:
-    """All thresholds and rating support points with their source (Abschnitt 2.5: every threshold has a source)."""
-    rows = [
-        ThresholdView(
-            metric_id=f"grading/{name}#{key}", description=t.description, value=t.value, source=t.source
-        )
-        for name, grading in sorted(rules.grading.items())
-        for key, t in sorted(grading.thresholds.items())
-    ]
-    rows += [
-        ThresholdView(
-            metric_id=spec.metric_id,
-            description=f"{spec.dimension.value}: Note {p.rating:g} bei {p.x:g}",
-            value=p.x,
-            source=p.source,
-        )
-        for _name, grading in sorted(rules.grading.items())
-        for spec in sorted(grading.sub_ratings, key=lambda s: s.id)
-        for p in sorted(spec.points, key=lambda p: p.x)
-    ]
-    return tuple(rows)
-
-
-@register_step
-class MethodologyViewStep(PipelineStep):
-    id: ClassVar[str] = "explain.view.methodology"
-    module_id: ClassVar[str] = "be-24"
-    stage = Stage.EXPLAIN
-    scope = Scope.HEAD
-    version: ClassVar[str] = "1"
-    requires: ClassVar[tuple[str, ...]] = ("report",)
-    optional_requires: ClassVar[tuple[str, ...]] = (
-        "coverage.parse",
-        "coverage.imports",
-        "evolution.calibration",
-    )
-    provides: ClassVar[tuple[str, ...]] = ("view.methodology",)
-    Params: ClassVar[type[StepParams]] = NoParams
-
-    def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        report = ctx.inputs.get("report", Report)
-        rules = ctx.rules
-        view = MethodologyView(
-            metrics=tuple(rules.metrics[k] for k in sorted(rules.metrics)),
-            rules=tuple(
-                RuleSummary(
-                    id=r.id,
-                    title=r.title_template,
-                    dimension=str(r.dimension),
-                    module=r.module,
-                    literature=r.literature,
-                    one_liner=r.explain.one_liner,
-                )
-                for r in (rules.rules[k] for k in sorted(rules.rules))
-            ),
-            thresholds=thresholds(rules),
-            tool_versions=report.meta.tool_versions,
-            data_snapshots=report.meta.data_snapshots,
-            determinism=text(ctx.run.locale, "determinism"),
-            security_promise=text(ctx.run.locale, "security_promise"),
-            robustness=report.meta.robustness,
-            calibration=report.calibration,
-            coverage=report.meta.coverage,
-            literature=tuple(
-                LiteratureView(id=e.id, citation=e.citation)
-                for e in (rules.literature[k] for k in sorted(rules.literature))
-            ),
-            llm_usage=report.meta.llm_usage,
-        )
-        return StepResult(artifacts={"view.methodology": view})

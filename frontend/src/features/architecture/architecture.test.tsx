@@ -22,13 +22,13 @@ function renderAt(path: string) {
 }
 
 describe("FE-03 architecture", () => {
-  it("shows style banner, the module graph with the cycle and switches to DSM", async () => {
+  it("shows style banner, the module graph with the cycle and the layers", async () => {
     const router = renderAt("/projects/demo-project/a/demo-analysis/architecture?focus=module:order");
-    expect(await screen.findByText("Schichtenarchitektur")).toBeInTheDocument();
-    expect(await screen.findByRole("img", { name: /order → payment \(Zyklus\)/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "DSM" }));
-    expect(await screen.findByRole("table", { name: "Abhängigkeitsmatrix (DSM)" })).toBeInTheDocument();
-    expect(router.state.location.search).toContain("view=dsm");
+    expect(await screen.findByText("Layered", { selector: "strong" })).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: /order → payment/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "DSM" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Layers" }));
+    expect(router.state.location.search).toContain("view=layers");
   });
 
   it("derives hidden coupling only between modules without an import edge", () => {

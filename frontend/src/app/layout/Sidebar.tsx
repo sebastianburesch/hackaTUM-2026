@@ -1,5 +1,9 @@
-/** Left navigation in the style of the reference design (navy, 240 px, brand mark, active marker). */
-import { FolderKanban } from "lucide-react";
+/**
+ * Left navigation. Inside a project every entry – including Settings and Compare – stays below
+ * `/projects/:pid/a/:aid`, so the analysis navigation never disappears. Outside a project the sidebar
+ * shows the projects and the global settings.
+ */
+import { FolderKanban, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 
@@ -8,17 +12,8 @@ import { useOptionalAnalysisCtx } from "../analysis-context";
 import type { FeatureNav } from "../contracts";
 import { navHref, registry } from "../features";
 
-/** Nav entries that live in the footer block (global settings), like the reference design. */
-const FOOTER_KEYS = new Set(["settings", "admin"]);
-
-export function BrandMark() {
-  return (
-    <span aria-hidden className="flex size-8 shrink-0 items-end justify-center gap-[3px] rounded-md bg-accent-400 pb-[7px]">
-      <span className="h-2 w-[4px] rounded-[1px] bg-brand-900" />
-      <span className="h-3 w-[4px] rounded-[1px] bg-brand-900" />
-      <span className="h-[18px] w-[4px] rounded-[1px] bg-brand-900" />
-    </span>
-  );
+export function BrandMark({ className }: { className?: string }) {
+  return <img src="/android-chrome-192x192.png" alt="" aria-hidden className={cn("size-8 shrink-0 rounded-md", className)} />;
 }
 
 function NavItem({ label, href, icon: Icon, active }: { label: string; href: string; icon: FeatureNav["icon"]; active: boolean }) {
@@ -55,8 +50,8 @@ export function Sidebar() {
       const href = navHref(nav, params);
       return href ? [{ nav, href }] : [];
     });
-  const main = entries.filter((e) => !FOOTER_KEYS.has(e.nav.key));
-  const footer = entries.filter((e) => FOOTER_KEYS.has(e.nav.key));
+  const main = entries.filter((e) => !e.nav.footer);
+  const footer = entries.filter((e) => e.nav.footer);
 
   return (
     <aside className="flex w-full shrink-0 flex-col bg-nav text-nav-fg lg:sticky lg:top-0 lg:h-screen lg:w-60">
@@ -64,7 +59,7 @@ export function Sidebar() {
         <BrandMark />
         <div className="leading-tight">
           <div className="text-body font-semibold text-white">{t("product")}</div>
-          <div className="text-caption font-normal text-nav-muted">{t("tagline")}</div>
+          <div className="text-caption font-normal text-nav-muted">{ctx?.project?.name ?? t("tagline")}</div>
         </div>
       </Link>
       <nav aria-label={t("nav.section")} className="px-3 pb-3 lg:flex-1 lg:overflow-y-auto lg:pt-4">
@@ -82,17 +77,21 @@ export function Sidebar() {
           ))}
         </ul>
       </nav>
-      {footer.length ? (
-        <div className="hidden border-t border-white/10 px-3 py-4 lg:block">
-          <ul className="space-y-1">
-            {footer.map(({ nav, href }) => (
+      <div className="border-t border-white/10 px-3 py-4">
+        <ul className="flex gap-1 lg:flex-col">
+          {footer.length ? (
+            footer.map(({ nav, href }) => (
               <li key={nav.key}>
                 <NavItem label={t(nav.labelKey)} href={href} icon={nav.icon} active={isActive(pathname, href, false)} />
               </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+            ))
+          ) : (
+            <li>
+              <NavItem label={t("nav.settings")} href="/settings" icon={Settings} active={pathname === "/settings"} />
+            </li>
+          )}
+        </ul>
+      </div>
     </aside>
   );
 }

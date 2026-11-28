@@ -71,8 +71,8 @@ class Coupling(StructureStep):
                         entities=(node,),
                         primary_span=projection.files[node].span,
                         facts=(
-                            self.fact("fan_in", node, degree[node][0], "Eingehende Abhängigkeiten"),
-                            self.fact("fan_out", node, degree[node][1], "Ausgehende Abhängigkeiten"),
+                            self.fact("fan_in", node, degree[node][0], "Incoming dependencies"),
+                            self.fact("fan_out", node, degree[node][1], "Outgoing dependencies"),
                         ),
                     )
                 continue
@@ -102,7 +102,7 @@ class Coupling(StructureStep):
                         entities=(node, *(edge.target for edge in outliers)),
                         anchor=node,
                         edges=outliers,
-                        facts=(self.fact("instability", node, score, "Instabilität des Quellmoduls"),),
+                        facts=(self.fact("instability", node, score, "Instability of the source module"),),
                     )
                 incoming_edges = [
                     edge for edge in projection.module_edges if edge.target == node and edge.evidence
@@ -120,7 +120,7 @@ class Coupling(StructureStep):
                         edges=incoming_edges,
                         facts=(
                             self.fact(
-                                "distance_main_sequence", node, distance, "Abstand von der Hauptsequenz"
+                                "distance_main_sequence", node, distance, "Distance from the main sequence"
                             ),
                         ),
                     )
@@ -258,7 +258,7 @@ class BlastRadius(StructureStep):
                     primary_span=projection.files[file].span,
                     facts=(
                         self.fact(
-                            "expected_blast_radius", file, value, f"{value:g} erwartete Folgeänderungen"
+                            "expected_blast_radius", file, value, f"{value:g} expected follow-up changes"
                         ),
                     ),
                 )

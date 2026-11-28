@@ -183,5 +183,5 @@ def reduced(step: PipelineStep, reason: str) -> CoverageNote:
 
 
 def pct(value: float) -> str:
-    """German percent text for fact labels (``0.42`` → ``42 %``)."""
-    return f"{round_half_up(value * 100, 0):.0f} %"
+    """Percent text for fact labels (``0.42`` → ``42%``)."""
+    return f"{round_half_up(value * 100, 0):.0f}%"

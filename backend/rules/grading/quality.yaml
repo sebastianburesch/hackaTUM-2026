@@ -7,13 +7,13 @@ thresholds:
   style_module_gap:
     value: 0.3
     source: heuristic:be-16
-    description: STD-003, wenn die Stil-Konsistenz eines Moduls (≥ 3 Dateien) mindestens 30 Prozentpunkte unter der des Repos liegt.
+    description: STD-003 when the style consistency of a module (≥ 3 files) is at least 30 percentage points below that of the repository.
   naming_entropy:
     value: 0.5
     source: shannon1948
-    description: STD-002 ab normalisierter Konventions-Entropie 0,5 (über 4 Stile) bei mindestens 30 klassifizierbaren Bezeichnern einer Art.
+    description: STD-002 from a normalized convention entropy of 0.5 (over 4 styles) with at least 30 classifiable identifiers of a kind.
   lint_min_occurrences:
     value: 3
     source: heuristic:be-16
-    description: STD-001 erst ab 3 Verstößen derselben Regel in einem Modul; höchstens 8 Findings je Linter.
+    description: STD-001 only from 3 violations of the same rule in a module; at most 8 findings per linter.
 sub_ratings: []

@@ -81,6 +81,7 @@ def risk_profile(metric: str, entity: str, values: list[tuple[int, int]]) -> Ris
 @register_step
 class Profile(ComplexityStep):
     id = "analyze.complexity_profile"
+    version = "2.0.0"
     scope = Scope.SNAPSHOT
     requires = ("complexity.functions",)
     optional_requires = ("syntax.files", "universal.files", "metrics.loc", "model.modules")
@@ -133,6 +134,10 @@ class Profile(ComplexityStep):
             )
             for item in profiles
         }
+        # mean cognitive complexity per function (repo and modules), the overview's complexity trend
+        for (metric, entity), values in measurements.items():
+            if metric == "cognitive_complexity" and values:
+                metrics["cognitive_complexity_mean", entity] = sum(v for v, _ in values) / len(values)
         return StepResult(
             artifacts={"complexity.profile": RiskProfiles(profiles=profiles)}, metrics=self.metrics(metrics)
         )

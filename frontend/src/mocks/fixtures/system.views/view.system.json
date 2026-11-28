@@ -146,8 +146,8 @@
    "rank": null,
    "ruleId": "SYS-001",
    "severity": "high",
-   "summary": "frontend ruft in frontend/src/app/owners/owner-api.service.ts GET /api/vets auf, doch backend bietet keinen passenden Endpunkt an. Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
-   "title": "Kaputter Vertrag über Repo-Grenzen: GET /api/vets",
+   "summary": "frontend calls GET /api/vets in frontend/src/app/owners/owner-api.service.ts, but backend offers no matching endpoint. A repository calls an endpoint of another repository that does not exist there.",
+   "title": "Broken contract across repositories: GET /api/vets",
    "verdict": null
   },
   {
@@ -168,8 +168,8 @@
    "rank": null,
    "ruleId": "PAT-001",
    "severity": "medium",
-   "summary": "Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "subscribe() ohne unsubscribe/takeUntil (1× in app)",
+   "summary": "Unfinished subscriptions keep components in memory and trigger effects after destruction. A known, error-prone pattern was found several times.",
+   "title": "subscribe() without unsubscribe/takeUntil (1× in app)",
    "verdict": null
   },
   {
@@ -196,8 +196,8 @@
    "rank": null,
    "ruleId": "DES-002",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
-   "title": "Klasse zerfällt in unabhängige Teile",
+   "summary": "Method groups without shared fields indicate several classes in one.",
+   "title": "Class falls apart into independent parts",
    "verdict": null
   },
   {
@@ -218,8 +218,8 @@
    "rank": null,
    "ruleId": "CON-003",
    "severity": "medium",
-   "summary": "Für das kafka-Topic visits.booked wurde kein Consumer gefunden. Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.",
-   "title": "Topic ohne Consumer: visits.booked",
+   "summary": "No Consumer was found for the kafka topic visits.booked. Messages are sent that nobody receives, or expected that nobody sends.",
+   "title": "Topic without Consumer: visits.booked",
    "verdict": null
   },
   {
@@ -240,8 +240,8 @@
    "rank": null,
    "ruleId": "ARCH-008",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
-   "title": "Datei liegt vermutlich im falschen Modul",
+   "summary": "A file that works almost only with another module probably belongs there.",
+   "title": "File probably lives in the wrong module",
    "verdict": null
   },
   {
@@ -268,8 +268,8 @@
    "rank": null,
    "ruleId": "DES-002",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
-   "title": "Klasse zerfällt in unabhängige Teile",
+   "summary": "Method groups without shared fields indicate several classes in one.",
+   "title": "Class falls apart into independent parts",
    "verdict": null
   },
   {
@@ -290,8 +290,8 @@
    "rank": null,
    "ruleId": "CON-002",
    "severity": "low",
-   "summary": "POST /api/owners wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
-   "title": "Endpunkte, die niemand aufruft: 1 in backend",
+   "summary": "POST /api/owners is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
+   "title": "Endpoints nobody calls: 1 in backend",
    "verdict": null
   },
   {
@@ -318,8 +318,8 @@
    "rank": null,
    "ruleId": "TST-001",
    "severity": "low",
-   "summary": "Keine der 4 Produktivdateien (59 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
-   "title": "owner ohne Testreferenzen",
+   "summary": "None of the 4 production files (59 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
+   "title": "owner without test references",
    "verdict": null
   }
  ],

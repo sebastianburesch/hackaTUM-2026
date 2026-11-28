@@ -8,7 +8,7 @@ import type { FeatureModule } from "../../app/contracts";
 export const feature: FeatureModule = {
   id: "fe-12",
   name: "finding-drawer",
-  nav: { key: "findings", labelKey: "common:nav.findings", icon: ListTree, order: 110, to: "findings" },
+  nav: { key: "findings", labelKey: "common:nav.findings", icon: ListTree, order: 100, to: "findings" },
   routes: [{ path: "findings", lazy: async () => ({ Component: (await import("./FindingsPage")).default }) }],
   slots: { findingDrawer: lazy(() => import("./FindingDrawer")) },
 };

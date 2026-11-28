@@ -29,28 +29,29 @@ def _norm_weights(scores: ScoreSet) -> dict[Dimension, float]:
 
 
 def waterfall(base: ScoreSet, head: ScoreSet) -> Waterfall:
-    """Δoverall = Σ_d (w'_d,head · r_d,head − w'_d,base · r_d,base); with equal rated dimensions this is
-    Σ_d w_d · Δrating_d. Contributions are rounded to 6 digits; the rounding residual goes to the largest item so
-    the items sum *exactly* to ``head_rating − base_rating``."""
+    """Δoverall score = Σ_d (w'_d,head · s_d,head − w'_d,base · s_d,base) in score points (the overall score is the
+    weighted mean of the rated dimension scores, BE-21); with equal rated dimensions this is Σ_d w_d · Δscore_d.
+    Contributions are rounded to 6 digits; the rounding residual goes to the largest item so the items sum
+    *exactly* to ``head_score − base_score``."""
     wb, wh = _norm_weights(base), _norm_weights(head)
     items: list[WaterfallItem] = []
     for dim in Dimension:
-        rb, rh = base.dimension(dim).rating, head.dimension(dim).rating
-        contribution = wh.get(dim, 0.0) * (rh or 0.0) - wb.get(dim, 0.0) * (rb or 0.0)
+        sb, sh = base.dimension(dim).score, head.dimension(dim).score
+        contribution = wh.get(dim, 0.0) * (sh or 0.0) - wb.get(dim, 0.0) * (sb or 0.0)
         items.append(
             WaterfallItem(
                 dimension=dim,
                 weight=_r(wh.get(dim, wb.get(dim, 0.0))),
-                delta_rating=_r(rh - rb) if rh is not None and rb is not None else 0.0,
+                delta_score=_r(sh - sb) if sh is not None and sb is not None else 0.0,
                 contribution=_r(contribution),
             )
         )
-    delta = _r(head.overall.rating - base.overall.rating)
+    delta = _r(head.overall.score - base.overall.score)
     residual = _r(delta - sum(i.contribution for i in items))
     if residual and items:
         idx = max(range(len(items)), key=lambda i: (abs(items[i].contribution), -i))
         items[idx] = items[idx].model_copy(update={"contribution": _r(items[idx].contribution + residual)})
-    return Waterfall(base_rating=base.overall.rating, head_rating=head.overall.rating, items=tuple(items))
+    return Waterfall(base_score=base.overall.score, head_score=head.overall.score, items=tuple(items))
 
 
 def delta(

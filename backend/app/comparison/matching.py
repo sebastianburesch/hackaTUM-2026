@@ -5,7 +5,7 @@
    recomputed fingerprint (``domain.fingerprint``, never rebuilt by hand);
 3. [CA: ``cyclePredecessor``] unmatched cycles (ARCH-001/002) are paired by member overlap: highest Jaccard
    similarity, then more common members, then base fingerprint. Same set → ``persisting``, overlap → ``changed``
-   with the facts "hinzugekommene/entfallene Module" – otherwise a grown cycle would show as "resolved + new";
+   with the facts "added/removed modules" – otherwise a grown cycle would show as "resolved + new";
 4. the rest is ``new`` (head) or ``resolved`` (base).
 """
 
@@ -59,7 +59,7 @@ def match_findings(
             continue
         status: FindingStatus = "changed" if h.severity != b.severity else "persisting"
         facts: tuple[str, ...] = (
-            (f"Schwere: {b.severity.value} → {h.severity.value}",) if status == "changed" else ()
+            (f"severity: {b.severity.value} → {h.severity.value}",) if status == "changed" else ()
         )
         result.append(
             FindingDelta(
@@ -95,12 +95,12 @@ def match_findings(
         used.add(b.fingerprint)
         bm = _members(b, renames)
         added, dropped = hm - bm, bm - hm
-        kind = "Module" if any(m.startswith("module:") for m in hm | bm) else "Dateien"
+        kind = "modules" if any(m.startswith("module:") for m in hm | bm) else "files"
         facts = tuple(
             text
             for text in (
-                f"hinzugekommene {kind}: {_label(frozenset(added))}" if added else "",
-                f"entfallene {kind}: {_label(frozenset(dropped))}" if dropped else "",
+                f"added {kind}: {_label(frozenset(added))}" if added else "",
+                f"removed {kind}: {_label(frozenset(dropped))}" if dropped else "",
             )
             if text
         )

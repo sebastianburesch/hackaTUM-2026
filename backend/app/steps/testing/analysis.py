@@ -162,11 +162,11 @@ class AnalyzeTestsStep(PipelineStep):
         findings += self._tst002(ctx, params, series)
         notes = []
         if not loc:
-            notes.append("ohne metrics.loc keine Zeilenverhältnisse")
+            notes.append("without metrics.loc no line ratios")
         if deps is None:
-            notes.append("ohne deps.internal keine 2-Hop-Referenzierung")
+            notes.append("without deps.internal no 2-hop referencing")
         if log is None:
-            notes.append("ohne history.commits keine Test-Koevolution")
+            notes.append("without history.commits no test co-evolution")
         coverage = note(self, "reduced", "; ".join(notes)) if notes else None
         return StepResult(
             artifacts={"tests.summary": summary},
@@ -247,7 +247,7 @@ class AnalyzeTestsStep(PipelineStep):
                         "static_reference_share",
                         module,
                         0.0,
-                        f"0 von {len(paths)} Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+                        f"0 of {len(paths)} production files are referenced by tests (static estimate)",
                         unit="ratio",
                         spans=spans[:5],
                     ),

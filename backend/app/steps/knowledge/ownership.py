@@ -265,7 +265,7 @@ class OwnershipStep(PipelineStep):
                     "knowledge_loss_share",
                     h.file_id,
                     1.0,
-                    f"Alle {len(authors)} Wissensträger seit über {params.inactive_days} Tagen inaktiv",
+                    f"All {len(authors)} knowledge holders inactive for more than {params.inactive_days} days",
                     unit="ratio",
                     spans=spans,
                 ),
@@ -274,7 +274,7 @@ class OwnershipStep(PipelineStep):
                     "hotspot_score",
                     h.file_id,
                     h.hotspot_score,
-                    f"Hotspot-Rang {h.rank}, {h.revisions} Änderungen im Fenster",
+                    f"Hotspot rank {h.rank}, {h.revisions} changes in the window",
                     unit="ratio",
                     spans=spans,
                 ),
@@ -318,7 +318,7 @@ class OwnershipStep(PipelineStep):
                         "truck_factor",
                         m.module_id,
                         1,
-                        f"Ohne eine Person wären {pct(orphaned_share)} der {len(fids)} Dateien ohne Wissensträger",
+                        f"Without one person, {pct(orphaned_share)} of the {len(fids)} files would have no knowledge holder",
                         unit="authors",
                         spans=spans,
                     ),
@@ -329,8 +329,8 @@ class OwnershipStep(PipelineStep):
                         "knowledge_island_share",
                         fid,
                         share,
-                        f"Wissensinsel: {pct(share)} der Änderungen an {short_name(path_of(fid) or fid)} von "
-                        "einer Person",
+                        f"Knowledge island: {pct(share)} of the changes to {short_name(path_of(fid) or fid)} by "
+                        "one person",
                         unit="ratio",
                         spans=span_of(fid),
                     )

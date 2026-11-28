@@ -8,12 +8,11 @@ const page = { lazy: async () => ({ Component: () => null }) };
 describe("feature registry", () => {
   it("discovers every feature folder and validates the contract", () => {
     const names = registry.modules.map((m) => m.name);
-    for (const expected of ["overview", "architecture", "finding-drawer", "entity-drawer", "search", "projects", "run", "compare", "system", "admin", "ide"]) {
+    for (const expected of ["overview", "architecture", "finding-drawer", "entity-drawer", "projects", "run", "compare", "system", "settings", "dependencies", "vulnerabilities"]) {
       expect(names).toContain(expected);
     }
     expect(registry.slots.findingDrawer).toBeDefined();
     expect(registry.slots.entityDrawer).toBeDefined();
-    expect(registry.slots.commandPalette).toBeDefined();
   });
 
   it("orders navigation by `order`", () => {
@@ -29,8 +28,8 @@ describe("feature registry", () => {
   });
 
   it("rejects a slot provided twice", () => {
-    const slot = { commandPalette: registry.slots.commandPalette };
-    expect(() => buildRegistry([{ id: "fe-13", name: "a", slots: slot }, { id: "fe-13", name: "b", slots: slot }])).toThrow(/slot commandPalette/);
+    const slot = { findingDrawer: registry.slots.findingDrawer };
+    expect(() => buildRegistry([{ id: "fe-13", name: "a", slots: slot }, { id: "fe-13", name: "b", slots: slot }])).toThrow(/slot findingDrawer/);
   });
 
   it("rejects duplicate nav keys and bad module ids", () => {

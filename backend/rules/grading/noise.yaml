@@ -1,5 +1,5 @@
 # BE-25 noise bands (BE-26 has its own section here, owned by BE-25).
 module: be-25
 thresholds:
-  relative_noise: { value: 0.03, source: heuristic:ADR-0012, description: "Rauschband ±3 % relativ" }
+  relative_noise: { value: 0.03, source: heuristic:ADR-0012, description: "noise band ±3% relative" }
 sub_ratings: []

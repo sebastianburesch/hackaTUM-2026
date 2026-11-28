@@ -18,6 +18,7 @@ from app.contracts.steps import STEP_SPEC_BY_ID
 from app.domain.algorithms.stats import jaccard
 from app.domain.ids import file_id
 from app.domain.models.analysis import ProcessMetrics, StructureSummary
+from app.domain.models.architecture import ArchitectureModel
 from app.domain.models.findings import FindingList
 from app.domain.models.graph import ModulePartition
 from app.domain.models.metrics import MetricTable
@@ -28,6 +29,8 @@ from app.domain.models.timeline import (
     SeriesPoint,
     SnapshotList,
     SnapshotRef,
+    StyleFit,
+    StyleSnapshot,
     TimelineSeries,
     TimelineSeriesSet,
 )
@@ -87,6 +90,21 @@ def process_month(process: ProcessMetrics | None, when: datetime) -> dict[str, f
     return {name: getattr(latest, name) for name in PROCESS_FIELDS}
 
 
+def style_snapshot(snap: SnapshotRef, architecture: ArchitectureModel) -> StyleSnapshot:
+    """The recognized template of a snapshot with the other candidates, best fit first."""
+    others = sorted(
+        (a for a in architecture.alternatives if a.style != architecture.style),
+        key=lambda a: (-a.fit, a.style),
+    )
+    return StyleSnapshot(
+        snapshot_sha=snap.sha,
+        date=snap.date,
+        style=architecture.style,
+        confidence=r6(architecture.confidence),
+        alternatives=tuple(StyleFit(style=a.style, fit=r6(a.fit)) for a in others),
+    )
+
+
 class TimelineParams(StepParams):
     max_cycles: int = Field(default=10, ge=0)
 
@@ -97,7 +115,7 @@ class TimelineStep(PipelineStep):
     module_id: ClassVar[str] = "be-25"
     stage = Stage.ANALYZE
     scope = Scope.HISTORY
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("repo.snapshots",)
     optional_requires: ClassVar[tuple[str, ...]] = ("scores", "evolution.process", "structure.summary")
     snapshot_requires: ClassVar[tuple[str, ...]] = (
@@ -108,6 +126,7 @@ class TimelineStep(PipelineStep):
         "metrics.loc",
         "findings/*",
         "model.modules",
+        "model.architecture",
     )
     analysis_kinds: ClassVar[frozenset[str]] = frozenset({"repo"})
     provides: ClassVar[tuple[str, ...]] = ("timeline.series",)
@@ -123,8 +142,13 @@ class TimelineStep(PipelineStep):
         units = {m.id: m.unit for m in ctx.rules.metrics.values()}
         values: dict[SeriesKey, dict[str, float | None]] = defaultdict(dict)
         cycles_at: dict[str, tuple[tuple[str, ...], ...] | None] = {}
+        styles: list[StyleSnapshot] = []
         for snap in usable:
-            self._collect(ctx.inputs.at(snap.sha), snap, process, units, values, cycles_at)
+            reader = ctx.inputs.at(snap.sha)
+            self._collect(reader, snap, process, units, values, cycles_at)
+            architecture = reader.maybe("model.architecture", ArchitectureModel)
+            if architecture is not None:
+                styles.append(style_snapshot(snap, architecture))
 
         # cycles over time: HEAD cycles, matched in every snapshot by member overlap [CA]
         head = snapshots.head
@@ -169,6 +193,7 @@ class TimelineStep(PipelineStep):
             series=tuple(build(k) for k in repo_keys),
             events=tuple(events),
             module_series=tuple(build(k) for k in module_keys),
+            styles=tuple(styles),
         )
         return StepResult(artifacts={"timeline.series": series_set})
 

@@ -53,20 +53,17 @@ def test_analysis_overview_views_and_caching(api: tuple[TestClient, str, str]) -
     overview = client.get(f"/api/v1/analyses/{aid}/overview")
     assert overview.status_code == 200
     body = overview.json()
-    # exact grade is checked against the scores artifact in test_skeleton_run (CCR-0004)
-    assert body["hero"]["overall"]["grade"] in {"A", "B", "C", "D", "E"} and body["hero"]["gradeLabel"]
-    assert body["topFindings"][0]["ruleId"] == "ARCH-001"
+    assert 1 <= body["overall"]["score"] <= 100 and body["summary"]["text"]
+    assert len(body["dimensions"]) == 6 and body["lastCommit"]["sha"]
     etag = overview.headers["etag"]
     assert client.get(f"/api/v1/analyses/{aid}/overview", headers={"If-None-Match": etag}).status_code == 304
     graph = client.get(f"/api/v1/analyses/{aid}/graph", params={"level": "module", "scope": "repo:"}).json()
     assert graph["nodes"] and graph["edges"]
     assert client.get(f"/api/v1/analyses/{aid}/views/view.dimension.modularity").status_code == 200
     assert client.get(f"/api/v1/analyses/{aid}/views/view.unknown").status_code == 404
-    assert client.get(f"/api/v1/analyses/{aid}/methodology").json()["metrics"]
-    assert client.get(f"/api/v1/analyses/{aid}/artifacts/metrics.parquet").content[:4] == b"PAR1"
 
 
-def test_findings_detail_snippets_search(api: tuple[TestClient, str, str]) -> None:
+def test_findings_detail_snippets(api: tuple[TestClient, str, str]) -> None:
     client, _pid, aid = api
     page = client.get(f"/api/v1/analyses/{aid}/findings", params={"limit": 3}).json()
     assert page["total"] > 3 and len(page["items"]) == 3 and page["nextCursor"]
@@ -96,8 +93,6 @@ def test_findings_detail_snippets_search(api: tuple[TestClient, str, str]) -> No
     )
     whole = client.get(f"/api/v1/analyses/{aid}/file", params={"path": span["path"]})
     assert whole.status_code == 200 and whole.json()["content"].startswith("package")
-    hits = client.get(f"/api/v1/analyses/{aid}/search", params={"q": "PaymentService"}).json()["hits"]
-    assert any(h["kind"] == "file" for h in hits)
     entity = client.get(f"/api/v1/analyses/{aid}/entities/module:order").json()
     assert entity["entity"]["kind"] == "module" and entity["findingFingerprints"]
 

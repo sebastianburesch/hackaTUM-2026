@@ -1,307 +1,299 @@
-import { AlertTriangle, Info } from "lucide-react";
-import type { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
+/**
+ * Quality & Testing (FE-05): duplication with the clone list, lint findings grouped by severity, style consistency,
+ * rework and cross-module commits, test referencing per module and dead-code candidates (code on click).
+ */
+import { useState } from "react";
 
 import { useAnalysisCtx } from "../../app/analysis-context";
-import type { Schemas } from "../../lib/api";
+import { AnalysisCodeDrawer } from "../../app/code-drawer";
+import type { Schemas, Severity } from "../../lib/api";
 import { cn } from "../../lib/cn";
 import { formatNumber, formatPercent } from "../../lib/format";
 import { useView } from "../../lib/queries";
-import { useDrawerState } from "../../lib/url-state";
-import { Badge, Card, CardHeader, DataTable, ErrorState, LoadingState, PageHeader, SeverityIcon, type Column } from "../../ui";
+import { Badge, Button, Card, CardHeader, ErrorState, LoadingState, PageHeader, SeverityIcon, ui, type CodeTarget } from "../../ui";
 
 type Complexity = Schemas["QualityComplexityView"];
+type Clone = Schemas["CloneView"];
 type Lint = Schemas["QualityLintView"];
 type Tests = Schemas["QualityTestsView"];
-type Care = Schemas["CareView"];
-type EntityRow = Schemas["EntityRow"];
+type Maintenance = Schemas["QualityMaintenanceView"];
+type DeadCode = Schemas["DeadCodeCandidate"];
+type OpenCode = (target: CodeTarget) => void;
 
-const BUCKET_CLASS = ["bg-success-text", "bg-warning-text", "bg-severity-high", "bg-severity-critical"];
+const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low", "info"];
+const SEVERITY_BAR: Record<Severity, string> = {
+  critical: "bg-severity-critical",
+  high: "bg-severity-high",
+  medium: "bg-severity-medium",
+  low: "bg-severity-low",
+  info: "bg-fg-secondary",
+};
+const PAGE = 8;
 
-/** `/quality` (FE-05): risk profiles, complexity, duplication, lint, coding standard and tests (never "Coverage" without data). */
 export default function QualityPage() {
-  const { t } = useTranslation("quality");
   const ctx = useAnalysisCtx();
   const complexity = useView<Complexity>(ctx.analysisId, "view.quality.complexity", { retry: false });
   const lint = useView<Lint>(ctx.analysisId, "view.quality.lint", { retry: false });
   const tests = useView<Tests>(ctx.analysisId, "view.quality.tests", { retry: false });
-  const care = useView<Care>(ctx.analysisId, "view.care", { retry: false });
+  const maintenance = useView<Maintenance>(ctx.analysisId, "view.quality.maintenance", { retry: false });
+  const [code, setCode] = useState<CodeTarget | null>(null);
 
-  if (complexity.isLoading || lint.isLoading || tests.isLoading) return <LoadingState rows={4} />;
+  if (complexity.isLoading || lint.isLoading || tests.isLoading || maintenance.isLoading) return <LoadingState rows={4} />;
   const firstError = complexity.error ?? lint.error ?? tests.error;
   if (firstError && !complexity.data && !lint.data && !tests.data) return <ErrorState error={firstError} />;
 
   return (
     <div className="space-y-4">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      {complexity.data ? <ComplexitySection data={complexity.data} /> : null}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <PageHeader title="Quality & Testing" subtitle="Duplication, lint, coding standard, change behaviour and tests of the analysed commit" />
+      {complexity.data ? <DuplicationSection data={complexity.data} openCode={setCode} /> : null}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {lint.data ? <LintSection data={lint.data} /> : null}
-        <StandardSection lint={lint.data} care={care.data} />
+        <div className="space-y-4">
+          <Card>
+            <CardHeader title="Coding standard" />
+            <Kpi label="Style consistency" value={formatPercent(lint.data?.styleConsistency ?? null)} hint="Share of files that follow the dominant formatting conventions of the repository" />
+          </Card>
+          <Card>
+            <CardHeader title="Change behaviour" />
+            <div className="space-y-2">
+              <Kpi label="Rework rate" value={formatPercent(maintenance.data?.reworkRate ?? null)} hint="Share of changed lines that rewrite recently written code" />
+              <Kpi label="Cross-module commits" value={formatPercent(maintenance.data?.crossModuleCommitShare ?? null)} hint="Share of commits that touch more than one module at once" />
+            </div>
+          </Card>
+        </div>
       </div>
       {tests.data ? <TestsSection data={tests.data} /> : null}
+      {maintenance.data ? <DeadCodeSection items={maintenance.data.deadCode} openCode={setCode} /> : null}
+      <AnalysisCodeDrawer target={code} onClose={() => setCode(null)} />
     </div>
   );
 }
 
-function Kpi({ label, value, hint }: { label: string; value: string; hint?: ReactNode }) {
+function Kpi({ label, value, hint, large }: { label: string; value: string; hint?: string; large?: boolean }) {
   return (
     <div className="rounded-md bg-surface-subtle p-3">
-      <dt className="text-caption text-fg-secondary">{label}</dt>
-      <dd className="text-kpi text-fg tabular-nums">{value}</dd>
+      <p className="text-caption text-fg-secondary">{label}</p>
+      <p className={cn("tabular-nums text-fg", large ? "text-display" : "text-kpi")}>{value}</p>
       {hint ? <p className="mt-1 text-caption text-fg-secondary">{hint}</p> : null}
     </div>
   );
 }
 
-function ComplexitySection({ data }: { data: Complexity }) {
-  const { t } = useTranslation("quality");
-  const drawer = useDrawerState();
-  const metricKeys = [...new Set(data.worstFunctions.flatMap((f) => Object.keys(f.values ?? {})))];
-  const columns: Column<EntityRow>[] = [
-    {
-      key: "fn",
-      header: t("complexity.function"),
-      render: (r) => (
-        <span className="font-mono text-small" title={r.entityId}>
-          {r.label}
-        </span>
-      ),
-      sortValue: (r) => r.label,
-    },
-    ...metricKeys.map((k) => ({ key: k, header: t(`metric.${k}`, { defaultValue: k }), render: (r: EntityRow) => formatNumber(r.values?.[k] ?? null), sortValue: (r: EntityRow) => r.values?.[k] ?? -1, align: "right" as const })),
-  ];
+function usePaged<T>(items: T[], size = PAGE) {
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const current = Math.min(page, pages - 1);
+  return { visible: items.slice(current * size, (current + 1) * size), pager: <ui.Pagination page={current} pages={pages} onPage={setPage} /> };
+}
+
+const spanLabel = (s: Clone["instances"][number]) => `${s.path}:${s.startLine}–${s.endLine}`;
+
+function DuplicationSection({ data, openCode }: { data: Complexity; openCode: OpenCode }) {
+  const clones = [...data.clones].sort((a, b) => b.lines * b.instances.length - a.lines * a.instances.length);
+  const { visible, pager } = usePaged(clones);
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-      <Card className="xl:col-span-2">
-        <CardHeader title={t("profile.title")} subtitle={t("profile.subtitle")} />
-        {data.profiles.length ? (
-          <ul className="space-y-3" aria-label={t("profile.title")}>
-            {data.profiles.map((p) => (
-              <li key={`${p.entityId}-${p.metricId}`}>
-                <div className="mb-1 flex items-center justify-between text-small">
-                  <button type="button" onClick={() => drawer.openEntity(p.entityId)} className="text-link hover:underline">
-                    {p.entityId === "repo:" ? t("profile.repo") : p.entityId.replace(/^[a-z]+:/, "")}
-                  </button>
-                  <span className="text-caption text-fg-secondary">
-                    {t(`metric.${p.metricId}`, { defaultValue: p.metricId })}
-                    {p.isSurrogate ? ` · ${t("profile.surrogate")}` : ""}
-                  </span>
-                </div>
-                <div className="flex h-5 w-full overflow-hidden rounded-xs" role="img" aria-label={p.buckets.map((b) => `${b.label}: ${formatPercent(b.share)}`).join(", ")}>
-                  {p.buckets.map((b, i) => (
-                    <div key={b.label} className={cn(BUCKET_CLASS[i] ?? "bg-fg-secondary")} style={{ width: `${b.share * 100}%` }} title={`${b.label}: ${formatPercent(b.share)} (${b.codeLines} LOC)`} />
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-small text-fg-secondary">{t("none")}</p>
-        )}
-        {data.profiles[0] ? (
-          <ul className="mt-3 flex flex-wrap gap-3 text-caption text-fg-secondary">
-            {data.profiles[0].buckets.map((b, i) => (
-              <li key={b.label} className="inline-flex items-center gap-1">
-                <span aria-hidden className={cn("size-3 rounded-xs", BUCKET_CLASS[i])} />
-                {t(`profile.bucket.${i}`, { range: b.label })}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </Card>
       <Card>
-        <CardHeader title={t("duplication.title")} />
-        <dl className="grid grid-cols-2 gap-2">
-          <Kpi label={t("duplication.lines")} value={formatPercent(data.duplicatedLineShare, 1)} />
-          <Kpi label={t("duplication.near")} value={formatPercent(data.nearDuplicateRate, 1)} />
-        </dl>
-        {data.cloneFingerprints.length ? (
-          <ul className="mt-3 space-y-1">
-            {data.cloneFingerprints.map((fp, i) => (
-              <li key={fp}>
-                <button type="button" onClick={() => drawer.openFinding(fp)} className="text-small text-link hover:underline">
-                  {t("duplication.clone", { n: i + 1 })}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-3 text-small text-fg-secondary">{t("duplication.none")}</p>
-        )}
+        <CardHeader title="Duplication" />
+        <Kpi large label="Duplicated lines" value={formatPercent(data.duplicatedLineShare, 1)} hint="Share of code lines that occur more than once (copy & paste clones)" />
+        <p className="mt-3 text-small text-fg-secondary">{formatNumber(data.cloneCount)} clone groups found</p>
       </Card>
-      <Card className="xl:col-span-3">
-        <CardHeader title={t("complexity.title")} subtitle={t("complexity.subtitle")} />
-        {data.worstFunctions.length ? (
-          <DataTable rows={data.worstFunctions} columns={columns} rowKey={(r) => r.entityId} caption={t("complexity.title")} onRowClick={(r) => drawer.openEntity(r.entityId)} />
+      <Card className="xl:col-span-2">
+        <CardHeader title={`Clones (${clones.length})`} subtitle="Largest first – click a location to see the code" />
+        {clones.length ? (
+          <div className="space-y-2">
+            <ul className="divide-y divide-border">
+              {visible.map((c) => (
+                <li key={c.id} className="py-2">
+                  <p className="mb-1 text-small font-semibold text-fg">
+                    {c.lines} lines × {c.instances.length} copies
+                    {c.tokens ? <span className="ml-2 text-caption font-normal text-fg-secondary">{formatNumber(c.tokens)} tokens</span> : null}
+                  </p>
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                    {c.instances.map((s) => (
+                      <li key={spanLabel(s)}>
+                        <button type="button" onClick={() => openCode({ path: s.path, repo: s.repo, start: s.startLine, end: s.endLine })} className="font-mono text-caption text-link hover:underline">
+                          {spanLabel(s)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+            {pager}
+          </div>
         ) : (
-          <p className="text-small text-fg-secondary">{t("none")}</p>
+          <p className="text-small text-fg-secondary">No clones found.</p>
         )}
       </Card>
     </div>
   );
 }
 
+const capitalise = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+
 function LintSection({ data }: { data: Lint }) {
-  const { t } = useTranslation("quality");
-  const drawer = useDrawerState();
-  const density = Object.entries(data.densityPerKloc ?? {}).sort((a, b) => b[1] - a[1]);
-  const maxDensity = Math.max(1e-9, ...density.map(([, v]) => v));
+  const present = SEVERITY_ORDER.filter((s) => data.rules.some((r) => r.severity === s));
+  const [choice, setChoice] = useState<Severity | null>(null);
+  const severity = choice && present.includes(choice) ? choice : (present[0] ?? "medium");
+  const rules = data.rules.filter((r) => r.severity === severity).sort((a, b) => b.count - a.count);
+  const { visible, pager } = usePaged(rules, 10);
+  const density = SEVERITY_ORDER.map((s) => [s, data.densityPerKloc?.[s] ?? 0] as const).filter(([, v]) => v > 0);
+  const max = Math.max(1e-9, ...density.map(([, v]) => v));
   const skipped = Object.entries(data.toolsNotApplicable ?? {});
   return (
-    <Card>
-      <CardHeader title={t("lint.title")} subtitle={t(`lint.mode.${data.mode}`)} />
-      {density.length ? (
-        <ul className="mb-4 space-y-1.5" aria-label={t("lint.density")}>
-          {density.slice(0, 12).map(([module, v]) => (
-            <li key={module} className="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-2 text-small">
-              <span className="truncate text-fg" title={module}>
-                {module.replace(/^module:/, "")}
-              </span>
-              <span className="h-2 rounded-full bg-track">
-                <span className="block h-2 rounded-full bg-severity-medium" style={{ width: `${(v / maxDensity) * 100}%` }} />
-              </span>
-              <span className="text-right text-caption tabular-nums text-fg-secondary">{formatNumber(v, 1)}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mb-3 text-small text-fg-secondary">{t("lint.noDensity")}</p>
-      )}
-      {data.topRules.length ? (
-        <table className="w-full text-small">
-          <thead>
-            <tr className="text-left text-caption text-fg-secondary">
-              <th className="font-normal">{t("lint.rule")}</th>
-              <th className="font-normal">{t("lint.tool")}</th>
-              <th className="text-right font-normal">{t("lint.count")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.topRules.map((r) => (
-              <tr key={`${r.tool}:${r.rule}`} className="border-t border-border">
-                <td className="py-1">
-                  <span className="inline-flex items-center gap-1">
-                    <SeverityIcon severity={r.severity} />
-                    <code className="font-mono">{r.rule}</code>
-                  </span>
-                </td>
-                <td>{r.tool}</td>
-                <td className="text-right tabular-nums">{r.count}</td>
-              </tr>
+    <Card className="xl:col-span-2">
+      <CardHeader
+        title="Lint"
+        subtitle={data.mode === "baseline" ? "Checked with a neutral baseline rule set (the repository has no lint configuration of its own)" : "Checked with the lint configuration of the repository"}
+      />
+      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-[14rem_1fr]">
+        <Kpi
+          label="Lint density"
+          value={data.lintDensityPerKloc === null || data.lintDensityPerKloc === undefined ? "–" : formatNumber(data.lintDensityPerKloc, 1)}
+          hint="Lint hits per 1,000 lines of code; the bars split it by severity"
+        />
+        {density.length ? (
+          <ul className="space-y-1.5 self-center" aria-label="Lint density by severity">
+            {density.map(([s, v]) => (
+              <li key={s} className="grid grid-cols-[6rem_1fr_3.5rem] items-center gap-2 text-small">
+                <SeverityIcon severity={s} withLabel />
+                <span className="h-2 rounded-full bg-track">
+                  <span className={cn("block h-2 rounded-full", SEVERITY_BAR[s])} style={{ width: `${(v / max) * 100}%` }} />
+                </span>
+                <span className="text-right text-caption tabular-nums text-fg-secondary">{formatNumber(v, 1)}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
-      ) : null}
-      {data.curatedRuleFingerprints.length ? (
-        <div className="mt-3">
-          <p className="text-caption text-fg-secondary">{t("lint.curated")}</p>
-          <div className="mt-1 flex flex-wrap gap-2">
-            {data.curatedRuleFingerprints.map((fp, i) => (
-              <button key={fp} type="button" onClick={() => drawer.openFinding(fp)} className="text-small text-link hover:underline">
-                {t("lint.curatedLink", { n: i + 1 })}
-              </button>
-            ))}
+          </ul>
+        ) : (
+          <p className="self-center text-small text-fg-secondary">No lint hits.</p>
+        )}
+      </div>
+      {present.length ? (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-small font-semibold text-fg">Rules</p>
+            <ui.Select
+              label="Severity"
+              value={severity}
+              onValueChange={(v) => setChoice(v as Severity)}
+              options={present.map((s) => ({ value: s, label: `${capitalise(s)} (${data.rules.filter((r) => r.severity === s).length})` }))}
+            />
           </div>
+          <ui.Table>
+            <ui.TableHeader>
+              <ui.TableRow>
+                <ui.TableHead>Rule</ui.TableHead>
+                <ui.TableHead>Tool</ui.TableHead>
+                <ui.TableHead className="text-right">Hits</ui.TableHead>
+              </ui.TableRow>
+            </ui.TableHeader>
+            <ui.TableBody>
+              {visible.map((r) => (
+                <ui.TableRow key={`${r.tool}:${r.rule}`}>
+                  <ui.TableCell>
+                    <code className="font-mono text-small">{r.rule}</code>
+                  </ui.TableCell>
+                  <ui.TableCell>{r.tool}</ui.TableCell>
+                  <ui.TableCell className="text-right tabular-nums">{formatNumber(r.count)}</ui.TableCell>
+                </ui.TableRow>
+              ))}
+            </ui.TableBody>
+          </ui.Table>
+          {pager}
         </div>
       ) : null}
-      {skipped.length ? (
-        <p className="mt-3 text-caption text-fg-secondary">
-          {t("lint.skipped")} {skipped.map(([tool, why]) => `${tool} (${why})`).join(", ")}
-        </p>
-      ) : null}
-    </Card>
-  );
-}
-
-function StandardSection({ lint, care }: { lint: Lint | undefined; care: Care | undefined }) {
-  const { t } = useTranslation("quality");
-  const drawer = useDrawerState();
-  return (
-    <Card>
-      <CardHeader title={t("standard.title")} subtitle={t("standard.subtitle")} />
-      <dl className="grid grid-cols-2 gap-2">
-        <Kpi label={t("standard.consistency")} value={formatPercent(care?.styleConsistency ?? null)} />
-        <Kpi label={t("standard.entropy")} value={formatNumber(lint?.conventionEntropy ?? null, 2)} hint={t("standard.entropyHint")} />
-      </dl>
-      <p className="mt-3 text-small text-fg">
-        <span className="text-fg-secondary">{t("standard.declared")} </span>
-        {lint?.declaredStandards.length ? lint.declaredStandards.map((s) => <Badge key={s} className="mr-1">{s}</Badge>) : t("standard.noneDeclared")}
-      </p>
-      {care?.deviations.length ? (
-        <ul className="mt-3 space-y-1 text-small">
-          {care.deviations.slice(0, 10).map((d) => (
-            <li key={d.path} className="flex gap-2">
-              <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-warning-text" />
-              <span className="min-w-0">
-                <button type="button" onClick={() => drawer.openEntity(`file:${d.path}`)} className="font-mono text-caption text-link hover:underline">
-                  {d.path}
-                </button>{" "}
-                <span className="text-fg-secondary">
-                  {formatPercent(d.deviationShare)} · {d.reasons.join(", ")}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-3 text-small text-fg-secondary">{t("standard.noDeviations")}</p>
-      )}
+      {skipped.length ? <p className="mt-3 text-caption text-fg-secondary">Not run: {skipped.map(([tool, why]) => `${tool} (${why})`).join(", ")}</p> : null}
     </Card>
   );
 }
 
 function TestsSection({ data }: { data: Tests }) {
-  const { t } = useTranslation("quality");
-  const drawer = useDrawerState();
-  const metricKeys = [...new Set(data.modules.flatMap((m) => Object.keys(m.values ?? {})))];
+  const [all, setAll] = useState(false);
+  const rows = data.modules
+    .map((m) => ({
+      id: m.entityId,
+      label: m.label,
+      share: m.values?.static_reference_share ?? null,
+      ratio: m.values?.test_ratio ?? null,
+      lines: m.values?.production_lines ?? 0,
+    }))
+    .filter((m) => m.lines > 0)
+    .sort((a, b) => (a.share ?? -1) - (b.share ?? -1) || b.lines - a.lines);
+  const shown = all ? rows : rows.slice(0, 15);
   return (
     <Card>
-      <CardHeader title={t("tests.title")} />
-      <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        <Kpi label={t("tests.ratio")} value={formatPercent(data.testRatio, 1)} hint={t("tests.ratioHint")} />
-        <Kpi label={t("tests.coevolution")} value={formatPercent(data.coevolution)} hint={t("tests.coevolutionHint")} />
-        <Kpi label={t("tests.staticRef")} value={formatPercent(data.staticReferenceShare)} hint={t("tests.staticRefHint")} />
-        {data.importedCoverageLineRate !== null && data.importedCoverageSource ? (
-          <Kpi label={t("tests.coverage")} value={formatPercent(data.importedCoverageLineRate)} hint={t("tests.coverageSource", { source: data.importedCoverageSource })} />
-        ) : (
-          <Kpi label={t("tests.coverage")} value="–" hint={t("tests.noCoverage")} />
-        )}
-      </dl>
-      <p className="mt-3 flex items-start gap-2 rounded-md bg-info-bg p-2 text-small text-info-text">
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-        {data.noCoverageNote}
-      </p>
-      {data.modules.length ? (
-        <table className="mt-3 w-full text-small">
-          <thead>
-            <tr className="text-left text-caption text-fg-secondary">
-              <th className="font-normal">{t("tests.module")}</th>
-              {metricKeys.map((k) => (
-                <th key={k} className="text-right font-normal">
-                  {t(`metric.${k}`, { defaultValue: k })}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.modules.map((m) => (
-              <tr key={m.entityId} className="border-t border-border">
-                <td className="py-1">
-                  <button type="button" onClick={() => drawer.openEntity(m.entityId)} className="text-link hover:underline">
-                    {m.label}
-                  </button>
-                </td>
-                {metricKeys.map((k) => (
-                  <td key={k} className="text-right tabular-nums">
-                    {formatNumber(m.values?.[k] ?? null, 2)}
-                  </td>
-                ))}
-              </tr>
+      <CardHeader title="Tests" subtitle="Static analysis of the test code – this is not a runtime coverage measurement" />
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+        <Kpi label="Test code ratio" value={formatPercent(data.testRatio, 1)} hint="Lines of test code per line of production code" />
+        <Kpi label="Code changes with test changes" value={formatPercent(data.coevolution)} hint="Share of commits changing production code that also changed tests" />
+        <Kpi label="Code referenced by tests" value={formatPercent(data.staticReferenceShare)} hint="Share of production files that a test file imports or calls" />
+      </div>
+      {rows.length ? (
+        <div className="mt-4 space-y-2">
+          <p className="text-small font-semibold text-fg">Code referenced by tests, per module (least tested first)</p>
+          <ul className="space-y-1.5" aria-label="Code referenced by tests per module">
+            {shown.map((m) => (
+              <li
+                key={m.id}
+                className="grid grid-cols-[minmax(6rem,14rem)_1fr_3.5rem] items-center gap-2 text-small"
+                title={`${m.label}: ${formatPercent(m.share)} referenced · test ratio ${formatPercent(m.ratio, 1)} · ${formatNumber(m.lines)} lines`}
+              >
+                <span className="truncate text-fg">{m.label}</span>
+                <span className="h-3 rounded-sm bg-track">
+                  <span
+                    className={cn("block h-3 rounded-sm", (m.share ?? 0) < 0.3 ? "bg-severity-high" : (m.share ?? 0) < 0.6 ? "bg-severity-medium" : "bg-success-text")}
+                    style={{ width: `${Math.max(1, (m.share ?? 0) * 100)}%` }}
+                  />
+                </span>
+                <span className="text-right text-caption tabular-nums text-fg-secondary">{formatPercent(m.share)}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
+          </ul>
+          {rows.length > 15 ? (
+            <Button size="sm" variant="ghost" onClick={() => setAll(!all)}>
+              {all ? "Show fewer" : `Show all ${rows.length} modules`}
+            </Button>
+          ) : null}
+        </div>
       ) : null}
+    </Card>
+  );
+}
+
+function DeadCodeSection({ items, openCode }: { items: DeadCode[]; openCode: OpenCode }) {
+  const { visible, pager } = usePaged(items);
+  return (
+    <Card>
+      <CardHeader title={`Dead-code candidates (${items.length})`} subtitle="Files nothing seems to use – please verify before deleting. Click a candidate to see its code." />
+      {items.length ? (
+        <div className="space-y-2">
+          <ul className="divide-y divide-border">
+            {visible.map((d) => (
+              <li key={d.fingerprint}>
+                <button
+                  type="button"
+                  disabled={!d.span}
+                  onClick={() => d.span && openCode({ path: d.span.path, repo: d.span.repo, title: d.name })}
+                  className="flex w-full items-center gap-3 py-2 text-left hover:bg-surface-subtle"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-mono text-small text-link">{d.span?.path ?? d.name}</span>
+                    <span className="block text-caption text-fg-secondary">{d.reason}</span>
+                  </span>
+                  {d.module ? <Badge>{d.module.replace(/^module:/, "")}</Badge> : null}
+                  {d.lines ? <span className="text-caption tabular-nums text-fg-secondary">{formatNumber(d.lines)} lines</span> : null}
+                  <Badge tone={d.confidence >= 0.7 ? "warning" : "neutral"}>{formatPercent(d.confidence)} confidence</Badge>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {pager}
+        </div>
+      ) : (
+        <p className="text-small text-fg-secondary">No dead-code candidates.</p>
+      )}
     </Card>
   );
 }

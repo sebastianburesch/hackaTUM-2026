@@ -3,9 +3,9 @@
   module: be-14
   # The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder, which
   # emits EVO-001 without template variables (CCR-0001); the real step always passes all of them.
-  title_template: 'Hotspot: {{ name | default("Datei") }} wird oft geändert und ist komplex'
-  summary_template: '{% if path is defined %}{{ path }} wurde im Fenster {{ revisions }}-mal geändert (Hotspot-Rang
-    {{ rank }}). {% endif %}Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.'
+  title_template: 'Hotspot: {{ name | default("file") }} changes often and is complex'
+  summary_template: '{% if path is defined %}{{ path }} was changed {{ revisions }} times in the window (hotspot rank
+    {{ rank }}). {% endif %}Complex code that changes often causes a disproportionate number of defects.'
   dimension: modifiability
   category: evolution
   default_severity: medium
@@ -17,17 +17,17 @@
     - nagappan2005
   fix:
     pattern: extract_class
-    template: 'Zerlege {{ name | default("die Datei") }} entlang ihrer Verantwortlichkeiten und sichere die häufig
-      geänderten Teile mit Tests ab.'
+    template: 'Split {{ name | default("the file") }} along its responsibilities and secure the frequently changed
+      parts with tests.'
   effort_model: hotspot_refactor
   explain:
-    one_liner: Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.
-    why_important: Die Hotspot-Metrik ist am Repo selbst kalibriert (Bugfixes der letzten 6 Monate).
+    one_liner: Complex code that changes often causes a disproportionate number of defects.
+    why_important: Hotspots combine change frequency (history window) and code complexity (Tornhill 2015).
 - id: EVO-002
   module: be-14
-  title_template: 'Versteckte Kopplung: {{ a_name }} und {{ b_name }} ändern sich gemeinsam ohne Code-Abhängigkeit'
-  summary_template: '{{ a }} und {{ b }} wurden {{ shared }}-mal gemeinsam geändert (Kopplungsgrad {{ degree | pct(0) }}),
-    ohne dass eine Abhängigkeit im Code sichtbar ist{% if cross_module %} – über Modulgrenzen hinweg{% endif %}.'
+  title_template: 'Hidden coupling: {{ a_name }} and {{ b_name }} change together without a code dependency'
+  summary_template: '{{ a }} and {{ b }} were changed together {{ shared }} times (degree of coupling {{ degree | pct(0) }}),
+    without a visible dependency in the code{% if cross_module %} – across module boundaries{% endif %}.'
   dimension: modifiability
   category: evolution
   default_severity: medium
@@ -40,17 +40,17 @@
     - wong2011
   fix:
     pattern: make_dependency_explicit
-    template: 'Mache die gemeinsame Annahme von {{ a_name }} und {{ b_name }} explizit, z. B. über eine gemeinsame Konstante,
-      ein Interface oder einen Vertrag.'
+    template: 'Make the shared assumption of {{ a_name }} and {{ b_name }} explicit, e.g. through a shared constant,
+      an interface or a contract.'
   effort_model: hidden_coupling
   explain:
-    one_liner: Dateien, die sich immer gemeinsam ändern, ohne voneinander abzuhängen, verbergen eine Abhängigkeit.
+    one_liner: Files that always change together without depending on each other hide a dependency.
 - id: EVO-003
   module: be-14
-  title_template: 'Änderungen werden immer breiter ({{ first }} bis {{ last }})'
-  summary_template: 'Der Median der berührten Module je Commit stieg von {{ first_median | num(1) }} auf
-    {{ last_median | num(1) }} über {{ quarters }} Quartale (Mann-Kendall p = {{ p | num(3) }}). Wenn einzelne
-    Änderungen immer mehr Module berühren, erodiert die Modularität.'
+  title_template: 'Changes get broader and broader ({{ first }} to {{ last }})'
+  summary_template: 'The median of the modules touched per commit rose from {{ first_median | num(1) }} to
+    {{ last_median | num(1) }} over {{ quarters }} quarters (Mann-Kendall p = {{ p | num(3) }}). When individual
+    changes touch more and more modules, modularity erodes.'
   dimension: modifiability
   category: evolution
   default_severity: medium
@@ -60,15 +60,15 @@
     - mann1945
   fix:
     pattern: realign_modules
-    template: Prüfe die am häufigsten gemeinsam geänderten Modulpaare und ziehe ihre gemeinsame Verantwortung zusammen.
+    template: Check the module pairs that are changed together most often and merge their shared responsibility.
   effort_model: module_realign
   explain:
-    one_liner: Wenn einzelne Änderungen immer mehr Module berühren, erodiert die Modularität.
+    one_liner: When individual changes touch more and more modules, modularity erodes.
 - id: EVO-004
   module: be-14
-  title_template: 'Fehlerherd: {{ name }}'
-  summary_template: 'In {{ path }} wurden laut SZZ {{ defects }} später korrigierte Fehler eingeführt{% if density is not none %}
-    ({{ density | num(1) }} je 1000 Zeilen){% endif %}. Hier wurden überdurchschnittlich viele Fehler eingeführt.'
+  title_template: 'Defect source: {{ name }}'
+  summary_template: 'According to SZZ, {{ defects }} defects that were fixed later were introduced in {{ path }}{% if density is not none %}
+    ({{ density | num(1) }} per 1,000 lines){% endif %}. An above-average number of defects was introduced here.'
   dimension: modifiability
   category: evolution
   default_severity: low
@@ -80,16 +80,16 @@
     - kim2006
   fix:
     pattern: add_tests
-    template: 'Sichere {{ name }} mit Regressionstests für die bisher korrigierten Fehler ab, bevor du die Datei änderst.'
+    template: 'Secure {{ name }} with regression tests for the defects fixed so far before you change the file.'
   effort_model: defect_hotspot
   explain:
-    one_liner: Hier wurden überdurchschnittlich viele Fehler eingeführt.
-    why_important: SZZ ist eine Näherung (Kim et al. 2006) – Refactorings in Fix-Commits werden mit erfasst.
+    one_liner: An above-average number of defects was introduced here.
+    why_important: SZZ is an approximation (Kim et al. 2006) – refactorings inside fix commits are included as well.
 - id: EVO-006
   module: be-14
-  title_template: 'Hohe Rework-Rate in {{ module }}: neuer Code wird schnell wieder umgeschrieben'
-  summary_template: '{{ rate | pct(0) }} der {{ added }} neuen Zeilen in {{ module }} wurden innerhalb von {{ days }} Tagen
-    wieder umgeschrieben. Das deutet auf unklare Anforderungen oder Qualitätsprobleme.'
+  title_template: 'High rework rate in {{ module }}: new code is rewritten quickly'
+  summary_template: '{{ rate | pct(0) }} of the {{ added }} new lines in {{ module }} were rewritten within {{ days }} days.
+    This points to unclear requirements or quality problems.'
   dimension: modifiability
   category: evolution
   default_severity: medium
@@ -101,16 +101,16 @@
   thresholds_ref: grading/evolution.yaml#rework_rate_finding
   fix:
     pattern: clarify_requirements
-    template: 'Kläre die Anforderungen an {{ module }} vor der Umsetzung und reviewe neue Änderungen dort früher.'
+    template: 'Clarify the requirements for {{ module }} before implementing and review new changes there earlier.'
   effort_model: process
   explain:
-    one_liner: Code, der kurz nach dem Schreiben wieder umgeschrieben wird, deutet auf unklare Anforderungen oder
-      Qualität.
+    one_liner: Code that is rewritten shortly after it was written points to unclear requirements or quality
+      problems.
 - id: TST-003
   module: be-14
-  title_template: 'Hotspot ohne Tests: {{ name }}'
-  summary_template: '{{ path }} ist Hotspot-Rang {{ rank }} ({{ revisions }} Änderungen), aber kein Test referenziert die
-    Datei. Ein oft geänderter, komplexer Bereich ohne Testreferenz ist besonders riskant.'
+  title_template: 'Hotspot without tests: {{ name }}'
+  summary_template: '{{ path }} is hotspot rank {{ rank }} ({{ revisions }} changes), but no test references the
+    file. A frequently changed, complex area without a test reference is particularly risky.'
   dimension: testability
   category: testing
   default_severity: high
@@ -119,8 +119,8 @@
     - tornhill2015
   fix:
     pattern: add_tests
-    template: 'Schreibe Charakterisierungstests für {{ name }}, bevor du die Datei weiter änderst.'
+    template: 'Write characterization tests for {{ name }} before you change the file further.'
   effort_model: add_tests
   explain:
-    one_liner: Ein oft geänderter, komplexer Bereich ohne Testreferenz ist besonders riskant.
-    why_important: Statische Testreferenzierung ist keine Coverage – sie zeigt nur, ob ein Test die Datei erwähnt.
+    one_liner: A frequently changed, complex area without a test reference is particularly risky.
+    why_important: Static test referencing is not coverage – it only shows whether a test mentions the file.

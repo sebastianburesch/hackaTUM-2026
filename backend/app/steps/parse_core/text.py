@@ -7,7 +7,6 @@ from collections import Counter
 from collections.abc import Iterable
 from typing import Literal
 
-from app.domain.algorithms.similarity import MinHasher, shingles, tokenize
 from app.domain.models.common import LineSpan
 from app.domain.models.parse import (
     FunctionComplexity,
@@ -24,6 +23,7 @@ CURLY_FUNCTION = re.compile(
     r"(?:(?:function|func|fun|fn|[\w.<>,\[\]?*&]+)\s+)([\w$]+)\s*\(([^()]*)\)"
     r"\s*(?:[^;{}=]*?)\{"
 )
+TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[^\sA-Za-z0-9_]")
 BRANCHES = re.compile(r"\b(?:if|for|while|case|catch|except|elif)\b|&&|\|\|")
 QUOTES = re.compile(r"""('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")""")
 CAMEL = re.compile(r"[a-z][A-Za-z0-9]*$")
@@ -118,6 +118,11 @@ def curly_functions(text: str) -> Iterable[tuple[str, int, int, int, int]]:
             params = len(match[2].split(",")) if match[2].strip() else 0
             body = "\n".join(lines[start : end + 1])
             yield match[1], start + 1, end + 1, params, 1 + len(BRANCHES.findall(QUOTES.sub("", body)))
+
+
+def tokenize(text: str) -> list[str]:
+    """Identifiers, numbers and single punctuation characters; whitespace is dropped."""
+    return TOKEN.findall(text)
 
 
 def measure_functions(path: str, language: str, text: str) -> tuple[FunctionComplexity, ...]:
@@ -235,8 +240,6 @@ def universal(
     language: str,
     text: str,
     functions: tuple[tuple[str, LineSpan], ...],
-    hasher: MinHasher,
-    shingle_size: int,
 ) -> UniversalFile:
     fingerprint = style(text, language, tuple(name for name, _ in functions))
     lines = text.splitlines()
@@ -250,14 +253,5 @@ def universal(
         indent_complexity_max=nesting,
         nesting_max=nesting,
         style=fingerprint,
-        functions=tuple(
-            UniversalFunction(
-                name=name,
-                span=span,
-                minhash=hasher.signature(
-                    shingles(tokenize("\n".join(lines[span.start_line - 1 : span.end_line])), shingle_size)
-                ),
-            )
-            for name, span in functions
-        ),
+        functions=tuple(UniversalFunction(name=name, span=span) for name, span in functions),
     )

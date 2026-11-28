@@ -91,7 +91,6 @@ def handle(job: JobRecord, env: HandlerEnv) -> HandlerResult:
                 cancel_requested=env.cancel_check(job.id),
                 prefetch=FanoutPrefetch(backend, env, job.id, mirror),
                 deadline_monotonic=env.deadline_monotonic,
-                locale=backend.settings.report_locale,
             ),
         )
         started = time.monotonic()

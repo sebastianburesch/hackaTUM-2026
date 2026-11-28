@@ -2,10 +2,10 @@
 # test referencing is a static estimate, no test is executed.
 - id: TST-001
   module: be-17
-  title_template: '{% if module is defined %}{{ module }}{% else %}Modul{% endif %} ohne Testreferenzen'
-  summary_template: '{% if files is defined %}Keine der {{ files }} Produktivdateien ({{ lines }} Codezeilen) wird von einem
-    Test importiert oder per Namenskonvention zugeordnet. {% endif %}Kein Test referenziert dieses Modul direkt
-    (statisch geschätzt, ohne Testausführung).'
+  title_template: '{% if module is defined %}{{ module }}{% else %}Module{% endif %} without test references'
+  summary_template: '{% if files is defined %}None of the {{ files }} production files ({{ lines }} lines of code) is imported
+    by a test or matched by naming convention. {% endif %}No test references this module directly
+    (static estimate, no tests executed).'
   dimension: testability
   category: testing
   default_severity: medium
@@ -17,19 +17,19 @@
   thresholds_ref: grading/testing.yaml#untested_module_min_files
   fix:
     pattern: add_characterization_tests
-    template: '{% if module is defined %}Sichere die meistgeänderten Klassen von {{ module }} mit ersten Tests ab
-      (Charakterisierungstests), bevor du sie änderst.{% else %}Ergänze erste Tests für das Modul.{% endif %}'
+    template: '{% if module is defined %}Cover the most frequently changed classes of {{ module }} with first tests
+      (characterization tests) before you change them.{% else %}Add first tests for the module.{% endif %}'
   effort_model: add_tests
   explain:
-    one_liner: Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).
-    why_important: Die Testreferenzierung wird aus Importen und Namenskonventionen geschätzt; sie misst nicht, welcher Code
-      bei Tests ausgeführt wird.
+    one_liner: No test references this module directly (static estimate, no tests executed).
+    why_important: Test referencing is estimated from imports and naming conventions; it does not measure which code is
+      executed by tests.
 - id: TST-002
   module: be-17
-  title_template: 'Tests wachsen nicht mehr mit{% if first_month is defined %} ({{ first_month }} bis {{ last_month }}){% endif %}'
-  summary_template: '{% if first is defined %}Der Anteil der Commits mit Produktiv- und Teständerung sank von
-    {{ first | pct(0) }} auf {{ last | pct(0) }} über {{ months }} Monate (Mann-Kendall p = {{ p | num(3) }}).
-    {% endif %}Produktivcode ändert sich zunehmend ohne begleitende Teständerungen.'
+  title_template: 'Tests no longer grow with the code{% if first_month is defined %} ({{ first_month }} to {{ last_month }}){% endif %}'
+  summary_template: '{% if first is defined %}The share of commits that change production and test code fell from
+    {{ first | pct(0) }} to {{ last | pct(0) }} over {{ months }} months (Mann-Kendall p = {{ p | num(3) }}).
+    {% endif %}Production code increasingly changes without accompanying test changes.'
   dimension: testability
   category: testing
   default_severity: medium
@@ -39,7 +39,7 @@
   literature: [mann1945, kendall1975]
   fix:
     pattern: test_with_change
-    template: Vereinbare, dass Änderungen am Produktivcode einen Test mitbringen (Review-Checkliste, CI-Hinweis).
+    template: Agree that changes to production code come with a test (review checklist, CI hint).
   effort_model: process
   explain:
-    one_liner: Produktivcode ändert sich zunehmend ohne begleitende Teständerungen.
+    one_liner: Production code increasingly changes without accompanying test changes.

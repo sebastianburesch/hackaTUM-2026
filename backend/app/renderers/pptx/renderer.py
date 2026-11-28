@@ -31,8 +31,7 @@ class PptxRenderer:
 
     def render(self, model: Report | Comparison, assets: RenderAssets, out: Path) -> RenderResult:
         theme = DeckTheme.from_mapping(assets.theme)
-        locale = model.meta.locale if isinstance(model, Report) else assets.locale
-        deck = Deck(load_template(theme), theme, Texts(locale))
+        deck = Deck(load_template(theme), theme, Texts())
         if isinstance(model, Report):
             RepoDeck(deck, model, self.context, assets.images).build()
             stamp = model.meta.head_date

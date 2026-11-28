@@ -1,4 +1,5 @@
-"""Measures, plan and simulator contract (Abschnitt 11.5, BE-22)."""
+"""Measures of the impact model (Abschnitt 11.5, BE-22): a finding's expected effect is the simulated effect
+of its best measure. Measures are internal – they are not shown as a plan."""
 
 from enum import StrEnum
 from typing import Literal
@@ -73,63 +74,9 @@ class Measure(Model):
     priority: float = 0.0
 
 
-class MeasureList(Model):
-    measures: tuple[Measure, ...]
-
-
-class PlanStep(Model):
-    rank: int = Field(ge=1)
-    measure_id: NonEmptyStr
-    cumulative_impact: tuple[GradeImpact, ...]
-    """Overall and per-dimension grade after applying measures 1..rank (greedy re-simulation)."""
-
-
-class MatrixPoint(Model):
-    """Point of the impact/effort matrix (FE-09)."""
-
-    measure_id: NonEmptyStr
-    impact: float
-    effort_points: float = Field(ge=0.0)
-    quadrant: Literal["quick_win", "big_project", "fill_in", "thankless"]
-
-
-class MeasurePlan(Model):
-    measures: tuple[Measure, ...]
-    steps: tuple[PlanStep, ...]
-    grade_path: tuple[str, ...] = ()
-    """E.g. ``("C", "C (+4)", "B")``."""
-    statement: str = ""
-    """E.g. "Mit Maßnahmen 1–5: C → B"."""
-    matrix: tuple[MatrixPoint, ...] = ()
-
-
 class SimMetrics(Model):
     propagation_cost: float = Field(ge=0.0, le=1.0)
     largest_cycle_size: int = Field(ge=0)
     cycle_count: int = Field(ge=0)
     files_in_cycles: int = Field(ge=0)
     modules_in_cycles: int = Field(ge=0)
-
-
-class SimCandidate(Model):
-    """Candidate file edge whose removal resolves cycles; indices refer to ``view.filegraph``."""
-
-    source_index: int = Field(ge=0)
-    target_index: int = Field(ge=0)
-    weight: float = Field(ge=0.0)
-    module_pair: tuple[str, str] | None = None
-    edge_id: str | None = None
-    rank: int = Field(ge=1)
-
-
-class SimScenario(Model):
-    k: int | Literal["all"]
-    metrics: SimMetrics
-
-
-class SimulatorPayload(Model):
-    candidates: tuple[SimCandidate, ...] = Field(max_length=400)
-    baseline: SimMetrics
-    scenarios: tuple[SimScenario, ...]
-    algorithm_version: NonEmptyStr
-    """Shared with the TypeScript implementation (FE-09); parity is tested on common vectors."""

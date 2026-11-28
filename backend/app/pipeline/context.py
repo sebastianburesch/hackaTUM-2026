@@ -48,7 +48,6 @@ class RunInfo:
     stubbed_keys: tuple[str, ...]
     tool_versions: Mapping[str, str]
     pipeline_version: str
-    locale: str
     product_name: str
 
 

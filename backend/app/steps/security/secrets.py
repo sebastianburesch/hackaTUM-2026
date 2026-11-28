@@ -82,7 +82,7 @@ class SecuritySecrets(SecurityStep):
                 args += ["--config", "gitleaks.toml"]
             else:
                 notes.append(
-                    ".gitleaks.toml des Repos ignoriert (ungültig oder erweitert eine Datei per Pfad)"
+                    "the repository's .gitleaks.toml was ignored (invalid or extends a file by path)"
                 )
         ignore_dir = ctx.scratch / "gitleaks-ignore"
         ignore_dir.mkdir(exist_ok=True)

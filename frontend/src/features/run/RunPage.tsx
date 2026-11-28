@@ -4,14 +4,13 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 
-import type { Grade } from "../../lib/api";
 import { apiGet, type Schemas } from "../../lib/api";
 import { cn } from "../../lib/cn";
 import { useAnalysisEvents } from "../../lib/events";
 import { formatDuration, formatPercent, shortSha } from "../../lib/format";
 import { useAnalysis } from "../../lib/queries";
-import { Badge, Button, Card, ErrorState, GradeBadge, LoadingState, PageHeader, Skeleton } from "../../ui";
-import { buildRunModel, type StageState, type StepState } from "./progress";
+import { Badge, Button, Card, ErrorState, LoadingState, PageHeader, ScoreBadge, Skeleton, ui } from "../../ui";
+import { buildRunModel, type RunModel, type StageState, type StepState } from "./progress";
 
 type Job = Schemas["JobOut"];
 const TERMINAL = ["succeeded", "failed", "cancelled", "deduplicated"];
@@ -69,12 +68,6 @@ function JobRun({ jobId, job: given, known, primary = false }: { jobId: string; 
 }
 
 const stageIcon: Record<StageState, typeof Check> = { pending: Circle, running: Loader2, done: Check, failed: X };
-const stageTone: Record<StageState, string> = {
-  pending: "border-border text-fg-secondary",
-  running: "border-info-text text-info-text",
-  done: "border-success-text text-success-text",
-  failed: "border-danger-text text-danger-text",
-};
 const stepTone: Record<StepState, "info" | "success" | "neutral" | "warning" | "danger"> = {
   running: "info",
   succeeded: "success",
@@ -96,6 +89,7 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
   const shown = selected ?? current;
   const label = analysis.data?.kind === "system" ? t("system") : (analysis.data?.repoKey ?? job.type);
   const error = analysis.data?.error ?? job.error;
+  const planned = useMemo(() => new Map((analysis.data?.stages ?? []).map((st) => [st.stage, st.planned ?? 0])), [analysis.data?.stages]);
 
   return (
     <Card className="space-y-4">
@@ -117,30 +111,7 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
         ) : null}
       </header>
 
-      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-7" aria-label={t("stages")}>
-        {model.stages.map(({ stage, state, counts }) => {
-          const Icon = stageIcon[state];
-          const total = Object.values(counts).reduce((a, b) => a + b, 0);
-          return (
-            <li key={stage}>
-              <button
-                type="button"
-                onClick={() => setSelected(stage)}
-                aria-pressed={shown === stage}
-                aria-label={`${t(`common:stage.${stage}`)}: ${t(`stage.${state}`)}`}
-                className={cn("w-full rounded-md border-2 p-2 text-left", stageTone[state], shown === stage && "bg-surface-subtle")}
-              >
-                <span className="flex items-center gap-1 text-overline uppercase">
-                  <Icon aria-hidden className={cn("size-3.5", state === "running" && "animate-spin")} />
-                  {stage}
-                </span>
-                <span className="block text-small font-semibold text-fg">{t(`common:stage.${stage}`)}</span>
-                <span className="block text-caption text-fg-secondary">{total ? t("steps", { count: total }) : "–"}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
+      <Pipeline stages={model.stages} planned={planned} shown={shown} onSelect={setSelected} status={status} />
 
       {model.snapshot || model.cacheHitRate !== null ? (
         <div className="flex flex-wrap gap-4 text-small text-fg-secondary">
@@ -161,6 +132,65 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
       {error ? <ErrorDetails error={error} /> : null}
       {finished === "failed" && !error ? <p className="text-small text-danger-text">{t("failedGeneric")}</p> : null}
     </Card>
+  );
+}
+
+const FINISHED_STEP = new Set(["succeeded", "cached", "stubbed", "skipped", "not_applicable", "failed"]);
+const stageBar: Record<StageState, string> = { pending: "bg-track", running: "bg-info-text", done: "bg-success-text", failed: "bg-danger-text" };
+const stageDot: Record<StageState, string> = {
+  pending: "border-border bg-surface text-fg-secondary",
+  running: "border-info-text bg-info-bg text-info-text",
+  done: "border-success-text bg-success-text text-white",
+  failed: "border-danger-text bg-danger-text text-white",
+};
+
+/** The seven stages as a connected pipeline: colour = state, bar = finished steps of the planned steps. */
+function Pipeline({ stages, planned, shown, onSelect, status }: { stages: RunModel["stages"]; planned: Map<number, number>; shown: number; onSelect: (stage: number) => void; status: string }) {
+  const { t } = useTranslation("run");
+  const rows = stages.map((s) => {
+    const finished = Object.entries(s.counts).reduce((sum, [k, n]) => sum + (FINISHED_STEP.has(k) ? n : 0), 0);
+    const total = Math.max(planned.get(s.stage) ?? 0, finished, Object.values(s.counts).reduce((a, b) => a + b, 0));
+    const share = s.state === "done" ? 1 : total ? finished / total : 0;
+    return { ...s, finished, total, share };
+  });
+  const totalPlanned = rows.reduce((sum, r) => sum + r.total, 0);
+  const overall = status === "succeeded" ? 1 : totalPlanned ? rows.reduce((sum, r) => sum + Math.min(r.finished, r.total), 0) / totalPlanned : 0;
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-3">
+        <ui.Progress value={overall * 100} label={t("stages")} className="h-2.5" indicatorClassName={status === "failed" ? "bg-danger-text" : status === "succeeded" ? "bg-success-text" : "bg-info-text"} />
+        <span className="w-12 text-right text-small font-semibold tabular-nums text-fg">{formatPercent(overall)}</span>
+      </div>
+      <ol className="flex items-stretch overflow-x-auto pb-1" aria-label={t("stages")}>
+        {rows.map((r, i) => {
+          const Icon = stageIcon[r.state];
+          return (
+            <li key={r.stage} className="flex min-w-28 flex-1 items-start">
+              <button
+                type="button"
+                onClick={() => onSelect(r.stage)}
+                aria-pressed={shown === r.stage}
+                aria-label={`${t(`common:stage.${r.stage}`)}: ${t(`stage.${r.state}`)}`}
+                className={cn("flex w-full flex-col items-center gap-1.5 rounded-md px-1 py-2 text-center", shown === r.stage && "bg-surface-subtle")}
+              >
+                <span className="flex w-full items-center">
+                  <span className={cn("h-0.5 flex-1", i === 0 ? "bg-transparent" : rows[i - 1]?.state === "done" ? "bg-success-text" : "bg-border")} />
+                  <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full border-2", stageDot[r.state])}>
+                    <Icon aria-hidden className={cn("size-4", r.state === "running" && "animate-spin")} />
+                  </span>
+                  <span className={cn("h-0.5 flex-1", i === rows.length - 1 ? "bg-transparent" : r.state === "done" ? "bg-success-text" : "bg-border")} />
+                </span>
+                <span className="text-small font-semibold text-fg">{t(`common:stage.${r.stage}`)}</span>
+                <span className="h-1.5 w-4/5 rounded-full bg-track">
+                  <span className={cn("block h-1.5 rounded-full transition-all", stageBar[r.state])} style={{ width: `${Math.round(r.share * 100)}%` }} />
+                </span>
+                <span className="text-caption tabular-nums text-fg-secondary">{r.total ? `${Math.min(r.finished, r.total)} / ${r.total} steps` : "–"}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -190,18 +220,18 @@ function StepList({ steps, stage, counts }: { steps: ReturnType<typeof buildRunM
 
 function Preview({ summary, ready }: { summary: Record<string, unknown> | null; ready: boolean }) {
   const { t } = useTranslation("run");
-  const grade = (summary?.grade as Grade | undefined) ?? null;
-  const dims = (summary?.dimensions ?? {}) as Record<string, Grade>;
+  const score = (summary?.score as number | undefined) ?? null;
+  const dims = (summary?.dimensionScores ?? summary?.dimension_scores ?? {}) as Record<string, number | null>;
   return (
     <section aria-label={t("preview")} className="rounded-md border border-dashed border-border p-4">
       <p className="mb-3 text-overline uppercase text-fg-secondary">{t("preview")}</p>
       <div className="flex items-center gap-4">
-        {ready && grade ? <GradeBadge grade={grade} size="lg" /> : <Skeleton className="size-14" />}
+        {ready && score !== null ? <ScoreBadge score={score} size="lg" /> : <Skeleton className="size-14" />}
         <div className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-6">
           {ready && Object.keys(dims).length
             ? Object.entries(dims).map(([dim, g]) => (
                 <div key={dim} className="flex items-center gap-2 text-caption text-fg-secondary">
-                  <GradeBadge grade={g} size="sm" />
+                  <ScoreBadge score={g} size="sm" />
                   {t(`common:dimension.${dim}`)}
                 </div>
               ))

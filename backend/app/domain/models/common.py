@@ -11,7 +11,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from pydantic.alias_generators import to_camel
 
-PRODUCT_NAME = "RepoScope"
+PRODUCT_NAME = "RepoMonitor"
 """Working title of the product [OFFEN]. The only place the name is defined (see ADR 0002)."""
 
 

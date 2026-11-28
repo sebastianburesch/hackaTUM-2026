@@ -106,7 +106,8 @@ def main() -> None:
 
         def record(name: str, path: str, **params: Any) -> Any:
             response = client.get(path, params=params)
-            response.raise_for_status()
+            if response.status_code >= 400:
+                raise RuntimeError(f"{path}: {response.status_code} {response.text[:2000]}")
             files[name] = stable(response.json())
             return response.json()
 
@@ -121,9 +122,14 @@ def main() -> None:
             record(f"{label}analyses", f"/api/v1/projects/{pid}/analyses")
             analysis = record(f"{label}analysis", f"/api/v1/analyses/{aid}")
             record(f"{label}overview", f"/api/v1/analyses/{aid}/overview")
-            record(f"{label}methodology", f"/api/v1/analyses/{aid}/methodology")
             record(f"{label}findings", f"/api/v1/analyses/{aid}/findings", limit=200)
-            record(f"{label}measures", f"/api/v1/analyses/{aid}/measures")
+            actions = client.post(f"/api/v1/analyses/{aid}/actions", json={"limit": 100})
+            actions.raise_for_status()
+            files[f"{label}actions"] = stable(actions.json())
+            options = record("compare-options", f"/api/v1/analyses/{aid}/compare/options") if not label else None
+            snaps = sorted(options["snapshots"], key=lambda s: s["date"]) if options else []
+            if len(snaps) >= 2:
+                record("compare", f"/api/v1/analyses/{aid}/compare", base=snaps[0]["sha"], head=snaps[-1]["sha"])
             for view in analysis["views"]:
                 if view.startswith("view.images."):
                     continue
@@ -133,10 +139,9 @@ def main() -> None:
                     f"{label}finding/{item['fingerprint']}",
                     f"/api/v1/analyses/{aid}/findings/{item['fingerprint']}",
                 )
-            record(f"{label}search", f"/api/v1/analyses/{aid}/search", q="Service")
-        record("timeline", f"/api/v1/analyses/{repo_run.analysis_ids[0]}/timeline")
         record("entity.module-order", f"/api/v1/analyses/{repo_run.analysis_ids[0]}/entities/module:order")
         record("job", f"/api/v1/jobs/{backend.metadata.analyses.get(repo_run.analysis_ids[0]).job_id}")
+        record("llm-usage", "/api/v1/admin/llm-usage")
 
     if OUT.exists():
         for old in OUT.rglob("*.json"):

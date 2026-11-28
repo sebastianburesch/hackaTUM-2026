@@ -1,0 +1,90 @@
+High Level:
+- SQL-Konsole entfernen
+- Nur noch englische Sprache unterstützen -> alles auf Englisch
+- Methodology komplett als Tab entfernen
+- Security zu Vulnerabilities umbenennen
+- searchbar fliegt raus
+- ai cost kommt in Settings
+- fortschritt bei analyse schon als Pipeline mit farben und fortschritt anzeigen.
+- Navigation überarbeiten. Man fliegt oft aus dem projekt (vor allem bei Settings)
+- Die app heißt "RepoMonitor"
+- Bitte arbeite das Favicon und das Icon ein
+- bitte nutze shadcn components
+- achte auf cleane graphen
+
+Overview:
+- Anstelle von Noten eine Punkteskala von 1 bis 100.
+- Kurzer LLM generierter Text als Zusammenfassung, max 2 sätze. 
+- kurze static Infos zum letzten commit (hash, Datum, ..)
+- Darunter kurze overview über die 6 Bereiche und die scores in diesen bereichen (keine Erklärung) -> nur Bereich + score
+- Darunter graph mit drift-score over time + graph mit cognitive complexity score7
+- Zudem nochmal einen graph mit Dropdown menü bei dem man sehen kann wie sich die scores der 6 unterkategorien entwichelt
+- zu den unterkategorien muss klarer kommuniziert werden, dass dies Aggregationen von Metriken sind (vielleicht bei anklicken der unterkategorien anzeigen wie diese gebildet wurde)
+
+Architecture:
+- DSM raus.
+- Areas raus	
+- Linegraph mit zeitverlauf der angibt, wie sich die confidence für die template Architecture mit dem höchsten match entwichelt und aus aus dem man auslesen kann, ob sich die most confident Architecture auch mal ändert.	
+- Dependency Graph in dieser View wird aktuell nicht angezeigt, bitte fixen/Prüfen
+																									
+Data Flow:
+- Entity Leaks hier nicht anzeigen (nicht in eigener box und auch nicht in der box darüber)	
+- Bei klick auf url die auf code zeigt der zur url gehört, sollte im sich öffnenden tab der code der klasse und ein link zu GitHub/IDE wenn aufgesetzt angezeigt werden. Nicht die ganzen Metriken, etc. 
+
+Hotspots:
+- Nur noch Change hotspots und complexity hotspots aber dafür jeweils als zwei getrennte Graphen. 
+- Detail seiten weg
+- Ranking weg
+- Den satz "xx% des codes .." zum Change hotspot Diagramm und mehr highlighten, der ist sehr wichtig. 
+- Modell mit calibration weg, das hat keine Aussagekraft und liefert nur Angriffsfläche
+
+Quality:
+- Umbenennung zu "Quality & Testing"
+- Risk Profiles weg
+- Most Complex Funktion weg
+- Oben direkt Prozent duplicate zeilen und hier die clones schön und aussagkräftig auflisten
+- Near duplicates weg
+- Rework rate von Team & care muss hierher (bei team & care weg)
+- zu coding Standard nur style consistancy in Prozent behalten.
+- Die aufgeführten rules nach low medium info gruppieren und nur anzeigen, wenn man low, medium info ausgewählt hat (jeweils die zum ausgewählen anzeigen)
+- Bei Tests "co-evolution" verständlicher umbennenen
+- imported Coverage weg
+- info "keine importierten Messdaten …" weg. 
+- spalte zu testlines weg.
+- Lint Density aus Team & Care muss hierher um zu erklären, wie die balken des linting zustande kommen
+- Die Tabelle zu Tests idealerweise als Diagramm visualisieren. Wichtig ist, dass das Diagramm übersichtlich ist und die Infos auf den ersten blick bietet. Es darf zudem nicht unübersichtlich werden, wenn es viele module gibt. 
+
+Security:
+- Layout anpassen
+- in Secrets, Code Patterns und configuration innerhalb der boxen pagination anwenden, wenn viele einträge darin vorhanden sind. -> lange leere boxen vermeiden, wenn eine box viele einträge hat. In jeder box die anzahl oben wie viele findings es in zu der box gibt.
+
+Team & care:
+- Die seite liefert schon wichtige Infos, hat aber viele Dopplungen. Sie muss nochmal etwas sauberer ausgearbeitet werden
+- Style Consistency hier weg. 
+- cross module commits zu Quality
+- lege einen extra dependency tab an in den die dependency Tabelle aus Team & care kommt, auch kommt da outdated dependencies und avg Major tag hin.
+- dead-code candidates in Quality tab und nochmal schöner und verständlicher und mit anzeigen des codes bei den candidates bei anklicken
+
+- deviating styles weg
+
+History & Drift:
+- komplett weg
+
+Action Plan und Findings:
+- Action plan fliegt komplett raus 
+- wir nennen findins um zu "Findings & Actions"
+- Auf der Seite werden ganz oben die top 5 Actions angezeigt, die der user ausführen sollte
+- zu einer Action können mehrere findings gehören.
+- die Actions werden so gewonnen, dass die findings an das llm per api call gegeben werden und des daraus die top 5 Actions generiert. Wichtig ist, dass das mapping in der ui zwischen Actions und findings gemacht wird (bei klicken auf eine Action sieht man die findings die betroffen sind). Die anzahl der findings, die an das llm gegeben werden, kann der user festlegen -> eingabe integer 1 oder mehr oder alle. Standard 100. Wie gehen von den relevantesten abwärts wenn nicht alle ans llm gegeben werden.
+- zu einer angezeigten Action kann sieht man noch kurz wie viele findings davon betroffen sind.
+- darunter bleibt die Tabelle mit findings bestehen.
+- bei einem klick auf ein finding kann man dort für dieses finding konkret beim llm eine Action anfordern.
+
+Compare:
+- das muss einer sehr aussagekräftige Gegenüberstellung der Metriken etc. zweier commits sein.
+- aktuell funktioniert das noch nicht und auch nicht performant. Das muss sehr viel performanter werden.
+- überarbeite das bitte mit viel mühe
+
+
+Overall, bei den sachen die rausfliegen bitte clean und durchgängig komplett aus dem projekt löschen (auch im backend, etc.)
+Specke gezielt dort ab, wo wir performance gewinnen können.

@@ -1,7 +1,7 @@
 {
  "commitDate": null,
  "commitSha": null,
- "configHash": "dcd9a70a8b0963ed1b6d60500bc4b5fce12695bf1ad4315ed19434f46650d405",
+ "configHash": "49cc05037731ca792ad54c8041a168033cc0905daa69794d2bd25b0026ef8fba",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -36,7 +36,7 @@
    {
     "details": {},
     "module_id": "be-16",
-    "reason": "kein Checkout: nur strukturelle Regeln aus syntax.files",
+    "reason": "no checkout: only structural rules from syntax.files",
     "status": "reduced",
     "step_id": "analyze.curated_rules"
    },
@@ -71,7 +71,7 @@
    {
     "details": {},
     "module_id": "be-16",
-    "reason": "keine Dockerfiles",
+    "reason": "no Dockerfiles",
     "status": "not_applicable",
     "step_id": "analyze.lint.hadolint"
    },
@@ -85,14 +85,14 @@
    {
     "details": {},
     "module_id": "be-16",
-    "reason": "keine Python-Dateien",
+    "reason": "no Python files",
     "status": "not_applicable",
     "step_id": "analyze.lint.ruff"
    },
    {
     "details": {},
     "module_id": "be-16",
-    "reason": "keine Shell-Skripte",
+    "reason": "no shell scripts",
     "status": "not_applicable",
     "step_id": "analyze.lint.shellcheck"
    },
@@ -143,7 +143,7 @@
    {
     "details": {},
     "module_id": "be-18",
-    "reason": "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); npm: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten",
+    "reason": "maven: no transitive dependencies in the inventory (no lockfile recognized); npm: no transitive dependencies in the inventory (no lockfile recognized); OSV not available (DataUnavailable): no vulnerability data",
     "status": "reduced",
     "step_id": "analyze.security.deps"
    },
@@ -199,11 +199,11 @@
   ],
   "stubbed_keys": []
  },
- "createdAt": "2026-11-28T17:36:22.161607Z",
+ "createdAt": "2026-11-28T23:00:26.634099Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T17:36:32.481454Z",
+ "finishedAt": "2026-11-28T23:00:52.774283Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -212,12 +212,12 @@
  "ref": null,
  "repoKey": null,
  "repositoryId": null,
- "robustness": null,
  "stages": [
   {
    "counts": {
     "succeeded": 1
    },
+   "planned": 1,
    "stage": 1
   },
   {
@@ -225,41 +225,54 @@
     "skipped": 2,
     "succeeded": 5
    },
+   "planned": 7,
    "stage": 3
   },
   {
    "counts": {
     "not_applicable": 1,
-    "succeeded": 4
+    "succeeded": 3
    },
+   "planned": 4,
    "stage": 4
   },
   {
    "counts": {
     "not_applicable": 8,
     "skipped": 8,
-    "succeeded": 38
+    "succeeded": 36
    },
+   "planned": 52,
    "stage": 5
   },
   {
    "counts": {
     "succeeded": 5
    },
+   "planned": 5,
    "stage": 6
   },
   {
    "counts": {
     "skipped": 1,
-    "succeeded": 22
+    "succeeded": 18
    },
+   "planned": 19,
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T17:36:32.418883Z",
+ "startedAt": "2026-11-28T23:00:52.128596Z",
  "status": "succeeded",
  "summary": {
   "capped": true,
+  "dimension_scores": {
+   "analysability": 90.9858,
+   "knowledge": null,
+   "modifiability": null,
+   "modularity": 64.70216,
+   "security": null,
+   "testability": 0.0
+  },
   "dimensions": {
    "analysability": "A",
    "knowledge": null,
@@ -337,10 +350,9 @@
   "plugin:typescript": "1.0.0+tree-sitter-language-pack/0.13.0"
  },
  "views": [
-  "view.architecture.insights",
+  "view.actions",
   "view.architecture.layers",
   "view.architecture.style",
-  "view.care",
   "view.dataflow",
   "view.dependencies",
   "view.dimension.analysability",
@@ -349,16 +361,14 @@
   "view.dimension.modularity",
   "view.dimension.security",
   "view.dimension.testability",
-  "view.dsm.module",
   "view.filegraph",
   "view.findings_index",
   "view.hotspots",
   "view.llm_usage",
-  "view.methodology",
   "view.overview",
-  "view.plan",
   "view.quality.complexity",
   "view.quality.lint",
+  "view.quality.maintenance",
   "view.quality.tests",
   "view.security",
   "view.system",

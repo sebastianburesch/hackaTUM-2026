@@ -182,9 +182,9 @@ class GodClass(DesignStep):
                     confidence=0.65,
                     candidate=True,
                     facts=(
-                        self.fact("wmc", source.id, weighted, "Zyklomatische Komplexität der Methoden"),
+                        self.fact("wmc", source.id, weighted, "Cyclomatic complexity of the methods"),
                         self.fact("atfd", source.id, foreign, "Statisch erkannte Fremdzugriffe"),
-                        self.fact("tcc", source.id, tight, "Kohäsion öffentlicher Methoden"),
+                        self.fact("tcc", source.id, tight, "Cohesion of public methods"),
                     ),
                 )
         return StepResult(metrics=self.metrics(values), findings=builder.build())

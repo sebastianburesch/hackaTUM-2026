@@ -131,7 +131,7 @@ class LintStep(PipelineStep):
     def repo_args(self, config_path: str) -> tuple[str, ...]: ...
 
     def baseline_unsupported_reason(self) -> str:
-        return "kein Baseline-Modus"
+        return "no baseline mode"
 
     def repo_config_blocker(self, ctx: StepContext, config_path: str) -> str | None:
         """Reason why the repository config cannot be read without execution/plugins (``None`` = fine)."""
@@ -147,7 +147,7 @@ class LintStep(PipelineStep):
         if ctx.tools.version(self.tool) is None:
             raise ToolUnavailableError(self.tool)
         if ctx.workdir is None:
-            return StepResult(coverage=note(self, "not_applicable", "kein Checkout verfügbar"))
+            return StepResult(coverage=note(self, "not_applicable", "no checkout available"))
         profile = ctx.inputs.maybe("repo.profile", RepoProfile)
         resolver = PathResolver(targets)
         outcomes = [
@@ -163,9 +163,9 @@ class LintStep(PipelineStep):
         message = "; ".join(f"{mode}: {reason}" for mode, reason in sorted(skipped.items()))
         coverage = None
         if not ran:
-            coverage = note(self, "not_applicable", message or "kein Modus ausführbar")
+            coverage = note(self, "not_applicable", message or "no mode executable")
         elif any(o.mode == "baseline" and o.reason for o in outcomes) and "baseline" in params.modes:
-            coverage = note(self, "reduced", f"nur repo_config ausgewertet ({message})")
+            coverage = note(self, "reduced", f"only repo_config evaluated ({message})")
         return StepResult(
             findings=findings, metrics=metric_table(self.id, rows), coverage=coverage, message=message
         )
@@ -214,7 +214,7 @@ class LintStep(PipelineStep):
         else:
             config = self._config_path(inventory, profile)
             if config is None:
-                return ModeOutcome(mode, reason="keine lesbare Repo-Konfiguration")
+                return ModeOutcome(mode, reason="no readable repository configuration")
             blocker = self.repo_config_blocker(ctx, config)
             if blocker is not None:
                 return ModeOutcome(mode, reason=blocker)
@@ -224,7 +224,7 @@ class LintStep(PipelineStep):
         except (ToolError, ValueError) as exc:
             if mode == "baseline":
                 raise
-            return ModeOutcome(mode, reason=f"Repo-Konfiguration nicht auswertbar: {str(exc)[:200]}")
+            return ModeOutcome(mode, reason=f"repository configuration not evaluable: {str(exc)[:200]}")
         severities = severity_map()
         issues = {
             Issue(
@@ -331,7 +331,7 @@ class LintStep(PipelineStep):
             )
             severity = _SEVERITY_BY_RANK[max(i.severity.rank for i in items)]
             files = sorted({i.path for i in items})
-            label = f"{len(items)} Verstöße gegen {self.key}/{rule} in {len(files)} Dateien"
+            label = f"{len(items)} violations of {self.key}/{rule} in {len(files)} files"
             facts = (
                 fact(
                     self,
@@ -389,7 +389,7 @@ class RuffLint(LintStep):
     tool = ToolName.RUFF
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.RUFF,)
     key = "ruff"
-    no_targets_reason = "keine Python-Dateien"
+    no_targets_reason = "no Python files"
     config_names = ("ruff.toml", ".ruff.toml")
 
     def is_target(self, file: InventoryFile) -> bool:
@@ -420,7 +420,7 @@ class PmdLint(LintStep):
     tool = ToolName.PMD
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.PMD,)
     key = "pmd"
-    no_targets_reason = "keine Java-Dateien"
+    no_targets_reason = "no Java files"
     confidence = 0.8
     ok_exit_codes = frozenset({0, 4, 5})
     config_names = ("pmd.xml", "pmd-ruleset.xml", "ruleset.xml", "*/pmd/ruleset.xml", "*/pmd/pmd.xml")
@@ -451,7 +451,7 @@ class PmdLint(LintStep):
     def repo_config_blocker(self, ctx: StepContext, config_path: str) -> str | None:
         text = ctx.read_source(config_path).decode("utf-8", errors="replace")
         if re.search(r'class\s*=\s*"(?!net\.sourceforge\.pmd\.)', text):
-            return "Ruleset nutzt eigene Regelklassen (bräuchte den Klassenpfad des Repos)"
+            return "the ruleset uses custom rule classes (would need the repository's class path)"
         return None
 
 
@@ -468,7 +468,7 @@ class CheckstyleLint(LintStep):
     tool = ToolName.CHECKSTYLE
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.CHECKSTYLE,)
     key = "checkstyle"
-    no_targets_reason = "keine Java-Dateien"
+    no_targets_reason = "no Java files"
     ok_exit_codes = frozenset(range(0, 255))
     config_names = ("checkstyle.xml", "*/checkstyle/checkstyle.xml", "*/checkstyle.xml")
 
@@ -484,7 +484,7 @@ class CheckstyleLint(LintStep):
     def repo_config_blocker(self, ctx: StepContext, config_path: str) -> str | None:
         text = ctx.read_source(config_path).decode("utf-8", errors="replace")
         if "${" in text:
-            return "Konfiguration nutzt Build-Properties (${…}), die nur der Build setzt"
+            return "the configuration uses build properties (${…}) that only the build sets"
         return None
 
 
@@ -498,7 +498,7 @@ class BiomeLint(LintStep):
     tool = ToolName.BIOME
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.BIOME,)
     key = "biome"
-    no_targets_reason = "keine JavaScript-/TypeScript-Dateien"
+    no_targets_reason = "no JavaScript/TypeScript files"
     config_names = ("biome.json", "biome.jsonc")
 
     def is_target(self, file: InventoryFile) -> bool:
@@ -531,7 +531,7 @@ class BiomeLint(LintStep):
     def repo_config_blocker(self, ctx: StepContext, config_path: str) -> str | None:
         text = ctx.read_source(config_path).decode("utf-8", errors="replace")
         if re.search(r'"(extends|plugins)"\s*:', text):
-            return "Konfiguration nutzt extends/plugins (bräuchte installierte Pakete)"
+            return "the configuration uses extends/plugins (would need installed packages)"
         return None
 
 
@@ -547,7 +547,7 @@ class ShellcheckLint(LintStep):
     tool = ToolName.SHELLCHECK
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.SHELLCHECK,)
     key = "shellcheck"
-    no_targets_reason = "keine Shell-Skripte"
+    no_targets_reason = "no shell scripts"
     output_format = "shellcheck"
     takes_files = True
     config_names = (".shellcheckrc",)
@@ -573,7 +573,7 @@ class HadolintLint(LintStep):
     tool = ToolName.HADOLINT
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.HADOLINT,)
     key = "hadolint"
-    no_targets_reason = "keine Dockerfiles"
+    no_targets_reason = "no Dockerfiles"
     takes_files = True
     config_names = (".hadolint.yaml", ".hadolint.yml")
 
@@ -601,7 +601,7 @@ class EditorconfigLint(LintStep):
     tool = ToolName.EDITORCONFIG_CHECKER
     tools: ClassVar[tuple[ToolName, ...]] = (ToolName.EDITORCONFIG_CHECKER,)
     key = "editorconfig"
-    no_targets_reason = "keine Quelldateien"
+    no_targets_reason = "no source files"
     output_format = "codeclimate"
     takes_files = True
     config_names = (".editorconfig",)
@@ -613,7 +613,7 @@ class EditorconfigLint(LintStep):
         return None
 
     def baseline_unsupported_reason(self) -> str:
-        return "prüft nur gegen die .editorconfig des Repos (kein Baseline-Modus)"
+        return "only checks against the repository's .editorconfig (no baseline mode)"
 
     def repo_args(self, config_path: str) -> tuple[str, ...]:
         return ("-no-color", "-f", "codeclimate")
@@ -634,7 +634,7 @@ LINT_STEPS: tuple[type[LintStep], ...] = (
 
 
 class LintSummaryParams(StepParams):
-    top_rules: int = Field(default=10, ge=1)
+    top_rules: int = Field(default=200, ge=1)
 
 
 @register_step
@@ -646,7 +646,7 @@ class LintSummaryStep(PipelineStep):
     module_id: ClassVar[str] = "be-16"
     stage = Stage.ANALYZE
     scope = Scope.SNAPSHOT
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("inventory.files",)
     optional_requires: ClassVar[tuple[str, ...]] = ("metrics/analyze.lint.*", "metrics.loc")
     provides: ClassVar[tuple[str, ...]] = ("quality.lint",)
@@ -672,7 +672,7 @@ class LintSummaryStep(PipelineStep):
             table = tables.get(step.key)
             checked = table.repo_value("lint_files_checked") if table is not None else None
             if table is None or checked is None:
-                not_applicable[step.key] = notes.get(step.key, "nicht ausgeführt")
+                not_applicable[step.key] = notes.get(step.key, "not executed")
                 continue
             tools.append(step.key)
             rule_counts = table.values("lint_rule_violations")

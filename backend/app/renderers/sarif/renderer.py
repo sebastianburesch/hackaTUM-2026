@@ -51,9 +51,9 @@ class SarifContext:
 
     findings: tuple[Finding, ...] = ()
     rules: tuple[RuleSummary, ...] = ()
-    """Rule catalogue from ``view.methodology`` (id, title, one-liner, literature)."""
+    """Rule catalogue (id, title, one-liner, literature)."""
     help_base_url: str | None = None
-    """Absolute base URL of the web UI; rules then get ``helpUri`` = methodology page anchor."""
+    """Absolute base URL of the web UI (``informationUri`` of the tool)."""
 
 
 def _rank_order(report: Report, findings: Sequence[Finding]) -> list[Finding]:
@@ -179,9 +179,6 @@ class SarifRenderer:
                     "tags": sorted({t for t in (dimension, "maintainability") if t}),
                 },
             }
-            if self.context.help_base_url:
-                base = self.context.help_base_url.rstrip("/")
-                rule["helpUri"] = f"{base}/methodology#rule-{quote(rule_id)}"
             if dimension == "security" and rule_id in worst:
                 rule["properties"]["security-severity"] = SECURITY_SEVERITY[worst[rule_id]]
                 rule["properties"]["tags"] = sorted({"security", dimension})

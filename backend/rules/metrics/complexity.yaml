@@ -2,95 +2,136 @@
 - id: ccn
   module: be-13
   status: draft
-  name: Zyklomatische Komplexität
-  one_liner: "Wie viele unabhängige Pfade hat die Funktion?"
-  definition: "McCabe-Komplexität pro Funktion (lizard)."
+  name: Cyclomatic complexity
+  one_liner: How many independent paths does the function have?
+  definition: McCabe complexity per function (lizard).
   unit: paths
   direction: lower_is_better
-  levels: [function]
-  literature: [mccabe1976]
+  levels:
+  - function
+  literature:
+  - mccabe1976
   source: mccabe1976
   tool: lizard
 - id: cognitive_complexity
   module: be-13
   status: draft
-  name: Cognitive Complexity
-  one_liner: "Wie schwer ist die Funktion zu lesen?"
-  definition: "Cognitive Complexity nach Campbell (2018) pro Funktion."
+  name: Cognitive complexity
+  one_liner: How hard is the function to read?
+  definition: Cognitive complexity after Campbell (2018) per function.
   unit: points
   direction: lower_is_better
-  levels: [function]
-  literature: [campbell2018]
+  levels:
+  - function
+  literature:
+  - campbell2018
+  source: campbell2018
+- id: cognitive_complexity_mean
+  module: be-13
+  name: Mean cognitive complexity
+  one_liner: How hard is an average function to read?
+  definition: Mean Cognitive Complexity (Campbell 2018) over all functions with a parsed body.
+  unit: points
+  direction: lower_is_better
+  levels:
+  - module
+  - repo
+  literature:
+  - campbell2018
   source: campbell2018
 - id: unit_complexity_high_risk_share
   module: be-13
-  name: Zeilen in komplexen Funktionen
-  one_liner: Zeilen in komplexen Funktionen
-  definition: Zeilen in komplexen Funktionen aus statischer Analyse.
+  name: Lines in complex functions
+  one_liner: Which share of the code lies in functions with high cyclomatic complexity?
+  definition: Share of code lines in functions of the SIG risk categories high and very high (Heitlager et al. 2007).
   direction: lower_is_better
-  levels: [function, file, module, repo]
+  levels:
+  - function
+  - file
+  - module
+  - repo
   source: heitlager2007
 - id: unit_size_high_risk_share
   module: be-13
-  name: Zeilen in großen Funktionen
-  one_liner: Zeilen in großen Funktionen
-  definition: Zeilen in großen Funktionen aus statischer Analyse.
+  name: Lines in large functions
+  one_liner: Which share of the code lies in very long functions?
+  definition: Share of code lines in functions of the upper size risk categories.
   direction: lower_is_better
-  levels: [function, file, module, repo]
-  source: heuristic:be-13
+  levels:
+  - function
+  - file
+  - module
+  - repo
+  source: "heuristic:be-13"
 - id: cognitive_complexity_high_risk_share
   module: be-13
-  name: Zeilen in schwer verständlichen Funktionen
-  one_liner: Zeilen in schwer verständlichen Funktionen
-  definition: Zeilen in schwer verständlichen Funktionen aus statischer Analyse.
+  name: Lines in hard-to-understand functions
+  one_liner: Which share of the code lies in functions with high cognitive complexity?
+  definition: Share of code lines in functions with cognitive complexity above 15.
   direction: lower_is_better
-  levels: [function, file, module, repo]
+  levels:
+  - function
+  - file
+  - module
+  - repo
   source: campbell2018
 - id: indent_complexity_high_risk_share
   module: be-13
-  name: Anteil hoher Einrückungskomplexität
-  one_liner: Anteil hoher Einrückungskomplexität
-  definition: Anteil hoher Einrückungskomplexität aus statischer Analyse.
+  name: Share of high indentation complexity
+  one_liner: Which share of the code is deeply indented?
+  definition: Share of code lines with high indentation complexity (surrogate for files without a parser).
   direction: lower_is_better
-  levels: [function, file, module, repo]
-  source: heuristic:be-13
+  levels:
+  - function
+  - file
+  - module
+  - repo
+  source: "heuristic:be-13"
 - id: unit_nloc
   module: be-13
-  name: Codezeilen pro Funktion
-  one_liner: Codezeilen pro Funktion
-  definition: Codezeilen pro Funktion aus statischer Analyse.
+  name: Lines of code per function
+  one_liner: How long are the functions?
+  definition: Lines of code per function from static analysis.
   direction: lower_is_better
-  levels: [function, file, module, repo]
+  levels:
+  - function
+  - file
+  - module
+  - repo
   source: heitlager2007
 - id: parameter_count
   module: be-13
-  name: Parameter pro Funktion
-  one_liner: Parameter pro Funktion
-  definition: Parameter pro Funktion aus statischer Analyse.
+  name: Parameters per function
+  one_liner: How many parameters do the functions take?
+  definition: Parameters per function from static analysis.
   direction: lower_is_better
-  levels: [function, file, module, repo]
-  source: heuristic:be-13
+  levels:
+  - function
+  - file
+  - module
+  - repo
+  source: "heuristic:be-13"
 - id: duplicated_line_share
   module: be-13
-  name: Anteil duplizierter Zeilen
-  one_liner: Anteil duplizierter Zeilen
-  definition: Anteil duplizierter Zeilen aus statischer Analyse.
+  name: Share of duplicated lines
+  one_liner: Which share of the code is duplicated?
+  definition: Share of code lines that belong to an exact clone (jscpd).
   direction: lower_is_better
-  levels: [function, file, module, repo]
+  levels:
+  - function
+  - file
+  - module
+  - repo
   source: heitlager2007
 - id: clone_lines
   module: be-13
-  name: Zeilen im Klon
-  one_liner: Zeilen im Klon
-  definition: Zeilen im Klon aus statischer Analyse.
+  name: Lines in the clone
+  one_liner: How large is the clone?
+  definition: Lines of a duplicated code block.
   direction: lower_is_better
-  levels: [function, file, module, repo]
+  levels:
+  - function
+  - file
+  - module
+  - repo
   source: heitlager2007
-- id: near_duplicate_rate
-  module: be-13
-  name: Beinahe-Duplikate je 1.000 Funktionen
-  one_liner: Beinahe-Duplikate je 1.000 Funktionen
-  definition: Beinahe-Duplikate je 1.000 Funktionen aus statischer Analyse.
-  direction: lower_is_better
-  levels: [function, file, module, repo]
-  source: heuristic:be-13

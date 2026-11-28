@@ -21,7 +21,7 @@ class RuleCatalogError(ValueError):
 
 def template_environment() -> SandboxedEnvironment:
     """Jinja2 for text blocks: sandboxed, ``StrictUndefined`` (missing variables are errors), no autoescape
-    (plain text). Filters for German number formatting."""
+    (plain text). Filters for number formatting."""
     env = SandboxedEnvironment(undefined=StrictUndefined, autoescape=False, keep_trailing_newline=False)
     env.filters["pct"] = _pct
     env.filters["num"] = _num
@@ -30,15 +30,14 @@ def template_environment() -> SandboxedEnvironment:
 
 
 def _pct(value: float, digits: int = 1) -> str:
-    return f"{value * 100:.{digits}f} %".replace(".", ",")
+    return f"{value * 100:.{digits}f}%"
 
 
 def _num(value: float, digits: int = 0) -> str:
-    text = f"{value:,.{digits}f}"
-    return text.replace(",", " ").replace(".", ",")
+    return f"{value:,.{digits}f}"
 
 
-def _join_names(values: Iterable[object], sep: str = ", ", last: str = " und ") -> str:
+def _join_names(values: Iterable[object], sep: str = ", ", last: str = " and ") -> str:
     items = [str(getattr(v, "name", v)) for v in values]
     if len(items) <= 1:
         return "".join(items)

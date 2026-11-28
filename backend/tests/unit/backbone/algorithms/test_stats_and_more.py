@@ -5,7 +5,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from app.domain.algorithms import community, ownership, ranks, similarity, stats, survival
+from app.domain.algorithms import community, ownership, ranks, stats, survival
 from app.domain.algorithms.cognitive import Category, CognitiveCounter, NodeAdapter, cognitive_complexity
 
 floats = st.floats(min_value=-1e6, max_value=1e6, allow_nan=False, allow_infinity=False)
@@ -108,27 +108,6 @@ def test_life_table_and_logrank() -> None:
     different = survival.logrank_test([1, 1, 2, 2, 3], [True] * 5, [10, 11, 12, 13, 14], [True] * 5)
     assert different is not None and different.p < 0.05
     assert survival.logrank_test([1], [False], [2], [False]) is None
-
-
-def test_minhash_similarity_and_lsh() -> None:
-    hasher = similarity.MinHasher(num_perm=64, seed=1)
-    tokens_a = similarity.tokenize("int add(int a, int b) { return a + b; }")
-    tokens_b = similarity.tokenize("int add(int x, int b) { return x + b; }")
-    sa, sb = similarity.shingles(tokens_a, 3), similarity.shingles(tokens_b, 3)
-    sig_a, sig_b = hasher.signature(sa), hasher.signature(sb)
-    assert sig_a == similarity.MinHasher(num_perm=64, seed=1).signature(sa)
-    estimate = similarity.estimate_jaccard(sig_a, sig_b)
-    assert abs(estimate - similarity.exact_jaccard(sa, sb)) < 0.25
-    assert similarity.lsh_candidates(
-        {"a": sig_a, "b": sig_a, "c": hasher.signature({1})}, bands=16, rows=4
-    ) == [("a", "b")]
-    assert hasher.signature(set()) == tuple([similarity.MAX_HASH] * 64)
-    assert similarity.shingles([], 3) == set()
-    assert similarity.exact_jaccard(set(), set()) == 1.0
-    with pytest.raises(ValueError):
-        similarity.estimate_jaccard((), ())
-    with pytest.raises(ValueError):
-        similarity.lsh_candidates({"a": (1, 2)}, bands=2, rows=2)
 
 
 def test_community_louvain_modularity_and_agreement() -> None:

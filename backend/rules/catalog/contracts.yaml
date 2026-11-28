@@ -3,10 +3,10 @@
 # without template variables; the real steps always pass all of them.
 - id: CON-001
   module: be-19
-  title_template: 'Aufruf ohne passenden Endpunkt{% if route is defined %}: {{ method }} {{ route }}{% endif %}'
-  summary_template: '{% if path is defined %}{{ path }} ruft {{ method }} {{ route }} auf, doch kein bekannter
-    Endpunkt passt dazu. {% endif %}Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf
-    schlägt zur Laufzeit fehl oder trifft eine veraltete API.'
+  title_template: 'Call without a matching endpoint{% if route is defined %}: {{ method }} {{ route }}{% endif %}'
+  summary_template: '{% if path is defined %}{{ path }} calls {{ method }} {{ route }}, but no known endpoint
+    matches it. {% endif %}The client calls an endpoint that does not exist on the server – the call fails at
+    runtime or hits an outdated API.'
   dimension: modularity
   category: contracts
   default_severity: high
@@ -16,19 +16,19 @@
   literature: []
   fix:
     pattern: fix_contract
-    template: 'Gleiche den Aufruf{% if route is defined %} {{ method }} {{ route }}{% endif %} mit der Server-API ab
-      (Pfad, Methode, Präfix) oder entferne ihn, wenn der Endpunkt bewusst abgeschafft wurde.'
+    template: 'Align the call{% if route is defined %} {{ method }} {{ route }}{% endif %} with the server API
+      (path, method, prefix) or remove it if the endpoint was deliberately retired.'
   explain:
-    one_liner: Der Client ruft einen Endpunkt auf, den es im Server nicht gibt.
-    why_important: Nur gemeldet, wenn im analysierten Umfang überhaupt Endpunkte erkannt wurden; Aufrufe mit
-      unbekannter Basis werden per Suffix verglichen (geringere Schwere).
+    one_liner: The client calls an endpoint that does not exist on the server.
+    why_important: Only reported when endpoints were recognized in the analysed scope at all; calls with an unknown
+      base are compared by suffix (lower severity).
   status: stable
 - id: CON-002
   module: be-19
-  title_template: 'Endpunkte, die niemand aufruft{% if path is defined %}: {{ n }} in {{ path }}{% endif %}'
-  summary_template: '{% if routes is defined %}{{ routes | join(", ") }} {% if n == 1 %}wird{% else %}werden{% endif %}
-    von keinem bekannten Client aufgerufen. {% endif %}Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche
-    ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.'
+  title_template: 'Endpoints nobody calls{% if path is defined %}: {{ n }} in {{ path }}{% endif %}'
+  summary_template: '{% if routes is defined %}{{ routes | join(", ") }} {% if n == 1 %}is{% else %}are{% endif %}
+    not called by any known client. {% endif %}Unused endpoints are maintenance effort and attack surface
+    without benefit – or their client lies outside the analysis.'
   dimension: modularity
   category: contracts
   default_severity: low
@@ -36,22 +36,22 @@
   candidate: true
   literature: []
   explain:
-    one_liner: Diese Endpunkte werden von keinem bekannten Client aufgerufen.
-    why_important: Nur gemeldet, wenn im analysierten Umfang Client-Aufrufe erkannt wurden; externe Clients sind
-      unsichtbar, daher Kandidat.
+    one_liner: These endpoints are not called by any known client.
+    why_important: Only reported when client calls were recognized in the analysed scope; external clients are
+      invisible, hence a candidate.
   status: stable
 - id: CON-003
   module: be-19
-  title_template: 'Topic ohne {{ missing | default("Consumer bzw. ohne Producer") }}{% if topic is defined %}: {{ topic }}{% endif %}'
-  summary_template: '{% if topic is defined %}Für das {{ technology }}-Topic {{ topic }} wurde kein {{ missing }}
-    gefunden. {% endif %}Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.'
+  title_template: 'Topic without {{ missing | default("consumer or producer") }}{% if topic is defined %}: {{ topic }}{% endif %}'
+  summary_template: '{% if topic is defined %}No {{ missing }} was found for the {{ technology }} topic {{ topic }}.
+    {% endif %}Messages are sent that nobody receives, or expected that nobody sends.'
   dimension: modularity
   category: contracts
   default_severity: medium
   confidence: 0.8
   literature: []
   explain:
-    one_liner: Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.
-    why_important: Nur gemeldet, wenn auf beiden Seiten überhaupt Topics erkannt wurden (sonst meist dynamische
-      Namen).
+    one_liner: Messages are sent that nobody receives, or expected that nobody sends.
+    why_important: Only reported when topics were recognized on both sides at all (otherwise usually dynamic
+      names).
   status: stable

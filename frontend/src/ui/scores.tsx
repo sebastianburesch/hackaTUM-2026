@@ -1,42 +1,44 @@
 /**
- * Grade, trend, dimension, severity, impact, effort, provenance, candidate and coverage indicators.
+ * Score, trend, severity, impact, effort, provenance, candidate and coverage indicators.
  * Never colour alone: grades always show the letter, severities an icon and text (Abschnitt 28.8).
  */
 import { AlertOctagon, AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, FileText, Info, Minus, ShieldAlert, Sparkles } from "lucide-react";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { DimensionScore, Effort, Grade, GradeImpact, Severity } from "../lib/api";
+import type { Effort, GradeImpact, Severity } from "../lib/api";
 import { cn } from "../lib/cn";
-import { formatNumber, formatPercent, formatSigned } from "../lib/format";
+import { formatPercent, formatSigned } from "../lib/format";
 import { Badge } from "./primitives";
 
-const gradeClass: Record<Grade, string> = {
-  A: "bg-grade-a-bg text-grade-a border-grade-a",
-  B: "bg-grade-b-bg text-grade-b border-grade-b",
-  C: "bg-grade-c-bg text-grade-c border-grade-c",
-  D: "bg-grade-d-bg text-grade-d border-grade-d",
-  E: "bg-grade-e-bg text-grade-e border-grade-e",
-};
+/** Score on the 1–100 scale as shown everywhere (rounded, never below 1). */
+export function displayScore(score: number | null | undefined): number | null {
+  if (score === null || score === undefined) return null;
+  return Math.max(1, Math.min(100, Math.round(score)));
+}
 
-export function GradeBadge({ grade, size = "md", capped = false }: { grade: Grade | null | undefined; size?: "sm" | "md" | "lg" | "xl"; capped?: boolean }) {
-  const { t } = useTranslation();
-  const dimensions = { sm: "size-7 text-small", md: "size-10 text-h3", lg: "size-14 text-h1", xl: "size-24 text-display" }[size];
-  if (!grade) {
-    return (
-      <span className={cn("inline-flex items-center justify-center rounded-md border border-dashed border-border font-semibold text-fg-secondary", dimensions)} title={t("grade.none")}>
-        –
-      </span>
-    );
-  }
+/** Colour band of a score: good ≥ 70, fair ≥ 50, poor below (same bands as the exports). */
+export function scoreTone(score: number | null | undefined): "good" | "fair" | "poor" | "none" {
+  if (score === null || score === undefined) return "none";
+  return score >= 70 ? "good" : score >= 50 ? "fair" : "poor";
+}
+
+const toneClass = {
+  good: "bg-grade-a-bg text-grade-a border-grade-a",
+  fair: "bg-grade-c-bg text-grade-c border-grade-c",
+  poor: "bg-grade-e-bg text-grade-e border-grade-e",
+  none: "border-dashed border-border text-fg-secondary",
+} as const;
+
+export function ScoreBadge({ score, size = "md" }: { score: number | null | undefined; size?: "sm" | "md" | "lg" | "xl" }) {
+  const value = displayScore(score);
+  const dimensions = { sm: "h-7 min-w-9 text-small", md: "h-10 min-w-12 text-h3", lg: "h-14 min-w-16 text-h2", xl: "h-24 min-w-28 text-display" }[size];
   return (
     <span
       role="img"
-      aria-label={`${t("grade.label", { grade })} – ${t(`grade.${grade}`)}${capped ? ` (${t("grade.capped")})` : ""}`}
-      title={capped ? t("grade.capped") : t(`grade.${grade}`)}
-      className={cn("inline-flex items-center justify-center rounded-md border-2 font-semibold tabular-nums", dimensions, gradeClass[grade])}
+      aria-label={value === null ? "No score" : `Score ${value} of 100`}
+      className={cn("inline-flex items-center justify-center rounded-md border-2 px-2 font-semibold tabular-nums", dimensions, toneClass[scoreTone(score)])}
     >
-      {grade}
+      {value ?? "–"}
     </span>
   );
 }
@@ -55,38 +57,6 @@ export function TrendIndicator({ delta, direction, withinNoise = true }: { delta
       <span className="sr-only">{t(`trend.${flat ? "flat" : direction}`)}</span>
       {formatSigned(delta, 1)}
     </span>
-  );
-}
-
-export function DimensionTile({ score, reason, onOpen }: { score: DimensionScore; reason?: ReactNode; onOpen?: () => void }) {
-  const { t } = useTranslation();
-  const content = (
-    <>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-overline uppercase text-fg-secondary" title={t(`dimension.${score.dimension}`)}>
-            {t(`dimension.${score.dimension}`)}
-          </p>
-          {score.dimension === "knowledge" ? <p className="mt-0.5 text-caption font-normal text-fg-secondary">{t("dimension.notIso")}</p> : null}
-        </div>
-        <GradeBadge grade={score.grade} size="md" />
-      </div>
-      <div className="mt-3 flex items-center gap-2">
-        <span className="text-kpi text-fg tabular-nums">{formatNumber(score.score, 0)}</span>
-        <TrendIndicator delta={score.trend?.deltaScore} direction={score.trend?.direction} withinNoise={score.trend?.withinNoise} />
-      </div>
-      <p className="mt-2 line-clamp-2 text-small text-fg-secondary">{reason ?? score.reason}</p>
-      {score.benchmarkPercentile !== null && score.benchmarkPercentile !== undefined ? (
-        <p className="mt-1 text-caption text-fg-secondary">{formatPercent(score.benchmarkPercentile)}</p>
-      ) : null}
-    </>
-  );
-  return onOpen ? (
-    <button type="button" onClick={onOpen} className="card w-full p-5 text-left transition-colors hover:bg-surface-subtle">
-      {content}
-    </button>
-  ) : (
-    <div className="card p-5">{content}</div>
   );
 }
 
@@ -114,10 +84,11 @@ export function ImpactChip({ impact }: { impact: GradeImpact | null | undefined 
   const { t } = useTranslation();
   if (!impact) return null;
   const dimension = impact.dimension === "overall" ? t("dimension.overall") : t(`dimension.${impact.dimension}`);
+  const delta = impact.toScore - impact.fromScore;
   return (
     <Badge tone="info" title={t("impact.label")}>
       <Sparkles aria-hidden />
-      {t("impact.chip", { dimension, from: impact.fromGrade, to: impact.toGrade })}
+      {dimension} {formatSigned(delta, 1)}
     </Badge>
   );
 }

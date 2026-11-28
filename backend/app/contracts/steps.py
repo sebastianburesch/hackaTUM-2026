@@ -109,7 +109,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         ("repo.head",),
         analysis_kinds=REPO_ONLY,
         tool="git",
-        summary="repo.head aus dem vom Backbone verwalteten Mirror (SHA, Datum, Branch, erster Commit)",
+        summary="repo.head from the mirror managed by the backbone (SHA, date, branch, first commit)",
     ),
     StepSpec(
         "repository.snapshots",
@@ -119,7 +119,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         ("repo.snapshots",),
         requires=("repo.head",),
         analysis_kinds=REPO_ONLY,
-        summary="Timeline-Snapshots inkl. Baseline-Quartale und Stichtag",
+        summary="Timeline snapshots incl. baseline quarters and cutoff",
     ),
     StepSpec(
         "repository.history",
@@ -130,7 +130,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         requires=("repo.head",),
         analysis_kinds=REPO_ONLY,
         tool="git",
-        summary="Commit-Log mit numstat, Renames, Bot/Massen/Bugfix",
+        summary="Commit log with numstat, renames, bot/mass/bug-fix flags",
     ),
     StepSpec(
         "repository.identities",
@@ -169,7 +169,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         SYSTEM_MERGED_KEYS,
         analysis_kinds=SYSTEM_ONLY,
-        summary="Fakten der Repo-Analysen mit Repo-Präfix zusammenführen",
+        summary="Merge the facts of the repository analyses with a repository prefix",
     ),
     # ---------------------------------------------------------------- stage 2 · Parse
     StepSpec(
@@ -201,7 +201,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         requires=("inventory.files",),
         optional_requires=("metrics.loc",),
         analysis_kinds=REPO_ONLY,
-        summary="Dispatch an Sprach-Plugins (höchstes Tier), Blob-Cache",
+        summary="Dispatch to language plugins (highest tier), blob cache",
     ),
     StepSpec(
         "parse.imports",
@@ -211,7 +211,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         ("deps.internal", "deps.external_usage", "coverage.imports"),
         requires=("syntax.files", "inventory.files"),
         analysis_kinds=REPO_ONLY,
-        summary="Dispatch an Import-Resolver der Plugins, Import-Abdeckung",
+        summary="Dispatch to the import resolvers of the plugins, import coverage",
     ),
     StepSpec(
         "parse.universal",
@@ -347,15 +347,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         requires=("model.graph", "model.modules"),
         optional_requires=("model.architecture", "metrics.loc", "contracts.index"),
         tool="dot",
-    ),
-    StepSpec(
-        "visualize.dsm",
-        "be-20",
-        S4,
-        D,
-        ("view.dsm.module",),
-        requires=("model.graph", "model.modules"),
-        optional_requires=("model.architecture",),
     ),
     StepSpec(
         "visualize.treemap",
@@ -553,15 +544,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         tool="jscpd",
         optional=True,
     ),
-    StepSpec(
-        "analyze.near_duplicates",
-        "be-13",
-        S5,
-        S,
-        ("duplication.near", M("analyze.near_duplicates")),
-        requires=("universal.files",),
-        optional_requires=("model.modules",),
-    ),
     # BE-14 Evolution
     StepSpec(
         "analyze.hotspots",
@@ -577,15 +559,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
             "tests.inventory",
             "model.modules",
         ),
-    ),
-    StepSpec(
-        "analyze.calibration",
-        "be-14",
-        S5,
-        D,
-        ("evolution.calibration", M("analyze.calibration")),
-        requires=("history.commits",),
-        optional_requires=("complexity.functions", "metrics.loc"),
     ),
     StepSpec(
         "analyze.change_coupling",
@@ -751,16 +724,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
             "metrics.loc",
         ),
     ),
-    StepSpec(
-        "analyze.coverage_import",
-        "be-17",
-        S5,
-        D,
-        (M("analyze.coverage_import"),),
-        requires=("tests.inventory",),
-        optional=True,
-        enabled_by_default=False,
-    ),
     # BE-18 Security
     StepSpec(
         "analyze.security.deps",
@@ -863,7 +826,16 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         ("timeline.series",),
         requires=("repo.snapshots",),
         optional_requires=("scores", "evolution.process", "structure.summary"),
-        snapshot_requires=("scores", "metrics/*", "structure.summary", "contracts.index", "metrics.loc"),
+        snapshot_requires=(
+            "scores",
+            "metrics/*",
+            "structure.summary",
+            "contracts.index",
+            "metrics.loc",
+            "findings/*",
+            "model.modules",
+            "model.architecture",
+        ),
         analysis_kinds=REPO_ONLY,
     ),
     StepSpec(
@@ -905,7 +877,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("findings.all", "findings.snippets"),
         optional_requires=("findings/*", "inventory.files", "model.graph", "model.modules"),
-        summary="Findings sammeln, Fingerprints prüfen, deduplizieren, Links, Graph-Verknüpfung, Snippets",
+        summary="Collect findings, check fingerprints, deduplicate, links, graph linking, snippets",
     ),
     # BE-22 Simulation (after scores and findings.all)
     StepSpec(
@@ -913,7 +885,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         "be-22",
         S5,
         D,
-        ("findings.ranked_input", "measures.candidates", "simulator.payload"),
+        ("findings.ranked_input",),
         requires=("findings.all", "scores"),
         optional_requires=(
             "structure.summary",
@@ -921,7 +893,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
             "model.modules",
             "design.classes",
             "duplication.clones",
-            "duplication.near",
             "security.vulns",
             "history.ownership",
             "evolution.hotspots",
@@ -984,16 +955,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.architecture.style", "view.architecture.layers"),
         requires=("model.architecture",),
-        optional_requires=("model.modules", "findings.ranked_input"),
-    ),
-    StepSpec(
-        "explain.view.architecture_insights",
-        "be-11",
-        S7,
-        D,
-        ("view.architecture.insights",),
-        requires=("model.graph", "model.modules"),
-        optional_requires=("structure.summary", "findings.ranked_input"),
+        optional_requires=("model.modules", "findings.ranked_input", "timeline.series"),
     ),
     StepSpec(
         "explain.view.quality_complexity",
@@ -1001,8 +963,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         S7,
         D,
         ("view.quality.complexity",),
-        requires=("complexity.profile",),
-        optional_requires=("duplication.clones", "duplication.near", "findings.ranked_input"),
+        optional_requires=("duplication.clones", "findings.ranked_input"),
     ),
     StepSpec(
         "explain.view.hotspots",
@@ -1011,7 +972,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.hotspots",),
         requires=("evolution.hotspots",),
-        optional_requires=("evolution.calibration",),
+        optional_requires=("complexity.functions", "metrics.loc", "universal.files"),
     ),
     StepSpec(
         "explain.view.team",
@@ -1029,21 +990,15 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.quality.lint",),
         requires=("quality.lint",),
-        optional_requires=("findings.ranked_input", "repo.profile"),
+        optional_requires=("quality.style",),
     ),
     StepSpec(
-        "explain.view.care",
+        "explain.view.quality_maintenance",
         "be-16",
         S7,
         D,
-        ("view.care",),
-        optional_requires=(
-            "quality.style",
-            "quality.lint",
-            "evolution.process",
-            "findings.ranked_input",
-            M("analyze.outdated"),
-        ),
+        ("view.quality.maintenance",),
+        optional_requires=("evolution.process", "findings.ranked_input"),
     ),
     StepSpec(
         "explain.view.quality_tests", "be-17", S7, D, ("view.quality.tests",), requires=("tests.summary",)
@@ -1064,7 +1019,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.dependencies",),
         requires=("deps.inventory",),
-        optional_requires=(M("analyze.outdated"),),
+        optional_requires=(M("analyze.outdated"), F("analyze.outdated")),
     ),
     StepSpec(
         "explain.view.dataflow",
@@ -1076,22 +1031,13 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         optional_requires=("contracts.index",),
     ),
     StepSpec(
-        "explain.plan",
-        "be-22",
+        "explain.view.actions",
+        "be-23",
         S7,
         D,
-        ("report.plan",),
-        requires=("measures.candidates", "scores"),
-        optional_requires=("findings.ranked_input",),
-    ),
-    StepSpec(
-        "explain.view.plan",
-        "be-22",
-        S7,
-        D,
-        ("view.plan",),
-        requires=("report.plan",),
-        optional_requires=("simulator.payload",),
+        ("view.actions",),
+        requires=("findings.ranked_input",),
+        params={"limit": 100},
     ),
     StepSpec(
         "explain.view.llm_usage",
@@ -1100,16 +1046,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.llm_usage",),
         optional_requires=("judge.previews", "judge.judgements", "judge.raw"),
-    ),
-    StepSpec(
-        "explain.view.timeline",
-        "be-25",
-        S7,
-        D,
-        ("view.timeline",),
-        requires=("timeline.series",),
-        optional_requires=("timeline.drift",),
-        analysis_kinds=REPO_ONLY,
     ),
     StepSpec(
         "explain.view.system",
@@ -1135,7 +1071,7 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("report.narrative",),
         requires=("scores", "report.top_findings", "findings.ranked_input"),
-        optional_requires=("judge.judgements", "evolution.calibration", "timeline.drift", "report.plan"),
+        optional_requires=("judge.judgements", "timeline.drift"),
     ),
     StepSpec(
         "explain.report",
@@ -1146,14 +1082,12 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         requires=(
             "scores",
             "report.top_findings",
-            "report.plan",
             "report.narrative",
             "findings.ranked_input",
         ),
         optional_requires=(
             "model.architecture",
             "model.modules",
-            "evolution.calibration",
             "coverage.parse",
             "coverage.imports",
             "timeline.series",
@@ -1172,7 +1106,14 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         D,
         ("view.overview",),
         requires=("report",),
-        optional_requires=("findings.ranked_input", "timeline.drift", "view.graph.*"),
+        optional_requires=(
+            "scores",
+            "timeline.series",
+            "timeline.drift",
+            "history.commits",
+            "history.authors",
+            "repo.head",
+        ),
     ),
     StepSpec(
         "explain.view.findings_index",
@@ -1191,24 +1132,6 @@ STEP_SPECS: tuple[StepSpec, ...] = (
         ("view.dimension.*",),
         requires=("scores",),
         optional_requires=("findings.ranked_input",),
-    ),
-    StepSpec(
-        "explain.view.methodology",
-        "be-24",
-        S7,
-        D,
-        ("view.methodology",),
-        requires=("report",),
-        optional_requires=("coverage.parse", "coverage.imports", "evolution.calibration"),
-    ),
-    StepSpec(
-        "explain.metrics_export",
-        "backbone",
-        S7,
-        D,
-        ("export.metrics_parquet",),
-        optional_requires=("metrics/*",),
-        summary="Parquet node × metric × value × pct für die SQL-Konsole",
     ),
 )
 

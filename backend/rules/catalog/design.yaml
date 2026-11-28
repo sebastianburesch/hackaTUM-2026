@@ -4,8 +4,8 @@
 - id: ARCH-009
   module: be-12
   status: stable
-  title_template: Datenmodell sickert in die API
-  summary_template: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
+  title_template: Data model leaks into the API
+  summary_template: Persistence entities in API signatures couple clients to the database schema.
   dimension: modularity
   category: architecture
   default_severity: medium
@@ -13,13 +13,13 @@
   literature:
   - parnas1972
   explain:
-    one_liner: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
+    one_liner: Persistence entities in API signatures couple clients to the database schema.
 - id: DES-001
   module: be-12
   status: stable
-  title_template: God Class
-  summary_template: Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und
-    zu ändern.
+  title_template: God class
+  summary_template: A class that does a lot itself and accesses foreign data is hard to understand and
+    to change.
   dimension: analysability
   category: design
   default_severity: high
@@ -27,13 +27,13 @@
   literature:
   - lanza2006
   explain:
-    one_liner: Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu
-      ändern.
+    one_liner: A class that does a lot itself and accesses foreign data is hard to understand and to
+      change.
 - id: DES-002
   module: be-12
   status: stable
-  title_template: Klasse zerfällt in unabhängige Teile
-  summary_template: Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.
+  title_template: Class falls apart into independent parts
+  summary_template: Method groups without shared fields indicate several classes in one.
   dimension: analysability
   category: design
   default_severity: medium
@@ -42,15 +42,15 @@
   - hitz1995
   - bieman1995
   explain:
-    one_liner: Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.
+    one_liner: Method groups without shared fields indicate several classes in one.
   fix:
     pattern: extract_class
-    template: Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class).
+    template: Split the class along its independent method groups (Extract Class).
 - id: DES-003
   module: be-12
   status: stable
-  title_template: Klasse vermischt Verantwortlichkeiten
-  summary_template: Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.
+  title_template: Class mixes responsibilities
+  summary_template: A class that touches several technical concerns changes for many reasons.
   dimension: analysability
   category: design
   default_severity: medium
@@ -58,4 +58,4 @@
   literature:
   - lanza2006
   explain:
-    one_liner: Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.
+    one_liner: A class that touches several technical concerns changes for many reasons.

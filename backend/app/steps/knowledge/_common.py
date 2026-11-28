@@ -31,8 +31,8 @@ def r6(value: float) -> float:
 
 
 def pct(value: float) -> str:
-    """German percent text for fact labels (``0.42`` → ``42 %``)."""
-    return f"{round_half_up(value * 100, 0):.0f} %"
+    """Percent text for fact labels (``0.42`` → ``42%``)."""
+    return f"{round_half_up(value * 100, 0):.0f}%"
 
 
 def is_relevant(commit: CommitRecord, exclude_bots: bool, bots: frozenset[str] = frozenset()) -> bool:

@@ -163,7 +163,7 @@ class SzzStep(PipelineStep):
             n = len(defects[path])
             label = f"{n} fehlerverursachende Commits (SZZ)"
             if path in density:
-                label += f", {density[path]:.1f} je 1000 Zeilen"
+                label += f", {density[path]:.1f} per 1,000 lines"
             fb.add(
                 rule_id="EVO-004",
                 entities=(entity,),

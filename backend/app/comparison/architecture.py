@@ -234,4 +234,6 @@ def diff(base: Side, head: Side, findings: Sequence[FindingDelta], cfg: CompareC
         edge_set_jaccard_distance=distance,
         growing_edges=growth,
         drift_class=drift,
+        added_modules=tuple(sorted(head.modules - base.modules)),
+        removed_modules=tuple(sorted(base.modules - head.modules)),
     )

@@ -2,9 +2,9 @@
 - id: conformance
   module: be-10
   status: draft
-  name: Architektur-Konformität
-  one_liner: "Welcher Anteil der Abhängigkeiten folgt der erkannten Architektur?"
-  definition: "Gewicht der erlaubten Kanten / Gewicht aller Kanten zwischen zugeordneten Rollen."
+  name: Architecture conformance
+  one_liner: "Which share of the dependencies follows the recognized architecture?"
+  definition: "Weight of the allowed edges / weight of all edges between assigned roles."
   unit: ratio
   direction: higher_is_better
   levels: [repo]
@@ -12,9 +12,9 @@
 - id: layer_violation_imports
   module: be-10
   status: draft
-  name: Importe gegen die Schichtrichtung
-  one_liner: "Wie viele Importe laufen gegen die erlaubte Richtung?"
-  definition: "Anzahl der Import-Stellen zwischen zwei Schichten entgegen der erlaubten Richtung."
+  name: Imports against the layer direction
+  one_liner: "How many imports run against the allowed direction?"
+  definition: "Number of import sites between two layers against the allowed direction."
   unit: imports
   direction: lower_is_better
   levels: [module, repo]
@@ -22,9 +22,9 @@
   source: martin2002
 - id: module_api_share
   module: be-10
-  name: Anteil über die Modul-API
-  one_liner: Wie häufig wird die öffentliche Schnittstelle verwendet?
-  definition: Anteil externer Modulzugriffe über die erkannte öffentliche Schnittstelle.
+  name: Share via the module API
+  one_liner: How often is the public interface used?
+  definition: Share of external module accesses through the recognized public interface.
   unit: ratio
   direction: higher_is_better
   levels: [module]

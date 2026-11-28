@@ -1,4 +1,4 @@
-"""Application service: projects, repositories, analysis/comparison/export requests (Abschnitt 3.5, 16.1).
+"""Application service: projects, repositories, analysis and export requests (Abschnitt 3.5, 16.1).
 
 Used by the API and by worker handlers (``refresh_check``). Contains validation and job orchestration, no
 analysis logic. All inputs are validated before they reach git (Abschnitt 8.1).
@@ -17,12 +17,9 @@ from app.domain.repo_url import (
     validate_repo_key,
 )
 from app.ports.metadata import (
-    AnalysisRecord,
     Conflict,
     ExportRecord,
-    JobRecord,
     Metadata,
-    NotFound,
     ProjectRecord,
     RepoRole,
     RepositoryRecord,
@@ -241,62 +238,32 @@ class AnalysisService:
             deduplicated=tuple(deduplicated),
         )
 
-    def request_robustness_check(self, analysis_id: str) -> JobRecord:
-        analysis = self._m.analyses.get(analysis_id)
-        if analysis.status != "succeeded":
-            raise ValidationFailed("only succeeded analyses can be checked", "analysisId")
-        return self._m.jobs.enqueue(
-            "robustness_check", {"analysis_id": analysis_id}, dedupe_key=f"robustness:{analysis_id}"
-        )
-
-    def request_judgement(self, analysis_id: str, fingerprint: str) -> JobRecord:
-        self._m.analyses.get(analysis_id)
-        if self._m.findings.get(analysis_id, fingerprint) is None:
-            raise NotFound(f"finding {fingerprint}")
-        return self._m.jobs.enqueue(
-            "judge_finding",
-            {"analysis_id": analysis_id, "fingerprint": fingerprint},
-            dedupe_key=f"judge:{analysis_id}:{fingerprint}",
-        )
-
     # --- comparisons & exports ------------------------------------------------------------------------
-    def request_comparison(
-        self,
-        project_id: str,
-        base: AnalysisRecord,
-        head: AnalysisRecord,
-        *,
-        preset: str | None,
-        depends_on: Sequence[str] = (),
-    ) -> tuple[str, str]:
-        existing = self._m.comparisons.find(base.id, head.id, self._config_hash)
-        if existing is not None and existing.status in ("queued", "running", "succeeded"):
-            return existing.id, ""
-        comparison = self._m.comparisons.create(
-            project_id=project_id,
-            base_analysis_id=base.id,
-            head_analysis_id=head.id,
-            config_hash=self._config_hash,
-            preset=preset,
-        )
-        job = self._m.jobs.enqueue("compare", {"comparison_id": comparison.id}, depends_on=list(depends_on))
-        return comparison.id, job.id
-
     def request_export(
         self,
         export_type: str,
         *,
-        analysis_id: str | None = None,
-        comparison_id: str | None = None,
+        analysis_id: str,
+        base_sha: str | None = None,
+        head_sha: str | None = None,
     ) -> ExportRecord:
+        """Export of an analysis, or – with ``base_sha`` and ``head_sha`` – of the comparison of two of its
+        snapshots."""
         if export_type not in EXPORT_JOB_TYPES:
             raise ValidationFailed(f"type must be one of {sorted(EXPORT_JOB_TYPES)}", "type")
-        if comparison_id is not None and export_type in ("sarif", "report_md"):
+        comparison = base_sha is not None or head_sha is not None
+        if comparison and (base_sha is None or head_sha is None):
+            raise ValidationFailed("a comparison export needs base and head", "base")
+        if comparison and export_type in ("sarif", "report_md"):
             raise ValidationFailed("comparisons export as pptx, report_html or report_pdf", "type")
-        if analysis_id is not None and self._m.analyses.get(analysis_id).status != "succeeded":
+        if self._m.analyses.get(analysis_id).status != "succeeded":
             raise ValidationFailed("the analysis has not succeeded", "analysisId")
         export = self._m.exports.create(
-            analysis_id=analysis_id, comparison_id=comparison_id, export_type=export_type, job_id=None
+            analysis_id=analysis_id,
+            export_type=export_type,
+            job_id=None,
+            base_sha=base_sha,
+            head_sha=head_sha,
         )
         job_type: Literal["export_pptx", "export_sarif", "export_report"] = EXPORT_JOB_TYPES[export_type]  # type: ignore[assignment]
         self._m.jobs.enqueue(
@@ -305,7 +272,8 @@ class AnalysisService:
                 "export_id": export.id,
                 "type": export_type,
                 "analysis_id": analysis_id,
-                "comparison_id": comparison_id,
+                "base_sha": base_sha,
+                "head_sha": head_sha,
             },
         )
         return export

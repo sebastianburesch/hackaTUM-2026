@@ -24,21 +24,18 @@ SHARED = ["backend/pipeline.yaml", "docs/integration-log.md"]
 
 FRONTEND_FEATURES: dict[str, list[str]] = {
     "fe-01": ["projects", "run"],
-    "fe-02": ["overview", "tour"],
+    "fe-02": ["overview"],
     "fe-03": ["architecture"],
     "fe-04": ["hotspots"],
     "fe-05": ["quality"],
-    "fe-06": ["security"],
+    "fe-06": ["vulnerabilities"],
     "fe-07": ["team"],
-    "fe-08": ["timeline"],
-    "fe-09": ["plan", "simulator"],
     "fe-10": ["compare"],
-    "fe-11": ["methodology", "admin"],
-    "fe-12": ["finding-drawer", "entity-drawer", "ide"],
-    "fe-13": ["search"],
+    "fe-11": ["settings"],
+    "fe-12": ["finding-drawer", "entity-drawer"],
     "fe-14": ["dataflow", "impact"],
     "fe-15": ["system"],
-    "fe-16": ["sql"],
+    "fe-17": ["dependencies"],
 }
 
 # Paths outside a module's package that Abschnitt 6 assigns to it.
@@ -52,7 +49,7 @@ EXTRA: dict[str, list[str]] = {
     "be-10": ["backend/rules/architecture/**"],
     "be-12": ["backend/rules/concerns/**"],
     "be-16": ["backend/rules/lint/**", "backend/rules/curated/**"],
-    "be-17": ["backend/rules/filters/tests.yaml", "backend/app/adapters/datasources/codecov.py"],
+    "be-17": ["backend/rules/filters/tests.yaml"],
     "be-18": [
         "backend/rules/security/**",
         "backend/app/adapters/datasources/osv.py",

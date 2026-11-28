@@ -2,12 +2,12 @@ import hashlib
 from pathlib import Path
 
 from app.adapters.tools.recorded import RecordedToolRunner
-from app.domain.models.analysis import CloneIndex, NearDuplicateIndex, RiskProfiles
+from app.domain.models.analysis import CloneIndex, RiskProfiles
 from app.domain.models.inventory import FileClass, FileInventory, InventoryFile
-from app.domain.models.parse import FunctionComplexityTable, UniversalIndex
+from app.domain.models.parse import FunctionComplexityTable
 from app.domain.models.views import QualityComplexityView
 from app.ports.tools import ToolName
-from app.steps.complexity import ComplexityFindings, ExactDuplicates, NearDuplicates, Profile, QualityView
+from app.steps.complexity import ComplexityFindings, ExactDuplicates, Profile, QualityView
 from tests.fixtures.repos.layered_java import SPEC
 from tests.support import load_fixture_artifacts, make_context
 
@@ -91,21 +91,8 @@ def test_exact_clone_replays_pinned_tool_output(tmp_path):
     assert result.findings[0].rule_id == "DUP-001"
 
 
-def test_near_duplicate_uses_function_signatures(tmp_path):
-    step = NearDuplicates()
-    original = load_fixture_artifacts("layered-java", ("universal.files",))["universal.files"]
-    assert isinstance(original, UniversalIndex)
-    source = next(file for file in original.files if file.functions)
-    duplicated = source.model_copy(update={"path": "zz-copy.java"})
-    inputs = UniversalIndex(files=(source, duplicated), minhash_permutations=original.minhash_permutations)
-    ctx = make_context(step, tmp=tmp_path, extra_inputs={"universal.files": inputs})
-    result = step.run(ctx, step.Params()).artifacts["duplication.near"]
-    assert isinstance(result, NearDuplicateIndex)
-    assert any(pair.b.path == "zz-copy.java" and pair.jaccard == 1 for pair in result.pairs)
-
-
-def test_quality_view_exposes_profiles_and_duplication(tmp_path):
+def test_quality_view_exposes_duplication(tmp_path):
     step = QualityView()
     view = step.run(make_context(step, tmp=tmp_path), step.Params()).artifacts["view.quality.complexity"]
     assert isinstance(view, QualityComplexityView)
-    assert view.profiles and view.duplicated_line_share is not None
+    assert view.duplicated_line_share is not None and view.clone_count == len(view.clones)

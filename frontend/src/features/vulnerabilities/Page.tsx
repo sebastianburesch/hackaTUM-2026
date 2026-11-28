@@ -1,4 +1,5 @@
 import { Database, ShieldAlert } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAnalysisCtx } from "../../app/analysis-context";
@@ -6,12 +7,12 @@ import type { FindingCardData } from "../../lib/api";
 import { formatDateTime, formatNumber, formatPercent } from "../../lib/format";
 import { useView } from "../../lib/queries";
 import { useDrawerState } from "../../lib/url-state";
-import { Badge, Card, CardHeader, DataTable, EmptyState, ErrorState, FindingCard, LoadingState, PageHeader, SeverityIcon, type Column } from "../../ui";
+import { Badge, Card, CardHeader, DataTable, EmptyState, ErrorState, FindingCard, LoadingState, PageHeader, SeverityIcon, ui, type Column } from "../../ui";
 import { ReachabilityBadge, type SecurityView, type Vulnerability } from "./shared";
 
 /** `/security` (FE-06): prioritised vulnerabilities with reachability, EPSS, KEV, fix; secrets, SAST, config; data snapshot. */
 export default function SecurityPage() {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   const ctx = useAnalysisCtx();
   const { data, isLoading, error, refetch } = useView<SecurityView>(ctx.analysisId, "view.security", { retry: false });
   if (isLoading) return <LoadingState rows={4} />;
@@ -19,23 +20,29 @@ export default function SecurityPage() {
   const vulns = [...data.vulnerabilities].sort((a, b) => b.priority - a.priority || a.osvId.localeCompare(b.osvId));
   return (
     <div className="space-y-4">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <DataStatus data={data} />
+      <PageHeader title="Vulnerabilities" subtitle={t("subtitle")} />
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Count label="Vulnerable packages" value={vulns.length} danger={vulns.some((v) => v.kev || v.severity === "critical")} />
+        <Count label="Secrets" value={data.secrets.length} danger={data.secrets.length > 0} />
+        <Count label="Code patterns" value={data.sast.length} />
+        <Count label="Configuration" value={data.config.length} />
+      </div>
       <Card>
-        <CardHeader title={t("vulns.title")} subtitle={t("vulns.subtitle", { count: vulns.length })} />
+        <CardHeader title={`${t("vulns.title")} (${vulns.length})`} subtitle={t("vulns.subtitle", { count: vulns.length })} />
         {vulns.length ? <VulnTable rows={vulns} /> : <EmptyState icon={<ShieldAlert aria-hidden className="size-6" />} title={t("vulns.none")} body={data.coverageNotes.length ? t("vulns.noneWithGaps") : undefined} />}
       </Card>
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <FindingGroup title={t("secrets.title")} hint={t("secrets.hint")} items={data.secrets} />
+      <FindingGroup title={t("secrets.title")} hint={t("secrets.hint")} items={data.secrets} />
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <FindingGroup title={t("sast.title")} hint={t("sast.hint")} items={data.sast} />
         <FindingGroup title={t("config.title")} hint={t("config.hint")} items={data.config} />
       </div>
+      <DataStatus data={data} />
     </div>
   );
 }
 
 function DataStatus({ data }: { data: SecurityView }) {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   return (
     <Card className="flex flex-wrap items-start gap-4">
       <Database aria-hidden className="mt-0.5 size-5 text-fg-secondary" />
@@ -63,7 +70,7 @@ function DataStatus({ data }: { data: SecurityView }) {
 }
 
 function VulnTable({ rows }: { rows: Vulnerability[] }) {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   const columns: Column<Vulnerability>[] = [
     {
       key: "pkg",
@@ -101,15 +108,31 @@ function VulnTable({ rows }: { rows: Vulnerability[] }) {
   return <DataTable rows={rows} columns={columns} rowKey={(v) => `${v.osvId}:${v.package}`} caption={t("vulns.title")} defaultSort={{ key: "sev", dir: "desc" }} />;
 }
 
+const PAGE_SIZE = 5;
+
+function Count({ label, value, danger }: { label: string; value: number; danger?: boolean }) {
+  return (
+    <Card className="p-4">
+      <p className="text-overline uppercase text-fg-secondary">{label}</p>
+      <p className={danger ? "mt-1 text-kpi tabular-nums text-danger-text" : "mt-1 text-kpi tabular-nums text-fg"}>{formatNumber(value)}</p>
+    </Card>
+  );
+}
+
 function FindingGroup({ title, hint, items }: { title: string; hint: string; items: FindingCardData[] }) {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   const drawer = useDrawerState();
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const visible = items.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
   return (
     <Card>
-      <CardHeader title={title} subtitle={hint} />
+      <CardHeader title={title} subtitle={hint} actions={<Badge tone={items.length ? "warning" : "success"}>{items.length} {items.length === 1 ? "finding" : "findings"}</Badge>} />
       {items.length ? (
         <div className="space-y-2">
-          {items.map((f) => (
+          {pages > 1 ? <ui.Pagination page={current} pages={pages} onPage={setPage} /> : null}
+          {visible.map((f) => (
             <FindingCard key={f.fingerprint} finding={f} onOpen={drawer.openFinding} active={drawer.finding === f.fingerprint} />
           ))}
         </div>

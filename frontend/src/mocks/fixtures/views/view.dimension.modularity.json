@@ -24,8 +24,8 @@
    "rank": null,
    "ruleId": "ARCH-001",
    "severity": "medium",
-   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "order und payment hängen voneinander ab",
+   "summary": "Modules that need each other cannot be changed, tested or extracted individually.",
+   "title": "order and payment depend on each other",
    "verdict": null
   },
   {
@@ -46,8 +46,8 @@
    "rank": null,
    "ruleId": "CON-001",
    "severity": "high",
-   "summary": "src/main/java/de/example/shop/order/OrderService.java ruft POST /check auf, doch kein bekannter Endpunkt passt dazu. Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf schlägt zur Laufzeit fehl oder trifft eine veraltete API.",
-   "title": "Aufruf ohne passenden Endpunkt: POST /check",
+   "summary": "src/main/java/de/example/shop/order/OrderService.java calls POST /check, but no known endpoint matches it. The client calls an endpoint that does not exist on the server – the call fails at runtime or hits an outdated API.",
+   "title": "Call without a matching endpoint: POST /check",
    "verdict": null
   },
   {
@@ -74,8 +74,8 @@
    "rank": null,
    "ruleId": "ARCH-009",
    "severity": "medium",
-   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
-   "title": "Datenmodell sickert in die API",
+   "summary": "Persistence entities in API signatures couple clients to the database schema.",
+   "title": "Data model leaks into the API",
    "verdict": null
   },
   {
@@ -96,8 +96,8 @@
    "rank": null,
    "ruleId": "ARCH-008",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
-   "title": "Datei liegt vermutlich im falschen Modul",
+   "summary": "A file that works almost only with another module probably belongs there.",
+   "title": "File probably lives in the wrong module",
    "verdict": null
   },
   {
@@ -118,8 +118,8 @@
    "rank": null,
    "ruleId": "CON-002",
    "severity": "low",
-   "summary": "GET /api/orders/{} wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/order/OrderController.java",
+   "summary": "GET /api/orders/{} is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/order/OrderController.java",
    "verdict": null
   },
   {
@@ -140,8 +140,8 @@
    "rank": null,
    "ruleId": "CON-002",
    "severity": "low",
-   "summary": "GET /api/customers/count wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/customer/CustomerController.java",
+   "summary": "GET /api/customers/count is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/customer/CustomerController.java",
    "verdict": null
   },
   {
@@ -162,8 +162,8 @@
    "rank": null,
    "ruleId": "CON-002",
    "severity": "low",
-   "summary": "GET /api/payments/stock wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/payment/PaymentController.java",
+   "summary": "GET /api/payments/stock is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/payment/PaymentController.java",
    "verdict": null
   },
   {
@@ -184,8 +184,8 @@
    "rank": null,
    "ruleId": "ARCH-008",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
-   "title": "Datei liegt vermutlich im falschen Modul",
+   "summary": "A file that works almost only with another module probably belongs there.",
+   "title": "File probably lives in the wrong module",
    "verdict": null
   }
  ],
@@ -196,7 +196,7 @@
   "dimension": "modularity",
   "grade": "D",
   "rating": 1.930456,
-  "reason": "Modularität: Note D, maßgeblich Kaputte Verträge (100 %). Konfidenz 83 %.",
+  "reason": "Modularity: 29 of 100, driven by Broken contracts (100%). Confidence 83%.",
   "score": 28.60912,
   "subRatings": [
    {
@@ -264,7 +264,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Adjusted Mutual Information zwischen Ordner-Modulen und Abhängigkeits-Clustern (D3, structure.summary).",
+    "definition": "Adjusted mutual information between folder modules and dependency clusters (D3, structure.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -276,8 +276,8 @@
      "vinh2010"
     ],
     "module": "be-21",
-    "name": "Ordner ↔ Cluster (AMI)",
-    "oneLiner": "Passt die Ordnerstruktur zu den tatsächlichen Abhängigkeiten?",
+    "name": "Folders ↔ clusters (AMI)",
+    "oneLiner": "Does the folder structure match the actual dependencies?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -304,7 +304,7 @@
     }
    ],
    "definition": {
-    "definition": "Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).",
+    "definition": "Share of the client calls without a matching endpoint (D2, contracts.index).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -314,8 +314,8 @@
     ],
     "literature": [],
     "module": "be-21",
-    "name": "Kaputte Verträge",
-    "oneLiner": "Wie viele HTTP-Aufrufe treffen keinen Endpunkt?",
+    "name": "Broken contracts",
+    "oneLiner": "How many HTTP calls hit no endpoint?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -337,7 +337,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der Modulabhängigkeiten in erlaubter Richtung (structure.summary).",
+    "definition": "Share of the module dependencies in the allowed direction (structure.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -349,8 +349,8 @@
      "martin2002"
     ],
     "module": "be-21",
-    "name": "Architektur-Konformität",
-    "oneLiner": "Hält sich der Code an die erkannte Architektur?",
+    "name": "Architecture conformance",
+    "oneLiner": "Does the code follow the recognized architecture?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -370,7 +370,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der Dateiabhängigkeiten zwischen verschiedenen Modulen (structure.summary).",
+    "definition": "Share of the file dependencies between different modules (structure.summary).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -382,8 +382,8 @@
      "parnas1972"
     ],
     "module": "be-21",
-    "name": "Modulkopplung",
-    "oneLiner": "Wie viele Abhängigkeiten gehen über Modulgrenzen?",
+    "name": "Module coupling",
+    "oneLiner": "How many dependencies cross module boundaries?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -416,7 +416,7 @@
     }
    ],
    "definition": {
-    "definition": "Anteil der Codezeilen in Modulen, die Teil eines Modulzyklus sind (structure.summary).",
+    "definition": "Share of the code lines in modules that are part of a module cycle (structure.summary).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -428,8 +428,8 @@
      "maccormack2006"
     ],
     "module": "be-21",
-    "name": "Code in Modulzyklen",
-    "oneLiner": "Wie viel Code steckt in Modulzyklen?",
+    "name": "Code in module cycles",
+    "oneLiner": "How much code is in module cycles?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -452,7 +452,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Propagation Cost der Produktivdateien (ersatzweise aller Dateien) aus structure.summary.",
+    "definition": "Propagation cost of the production files (alternatively of all files) from structure.summary.",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -464,8 +464,8 @@
      "maccormack2006"
     ],
     "module": "be-21",
-    "name": "Propagation Cost (Bewertung)",
-    "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
+    "name": "Propagation cost",
+    "oneLiner": "How far does a change spread on average?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

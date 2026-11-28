@@ -3,120 +3,137 @@
   module: be-12
   status: draft
   name: LCOM4
-  one_liner: "In wie viele unabhängige Teile zerfällt die Klasse?"
-  definition: "Zusammenhangskomponenten des Graphen aus Methoden (verbunden über gemeinsame Felder oder Aufrufe)."
+  one_liner: Into how many independent parts does the class fall apart?
+  definition: Connected components of the graph of methods (connected via shared fields or calls).
   unit: components
   direction: lower_is_better
-  levels: [class]
-  literature: [hitz1995]
+  levels:
+  - class
+  literature:
+  - hitz1995
   source: hitz1995
 - id: wmc
   module: be-12
   status: draft
-  name: Weighted Methods per Class
-  one_liner: "Wie viel Logik steckt in der Klasse?"
-  definition: "Summe der zyklomatischen Komplexität aller Methoden der Klasse."
+  name: Weighted methods per class
+  one_liner: How much logic is in the class?
+  definition: Sum of the cyclomatic complexity of all methods of the class.
   unit: complexity
   direction: lower_is_better
-  levels: [class]
-  literature: [ck1994]
+  levels:
+  - class
+  literature:
+  - ck1994
   source: ck1994
 - id: concern_count
   module: be-12
   status: draft
-  name: Verantwortungsbereiche
-  one_liner: "Wie viele technische Bereiche berührt die Klasse?"
-  definition: "Anzahl der Concern-Tags (Persistenz, HTTP, Messaging, …) der Klasse."
+  name: Concerns
+  one_liner: How many technical concerns does the class touch?
+  definition: Number of concern tags (persistence, HTTP, messaging, …) of the class.
   unit: concerns
   direction: lower_is_better
-  levels: [class]
-  literature: [lanza2006]
+  levels:
+  - class
+  literature:
+  - lanza2006
   source: lanza2006
 - id: tcc
   module: be-12
-  name: Kohäsion öffentlicher Methoden
-  one_liner: Kohäsion öffentlicher Methoden
-  definition: Kohäsion öffentlicher Methoden aus statischer Analyse.
+  name: Cohesion of public methods
+  one_liner: How cohesive are the public methods?
+  definition: Tight class cohesion of the public methods from static analysis.
   direction: neutral
-  levels: [class]
+  levels:
+  - class
   source: bieman1995
 - id: atfd
   module: be-12
-  name: Statisch erkannte Fremdzugriffe
-  one_liner: Statisch erkannte Fremdzugriffe
-  definition: Statisch erkannte Fremdzugriffe aus statischer Analyse.
+  name: Statically recognized foreign data accesses
+  one_liner: How often does the class access data of other classes?
+  definition: Access to foreign data from static analysis.
   direction: neutral
-  levels: [class]
+  levels:
+  - class
   source: lanza2006
 - id: is_god_class
   module: be-12
-  name: God-Class-Kandidat
-  one_liner: God-Class-Kandidat
-  definition: God-Class-Kandidat aus statischer Analyse.
+  name: God class candidate
+  one_liner: Is the class a god class candidate?
+  definition: God class detection strategy after Lanza & Marinescu 2006.
   direction: neutral
-  levels: [class]
+  levels:
+  - class
   source: lanza2006
 - id: foreign_modules
   module: be-12
-  name: Erreichte fremde Module
-  one_liner: Erreichte fremde Module
-  definition: Erreichte fremde Module aus statischer Analyse.
+  name: Reached foreign modules
+  one_liner: How many other modules does the file reach?
+  definition: Foreign modules reached by the file from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: entity_leak_count
   module: be-12
-  name: Endpunkte mit Persistenztypen
-  one_liner: Endpunkte mit Persistenztypen
-  definition: Endpunkte mit Persistenztypen aus statischer Analyse.
+  name: Endpoints with persistence types
+  one_liner: How many endpoints expose persistence types?
+  definition: Endpoints with persistence types in their signature from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_presentation
   module: be-12
-  name: Importe nach presentation
-  one_liner: Importe nach presentation
-  definition: Importe nach presentation aus statischer Analyse.
+  name: Imports into presentation
+  one_liner: How many imports go into the presentation layer?
+  definition: Imports into the presentation layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_application
   module: be-12
-  name: Importe nach application
-  one_liner: Importe nach application
-  definition: Importe nach application aus statischer Analyse.
+  name: Imports into application
+  one_liner: How many imports go into the application layer?
+  definition: Imports into the application layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_domain
   module: be-12
-  name: Importe nach domain
-  one_liner: Importe nach domain
-  definition: Importe nach domain aus statischer Analyse.
+  name: Imports into domain
+  one_liner: How many imports go into the domain layer?
+  definition: Imports into the domain layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_persistence
   module: be-12
-  name: Importe nach persistence
-  one_liner: Importe nach persistence
-  definition: Importe nach persistence aus statischer Analyse.
+  name: Imports into persistence
+  one_liner: How many imports go into the persistence layer?
+  definition: Imports into the persistence layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_infrastructure
   module: be-12
-  name: Importe nach infrastructure
-  one_liner: Importe nach infrastructure
-  definition: Importe nach infrastructure aus statischer Analyse.
+  name: Imports into infrastructure
+  one_liner: How many imports go into the infrastructure layer?
+  definition: Imports into the infrastructure layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"
 - id: imports_to_shared
   module: be-12
-  name: Importe nach shared
-  one_liner: Importe nach shared
-  definition: Importe nach shared aus statischer Analyse.
+  name: Imports into shared
+  one_liner: How many imports go into the shared layer?
+  definition: Imports into the shared layer from static analysis.
   direction: neutral
-  levels: [file]
-  source: heuristic:be-12
+  levels:
+  - file
+  source: "heuristic:be-12"

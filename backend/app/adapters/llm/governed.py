@@ -217,7 +217,6 @@ class GovernedLlmClient:
             LlmCallRecord(
                 id=str(uuid.uuid4()),
                 analysis_id=None,
-                comparison_id=None,
                 purpose=req.purpose,
                 prompt_hash=digest,
                 provider=self.provider,

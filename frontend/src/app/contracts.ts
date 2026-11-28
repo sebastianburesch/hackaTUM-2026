@@ -2,7 +2,7 @@
  * Frontend extension contract (Abschnitt 17.3). Backbone-owned; changes only via CCR.
  *
  * Every feature exports a `FeatureModule` from `src/features/<name>/index.ts`. The shell mounts its routes,
- * navigation entry, palette commands, drawer sections and slots. Features never import other features
+ * navigation entry, drawer sections and slots. Features never import other features
  * (ESLint boundaries); shared code lives in `src/ui` and `src/lib`.
  */
 import type { LucideIcon } from "lucide-react";
@@ -36,20 +36,8 @@ export interface FeatureNav {
   to: string;
   absolute?: boolean;
   when?: (ctx: AnalysisCtx) => boolean;
-}
-
-export interface PaletteContext {
-  navigate: (to: string) => void;
-  analysis: AnalysisCtx | null;
-}
-
-export interface PaletteCommand {
-  id: string;
-  labelKey: string;
-  section: "views" | "actions";
-  shortcut?: string;
-  when?: (ctx: AnalysisCtx | null) => boolean;
-  run: (ctx: PaletteContext) => void;
+  /** Footer entries (settings) live below the analysis navigation. */
+  footer?: boolean;
 }
 
 export interface FindingDetailSection {
@@ -70,7 +58,6 @@ export interface EntityDetailSection {
 export interface FeatureSlots {
   findingDrawer?: LazyComponent<{ fingerprint: string; analysisId: string; sections: FindingDetailSection[] }>;
   entityDrawer?: LazyComponent<{ entityId: string; analysisId: string; sections: EntityDetailSection[] }>;
-  commandPalette?: LazyComponent<{ open: boolean; onClose: () => void; commands: PaletteCommand[] }>;
 }
 
 export interface FeatureModule {
@@ -80,10 +67,9 @@ export interface FeatureModule {
   name: string;
   /** Routes relative to `/projects/:pid/a/:aid`. */
   routes?: RouteObject[];
-  /** Absolute routes (projects, runs, compare, settings, admin). */
+  /** Absolute routes (projects, runs, settings). */
   globalRoutes?: RouteObject[];
   nav?: FeatureNav;
-  commands?: PaletteCommand[];
   drawerSections?: FindingDetailSection[];
   entitySections?: EntityDetailSection[];
   slots?: FeatureSlots;

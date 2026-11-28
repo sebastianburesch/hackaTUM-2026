@@ -6,22 +6,19 @@ import json
 from collections import Counter
 from collections.abc import AsyncIterator
 
-from fastapi import APIRouter, Query, Request, Response, status
+from fastapi import APIRouter, Query, Request, Response
 from sse_starlette.sse import EventSourceResponse
 
 from app.api.deps import BackendDep, artifact_response, require_succeeded
 from app.api.dto import (
+    ActionsIn,
     AnalysisOut,
     AnalysisSummaryOut,
     EntityDetailOut,
     FileOut,
     FindingPageOut,
-    JobAccepted,
-    MeasureOut,
     MetricValuesOut,
     NeighbourOut,
-    SearchHit,
-    SearchOut,
     SnippetOut,
     StageProgress,
     SystemPartOut,
@@ -29,18 +26,27 @@ from app.api.dto import (
 from app.api.problems import Problem
 from app.bootstrap import Backend
 from app.contracts.artifacts import Key, spec_for
+from app.contracts.steps import STEP_SPECS
 from app.domain.models.common import BinaryArtifact
-from app.domain.models.findings import FindingList
+from app.domain.models.comparison import CompareOptions, Comparison
+from app.domain.models.findings import Finding, FindingList
 from app.domain.models.graph import CodeGraph
 from app.domain.models.history import CoChangeTable
 from app.domain.models.inventory import FileInventory
 from app.domain.models.llm import LlmPreviewSet
 from app.domain.models.metrics import MetricRow, MetricTable
-from app.domain.models.timeline import TimelineSeriesSet
-from app.domain.models.views import FindingDetail, MethodologyView, OverviewView, RuleSummary, SnippetView
-from app.domain.models.visual import DsmView, GraphView, TreemapView, graph_view_key
+from app.domain.models.views import (
+    ActionsView,
+    FindingAction,
+    FindingDetail,
+    OverviewView,
+    RuleSummary,
+    SnippetView,
+)
+from app.domain.models.visual import GraphView, TreemapView, graph_view_key
 from app.ports.metadata import AnalysisRecord, FindingFilter
 from app.services.reads import head_snapshot_of
+from app.steps.judge.actions import DEFAULT_LIMIT, finding_action, suggest_actions
 
 router = APIRouter(tags=["analyses"])
 
@@ -57,6 +63,31 @@ def _ready(backend: Backend, aid: str) -> AnalysisRecord:
     analysis = _analysis(backend, aid)
     require_succeeded(analysis)
     return analysis
+
+
+_PLANNED: dict[tuple[str, str], dict[int, int]] = {}
+
+
+def planned_steps(backend: Backend, kind: str) -> dict[int, int]:
+    """Steps per stage of the execution plan for this analysis kind (cached per configuration)."""
+    key = (kind, backend.config_hash)
+    if key not in _PLANNED:
+        enabled = {s.id: backend.config.step_enabled(s.id, s.enabled_by_default) for s in STEP_SPECS}
+        plan = backend.registry.plan("system" if kind == "system" else "repo", enabled)
+        _PLANNED[key] = dict(Counter(int(p.spec.stage) for p in plan.steps))
+    return _PLANNED[key]
+
+
+def _ranked_findings(backend: Backend, aid: str) -> list[Finding]:
+    """All findings of the analysis in rank order (as persisted after the run)."""
+    result: list[Finding] = []
+    cursor: str | None = None
+    while True:
+        page = backend.metadata.findings.query(aid, FindingFilter(), cursor, 500)
+        result.extend(f for _rank, f in page.items)
+        cursor = page.next_cursor
+        if cursor is None:
+            return result
 
 
 def _view(request: Request, backend: Backend, analysis: AnalysisRecord, key: str) -> Response:
@@ -86,6 +117,9 @@ def get_analysis(aid: str, backend: BackendDep) -> AnalysisOut:
     for run in backend.metadata.step_runs.list_for_analysis(aid):
         if run.snapshot_sha in (None, head) or run.stage == 1:
             counts.setdefault(run.stage, Counter())[run.status] += 1
+    planned = planned_steps(backend, analysis.kind)
+    for stage in planned:
+        counts.setdefault(stage, Counter())
     base = AnalysisSummaryOut.of(analysis, repo_key).model_dump()
     return AnalysisOut(
         **base,
@@ -94,11 +128,13 @@ def get_analysis(aid: str, backend: BackendDep) -> AnalysisOut:
         coverage=analysis.coverage,
         tool_versions=analysis.tool_versions,
         data_snapshots=analysis.data_snapshots,
-        robustness=analysis.robustness,
         system_parts=[SystemPartOut(**p.__dict__) for p in analysis.system_parts]
         if analysis.system_parts
         else None,
-        stages=[StageProgress(stage=s, counts=dict(c)) for s, c in sorted(counts.items())],
+        stages=[
+            StageProgress(stage=s, counts=dict(c), planned=planned.get(s, 0))
+            for s, c in sorted(counts.items())
+        ],
         views=list(backend.artifacts.keys(analysis, "view.*")) if analysis.status == "succeeded" else [],
     )
 
@@ -161,11 +197,6 @@ def overview(aid: str, request: Request, backend: BackendDep) -> Response:
     return _view(request, backend, _ready(backend, aid), Key.VIEW_OVERVIEW)
 
 
-@router.get("/analyses/{aid}/methodology", responses={200: {"model": MethodologyView}})
-def methodology(aid: str, request: Request, backend: BackendDep) -> Response:
-    return _view(request, backend, _ready(backend, aid), Key.VIEW_METHODOLOGY)
-
-
 @router.get("/analyses/{aid}/views/{view_key:path}")
 def view(aid: str, view_key: str, request: Request, backend: BackendDep) -> Response:
     if not view_key.startswith("view."):
@@ -184,26 +215,9 @@ def graph(
     return _view(request, backend, _ready(backend, aid), graph_view_key(level, scope))  # type: ignore[arg-type]
 
 
-@router.get("/analyses/{aid}/dsm", responses={200: {"model": DsmView}})
-def dsm(
-    aid: str, request: Request, backend: BackendDep, level: str = Query(default="module", pattern="^module$")
-) -> Response:
-    return _view(request, backend, _ready(backend, aid), Key.VIEW_DSM_MODULE)
-
-
 @router.get("/analyses/{aid}/treemap", responses={200: {"model": TreemapView}})
 def treemap(aid: str, request: Request, backend: BackendDep) -> Response:
     return _view(request, backend, _ready(backend, aid), Key.VIEW_TREEMAP)
-
-
-@router.get("/analyses/{aid}/artifacts/metrics.parquet")
-def metrics_parquet(aid: str, backend: BackendDep) -> Response:
-    data, record = backend.artifacts.raw(_ready(backend, aid), Key.EXPORT_METRICS_PARQUET)
-    return Response(
-        data,
-        media_type=record.media_type,
-        headers={"Content-Disposition": f'attachment; filename="metrics-{aid}.parquet"'},
-    )
 
 
 @router.get("/analyses/{aid}/findings", response_model=FindingPageOut)
@@ -287,19 +301,38 @@ def finding_detail(aid: str, fingerprint: str, backend: BackendDep) -> FindingDe
     )
 
 
-@router.post(
-    "/analyses/{aid}/findings/{fingerprint}/judgement",
-    response_model=JobAccepted,
-    status_code=status.HTTP_202_ACCEPTED,
-)
-def request_judgement(aid: str, fingerprint: str, backend: BackendDep) -> JobAccepted:
-    return JobAccepted(job_id=backend.service.request_judgement(aid, fingerprint).id)
+@router.get("/analyses/{aid}/compare/options", response_model=CompareOptions, tags=["comparisons"])
+def compare_options(aid: str, backend: BackendDep) -> CompareOptions:
+    """The commits of this analysis that can be compared (timeline snapshots and HEAD) and the presets."""
+    return backend.compare.options(_ready(backend, aid))
 
 
-@router.get("/analyses/{aid}/measures", response_model=list[MeasureOut])
-def measures(aid: str, backend: BackendDep) -> list[MeasureOut]:
+@router.get("/analyses/{aid}/compare", response_model=Comparison, tags=["comparisons"])
+def compare_snapshots(aid: str, backend: BackendDep, base: str, head: str) -> Comparison:
+    """Side-by-side comparison of two analysed commits of this analysis (computed on request, cached)."""
+    return backend.compare.compare(_ready(backend, aid), base, head)
+
+
+@router.post("/analyses/{aid}/actions", response_model=ActionsView)
+def actions(aid: str, body: ActionsIn, backend: BackendDep) -> ActionsView:
+    """The top actions for the ``limit`` most relevant findings (``null`` = all). The default limit is precomputed
+    by the pipeline (``view.actions``); other limits ask the LLM now (answers are cached by prompt hash)."""
+    analysis = _ready(backend, aid)
+    if body.limit == DEFAULT_LIMIT:
+        stored = backend.artifacts.maybe(analysis, Key.VIEW_ACTIONS, ActionsView)
+        if stored is not None:
+            return stored
+    return suggest_actions(backend.llm, _ranked_findings(backend, aid), backend.rules, body.limit)
+
+
+@router.post("/analyses/{aid}/findings/{fingerprint}/action", response_model=FindingAction)
+def finding_action_endpoint(aid: str, fingerprint: str, backend: BackendDep) -> FindingAction:
+    """A concrete action for one finding (LLM; without an LLM the rule's fix suggestion)."""
     _ready(backend, aid)
-    return [MeasureOut(rank=r, measure=m) for r, m in backend.metadata.measures.list_for_analysis(aid)]
+    found = backend.metadata.findings.get(aid, fingerprint)
+    if found is None:
+        raise Problem(404, "Not Found", f"finding {fingerprint}")
+    return finding_action(backend.llm, found[1], backend.rules)
 
 
 @router.get("/analyses/{aid}/metrics/{metric_id}", response_model=MetricValuesOut)
@@ -322,21 +355,6 @@ def metric_values(
         definition=backend.rules.metrics.get(metric_id),
         rows=sorted(rows, key=lambda r: r.entity_id),
     )
-
-
-@router.get("/analyses/{aid}/timeline", response_model=TimelineSeriesSet)
-def timeline(aid: str, backend: BackendDep, metrics: str | None = None) -> TimelineSeriesSet:
-    series = backend.artifacts.maybe(_ready(backend, aid), Key.TIMELINE_SERIES, TimelineSeriesSet)
-    if series is None:
-        raise Problem(
-            404, "Timeline not available", "no timeline for this analysis (system analyses have none)"
-        )
-    if metrics:
-        wanted = {m.strip() for m in metrics.split(",") if m.strip()}
-        series = series.model_copy(
-            update={"series": tuple(s for s in series.series if s.metric_id in wanted)}
-        )
-    return series
 
 
 @router.get("/analyses/{aid}/entities/{entity_id:path}", response_model=EntityDetailOut)
@@ -377,52 +395,6 @@ def entity(aid: str, entity_id: str, backend: BackendDep) -> EntityDetailOut:
         cochange_partners=partners,
         children=list(graph_model.children(entity_id))[:300],
     )
-
-
-@router.get("/analyses/{aid}/search", response_model=SearchOut)
-def search(
-    aid: str,
-    backend: BackendDep,
-    q: str = Query(min_length=1, max_length=200),
-    limit: int = Query(default=30, ge=1, le=100),
-) -> SearchOut:
-    analysis = _ready(backend, aid)
-    needle = q.lower()
-    hits: list[SearchHit] = []
-
-    def score(text: str) -> float:
-        lowered = text.lower()
-        if lowered == needle:
-            return 3.0
-        if lowered.startswith(needle):
-            return 2.0
-        return 1.0 if needle in lowered else 0.0
-
-    graph_model = backend.artifacts.maybe(analysis, Key.MODEL_GRAPH, CodeGraph)
-    kinds = {
-        "module": "module",
-        "file": "file",
-        "class": "symbol",
-        "interface": "symbol",
-        "function": "symbol",
-        "method": "symbol",
-        "endpoint": "endpoint",
-    }
-    for e in graph_model.entities if graph_model else ():
-        kind = kinds.get(e.kind.value)
-        if kind and (s := max(score(e.name), 0.9 * score(e.id))) > 0:
-            hits.append(SearchHit(kind=kind, id=e.id, label=e.name, detail=e.id, score=s))  # type: ignore[arg-type]
-    found = backend.artifacts.maybe(analysis, Key.FINDINGS_RANKED_INPUT, FindingList)
-    for f in found.findings if found else ():
-        if (s := max(score(f.title), score(f.rule_id))) > 0:
-            hits.append(
-                SearchHit(kind="finding", id=f.fingerprint, label=f.title, detail=f.rule_id, score=s + 0.5)
-            )
-    for m in backend.rules.metrics.values():
-        if (s := max(score(m.name), score(m.id))) > 0:
-            hits.append(SearchHit(kind="metric", id=m.id, label=m.name, detail=m.one_liner, score=s))
-    hits.sort(key=lambda h: (-h.score, h.kind, h.label, h.id))
-    return SearchOut(query=q, hits=hits[:limit])
 
 
 def _validated_path(backend: Backend, analysis: AnalysisRecord, path: str) -> None:
@@ -520,10 +492,3 @@ def file(aid: str, backend: BackendDep, path: str, repo: str = "") -> FileOut:
         content=data.decode("utf-8", errors="replace"),
         size_bytes=len(data),
     )
-
-
-@router.post(
-    "/analyses/{aid}/robustness-check", response_model=JobAccepted, status_code=status.HTTP_202_ACCEPTED
-)
-def robustness_check(aid: str, backend: BackendDep) -> JobAccepted:
-    return JobAccepted(job_id=backend.service.request_robustness_check(aid).id)

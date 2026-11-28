@@ -103,7 +103,7 @@ def file_span(ctx: StepContext, path: str, lines: int | None) -> CodeSpan:
 
 
 def pct(value: float) -> str:
-    return f"{round_half_up(value * 100, 0):.0f} %"
+    return f"{round_half_up(value * 100, 0):.0f}%"
 
 
 def normalized_entropy(counts: Mapping[str, int] | Counter[str]) -> float | None:

@@ -1,7 +1,7 @@
 """Supplementary inputs of the deck besides ``Report``/``Comparison`` and ``RenderAssets``.
 
 The backbone export flow passes only the report, the theme and the images. The deck additionally needs the
-view models BE-24 produces (finding details, hotspots, timeline, plan, security, methodology). The worker handler
+view models the pipeline produces (finding details, overview history, hotspots, actions, security). The worker handler
 ``export_pptx`` reads them from the analysis' artefacts and hands them over here; the renderer itself never
 touches the database (Abschnitt 13.7). Every field is optional – missing inputs give an honest "not available"
 slide instead of an error.
@@ -11,15 +11,7 @@ from dataclasses import dataclass
 
 from app.domain.models.analysis import SurvivalCurves
 from app.domain.models.findings import Finding, Snippet
-from app.domain.models.timeline import TimelineSeriesSet
-from app.domain.models.views import (
-    ArchitectureInsightsView,
-    HotspotsView,
-    MethodologyView,
-    OverviewView,
-    SecurityView,
-    TimelineView,
-)
+from app.domain.models.views import ActionsView, HotspotsView, OverviewView, SecurityView
 
 
 @dataclass(frozen=True)
@@ -28,14 +20,10 @@ class DeckContext:
     snippets: tuple[Snippet, ...] = ()
     overview: OverviewView | None = None
     hotspots: HotspotsView | None = None
-    timeline: TimelineView | None = None
-    series: TimelineSeriesSet | None = None
-    """``timeline.series`` (events carry the exact cutoff date for the score chart)."""
     security: SecurityView | None = None
-    methodology: MethodologyView | None = None
-    architecture: ArchitectureInsightsView | None = None
+    actions: ActionsView | None = None
     survival: SurvivalCurves | None = None
-    """Comparison deck only: survival curves of the head analysis (KI-Ära slide)."""
+    """Comparison deck only: survival curves of the analysis (AI-era slide)."""
 
     def finding(self, fingerprint: str) -> Finding | None:
         return next((f for f in self.findings if f.fingerprint == fingerprint), None)

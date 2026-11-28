@@ -12,7 +12,7 @@ export function useTheme(): [Theme, (theme: Theme) => void] {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem("reposcope-theme", theme);
+      localStorage.setItem("repomonitor-theme", theme);
     } catch {
       /* private mode */
     }

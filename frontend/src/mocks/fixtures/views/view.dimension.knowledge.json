@@ -24,8 +24,8 @@
    "rank": null,
    "ruleId": "KNO-002",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul payment hängt an einer Person",
+   "summary": "Truck factor 1: without the most important person, 100% of the 3 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
+   "title": "Module payment depends on a single person",
    "verdict": null
   },
   {
@@ -52,8 +52,8 @@
    "rank": null,
    "ruleId": "KNO-002",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 2 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul inventory/internal hängt an einer Person",
+   "summary": "Truck factor 1: without the most important person, 100% of the 2 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
+   "title": "Module inventory/internal depends on a single person",
    "verdict": null
   },
   {
@@ -80,8 +80,8 @@
    "rank": null,
    "ruleId": "KNO-002",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul customer hängt an einer Person",
+   "summary": "Truck factor 1: without the most important person, 100% of the 3 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
+   "title": "Module customer depends on a single person",
    "verdict": null
   },
   {
@@ -108,19 +108,19 @@
    "rank": null,
    "ruleId": "KNO-002",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 80 % der 5 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul order hängt an einer Person",
+   "summary": "Truck factor 1: without the most important person, 80% of the 5 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
+   "title": "Module order depends on a single person",
    "verdict": null
   }
  ],
- "notIsoNote": "zusätzlich, nicht Teil von ISO/IEC 25010",
+ "notIsoNote": "additional, not part of ISO/IEC 25010",
  "score": {
   "benchmarkPercentile": null,
   "confidence": 1.0,
   "dimension": "knowledge",
   "grade": "C",
   "rating": 2.5,
-  "reason": "Wissensverteilung: Note C, maßgeblich Sozio-technische Kongruenz (0 %).",
+  "reason": "Knowledge distribution: 40 of 100, driven by Socio-technical congruence (0%).",
   "score": 40.0,
   "subRatings": [
    {
@@ -159,7 +159,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Proxy der sozio-technischen Kongruenz nach Cataldo et al. 2008 (knowledge.summary).",
+    "definition": "Proxy of the socio-technical congruence after Cataldo et al. 2008 (knowledge.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -171,8 +171,8 @@
      "cataldo2008"
     ],
     "module": "be-21",
-    "name": "Sozio-technische Kongruenz",
-    "oneLiner": "Arbeiten die richtigen Personen zusammen?",
+    "name": "Socio-technical congruence",
+    "oneLiner": "Do the right people work together?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -192,7 +192,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der Dateien, deren Hauptautoren seit über 180 Tagen inaktiv sind (knowledge.summary).",
+    "definition": "Share of the files whose main authors have been inactive for more than 180 days (knowledge.summary).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -204,8 +204,8 @@
      "fritz2014"
     ],
     "module": "be-21",
-    "name": "Wissensverlust",
-    "oneLiner": "Wie viel Code gehört inaktiven Autoren?",
+    "name": "Knowledge loss",
+    "oneLiner": "How much code belongs to inactive authors?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -225,7 +225,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Truck Factor nach Avelino et al. 2016 (knowledge.summary).",
+    "definition": "Truck factor after Avelino et al. 2016 (knowledge.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -237,8 +237,8 @@
      "avelino2016"
     ],
     "module": "be-21",
-    "name": "Truck Factor",
-    "oneLiner": "Wie viele Personen dürften ausfallen, bis Wissen verloren geht?",
+    "name": "Truck factor",
+    "oneLiner": "How many people could drop out before knowledge is lost?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

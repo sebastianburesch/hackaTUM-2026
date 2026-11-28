@@ -2,17 +2,17 @@ import { useMutation } from "@tanstack/react-query";
 import { BookOpen, ChevronDown, ChevronRight, Copy, ExternalLink, Network, Sparkles } from "lucide-react";
 import { Suspense, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { useOptionalAnalysisCtx } from "../../app/analysis-context";
 import type { FindingDetailSection } from "../../app/contracts";
-import { apiSend, type CodeSpan, type FindingDetail } from "../../lib/api";
+import { apiSend, type CodeSpan, type FindingDetail, type Schemas } from "../../lib/api";
 import { formatNumber } from "../../lib/format";
 import { useFinding } from "../../lib/queries";
 import { useDrawerState } from "../../lib/url-state";
-import { Badge, Button, CandidateBadge, CodeExcerpt, EffortChip, ErrorState, FactRow, GradeBadge, ImpactChip, LoadingState, PermalinkButton, ProvenanceBadge, SeverityIcon } from "../../ui";
+import { Badge, Button, CandidateBadge, CodeExcerpt, EffortChip, ErrorState, FactRow, ImpactChip, LoadingState, PermalinkButton, ProvenanceBadge, SeverityIcon } from "../../ui";
 import { EgoGraph } from "./EgoGraph";
-import { clonePath, IDES, ideUrl, readIdeSettings } from "./ide-links";
+import { clonePath, IDES, ideUrl, readIdeSettings } from "../../lib/ide";
 
 type Snippet = FindingDetail["snippets"][number];
 
@@ -29,7 +29,7 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
   const [active, setActive] = useState<string | null>(null);
   const [showMore, setShowMore] = useState(false);
   const [copied, setCopied] = useState(false);
-  const judge = useMutation({ mutationFn: () => apiSend<{ jobId: string }>("POST", `/analyses/${analysisId}/findings/${fingerprint}/judgement`) });
+  const suggest = useMutation({ mutationFn: () => apiSend<Schemas["FindingAction"]>("POST", `/analyses/${analysisId}/findings/${fingerprint}/action`) });
   const ide = useMemo(() => readIdeSettings(), []);
 
   if (isLoading) return <LoadingState />;
@@ -96,7 +96,7 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
         {!first ? <p className="text-small text-fg-secondary">{t("noCode")}</p> : null}
         <div className="space-y-3">
           {visible.map((snippet) => (
-            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [])} />
+            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [])} settingsHref={base ? `${base}/settings` : "/settings"} />
           ))}
         </div>
         {extraOccurrences > 0 ? (
@@ -170,9 +170,9 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
               {dimensionImpact ? <ImpactChip impact={dimensionImpact} /> : null}
               {overallImpact ? (
                 <span className="inline-flex items-center gap-1">
-                  {t("fix.overall")} <GradeBadge grade={overallImpact.fromGrade} size="sm" /> → <GradeBadge grade={overallImpact.toGrade} size="sm" />
-                  <span className="text-caption text-fg-secondary">
-                    ({formatNumber(overallImpact.fromScore, 0)} → {formatNumber(overallImpact.toScore, 0)})
+                  {t("fix.overall")}{" "}
+                  <span className="font-semibold tabular-nums">
+                    {formatNumber(overallImpact.fromScore, 0)} → {formatNumber(overallImpact.toScore, 0)}
                   </span>
                 </span>
               ) : null}
@@ -241,11 +241,24 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
             </Button>
           </a>
         ) : null}
-        <Button size="sm" onClick={() => judge.mutate()} disabled={judge.isPending || judge.isSuccess} title={data.preview ? t("actions.judgeCost", { tokens: data.preview.estimatedInputTokens + data.preview.estimatedOutputTokens }) : undefined}>
+        <Button size="sm" variant="brand" onClick={() => suggest.mutate()} disabled={suggest.isPending || suggest.isSuccess} title="Ask the AI for a concrete action for this finding">
           <Sparkles aria-hidden />
-          {judge.isSuccess ? t("actions.judgeQueued") : t("actions.judge")}
+          {suggest.isPending ? "Thinking …" : "Suggest action"}
         </Button>
-        {judge.error ? <p className="w-full text-caption text-danger-text">{judge.error.message}</p> : null}
+        {suggest.error ? <p className="w-full text-caption text-danger-text">{suggest.error.message}</p> : null}
+        {suggest.data ? (
+          <div className="w-full rounded-md border border-border bg-surface-subtle p-3">
+            <div className="mb-1 flex items-center gap-2">
+              <p className="flex-1 text-small font-semibold text-fg">{suggest.data.title}</p>
+              <Badge tone={suggest.data.provenance === "llm" ? "info" : "neutral"}>{suggest.data.provenance === "llm" ? "AI" : "Template"}</Badge>
+            </div>
+            <ol className="list-decimal space-y-1 pl-5 text-small text-fg">
+              {suggest.data.steps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -263,7 +276,7 @@ function Section({ title, actions, children }: { title: string; actions?: React.
   );
 }
 
-function SnippetBlock({ snippet, links, root }: { snippet: Snippet; links: { span: CodeSpan; url: string | null }[]; root: string | null }) {
+function SnippetBlock({ snippet, links, root, settingsHref }: { snippet: Snippet; links: { span: CodeSpan; url: string | null }[]; root: string | null; settingsHref: string }) {
   const { t } = useTranslation("finding-drawer");
   const url = links.find((l) => l.span.path === snippet.span.path && l.span.startLine === snippet.span.startLine)?.url;
   const path = snippet.span.repo ? snippet.span.path.replace(new RegExp(`^${snippet.span.repo}/`), "") : snippet.span.path;
@@ -282,9 +295,9 @@ function SnippetBlock({ snippet, links, root }: { snippet: Snippet; links: { spa
             </a>
           ))
         ) : (
-          <a href="/settings" className="text-fg-secondary hover:underline" title={t("ide.setupHint")}>
+          <Link to={settingsHref} className="text-fg-secondary hover:underline" title={t("ide.setupHint")}>
             {t("ide.setup")}
-          </a>
+          </Link>
         )}
       </div>
       <CodeExcerpt

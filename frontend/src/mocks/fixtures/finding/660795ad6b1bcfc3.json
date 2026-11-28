@@ -75,9 +75,9 @@
   "ruleId": "ARCH-008",
   "scope": "repo",
   "severity": "low",
-  "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+  "summary": "A file that works almost only with another module probably belongs there.",
   "tags": [],
-  "title": "Datei liegt vermutlich im falschen Modul"
+  "title": "File probably lives in the wrong module"
  },
  "preview": null,
  "rank": 6,
@@ -89,8 +89,8 @@
    "vinh2010"
   ],
   "module": "be-11",
-  "oneLiner": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
-  "title": "Datei liegt vermutlich im falschen Modul"
+  "oneLiner": "A file that works almost only with another module probably belongs there.",
+  "title": "File probably lives in the wrong module"
  },
  "snippets": []
 }

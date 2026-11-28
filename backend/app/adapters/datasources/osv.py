@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 from app.contracts.plugins import DataSource
 
-USER_AGENT = "RepoScope/2"
+USER_AGENT = "RepoMonitor/2"
 TIMEOUT_S = 10
 OSV_API = "https://api.osv.dev/v1"
 BATCH_SIZE = 500

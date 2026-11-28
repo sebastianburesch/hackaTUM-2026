@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from app.domain.ids import edge_id, file_id, module_id
-from app.domain.models.analysis import Calibration, HotspotTable, ProcessMetrics, SurvivalCurves
+from app.domain.models.analysis import HotspotTable, ProcessMetrics, SurvivalCurves
 from app.domain.models.graph import CodeGraph, Edge, EdgeKind, Entity, EntityKind, ModuleInfo, ModulePartition
 from app.domain.models.history import CoChangeTable, CommitLog, CommitRecord, FileChange
 from app.domain.models.testing import TestInventory
@@ -15,8 +15,6 @@ from app.steps.evolution._common import HistoryParams, module_lookup, rename_map
 from app.steps.evolution.cochange import CoChangeParams, CoChangeStep
 from app.steps.evolution.coupling import ChangeCouplingParams, ChangeCouplingStep
 from app.steps.evolution.hotspots import (
-    CalibrationParams,
-    CalibrationStep,
     HotspotParams,
     HotspotsStep,
     HotspotsViewStep,
@@ -86,26 +84,6 @@ def test_hotspots_ranks_engine_first_and_flags_missing_tests(
     assert (top.file_id, top.rank, top.is_candidate, top.complexity_metric) == (ENGINE, 1, True, "nloc")
     assert ("EVO-001", (ENGINE,)) in _rules(result) and ("TST-003", (ENGINE,)) in _rules(result)
     assert table.pareto_change_share is not None and table.pareto_change_share >= 0.8
-
-
-def test_calibration_measures_top_hotspots_against_later_fixes(
-    history_repo: HistoryRepo, tmp_path: Path
-) -> None:
-    step = CalibrationStep()
-    inputs = {"history.commits": history_repo.log, "metrics.loc": history_repo.loc}
-    calibration = step.run(
-        context(step, inputs, tmp_path, head_date=history_repo.head_date), CalibrationParams()
-    )
-    cal = calibration.artifacts["evolution.calibration"]
-    assert isinstance(cal, Calibration)
-    fixes = sum(
-        c.is_bugfix and c.committer_date > cal.test_window[0]
-        for c in history_repo.log.commits
-        if not c.is_bot
-    )
-    assert cal.bugfix_commits_in_test_window == fixes > 0
-    assert cal.precision_at_10 is not None and cal.base_rate is not None
-    assert cal.lift == round(cal.precision_at_10 / cal.base_rate, 6)
 
 
 def test_change_coupling_reports_hidden_pair_without_dependency(
@@ -247,4 +225,5 @@ def test_hotspots_view_from_fixture() -> None:
     step = HotspotsViewStep()
     view = step.run(make_context(step, "layered-java"), HotspotViewParams()).artifacts["view.hotspots"]
     assert isinstance(view, HotspotsView)
-    assert view.hotspots and view.hotspots[0].rank == 1
+    assert view.files and view.window_days > 0
+    assert any(f.revisions for f in view.files)

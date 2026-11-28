@@ -11,13 +11,11 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 from app.domain.models.findings import Finding, Snippet
-from app.domain.models.measures import Measure
 from app.ports.metadata import (
     TERMINAL_JOB_STATUSES,
     AnalysisRecord,
     AnalysisStatus,
     ArtifactRecord,
-    ComparisonRecord,
     Conflict,
     DataSnapshotRecord,
     ExportRecord,
@@ -59,9 +57,7 @@ class _Store:
         self.step_cache: dict[str, dict[str, str]] = {}
         self.artifacts: dict[tuple[str, str | None, str], ArtifactRecord] = {}
         self.findings: dict[str, dict[str, tuple[int, Finding]]] = {}
-        self.measures: dict[str, list[tuple[int, Measure]]] = {}
         self.snippets: dict[str, list[Snippet]] = {}
-        self.comparisons: dict[str, ComparisonRecord] = {}
         self.exports: dict[str, ExportRecord] = {}
         self.llm_calls: list[LlmCallRecord] = []
         self.data_snapshots: dict[str, DataSnapshotRecord] = {}
@@ -197,7 +193,6 @@ class MemoryAnalyses:
                 coverage=None,
                 tool_versions=None,
                 data_snapshots=None,
-                robustness=None,
                 error=None,
                 created_at=_now(),
                 started_at=None,
@@ -299,9 +294,6 @@ class MemoryAnalyses:
             tool_versions=tool_versions,
             data_snapshots=data_snapshots,
         )
-
-    def set_robustness(self, analysis_id: str, robustness: dict[str, Any]) -> None:
-        self._update(analysis_id, robustness=robustness)
 
     def set_job(self, analysis_id: str, job_id: str) -> None:
         self._update(analysis_id, job_id=job_id)
@@ -631,19 +623,6 @@ class MemoryFindings:
             return self._s.findings.get(analysis_id, {}).get(fingerprint)
 
 
-class MemoryMeasures:
-    def __init__(self, store: _Store) -> None:
-        self._s = store
-
-    def replace(self, analysis_id: str, measures: Sequence[tuple[int, Measure]]) -> None:
-        with self._s.lock:
-            self._s.measures[analysis_id] = list(measures)
-
-    def list_for_analysis(self, analysis_id: str) -> Sequence[tuple[int, Measure]]:
-        with self._s.lock:
-            return sorted(self._s.measures.get(analysis_id, []), key=lambda m: m[0])
-
-
 class MemorySnippets:
     def __init__(self, store: _Store) -> None:
         self._s = store
@@ -673,80 +652,25 @@ class MemorySnippets:
             return None
 
 
-class MemoryComparisons:
+class MemoryExports:
     def __init__(self, store: _Store) -> None:
         self._s = store
 
     def create(
         self,
         *,
-        project_id: str,
-        base_analysis_id: str,
-        head_analysis_id: str,
-        config_hash: str,
-        preset: str | None,
-    ) -> ComparisonRecord:
-        with self._s.lock:
-            record = ComparisonRecord(
-                _id(),
-                project_id,
-                base_analysis_id,
-                head_analysis_id,
-                config_hash,
-                "queued",
-                None,
-                None,
-                _now(),
-                None,
-                preset,
-            )
-            self._s.comparisons[record.id] = record
-            return record
-
-    def get(self, comparison_id: str) -> ComparisonRecord:
-        with self._s.lock:
-            try:
-                return self._s.comparisons[comparison_id]
-            except KeyError as exc:
-                raise NotFound(f"comparison {comparison_id}") from exc
-
-    def find(self, base_analysis_id: str, head_analysis_id: str, config_hash: str) -> ComparisonRecord | None:
-        with self._s.lock:
-            for c in self._s.comparisons.values():
-                if (c.base_analysis_id, c.head_analysis_id, c.config_hash) == (
-                    base_analysis_id,
-                    head_analysis_id,
-                    config_hash,
-                ):
-                    return c
-            return None
-
-    def set_result(
-        self, comparison_id: str, status: str, verdict: str | None, data: dict[str, Any] | None
-    ) -> None:
-        with self._s.lock:
-            current = self.get(comparison_id)
-            self._s.comparisons[comparison_id] = replace(
-                current,
-                status=status,  # type: ignore[arg-type]
-                verdict=verdict,
-                data=data,
-                finished_at=_now() if status in ("succeeded", "failed") else None,
-            )
-
-
-class MemoryExports:
-    def __init__(self, store: _Store) -> None:
-        self._s = store
-
-    def create(
-        self, *, analysis_id: str | None, comparison_id: str | None, export_type: str, job_id: str | None
+        analysis_id: str,
+        export_type: str,
+        job_id: str | None,
+        base_sha: str | None = None,
+        head_sha: str | None = None,
     ) -> ExportRecord:
         with self._s.lock:
             record = ExportRecord(
                 _id(),
                 analysis_id,
-                comparison_id,
+                base_sha,
+                head_sha,
                 export_type,  # type: ignore[arg-type]
                 "queued",
                 None,
@@ -823,9 +747,7 @@ def memory_metadata() -> Metadata:
         step_cache=MemoryStepCache(store),
         artifacts=MemoryArtifactIndex(store),
         findings=MemoryFindings(store),
-        measures=MemoryMeasures(store),
         snippets=MemorySnippets(store),
-        comparisons=MemoryComparisons(store),
         exports=MemoryExports(store),
         llm_calls=MemoryLlmCalls(store),
         data_snapshots=MemoryDataSnapshots(store),

@@ -18,14 +18,11 @@ from app.domain.models.contracts import ContractEndpoint, ContractIndex
 from app.domain.models.graph import ModuleInfo, ModulePartition
 from app.domain.models.metrics import MetricRow, MetricTable
 from app.domain.models.parse import ImportCoverage, LocEntry, LocTable
-from app.domain.models.timeline import DriftReport, SnapshotList, SnapshotRef, TimelineSeriesSet
-from app.domain.models.views import TimelineView
+from app.domain.models.timeline import SnapshotList, SnapshotRef, TimelineSeriesSet
 from app.pipeline.artifacts import RunArtifacts, ScopedReader
 from app.pipeline.context import StepContext
-from app.pipeline.step import NoParams, PipelineStep
-from app.steps.timeline.drift import DriftParams, DriftStep
+from app.pipeline.step import PipelineStep
 from app.steps.timeline.series import TimelineParams, TimelineStep
-from app.steps.timeline.view import TimelineViewStep
 from tests.support import make_context
 
 CORE, UI, LEGACY, NEW = (module_id(m) for m in ("core", "ui", "legacy", "new"))
@@ -154,39 +151,3 @@ def test_timeline_normalizes_counts_and_tracks_the_growing_cycle(series: Timelin
     assert [(e.kind, e.label) for e in series.events] == [("cutoff", "01.03.2025")]
 
 
-def test_drift_band_status_module_drift_and_api(series: TimelineSeriesSet, tmp_path: Path) -> None:
-    step = DriftStep()
-    ctx = _context(step, tmp_path / "d", {"repo.snapshots": _snapshots(), "timeline.series": series})
-    report = step.run(ctx, DriftParams()).artifacts["timeline.drift"]
-    assert isinstance(report, DriftReport)
-    drift = {m.metric_id: m for m in report.metrics}
-    loc = drift["loc_code"]
-    # median 1000, MAD 10 → max(2·1.4826·10, 5 % · 1000) = 50
-    assert loc.band is not None and (loc.band.median, loc.band.lower, loc.band.upper, loc.band.points) == (
-        1000,
-        950,
-        1050,
-        5,
-    )
-    assert (loc.status, loc.sustained, loc.delta_vs_baseline) == ("neutral", True, 600)
-    assert (drift["module_cycle_count:per_kloc"].status, drift["module_cycle_count:per_kloc"].sustained) == (
-        "bad",
-        True,
-    )
-    assert "module_cycle_count" not in drift  # the raw count only grows with the repo
-    assert drift["structure.modularity_q"].status == "emerging_good"
-    # HEAD's import resolution rate jumped 0.9 → 0.5: flagged, drift resting on it has reduced confidence
-    assert report.flagged_snapshots == (HEAD,) and loc.confidence == "reduced"
-    modules = {(m.module_id, m.metric_id): m for m in report.modules}
-    assert (modules[(CORE, "loc_code")].before, modules[(CORE, "loc_code")].after) == (505, 800)
-    assert modules[(NEW, "loc_code")].before is None and modules[(NEW, "loc_code")].delta is None
-    assert report.cutoff_sha == SHAS[4]
-    assert report.api_stability is not None
-    assert (report.api_stability.added, report.api_stability.removed) == (("GET /c",), ("POST /b",))
-
-    view_step = TimelineViewStep()
-    view_ctx = _context(view_step, tmp_path / "v", {"timeline.series": series, "timeline.drift": report})
-    view = view_step.run(view_ctx, NoParams()).artifacts["view.timeline"]
-    assert (
-        isinstance(view, TimelineView) and view.cutoff_label == "01.03.2025" and view.drift == report.metrics
-    )

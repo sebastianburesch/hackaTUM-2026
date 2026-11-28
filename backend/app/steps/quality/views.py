@@ -1,5 +1,6 @@
-"""``explain.view.quality_lint`` (FE-05) and ``explain.view.care`` (FE-07, "Team & Pflege", part maintenance)."""
+"""``explain.view.quality_lint`` and ``explain.view.quality_maintenance`` (FE-05 "Quality & Testing")."""
 
+import posixpath
 from collections.abc import Iterable
 from typing import ClassVar
 
@@ -8,20 +9,13 @@ from pydantic import Field
 from app.contracts.stages import Scope, Stage
 from app.domain.models.analysis import LintSummary, ProcessMetrics, StyleProfile
 from app.domain.models.findings import FindingList
-from app.domain.models.inventory import RepoProfile
-from app.domain.models.metrics import MetricTable
-from app.domain.models.views import CareView, QualityLintView
+from app.domain.models.views import DeadCodeCandidate, QualityLintView, QualityMaintenanceView
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
 from app.steps.quality._common import r6
 
-
-def fingerprints(findings: FindingList | None, rule_id: str, limit: int) -> tuple[str, ...]:
-    """Fingerprints of ``rule_id`` in the ranked order of ``findings.ranked_input`` (never re-ranked here)."""
-    if findings is None:
-        return ()
-    return tuple(f.fingerprint for f in findings.findings if f.rule_id == rule_id)[:limit]
+DEAD_CODE_REASON = "No incoming dependency, no endpoint or wiring, and no change in the last {days} days."
 
 
 def recent_weighted(process: ProcessMetrics, attribute: str, months: int) -> float | None:
@@ -36,9 +30,17 @@ def recent_weighted(process: ProcessMetrics, attribute: str, months: int) -> flo
     return r6(sum(v * c for v, c in pairs) / total) if total else None
 
 
-class ViewParams(StepParams):
-    max_rows: int = Field(default=50, ge=1)
-    months: int = Field(default=12, ge=1)
+def lint_density(lint: LintSummary) -> float | None:
+    """All lint hits per 1000 code lines (the sum of the per-severity densities)."""
+    if not lint.tools:
+        return None
+    if lint.density_per_kloc:
+        return r6(sum(lint.density_per_kloc.values()))
+    return 0.0 if lint.total == 0 else None
+
+
+class LintViewParams(StepParams):
+    max_rules: int = Field(default=200, ge=1)
 
 
 @register_step
@@ -47,85 +49,76 @@ class QualityLintViewStep(PipelineStep):
     module_id: ClassVar[str] = "be-16"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("quality.lint",)
-    optional_requires: ClassVar[tuple[str, ...]] = ("findings.ranked_input", "repo.profile", "quality.style")
+    optional_requires: ClassVar[tuple[str, ...]] = ("quality.style",)
     provides: ClassVar[tuple[str, ...]] = ("view.quality.lint",)
-    Params: ClassVar[type[StepParams]] = ViewParams
+    Params: ClassVar[type[StepParams]] = LintViewParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        assert isinstance(params, ViewParams)
+        assert isinstance(params, LintViewParams)
         lint = ctx.inputs.get("quality.lint", LintSummary)
-        profile = ctx.inputs.maybe("repo.profile", RepoProfile)
         style = ctx.inputs.maybe("quality.style", StyleProfile)
-        ranked = ctx.inputs.maybe("findings.ranked_input", FindingList)
-        declared = (
-            tuple(
-                sorted(
-                    f"{s.tool} ({s.path})"
-                    + ("" if s.readable_without_execution else " – nur vorhanden, nicht ausgewertet")
-                    for s in profile.declared_standards
-                )
-            )
-            if profile is not None
-            else ()
-        )
         view = QualityLintView(
             mode=lint.mode,
+            lint_density_per_kloc=lint_density(lint),
             density_per_kloc=lint.density_per_kloc,
-            top_rules=lint.top_rules,
+            rules=lint.top_rules[: params.max_rules],
+            tools=lint.tools,
             tools_not_applicable=lint.tools_not_applicable,
-            declared_standards=declared,
-            convention_entropy=style.convention_entropy if style is not None else None,
-            curated_rule_fingerprints=fingerprints(ranked, "PAT-001", params.max_rows),
+            style_consistency=style.consistency if style is not None else None,
         )
         return StepResult(artifacts={"view.quality.lint": view})
 
 
+class MaintenanceViewParams(StepParams):
+    months: int = Field(default=12, ge=1)
+    """Window of the process values (commit-weighted monthly means)."""
+    window_days: int = Field(default=365, ge=1)
+    """Must match ``analyze.dead_code`` (shown in the candidate reason)."""
+    max_candidates: int = Field(default=200, ge=1)
+
+
 @register_step
-class CareViewStep(PipelineStep):
-    id: ClassVar[str] = "explain.view.care"
+class QualityMaintenanceViewStep(PipelineStep):
+    id: ClassVar[str] = "explain.view.quality_maintenance"
     module_id: ClassVar[str] = "be-16"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
     version: ClassVar[str] = "1"
-    optional_requires: ClassVar[tuple[str, ...]] = (
-        "quality.style",
-        "quality.lint",
-        "evolution.process",
-        "findings.ranked_input",
-        "metrics/analyze.outdated",
-    )
-    provides: ClassVar[tuple[str, ...]] = ("view.care",)
-    Params: ClassVar[type[StepParams]] = ViewParams
+    optional_requires: ClassVar[tuple[str, ...]] = ("evolution.process", "findings.ranked_input")
+    provides: ClassVar[tuple[str, ...]] = ("view.quality.maintenance",)
+    Params: ClassVar[type[StepParams]] = MaintenanceViewParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        assert isinstance(params, ViewParams)
-        style = ctx.inputs.maybe("quality.style", StyleProfile)
-        lint = ctx.inputs.maybe("quality.lint", LintSummary)
+        assert isinstance(params, MaintenanceViewParams)
         process = ctx.inputs.maybe("evolution.process", ProcessMetrics)
         ranked = ctx.inputs.maybe("findings.ranked_input", FindingList)
-        outdated = ctx.inputs.maybe("metrics/analyze.outdated", MetricTable)
-        density = None
-        if lint is not None and lint.tools and lint.density_per_kloc is not None:
-            density = (
-                r6(sum(lint.density_per_kloc.values()))
-                if lint.density_per_kloc
-                else (0.0 if lint.total == 0 else None)
-            )
-        view = CareView(
-            style_consistency=style.consistency if style is not None else None,
-            deviations=style.deviations[: params.max_rows] if style is not None else (),
-            lint_density_per_kloc=density,
-            rework_rate=recent_weighted(process, "rework_rate", params.months)
-            if process is not None
-            else None,
-            dead_code_fingerprints=fingerprints(ranked, "MNT-001", params.max_rows),
+        candidates: list[DeadCodeCandidate] = []
+        for finding in ranked.findings if ranked else ():
+            if finding.rule_id != "MNT-001":
+                continue
+            module = next((e for e in finding.entity_ids if e.startswith("module:")), None)
+            spans = finding.occurrences or ((finding.primary_span,) if finding.primary_span else ())
+            for span in spans:
+                candidates.append(
+                    DeadCodeCandidate(
+                        fingerprint=finding.fingerprint,
+                        entity_id=f"file:{span.path}",
+                        name=posixpath.basename(span.path),
+                        module=module,
+                        span=span,
+                        lines=span.end_line,
+                        reason=DEAD_CODE_REASON.format(days=params.window_days),
+                        confidence=finding.confidence,
+                    )
+                )
+        candidates.sort(key=lambda c: (-(c.lines or 0), c.entity_id))
+        view = QualityMaintenanceView(
+            rework_rate=recent_weighted(process, "rework_rate", params.months) if process else None,
             cross_module_commit_share=(
-                recent_weighted(process, "cross_module_commit_share", params.months)
-                if process is not None
-                else None
+                recent_weighted(process, "cross_module_commit_share", params.months) if process else None
             ),
-            outdated_dependency_share=outdated.repo_value("outdated_share") if outdated is not None else None,
+            dead_code=tuple(candidates[: params.max_candidates]),
         )
-        return StepResult(artifacts={"view.care": view})
+        return StepResult(artifacts={"view.quality.maintenance": view})

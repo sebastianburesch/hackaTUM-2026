@@ -21,14 +21,13 @@ td { border-bottom: .2mm solid var(--border); padding: .9mm 1mm; vertical-align:
 .head { display: flex; align-items: center; gap: 5mm; padding-bottom: 2mm; border-bottom: .4mm solid var(--brand-900); margin-bottom: 3mm; }
 .head .who { flex: 1; }
 .head h1 { font-size: 15pt; }
-.grade { display: inline-block; min-width: 17mm; text-align: center; font-size: 26pt; font-weight: 700; border-radius: 2mm; padding: 1mm 3mm; }
-.grade.small-grade { font-size: 8.5pt; min-width: 7mm; padding: .2mm 1.2mm; border-radius: 1mm; }
-.grade-a { color: var(--grade-a); background: var(--grade-a-bg); }
-.grade-b { color: var(--grade-b); background: var(--grade-b-bg); }
-.grade-c { color: var(--grade-c); background: var(--grade-c-bg); }
-.grade-d { color: var(--grade-d); background: var(--grade-d-bg); }
-.grade-e { color: var(--grade-e); background: var(--grade-e-bg); }
-.grade-none { color: var(--text-secondary); background: var(--surface-subtle); }
+.score { display: inline-block; min-width: 17mm; text-align: center; font-size: 26pt; font-weight: 700; border-radius: 2mm; padding: 1mm 3mm; }
+.score-good { color: var(--grade-a); background: var(--grade-a-bg); }
+.score-fair { color: var(--grade-c); background: var(--grade-c-bg); }
+.score-poor { color: var(--grade-e); background: var(--grade-e-bg); }
+.score-none { color: var(--text-secondary); background: var(--surface-subtle); }
+.actions { margin: 0; padding-left: 5mm; }
+.actions li { margin-bottom: 1.5mm; }
 .grid { flex: 1; display: grid; grid-template-columns: 30% 44% 26%; gap: 4mm; min-height: 0; }
 .col { min-width: 0; overflow: hidden; }
 .verdict { font-size: 10.5pt; font-weight: 600; color: var(--brand-900); }

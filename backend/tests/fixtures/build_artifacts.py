@@ -10,7 +10,6 @@ fixtures obey the same contracts as real producers. The integrator replaces them
 Usage: ``python -m tests.fixtures.build_artifacts [--check]``
 """
 
-import io
 import posixpath
 import re
 import shutil
@@ -20,18 +19,16 @@ import tempfile
 import zlib
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import pyarrow as pa
-import pyarrow.parquet as pq
 from pydantic import BaseModel
 
 from app.adapters.links.providers import RepoLinkProvider, RepoLocation
 from app.contracts.artifacts import Key
 from app.contracts.steps import STEP_SPEC_BY_ID, STEP_SPECS, SYSTEM_MERGED_KEYS
-from app.domain.algorithms import community, ownership, similarity, stats
+from app.domain.algorithms import community, ownership, stats
 from app.domain.algorithms import graph as galg
 from app.domain.algorithms.ranks import RankItem, bundle_by_node, diversify
 from app.domain.canonical import canonical_json
@@ -141,19 +138,7 @@ from app.domain.models.llm import (
     ModuleLabel,
     ModuleLabels,
 )
-from app.domain.models.measures import (
-    MatrixPoint,
-    Measure,
-    MeasureAction,
-    MeasureList,
-    MeasurePlan,
-    MeasureType,
-    PlanStep,
-    SimCandidate,
-    SimMetrics,
-    SimScenario,
-    SimulatorPayload,
-)
+from app.domain.models.measures import MeasureAction
 from app.domain.models.metrics import MetricRow, MetricTable
 from app.domain.models.parse import (
     DependencyEdges,
@@ -177,15 +162,13 @@ from app.domain.models.parse import (
 )
 from app.domain.models.report import (
     ArchitectureSummary,
-    CalibrationSummary,
     CoverageSummary,
+    ExecutiveSummary,
     LanguageCoverage,
-    ManagementSummary,
     Narrative,
     NarrativeBundle,
     NarrativeSection,
     Ref,
-    RefSentence,
     Report,
     ReportMeta,
     ReportRepo,
@@ -223,8 +206,6 @@ from app.domain.models.timeline import (
 from app.domain.models.visual import (
     CoChangePartner,
     CompactFileGraph,
-    DsmCell,
-    DsmView,
     GraphNode,
     GraphView,
     GraphViewEdge,
@@ -239,6 +220,7 @@ from app.pipeline.config import load_pipeline_config
 from app.pipeline.findings import FindingBuilderFactory, production_weight_for
 from app.pipeline.rules import load_non_production_filter, load_rule_catalog
 from app.pipeline.stubs import key_to_filename
+from app.steps.parse_core.text import tokenize
 from tests.fixtures.fixture_facts import FileFacts, RepoFacts, load_repo
 from tests.fixtures.make_repos import all_specs as all_repo_specs
 from tests.fixtures.make_repos import build_repo
@@ -741,7 +723,6 @@ class SetBuilder:
         )
         functions: list[FunctionComplexity] = []
         universal: list[UniversalFile] = []
-        hasher = similarity.MinHasher(num_perm=16, seed=42)
         syntax: list[SyntaxFile] = []
         for path in self.analyzed():
             file = self.files[path]
@@ -758,19 +739,13 @@ class SetBuilder:
                             span=LineSpan(start_line=m.start, end_line=m.end),
                             ccn=_ccn(body),
                             nloc=len([b for b in body if b.strip()]),
-                            tokens=len(similarity.tokenize("\n".join(body))),
+                            tokens=len(tokenize("\n".join(body))),
                             parameters=len(m.params),
                             max_nesting=_nesting(body),
                         )
                     )
                     ufuncs.append(
-                        UniversalFunction(
-                            name=m.name,
-                            span=LineSpan(start_line=m.start, end_line=m.end),
-                            minhash=hasher.signature(
-                                similarity.shingles(similarity.tokenize("\n".join(body)))
-                            ),
-                        )
+                        UniversalFunction(name=m.name, span=LineSpan(start_line=m.start, end_line=m.end))
                     )
             indents = [(len(line) - len(line.lstrip(" "))) // 4 for line in lines if line.strip()]
             universal.append(
@@ -803,7 +778,7 @@ class SetBuilder:
         )
         self.put(
             Key.UNIVERSAL_FILES,
-            UniversalIndex(files=tuple(universal), minhash_permutations=16, shingle_size=5),
+            UniversalIndex(files=tuple(universal)),
         )
         self.syntax = SyntaxIndex(files=tuple(sorted(syntax, key=lambda s: s.path)))
         self.functions = functions
@@ -2105,12 +2080,6 @@ class SetBuilder:
             Key.DUPLICATION_CLONES,
             an.CloneIndex(clones=(), duplicated_line_share=0.0, tool_version="fixture"),
         )
-        self.put(
-            Key.DUPLICATION_NEAR,
-            an.NearDuplicateIndex(
-                pairs=(), threshold=0.8, functions_considered=len(self.functions), rate_per_1000_functions=0.0
-            ),
-        )
         ranked = sorted(
             (
                 (fid, n)
@@ -2147,15 +2116,6 @@ class SetBuilder:
                 ),
                 pareto_code_share=0.2,
                 pareto_change_share=0.5,
-            ),
-        )
-        self.put(
-            Key.EVOLUTION_CALIBRATION,
-            an.Calibration(
-                train_window=(self.head_date - timedelta(days=548), self.head_date - timedelta(days=183)),
-                test_window=(self.head_date - timedelta(days=183), self.head_date),
-                files_considered=len(ranked),
-                bugfix_commits_in_test_window=0,
             ),
         )
         self.put(
@@ -2299,7 +2259,6 @@ class SetBuilder:
                         ),
                     ),
                     endpoints=tuple(e.id for e in self.contracts.endpoints),
-                    entity_leaks=(next(p for p in self.files if p.endswith("OrderController.java")),),
                 )
             )
         self.put(Key.CONTRACTS_DATAFLOW, an.DataFlowSet(flows=tuple(flows)))
@@ -2402,33 +2361,6 @@ class SetBuilder:
             )
         self.ranked = ranked_input
         self.put(Key.FINDINGS_RANKED_INPUT, FindingList(findings=tuple(ranked_input)))
-        measures = []
-        for f in sorted(ranked_input, key=lambda f: (-f.priority, f.fingerprint)):
-            mtype = {
-                "ARCH-001": MeasureType.BREAK_CYCLE,
-                "DES-002": MeasureType.SPLIT_CLASS,
-                "ARCH-003": MeasureType.FIX_VIOLATION,
-                "ARCH-007": MeasureType.ROUTE_VIA_API,
-                "SYS-002": MeasureType.UPGRADE_DEPENDENCY,
-            }.get(f.rule_id)
-            if mtype is None:
-                continue
-            measures.append(
-                Measure(
-                    id=f"m-{f.fingerprint}",
-                    type=mtype,
-                    title=f"Maßnahme: {f.title}",
-                    finding_fingerprints=(f.fingerprint,),
-                    actions=f.fix.actions if f.fix else (),
-                    expected_impact=f.impact,
-                    effort=f.effort or Effort.M,
-                    rationale="Fixture-Maßnahme (wird von BE-22 berechnet).",
-                    assumptions=("Die Funktion bleibt erhalten.",),
-                    priority=f.priority,
-                )
-            )
-        self.measures = measures
-        self.put(Key.MEASURES_CANDIDATES, MeasureList(measures=tuple(measures)))
 
     def stage4(self) -> None:
         nodes = sorted(self.modules)
@@ -2474,24 +2406,6 @@ class SetBuilder:
             ),
         )
         index = {m: i for i, m in enumerate(nodes)}
-        self.put(
-            Key.VIEW_DSM_MODULE,
-            DsmView(
-                entities=tuple(nodes),
-                labels=tuple(n.rsplit(":", 1)[1] for n in nodes),
-                cells=tuple(
-                    DsmCell(
-                        row=index[s],
-                        col=index[d],
-                        weight=e.weight,
-                        kind="cycle"
-                        if s in cyc and d in cyc
-                        else ("forward" if index[s] < index[d] else "backward"),
-                    )
-                    for (s, d), e in sorted(self.module_edges.items())
-                ),
-            ),
-        )
         self.put(
             Key.VIEW_TREEMAP,
             TreemapView(
@@ -2551,45 +2465,6 @@ class SetBuilder:
             ),
         )
         self.put(Key.image("module_graph"), BinaryArtifact(media_type="image/png", data=tiny_png()))
-        cut = [
-            (pidx[s], pidx[d], w)
-            for s, d, w, _p in self.file_edge_list
-            if self.module_of(s) in cyc
-            and self.module_of(d) in cyc
-            and self.module_of(s) != self.module_of(d)
-        ]
-        base = SimMetrics(
-            propagation_cost=self.pc_file,
-            largest_cycle_size=max((len(c) for c in self.cycles), default=0),
-            cycle_count=len(self.cycles),
-            files_in_cycles=0,
-            modules_in_cycles=len(cyc),
-        )
-        self.put(
-            Key.SIMULATOR_PAYLOAD,
-            SimulatorPayload(
-                candidates=tuple(
-                    SimCandidate(
-                        source_index=s,
-                        target_index=d,
-                        weight=w,
-                        module_pair=(nodes[self.filegraph.module_of[s]], nodes[self.filegraph.module_of[d]]),
-                        rank=i,
-                    )
-                    for i, (s, d, w) in enumerate(cut, start=1)
-                ),
-                baseline=base,
-                scenarios=(
-                    SimScenario(
-                        k="all",
-                        metrics=base.model_copy(
-                            update={"cycle_count": 0, "largest_cycle_size": 0, "modules_in_cycles": 0}
-                        ),
-                    ),
-                ),
-                algorithm_version="fixture-1",
-            ),
-        )
 
     def stage6_7(self) -> None:
         items = [
@@ -2691,88 +2566,30 @@ class SetBuilder:
         )
         usage = LlmUsageSummary(enabled=False, provider="none", preview_estimated_cost_eur=0.0)
         overall = self.scores.overall
-        plan_steps, cumulative = [], overall.score
-        for i, m in enumerate(self.measures, start=1):
-            gain = next((x.delta_score for x in m.expected_impact if x.dimension == "overall"), 0.0)
-            new = min(100.0, cumulative + gain)
-            plan_steps.append(
-                PlanStep(
-                    rank=i,
-                    measure_id=m.id,
-                    cumulative_impact=(
-                        GradeImpact(
-                            dimension="overall",
-                            from_grade=overall.grade,
-                            to_grade=CONFIG.grading.grade_for(0.5 + new / 20),
-                            from_score=overall.score,
-                            to_score=new,
-                        ),
-                    ),
-                )
-            )
-            cumulative = new
-        final_grade = CONFIG.grading.grade_for(0.5 + cumulative / 20)
-        plan = MeasurePlan(
-            measures=tuple(self.measures),
-            steps=tuple(plan_steps),
-            grade_path=(overall.grade.value, final_grade.value),
-            statement=f"Mit Maßnahmen 1–{len(self.measures)}: {overall.grade.value} → {final_grade.value}"
-            if self.measures
-            else "",
-            matrix=tuple(
-                MatrixPoint(
-                    measure_id=m.id,
-                    impact=next((x.delta_score for x in m.expected_impact if x.dimension == "overall"), 0.0),
-                    effort_points={"S": 1.0, "M": 3.0, "L": 8.0}[m.effort.value],
-                    quadrant="quick_win" if m.effort is Effort.S else "big_project",
-                )
-                for m in self.measures
-            ),
-        )
-        self.put(Key.REPORT_PLAN, plan)
         weakest = min(
             (d for d in self.scores.dimensions if d.rating is not None), key=lambda d: d.rating or 0
         )
-        sentences = (
-            RefSentence(
-                text=f"Kritischste Dimension ist {weakest.dimension.value} mit Note {weakest.grade.value if weakest.grade else '–'}.",
-                refs=(Ref(kind="dimension", id=weakest.dimension.value),),
-            ),
-            *(
-                (
-                    RefSentence(
-                        text="Zuerst angehen: "
-                        + "; ".join(by_fp[fp].title for fp in ranked_fps.top[:3])
-                        + ".",
-                        refs=tuple(Ref(kind="finding", id=fp) for fp in ranked_fps.top[:3]),
-                    ),
-                )
-                if ranked_fps.top
-                else ()
-            ),
-            RefSentence(
-                text=f"Analysiert wurden {len(self.analyzed())} Dateien in {len(self.modules)} Modulen.",
-                refs=(Ref(kind="view", id=Key.VIEW_METHODOLOGY),),
-            ),
-        )
         verdict = (
-            f"Gesamtnote {overall.grade.value}: {len(self.ranked)} gruppierte Findings, "
-            f"am schwächsten ist {weakest.dimension.value}."
+            f"Overall score {round(overall.score)} of 100: {len(self.ranked)} grouped findings, "
+            f"the weakest area is {weakest.dimension.value}."
         )
         narrative = Narrative(
             sections=tuple(
                 NarrativeSection(
                     id=f"dimension.{d.dimension.value}",
                     title=d.dimension.value,
-                    text=f"Note {d.grade.value if d.grade else '–'}.",
+                    text=f"Score {round(d.score) if d.score is not None else '–'} of 100.",
                     provenance=Provenance.TEMPLATE,
                     refs=(Ref(kind="dimension", id=d.dimension.value),),
                 )
                 for d in self.scores.dimensions
             )
         )
-        summary = ManagementSummary(sentences=sentences)
-        self.put(Key.REPORT_NARRATIVE, NarrativeBundle(narrative=narrative, management_summary=summary))
+        summary = ExecutiveSummary(
+            text=f"The overall score is {round(overall.score)} of 100; {weakest.dimension.value} is the weakest area."
+            + (f" Most urgent: {by_fp[ranked_fps.top[0]].title}." if ranked_fps.top else "")
+        )
+        self.put(Key.REPORT_NARRATIVE, NarrativeBundle(narrative=narrative, summary=summary))
         view_keys = sorted(
             {k for k in expected_keys(self.kind) if k.startswith("view.")}
             | {self.graph_key, Key.image("module_graph")}
@@ -2820,7 +2637,6 @@ class SetBuilder:
             ),
             dimensions=self.scores.dimensions,
             top_findings=ranked_fps.top,
-            plan=plan,
             architecture=ArchitectureSummary(
                 style="layered",
                 confidence=round(self.conformance * 0.9, 6),
@@ -2829,13 +2645,11 @@ class SetBuilder:
                 module_count=len(self.modules),
             ),
             narrative=narrative,
-            management_summary=summary,
-            calibration=CalibrationSummary(statement="Zu wenig Historie für eine Kalibrierung (Fixture)."),
+            summary=summary,
             views=ViewRefs(keys=tuple(view_keys)),
         )
         self.put(Key.REPORT, report)
-        self.views(report, ranked_fps, by_fp, usage, plan)
-        self.parquet()
+        self.views(report, ranked_fps, by_fp, usage)
 
     def card(self, f: Finding, rank: int | None = None) -> v.FindingCardData:
         return v.FindingCardData(
@@ -2859,31 +2673,32 @@ class SetBuilder:
         ranked: RankedFingerprints,
         by_fp: dict[str, Finding],
         usage: LlmUsageSummary,
-        plan: MeasurePlan,
     ) -> None:
-        cards = [self.card(by_fp[fp], i) for i, fp in enumerate(ranked.top, start=1)]
+        weights = dict(self.scores.weights)
+        total_weight = sum(weights.values()) or 1.0
         self.put(
             Key.VIEW_OVERVIEW,
             v.OverviewView(
-                hero=v.Hero(
-                    overall=report.overall,
-                    grade_label=GRADE_LABELS[report.overall.grade],
-                    management_summary=report.management_summary,
-                    commit_sha=self.head_sha,
-                    commit_date=self.head_date,
-                    coverage=report.meta.coverage,
+                overall=report.overall,
+                summary=report.summary,
+                last_commit=v.LastCommit(
+                    sha=self.head_sha,
+                    date=self.head_date,
+                    author="Fixture Author",
+                    message="Fixture head commit",
+                    ref="main",
+                    commit_count=max(1, len(self.commits)),
                 ),
-                dimensions=report.dimensions,
-                top_findings=tuple(cards),
-                plan_teaser=v.PlanTeaser(
-                    statement=plan.statement,
-                    from_grade=report.overall.grade,
-                    to_grade=Grade(plan.grade_path[-1]) if plan.grade_path else None,
-                    measure_count=len(plan.measures),
-                    matrix=plan.matrix,
+                dimensions=tuple(
+                    v.DimensionSummary(
+                        dimension=d.dimension,
+                        score=d.score,
+                        confidence=d.confidence,
+                        weight=round(weights.get(d.dimension, 0.0) / total_weight, 6),
+                    )
+                    for d in report.dimensions
                 ),
-                mini_map_view_key=self.graph_key,
-                drift_teaser=v.DriftTeaser(bad=1, good=0, since_label="03/2025") if not self.system else None,
+                coverage=report.meta.coverage,
             ),
         )
         facet = lambda values: tuple(
@@ -2907,37 +2722,11 @@ class SetBuilder:
                     score=d,
                     sub_metrics=(),
                     findings=tuple(self.card(f) for f in self.ranked if f.dimension is d.dimension),
-                    not_iso_note="zusätzlich, nicht Teil von ISO/IEC 25010"
+                    not_iso_note="additional, not part of ISO/IEC 25010"
                     if d.dimension is Dimension.KNOWLEDGE
                     else None,
                 ),
             )
-        self.put(
-            Key.VIEW_METHODOLOGY,
-            v.MethodologyView(
-                metrics=tuple(CATALOG.metrics.values()),
-                rules=tuple(
-                    v.RuleSummary(
-                        id=r.id,
-                        title=r.title_template,
-                        dimension=str(r.dimension),
-                        module=r.module,
-                        literature=r.literature,
-                        one_liner=r.explain.one_liner,
-                    )
-                    for r in CATALOG.rules.values()
-                ),
-                tool_versions=report.meta.tool_versions,
-                determinism="Gleicher Commit, gleiche Konfiguration und gleiche Tool-Versionen ergeben ein byte-identisches Report-JSON.",
-                security_promise="Es wurde kein Code des analysierten Repositorys ausgeführt.",
-                calibration=report.calibration,
-                coverage=report.meta.coverage,
-                literature=tuple(
-                    v.LiteratureView(id=e.id, citation=e.citation) for e in CATALOG.literature.values()
-                ),
-                llm_usage=usage,
-            ),
-        )
         self.put(
             Key.VIEW_ARCHITECTURE_STYLE,
             v.ArchitectureStyleView(
@@ -2945,7 +2734,7 @@ class SetBuilder:
                     style="layered",
                     confidence=report.architecture.confidence,
                     alternatives=(("hexagonal", 0.31),),
-                    why="Dateinamen-Konventionen ordnen die meisten Dateien den Schichten presentation → application → persistence → domain zu.",
+                    why="Fit = conformance of the dependencies × square root of the file-role coverage.",
                     rule_source="template",
                 )
             ),
@@ -2973,60 +2762,34 @@ class SetBuilder:
                 ),
             ),
         )
-        cyc = {m for c in self.cycles for m in c}
-        self.put(
-            Key.VIEW_ARCHITECTURE_INSIGHTS,
-            v.ArchitectureInsightsView(
-                area_matrix=tuple(
-                    v.AreaCell(source=s, target=d, weight=e.weight, in_cycle=s in cyc and d in cyc)
-                    for (s, d), e in sorted(self.module_edges.items())
-                ),
-                heaviest_modules=tuple(
-                    v.EntityRow(
-                        entity_id=m,
-                        label=m.rsplit(":", 1)[1],
-                        values={"loc_code": float(sum(self.loc[p] for p in ps))},
-                    )
-                    for m, ps in sorted(
-                        self.modules.items(), key=lambda kv: -sum(self.loc[p] for p in kv[1])
-                    )[:5]
-                ),
-                cycles=tuple(
-                    v.CycleOverview(
-                        members=c,
-                        is_runtime=True,
-                        finding_fingerprint=next(
-                            (f.fingerprint for f in self.ranked if f.rule_id == "ARCH-001"), None
-                        ),
-                    )
-                    for c in self.cycles
-                ),
-                attention=tuple(cards[:3]),
-            ),
-        )
+        hotspot_table = self.out[Key.EVOLUTION_HOTSPOTS]
+        assert isinstance(hotspot_table, an.HotspotTable)
         self.put(
             Key.VIEW_HOTSPOTS,
             v.HotspotsView(
-                hotspots=self.out[Key.EVOLUTION_HOTSPOTS].hotspots,  # type: ignore[attr-defined]
-                pareto_statement="20 % des Codes ziehen 50 % der Änderungen an.",
-                calibration=self.out[Key.EVOLUTION_CALIBRATION],  # type: ignore[arg-type]
-                color_metrics=("hotspot_score", "revisions_12m"),
+                files=tuple(
+                    v.HotspotFile(
+                        file_id=h.file_id,
+                        revisions=h.revisions,
+                        complexity=h.complexity,
+                        complexity_metric=h.complexity_metric,
+                    )
+                    for h in hotspot_table.hotspots
+                ),
+                window_days=hotspot_table.window_days,
+                pareto_code_share=0.2,
+                pareto_change_share=0.5,
+                pareto_statement="20% of the code attracts 50% of all changes in the last 365 days.",
             ),
         )
-        self.put(
-            Key.VIEW_QUALITY_COMPLEXITY,
-            v.QualityComplexityView(
-                profiles=self.out[Key.COMPLEXITY_PROFILE].profiles,  # type: ignore[attr-defined]
-                duplicated_line_share=0.0,
-                near_duplicate_rate=0.0,
-            ),
-        )
+        self.put(Key.VIEW_QUALITY_COMPLEXITY, v.QualityComplexityView(duplicated_line_share=0.0))
         self.put(
             Key.VIEW_QUALITY_LINT,
             v.QualityLintView(
                 mode="baseline",
-                tools_not_applicable={"ruff": "keine Python-Dateien"},
-                curated_rule_fingerprints=tuple(f.fingerprint for f in self.ranked if f.rule_id == "PAT-001"),
+                tools_not_applicable={"ruff": "no Python files"},
+                style_consistency=1.0,
+                lint_density_per_kloc=0.0,
             ),
         )
         ts = self.out[Key.TESTS_SUMMARY]
@@ -3035,27 +2798,19 @@ class SetBuilder:
             v.QualityTestsView(
                 test_ratio=ts.test_ratio,
                 static_reference_share=ts.static_reference_share,  # type: ignore[attr-defined]
-                no_coverage_note="Statisch geschätzte Testreferenzierung – keine Coverage.",
             ),
         )
-        self.put(
-            Key.VIEW_CARE,
-            v.CareView(
-                style_consistency=1.0,
-                lint_density_per_kloc=0.0,
-                dead_code_fingerprints=tuple(f.fingerprint for f in self.ranked if f.rule_id == "MNT-001"),
-            ),
-        )
+        self.put(Key.VIEW_QUALITY_MAINTENANCE, v.QualityMaintenanceView())
         self.put(
             Key.VIEW_SECURITY,
-            v.SecurityView(vulnerabilities=(), coverage_notes=("OSV im Fixture nicht abgefragt",)),
+            v.SecurityView(vulnerabilities=(), coverage_notes=("OSV not queried in the fixture",)),
         )
         self.put(
             Key.VIEW_TEAM,
             v.TeamView(
                 truck_factor=self.out[Key.KNOWLEDGE_SUMMARY].truck_factor,  # type: ignore[attr-defined]
                 modules=self.out[Key.KNOWLEDGE_SUMMARY].modules,  # type: ignore[attr-defined]
-                proxy_note="Sozio-technische Kongruenz ist ein Proxy aus gemeinsamen Änderungen.",
+                proxy_note="Socio-technical congruence is a proxy derived from shared changes.",
             ),
         )
         self.put(Key.VIEW_DEPENDENCIES, v.DependenciesView(packages=self.out[Key.DEPS_INVENTORY].packages))  # type: ignore[attr-defined]
@@ -3069,22 +2824,30 @@ class SetBuilder:
                         reach=f.reach,
                         layers={x.layer: x.files for x in f.layers},
                         endpoints=self.contracts.endpoints,
-                        leaks=f.entity_leaks,
                     )
                     for f in self.out[Key.CONTRACTS_DATAFLOW].flows
                 )
             ),
         )  # type: ignore[attr-defined]
         self.put(
-            Key.VIEW_PLAN,
-            v.PlanView(
-                measures=plan.measures,
-                steps=plan.steps,
-                grade_path=plan.grade_path,
-                statement=plan.statement,
-                matrix=plan.matrix,
-                simulator_available=True,
-                assumptions_note="Erwartete Wirkung (Simulation); Annahmen je Maßnahme.",
+            Key.VIEW_ACTIONS,
+            v.ActionsView(
+                actions=tuple(
+                    v.SuggestedAction(
+                        id=f"a{i}",
+                        title=f"Address: {f.title}",
+                        description=f.summary,
+                        finding_fingerprints=(f.fingerprint,),
+                        effort=f.effort,
+                        dimension=f.dimension,
+                    )
+                    for i, f in enumerate(
+                        sorted(self.ranked, key=lambda f: (-f.priority, f.fingerprint))[:5], start=1
+                    )
+                ),
+                findings_considered=min(100, len(self.ranked)),
+                limit=100,
+                provenance=Provenance.TEMPLATE,
             ),
         )
         self.put(
@@ -3173,7 +2936,7 @@ class SetBuilder:
                     TimelineSeries(metric_id="loc_code", points=series_points),
                     TimelineSeries(metric_id="score:overall", points=score_points),
                 ),
-                events=(EventMarker(date=CUTOFF, kind="cutoff", label="01.03.2025"),),
+                events=(EventMarker(date=CUTOFF, kind="cutoff", label="2025-03-01"),),
             )
             self.put(Key.TIMELINE_SERIES, timeline)
             band = BaselineBand(
@@ -3206,17 +2969,6 @@ class SetBuilder:
                 api_stability=ApiStability(added=(), removed=()),
             )
             self.put(Key.TIMELINE_DRIFT, drift)
-            self.put(
-                Key.VIEW_TIMELINE,
-                v.TimelineView(
-                    series=timeline.series,
-                    drift=drift.metrics,
-                    module_drift=drift.modules,
-                    api_stability=drift.api_stability,
-                    score_series=timeline.series[1],
-                    cutoff_label="01.03.2025",
-                ),
-            )
 
     def loc_at(self, snapshot: SnapshotRef) -> int:
         total = 0
@@ -3230,33 +2982,6 @@ class SetBuilder:
             if path in self.files and self.files[path].is_source:
                 total += max(0, n)
         return total
-
-    def parquet(self) -> None:
-        rows = []
-        for key in sorted(k for k in self.out if k.startswith("metrics/")):
-            table = self.out[key]
-            assert isinstance(table, MetricTable)
-            rows.extend(
-                (r.entity_id, r.entity_id.split(":", 1)[0], r.metric_id, r.value, table.step_id)
-                for r in table.rows
-            )
-        rows.sort(key=lambda r: (r[2], r[1], r[0], r[4]))
-        table = pa.table(
-            {
-                "node": [r[0] for r in rows],
-                "level": [r[1] for r in rows],
-                "metric": [r[2] for r in rows],
-                "value": pa.array([r[3] for r in rows], type=pa.float64()),
-                "pct": pa.array([None] * len(rows), type=pa.float64()),
-                "step": [r[4] for r in rows],
-            }
-        )
-        sink = io.BytesIO()
-        pq.write_table(table, sink, compression="zstd", write_statistics=False)
-        self.put(
-            Key.EXPORT_METRICS_PARQUET,
-            BinaryArtifact(media_type="application/vnd.apache.parquet", data=sink.getvalue()),
-        )
 
 
 def expected_keys(kind: str) -> set[str]:

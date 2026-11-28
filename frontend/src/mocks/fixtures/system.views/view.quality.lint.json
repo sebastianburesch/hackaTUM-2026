@@ -1,19 +1,17 @@
 {
- "conventionEntropy": 0.135213,
- "curatedRuleFingerprints": [
-  "42165050b463e231"
- ],
- "declaredStandards": [],
  "densityPerKloc": {},
+ "lintDensityPerKloc": null,
  "mode": "baseline",
+ "rules": [],
+ "styleConsistency": 1.0,
+ "tools": [],
  "toolsNotApplicable": {
   "biome": "tool 'biome' not installed",
   "checkstyle": "tool 'checkstyle' not installed",
   "editorconfig": "tool 'editorconfig-checker' not installed",
-  "hadolint": "keine Dockerfiles",
+  "hadolint": "no Dockerfiles",
   "pmd": "tool 'pmd' not installed",
-  "ruff": "keine Python-Dateien",
-  "shellcheck": "keine Shell-Skripte"
- },
- "topRules": []
+  "ruff": "no Python files",
+  "shellcheck": "no shell scripts"
+ }
 }

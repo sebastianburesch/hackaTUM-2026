@@ -35,9 +35,9 @@ interface FindingPage {
 }
 
 export interface Overview {
-  grade: string | null;
-  label: string;
-  verdict: string;
+  /** Overall score 1–100. */
+  score: number | null;
+  summary: string;
 }
 
 export interface Session {
@@ -53,7 +53,7 @@ export interface Session {
   findings: EditorFinding[];
   overview: Overview | null;
   hotspots: { path: string; score: number }[];
-  measures: { title: string; effort: string }[];
+  actions: { title: string; effort: string | null; findings: number }[];
 }
 
 export class NoProjectError extends Error {
@@ -65,7 +65,7 @@ export class NoProjectError extends Error {
 export async function loadOffline(root: string, source: string): Promise<Session> {
   const file = path.isAbsolute(source) ? source : path.join(root, source);
   const findings = parseOffline(await fs.readFile(file, "utf8"));
-  return { root, offline: true, projectId: null, projectName: path.basename(file), repoKey: null, analysisId: null, analyzedSha: null, headSha: await git.headSha(root), exactMatch: false, findings, overview: null, hotspots: [], measures: [] };
+  return { root, offline: true, projectId: null, projectName: path.basename(file), repoKey: null, analysisId: null, analyzedSha: null, headSha: await git.headSha(root), exactMatch: false, findings, overview: null, hotspots: [], actions: [] };
 }
 
 export async function loadFromServer(api: Api, root: string): Promise<Session> {
@@ -89,7 +89,7 @@ export async function loadFromServer(api: Api, root: string): Promise<Session> {
     }
   }
   chosen ??= analyses[0];
-  const base: Session = { root, offline: false, projectId: match.project.id, projectName: match.project.name, repoKey: match.repo.key, analysisId: chosen?.id ?? null, analyzedSha: chosen?.commitSha ?? null, headSha: head, exactMatch, findings: [], overview: null, hotspots: [], measures: [] };
+  const base: Session = { root, offline: false, projectId: match.project.id, projectName: match.project.name, repoKey: match.repo.key, analysisId: chosen?.id ?? null, analyzedSha: chosen?.commitSha ?? null, headSha: head, exactMatch, findings: [], overview: null, hotspots: [], actions: [] };
   if (!chosen) return base;
 
   const findings: EditorFinding[] = [];
@@ -100,19 +100,19 @@ export async function loadFromServer(api: Api, root: string): Promise<Session> {
     cursor = page.nextCursor;
   } while (cursor && findings.length < 5000);
 
-  const [overview, hotspots, plan] = await Promise.all([
-    api.get<{ hero: { overall: { grade: string | null; verdict: string }; gradeLabel: string } }>(`/analyses/${chosen.id}/views/view.overview`).catch(() => null),
-    api.get<{ hotspots: { fileId: string; hotspotScore: number; rank: number }[] }>(`/analyses/${chosen.id}/views/view.hotspots`).catch(() => null),
-    api.get<{ measures: { title: string; effort: string }[] }>(`/analyses/${chosen.id}/views/view.plan`).catch(() => null),
+  const [overview, hotspots, actions] = await Promise.all([
+    api.get<{ overall: { score: number | null }; summary: { text: string } }>(`/analyses/${chosen.id}/views/view.overview`).catch(() => null),
+    api.get<{ files: { fileId: string; revisions: number }[] }>(`/analyses/${chosen.id}/views/view.hotspots`).catch(() => null),
+    api.get<{ actions: { title: string; effort: string | null; findingFingerprints: string[] }[] }>(`/analyses/${chosen.id}/views/view.actions`).catch(() => null),
   ]);
   return {
     ...base,
     findings,
-    overview: overview ? { grade: overview.hero.overall.grade, label: overview.hero.gradeLabel, verdict: overview.hero.overall.verdict } : null,
-    hotspots: (hotspots?.hotspots ?? [])
-      .sort((a, b) => a.rank - b.rank)
+    overview: overview ? { score: overview.overall.score, summary: overview.summary.text } : null,
+    hotspots: [...(hotspots?.files ?? [])]
+      .sort((a, b) => b.revisions - a.revisions)
       .slice(0, 10)
-      .map((h) => ({ path: h.fileId.replace(/^file:/, ""), score: h.hotspotScore })),
-    measures: (plan?.measures ?? []).slice(0, 10),
+      .map((h) => ({ path: h.fileId.replace(/^file:/, ""), score: h.revisions })),
+    actions: (actions?.actions ?? []).map((a) => ({ title: a.title, effort: a.effort, findings: a.findingFingerprints.length })),
   };
 }

@@ -5,23 +5,18 @@ from pathlib import Path
 import pytest
 
 from app.adapters.tools.recorded import RecordedToolRunner
-from app.domain.ids import file_id, module_id
-from app.domain.models.analysis import LintSummary, StyleProfile
+from app.domain.models.analysis import LintSummary
 from app.domain.models.common import Severity
-from app.domain.models.findings import FindingList
-from app.domain.models.graph import ModuleInfo, ModulePartition
 from app.domain.models.metrics import MetricRow, MetricTable
-from app.domain.models.parse import LocEntry, LocTable, UniversalFile, UniversalIndex
+from app.domain.models.parse import LocTable
 from app.domain.models.syntax import IdentKind, SyntaxIndex
-from app.domain.models.views import CareView, QualityLintView
+from app.domain.models.views import QualityLintView
 from app.ports.tools import ToolName
-from app.steps.parse_core.text import style
 from app.steps.quality.curated import CuratedRulesStep, load_curated_rules
 from app.steps.quality.dead_code import DeadCodeStep
 from app.steps.quality.lint import LINT_STEPS, LintParams, LintStep, LintSummaryStep
 from app.steps.quality.standard import CodingStandardStep
-from app.steps.quality.style import StyleConsistencyStep
-from app.steps.quality.views import CareViewStep, QualityLintViewStep
+from app.steps.quality.views import QualityLintViewStep
 from tests.fixtures.make_repos import all_specs
 from tests.fixtures.repo_spec import RepoSpec
 from tests.support import load_fixture_artifacts, make_context
@@ -162,55 +157,6 @@ def test_coding_standard_flags_mixed_naming_conventions(tmp_path: Path) -> None:
     assert values[("conventional_commit_share", "repo:")] is not None
 
 
-def test_style_consistency_reports_expected_deviations_for_style_mixed(tmp_path: Path) -> None:
-    spec = all_specs()["style-mixed"]
-    tree = {p: t for p, t in spec.commits[0].changes.items() if isinstance(t, str)}
-    universal = UniversalIndex(
-        files=tuple(
-            UniversalFile(
-                path=p,
-                language="typescript",
-                indent_complexity_sum=1,
-                indent_complexity_max=1,
-                nesting_max=1,
-                style=style(t, "typescript", ()),
-            )
-            for p, t in sorted(tree.items())
-        )
-    )
-    loc = LocTable(
-        files=tuple(
-            LocEntry(path=p, language="typescript", code=len(t.splitlines()), comment=0, blank=0)
-            for p, t in sorted(tree.items())
-        )
-    )
-    legacy = ("src/b.ts", "src/c.ts")
-    partition = ModulePartition(
-        modules=tuple(
-            ModuleInfo(id=module_id(m), name=m, file_count=1, code_lines=1) for m in ("core", "legacy")
-        ),
-        assignment={file_id(p): module_id("legacy" if p in legacy else "core") for p in tree},
-        partition_reason="test",
-    )
-    step = StyleConsistencyStep()
-    ctx = make_context(
-        step,
-        tmp=tmp_path,
-        extra_inputs={"universal.files": universal, "metrics.loc": loc, "model.modules": partition},
-    )
-    result = step.run(ctx, step.Params(min_module_files=1))
-    profile = result.artifacts["quality.style"]
-    assert isinstance(profile, StyleProfile)
-    deviations = {d.path: d.reasons for d in profile.deviations}
-    assert deviations == {
-        "src/b.ts": ("indent: tabs statt spaces",),
-        "src/c.ts": ("indent_width: 4 statt 2", "line_endings: crlf statt lf"),
-    }
-    assert profile.languages[0].dominant == {"indent": "spaces", "indent_width": "2", "line_endings": "lf"}
-    assert profile.module_consistency == {"module:core": 1.0, "module:legacy": 0.0}
-    assert [(f.rule_id, f.entity_ids) for f in result.findings] == [("STD-003", ("module:legacy",))]
-
-
 def test_dead_code_reports_unused_customer_entity_as_candidate(tmp_path: Path) -> None:
     step = DeadCodeStep()
     result = step.run(make_context(step, tmp=tmp_path), step.Params())
@@ -220,23 +166,12 @@ def test_dead_code_reports_unused_customer_entity_as_candidate(tmp_path: Path) -
     assert [o.path for o in finding.occurrences] == ["src/main/java/de/example/shop/customer/Customer.java"]
 
 
-def test_quality_lint_view_lists_curated_findings_in_ranked_order(tmp_path: Path) -> None:
+def test_quality_lint_view_reports_baseline_mode_and_sorted_rules(tmp_path: Path) -> None:
     step = QualityLintViewStep()
-    ranked = load_fixture_artifacts("layered-java", ["findings.ranked_input"])["findings.ranked_input"]
-    assert isinstance(ranked, FindingList)
     view = step.run(make_context(step, tmp=tmp_path), step.Params()).artifacts["view.quality.lint"]
     assert isinstance(view, QualityLintView)
     assert view.mode == "baseline"
-    assert view.curated_rule_fingerprints == tuple(
-        f.fingerprint for f in ranked.findings if f.rule_id == "PAT-001"
-    )
+    counts = [r.count for r in view.rules]
+    assert counts == sorted(counts, reverse=True)
 
 
-def test_care_view_combines_style_lint_and_process(tmp_path: Path) -> None:
-    step = CareViewStep()
-    view = step.run(make_context(step, tmp=tmp_path), step.Params()).artifacts["view.care"]
-    assert isinstance(view, CareView)
-    style_fixture = load_fixture_artifacts("layered-java", ["quality.style"])["quality.style"]
-    assert isinstance(style_fixture, StyleProfile)
-    assert view.style_consistency == style_fixture.consistency
-    assert view.lint_density_per_kloc is None  # fixture: no tool ran → not determinable, never 0

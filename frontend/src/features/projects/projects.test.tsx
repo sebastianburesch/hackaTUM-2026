@@ -24,19 +24,19 @@ describe("FE-01 projects & run", () => {
   it("re-analyses a project and follows the run to the result", async () => {
     const router = renderAt("/");
     expect(await screen.findByText("Shop (layered-java)")).toBeInTheDocument();
-    const [reanalyse] = screen.getAllByRole("button", { name: /Neu analysieren/ });
+    const [reanalyse] = screen.getAllByRole("button", { name: /Re-analyse/ });
     if (reanalyse) fireEvent.click(reanalyse);
-    expect(await screen.findByRole("list", { name: "Stufen" })).toBeInTheDocument();
+    expect(await screen.findByRole("list", { name: "Stages" })).toBeInTheDocument();
     expect(router.state.location.pathname).toMatch(/^\/runs\//);
-    expect(await screen.findByRole("link", { name: /Ergebnis öffnen/ })).toHaveAttribute("href", "/projects/demo-project/a/demo-analysis");
+    expect(await screen.findByRole("link", { name: /Open result/ })).toHaveAttribute("href", "/projects/demo-project/a/demo-analysis");
   });
 
   it("validates repository URLs live and prefills examples", async () => {
     renderAt("/projects/new?example=petclinic");
     expect(await screen.findByDisplayValue("Spring Petclinic")).toBeInTheDocument();
     expect(screen.getByText("spring-petclinic/spring-petclinic-angular")).toBeInTheDocument();
-    const [first] = screen.getAllByLabelText("Repository-URL");
+    const [first] = screen.getAllByLabelText("Repository URL");
     if (first) fireEvent.change(first, { target: { value: "http://github.com/a/b" } });
-    expect(screen.getByText("Nur https:// ist erlaubt.")).toBeInTheDocument();
+    expect(screen.getByText("Only https:// is allowed.")).toBeInTheDocument();
   });
 });

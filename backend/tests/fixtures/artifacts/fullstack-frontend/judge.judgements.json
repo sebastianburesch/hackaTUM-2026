@@ -1,1 +1,1 @@
-{"judgements":{"1c523925aa1ec1ee":{"claims":[],"confidence":"medium","model":null,"prompt_hash":null,"provenance":"template","responsibilities":[],"suggested_fix":null,"text":"Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.","verdict":null}},"rejected":{}}
+{"judgements":{"1c523925aa1ec1ee":{"claims":[],"confidence":"medium","model":null,"prompt_hash":null,"provenance":"template","responsibilities":[],"suggested_fix":null,"text":"A known, error-prone pattern was found several times.","verdict":null}},"rejected":{}}

@@ -1,0 +1,1 @@
+{"actions":[{"description":"A known, error-prone pattern was found several times.","dimension":"modifiability","effort":"S","finding_fingerprints":["1c523925aa1ec1ee"],"id":"a1","title":"Address: Error-prone code pattern"}],"findings_considered":1,"limit":100,"model":null,"provenance":"template"}

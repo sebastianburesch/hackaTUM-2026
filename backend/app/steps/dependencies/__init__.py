@@ -12,10 +12,11 @@ from app.domain.ids import dependency_id, file_id, repo_id
 from app.domain.models.common import CoverageNote, LineSpan, SourceRef
 from app.domain.models.dependencies import DependencyInventory, ManifestIndex, Package
 from app.domain.models.facts import Fact
+from app.domain.models.findings import FindingList
 from app.domain.models.inventory import FileInventory, RepoProfile
 from app.domain.models.metrics import MetricRow, MetricTable
 from app.domain.models.report import DataSnapshotRef
-from app.domain.models.views import DependenciesView
+from app.domain.models.views import DependenciesView, OutdatedDependency
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
@@ -193,7 +194,7 @@ class Outdated(DependencyStep):
                             "major_version_lag",
                             dependency_id(ecosystem, item.name),
                             lag,
-                            f"{item.name}: {lag} Hauptversionen Rückstand",
+                            f"{item.name}: {lag} major versions behind",
                         )
                         for item, lag in warnings
                     ),
@@ -278,17 +279,38 @@ class Licenses(DependencyStep):
 @register_step
 class ViewDependencies(DependencyStep):
     id = "explain.view.dependencies"
+    version = "1.1.0"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
     requires = ("deps.inventory",)
-    optional_requires = ("metrics/analyze.outdated",)
+    optional_requires = ("metrics/analyze.outdated", "findings/analyze.outdated")
     provides = ("view.dependencies",)
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         inventory = ctx.inputs.get("deps.inventory", DependencyInventory)
         outdated = ctx.inputs.maybe("metrics/analyze.outdated", MetricTable)
+        warned = ctx.inputs.maybe("findings/analyze.outdated", FindingList)
+        lagging: dict[str, OutdatedDependency] = {}
+        for finding in warned.findings if warned else ():
+            lag_facts = [f for f in finding.facts if f.metric_id == "major_version_lag"]
+            # facts and occurrences are emitted in the same order (one per lagging dependency)
+            for fact, span in zip(
+                lag_facts, (*finding.occurrences, *([None] * len(lag_facts))), strict=False
+            ):
+                if isinstance(fact.value, int | float) and not isinstance(fact.value, bool):
+                    lagging.setdefault(
+                        fact.entity_id,
+                        OutdatedDependency(
+                            entity_id=fact.entity_id,
+                            name=fact.entity_id.split(":", 2)[-1],
+                            major_lag=int(fact.value),
+                            manifest_path=finding.primary_span.path if finding.primary_span else None,
+                            manifest_line=span.start_line if span else None,
+                        ),
+                    )
         view = DependenciesView(
             packages=inventory.packages,
+            outdated=tuple(sorted(lagging.values(), key=lambda d: (-d.major_lag, d.name))),
             outdated_share=outdated.repo_value("outdated_share") if outdated else None,
             mean_major_lag=outdated.repo_value("mean_major_lag") if outdated else None,
             data_snapshots=tuple(

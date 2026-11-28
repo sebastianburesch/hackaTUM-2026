@@ -1,5 +1,5 @@
 {
- "explain": "Heuristik ohne Laufzeitdaten – Reflection, Framework-Verdrahtung und externe Aufrufer sind möglich.",
+ "explain": "A heuristic without runtime data – reflection, framework wiring and external callers are possible.",
  "finding": {
   "category": "maintenance",
   "confidence": 0.5,
@@ -15,7 +15,7 @@
     "context": null,
     "entityId": "module:customer",
     "id": "93e5c2edbef3",
-    "label": "1 Dateien ohne eingehende Abhängigkeit und ohne Änderung im Fenster",
+    "label": "1 files without an incoming dependency and without a change in the window",
     "metricId": "dead_code_candidates",
     "source": {
      "moduleId": "be-16",
@@ -41,7 +41,7 @@
   "fix": {
    "actions": [],
    "pattern": "remove_dead_code",
-   "text": "Prüfe Reflection, Konfiguration und externe Aufrufer; wird die Datei wirklich nicht genutzt, entferne sie."
+   "text": "Check reflection, configuration and external callers; if the file is really unused, remove it."
   },
   "impact": [],
   "isCandidate": true,
@@ -85,9 +85,9 @@
   "ruleId": "MNT-001",
   "scope": "repo",
   "severity": "low",
-  "summary": "1 Dateien (Customer.java) haben keine eingehende Abhängigkeit, keine Endpunkte und wurden seit 365 Tagen nicht geändert. Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
+  "summary": "1 files (Customer.java) have no incoming dependency, no endpoints and were not changed for 365 days. These files seem to be used nowhere (candidate, please verify).",
   "tags": [],
-  "title": "Kandidat für toten Code in customer"
+  "title": "Dead code candidate in customer"
  },
  "preview": null,
  "rank": 12,
@@ -97,8 +97,8 @@
   "id": "MNT-001",
   "literature": [],
   "module": "be-16",
-  "oneLiner": "Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
-  "title": "Kandidat für toten Code{% if module is defined %} in {{ module }}{% endif %}"
+  "oneLiner": "These files seem to be used nowhere (candidate, please verify).",
+  "title": "Dead code candidate{% if module is defined %} in {{ module }}{% endif %}"
  },
  "snippets": [
   {

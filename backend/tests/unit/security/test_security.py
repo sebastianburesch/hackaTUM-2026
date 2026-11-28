@@ -222,7 +222,7 @@ def test_secrets_sast_config_and_no_plaintext_in_any_artefact(leaks_repo, tmp_pa
     leaks = {(f.primary_span.path, f.primary_span.commit_sha[:7]): f for f in secrets.findings}
     assert {path for path, _ in leaks} == {"app/settings.py", "deploy/keystore.p12"}
     token = next(f for f in secrets.findings if f.primary_span.path == "app/settings.py")
-    assert token.severity.value == "critical" and "nur noch in der Historie" in token.title
+    assert token.severity.value == "critical" and "only in the history" in token.title
     assert token.primary_span.commit_sha != head  # first commit, not HEAD
     assert secrets.metrics.repo_value("secret_in_head_count") == 1  # only the keystore is still in HEAD
     args = tools.invocations[-1].args

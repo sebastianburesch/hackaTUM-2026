@@ -82,7 +82,7 @@ def test_without_key_text_blocks_and_previews(tmp_path: Path) -> None:
     assert [p.fingerprint for p in previews.previews] == list(candidates.fingerprints)
     first = previews.previews[0]
     assert first.model == "claude-opus-5-5" and first.estimated_cost_eur > 0
-    assert first.request["system"].startswith("Du bist ein Gutachter") and "packet" in first.request["data"]
+    assert first.request["system"].startswith("You are a software architecture reviewer") and "packet" in first.request["data"]
     assert not usage.usage.enabled and usage.usage.calls == 0
     assert usage.usage.preview_estimated_cost_eur > 0
 
@@ -189,7 +189,7 @@ def test_module_labels_llm_overlay_with_folder_fallback(tmp_path: Path) -> None:
     assert labels["module:payment"].provenance == Provenance.TEMPLATE
     assert (
         labels["module:payment"].name == "payment"
-        and labels["module:payment"].description == "Ordner payment"
+        and labels["module:payment"].description == "Folder payment"
     )
     null = run(JudgeModuleLabelsStep(), ModuleLabelParams(), tmp_path / "null", {}, NullLlmClient())
     assert isinstance(null["judge.module_labels"], ModuleLabels)

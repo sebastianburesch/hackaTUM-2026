@@ -181,5 +181,5 @@ class ParseTestsStep(PipelineStep):
             )
         coverage = None
         if deps is None:
-            coverage = note(self, "reduced", "ohne deps.internal: Testreferenzen nur über Namenszuordnung")
+            coverage = note(self, "reduced", "without deps.internal: test references only via naming")
         return StepResult(artifacts={"tests.inventory": TestInventory(files=tuple(files))}, coverage=coverage)

@@ -6,6 +6,7 @@ import type { FindingCardData, FindingOut } from "../../lib/api";
 import { useFindings } from "../../lib/queries";
 import { useDrawerState, useUrlState } from "../../lib/url-state";
 import { EmptyState, ErrorState, FindingCard, LoadingState, PageHeader, Toggle } from "../../ui";
+import { TopActions } from "./TopActions";
 
 const DIMENSIONS = ["modularity", "analysability", "modifiability", "testability", "security", "knowledge"] as const;
 const SEVERITIES = ["critical", "high", "medium", "low", "info"] as const;
@@ -64,7 +65,9 @@ export default function FindingsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title={t("title")} subtitle={data ? t("total", { count: data.total }) : undefined} />
+      <PageHeader title="Findings & Actions" subtitle={data ? t("total", { count: data.total }) : undefined} />
+      <TopActions analysisId={ctx.analysisId} findings={data?.items ?? []} />
+      <h2 className="pt-2 text-h3 text-fg">All findings</h2>
       <div className="flex flex-wrap items-center gap-3">
         <input
           value={q}

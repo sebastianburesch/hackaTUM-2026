@@ -6,7 +6,6 @@ from pydantic import AwareDatetime, Field
 
 from app.domain.models.common import AnalysisKind, Dimension, Model, NonEmptyStr, Provenance, Tier
 from app.domain.models.llm import LlmUsageSummary
-from app.domain.models.measures import MeasurePlan
 from app.domain.models.scores import DimensionScore, OverallScore
 
 
@@ -52,13 +51,6 @@ class CoverageSummary(Model):
     missing_repos: tuple[str, ...] = ()
 
 
-class Robustness(Model):
-    top10_jaccard: float = Field(ge=0.0, le=1.0)
-    report_hash_equal: bool
-    checked_at: AwareDatetime
-    reference_analysis_id: NonEmptyStr
-
-
 class ReportMeta(Model):
     product_name: NonEmptyStr
     kind: AnalysisKind
@@ -70,10 +62,7 @@ class ReportMeta(Model):
     tool_versions: dict[str, str] = Field(default_factory=dict)
     data_snapshots: tuple[DataSnapshotRef, ...] = ()
     coverage: CoverageSummary = Field(default_factory=CoverageSummary)
-    robustness: Robustness | None = None
-    """Filled from ``analyses.robustness`` by the API; never part of the hashed report content."""
     llm_usage: LlmUsageSummary
-    locale: str = "de"
 
 
 class StyleAlternative(Model):
@@ -89,7 +78,7 @@ class ArchitectureSummary(Model):
     module_count: int = Field(default=0, ge=0)
 
 
-RefKind = Literal["dimension", "finding", "calibration", "metric", "measure", "module", "view"]
+RefKind = Literal["dimension", "finding", "metric", "module", "view"]
 
 
 class Ref(Model):
@@ -109,14 +98,10 @@ class Narrative(Model):
     sections: tuple[NarrativeSection, ...]
 
 
-class RefSentence(Model):
+class ExecutiveSummary(Model):
+    """Short summary of the analysis: at most two sentences (LLM, or the text block without an LLM)."""
+
     text: NonEmptyStr
-    refs: tuple[Ref, ...] = Field(min_length=1)
-    """Every management-summary sentence carries at least one valid reference [POC]."""
-
-
-class ManagementSummary(Model):
-    sentences: tuple[RefSentence, ...] = Field(max_length=3)
     provenance: Provenance = Provenance.TEMPLATE
 
 
@@ -124,14 +109,7 @@ class NarrativeBundle(Model):
     """Artifact ``report.narrative``."""
 
     narrative: Narrative
-    management_summary: ManagementSummary
-
-
-class CalibrationSummary(Model):
-    precision_at_10: float | None = None
-    lift: float | None = None
-    spearman_rho: float | None = None
-    statement: str
+    summary: ExecutiveSummary
 
 
 class ViewRefs(Model):
@@ -147,11 +125,9 @@ class Report(Model):
     dimensions: tuple[DimensionScore, ...]
     top_findings: tuple[str, ...]
     """Fingerprints, already ranked."""
-    plan: MeasurePlan
     architecture: ArchitectureSummary
     narrative: Narrative
-    management_summary: ManagementSummary
-    calibration: CalibrationSummary | None = None
+    summary: ExecutiveSummary
     views: ViewRefs
 
     def dimension(self, dim: Dimension) -> DimensionScore:

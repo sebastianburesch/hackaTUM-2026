@@ -10,7 +10,7 @@ const NULL = "–";
 const cache = new Map<string, Intl.NumberFormat>();
 
 function locale(): string {
-  return i18n.language === "en" ? "en-GB" : "de-DE";
+  return "en-GB";
 }
 
 function nf(options: Intl.NumberFormatOptions): Intl.NumberFormat {

@@ -67,33 +67,6 @@ def graph_view_key(level: GraphLevel, scope_id: str) -> str:
     return f"view.graph.{level}.{scope_id}"
 
 
-class DsmCell(Model):
-    row: int = Field(ge=0)
-    col: int = Field(ge=0)
-    weight: float = Field(ge=0)
-    kind: Literal["forward", "backward", "cycle"]
-
-
-class DsmView(Model):
-    """Artifact ``view.dsm.module``. Cell (i, j) = weight of the dependency of row i on column j; allowed
-    dependencies lie ABOVE the diagonal, entries BELOW are backward dependencies (BE-20 convention)."""
-
-    entities: tuple[str, ...]
-    labels: tuple[str, ...]
-    cells: tuple[DsmCell, ...]
-    ordering: Literal["layer_then_name"] = "layer_then_name"
-
-    @model_validator(mode="after")
-    def _shape(self) -> Self:
-        n = len(self.entities)
-        if len(self.labels) != n:
-            raise ValueError("labels and entities must have the same length")
-        for cell in self.cells:
-            if cell.row >= n or cell.col >= n:
-                raise ValueError("DSM cell outside matrix")
-        return self
-
-
 class TreemapNode(Model):
     id: NonEmptyStr
     name: NonEmptyStr

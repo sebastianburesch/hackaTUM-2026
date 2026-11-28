@@ -218,9 +218,9 @@ class CuratedRulesStep(PipelineStep):
         findings, rows = self._report(ctx, params, rules, hits, partition)
         coverage = None
         if ctx.workdir is None:
-            coverage = note(self, "reduced", "kein Checkout: nur strukturelle Regeln aus syntax.files")
+            coverage = note(self, "reduced", "no checkout: only structural rules from syntax.files")
         elif unreadable:
-            coverage = note(self, "reduced", f"{unreadable} Dateien nicht lesbar")
+            coverage = note(self, "reduced", f"{unreadable} files not readable")
         return StepResult(findings=findings, metrics=metric_table(self.id, rows), coverage=coverage)
 
     def _report(
@@ -259,7 +259,7 @@ class CuratedRulesStep(PipelineStep):
                     "curated_hits",
                     module,
                     len(items),
-                    f"{len(items)}× „{rule.title}“ in {len(files)} Dateien",
+                    f"{len(items)}× “{rule.title}” in {len(files)} files",
                     unit="occurrences",
                     spans=occurrences[:5],
                 ),

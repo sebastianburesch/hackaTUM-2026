@@ -127,7 +127,7 @@ class ChangeCouplingStep(PipelineStep):
                     "hidden_coupling_partners",
                     p.a,
                     partners[p.a],
-                    f"{p.shared_revisions} gemeinsame Änderungen, Kopplungsgrad {pct(p.degree)}",
+                    f"{p.shared_revisions} shared changes, degree of coupling {pct(p.degree)}",
                     spans=spans,
                 ),
             )

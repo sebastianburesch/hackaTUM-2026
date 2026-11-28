@@ -44,7 +44,6 @@ def test_real_steps_match_their_declaration_and_plans_validate() -> None:
         "parse.syntax",
         "parse.imports",
         "analyze.findings",
-        "explain.metrics_export",
     }
     source = FixtureSource(FIXTURE_ARTIFACTS, "layered-java")
     registry = StepRegistry(

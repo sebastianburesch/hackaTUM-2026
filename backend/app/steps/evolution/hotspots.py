@@ -1,7 +1,8 @@
-"""``analyze.hotspots``, ``analyze.calibration`` and ``explain.view.hotspots`` (BE-14).
+"""``analyze.hotspots`` and ``explain.view.hotspots`` (BE-14).
 
 Hotspot = change frequency × complexity (Tornhill 2015): ``score = rank_pct(revisions) · rank_pct(complexity)``.
-The calibration validates the metric against the repository's own bugfix history [POC]."""
+The view shows the two ingredients separately: change hotspots (revisions in the window) and complexity
+hotspots (file complexity), each with its concentration statement."""
 
 from collections import Counter
 from collections.abc import Callable
@@ -12,13 +13,13 @@ from typing import ClassVar, Literal
 from pydantic import Field
 
 from app.contracts.stages import Scope, Stage
-from app.domain.algorithms.stats import percentile_ranks, spearman
+from app.domain.algorithms.stats import percentile_ranks
 from app.domain.ids import file_id, path_of
-from app.domain.models.analysis import Calibration, Hotspot, HotspotTable
+from app.domain.models.analysis import Hotspot, HotspotTable
 from app.domain.models.history import CommitLog
 from app.domain.models.parse import FunctionComplexityTable, LocTable, UniversalIndex
 from app.domain.models.testing import TestInventory
-from app.domain.models.views import HotspotsView
+from app.domain.models.views import HotspotFile, HotspotsView
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
@@ -33,7 +34,6 @@ from app.steps.evolution._common import (
     r6,
     reduced,
     rename_map,
-    sub_months,
     total_lines,
     touched,
     window_commits,
@@ -130,9 +130,28 @@ def pareto_statement(table: HotspotTable) -> str | None:
     if table.pareto_code_share is None or table.pareto_change_share is None:
         return None
     return (
-        f"{pct(table.pareto_code_share)} des Codes ziehen {pct(table.pareto_change_share)} "
-        f"der Änderungen der letzten {table.window_days} Tage an."
+        f"{pct(table.pareto_code_share)} of the code attracts {pct(table.pareto_change_share)} "
+        f"of all changes in the last {table.window_days} days."
     )
+
+
+def complexity_concentration(
+    complexity: dict[str, FileComplexity], target: float
+) -> tuple[float, float] | None:
+    """Smallest set of files (most complex first) that holds ``target`` of the total complexity → (file share,
+    complexity share): "x % of the files hold y % of the complexity"."""
+    paths = sorted(complexity, key=lambda p: (-complexity[p].value, p))
+    total = sum(complexity[p].value for p in paths)
+    if not paths or total <= 0:
+        return None
+    acc = 0.0
+    count = 0
+    for path in paths:
+        acc += complexity[path].value
+        count += 1
+        if acc / total >= target:
+            break
+    return r6(count / len(paths)), r6(min(1.0, acc / total))
 
 
 class HotspotParams(HistoryParams):
@@ -229,7 +248,7 @@ class HotspotsStep(PipelineStep):
                     "revisions_12m",
                     h.file_id,
                     h.revisions,
-                    f"{h.revisions} Änderungen im Fenster",
+                    f"{h.revisions} changes in the window",
                     unit="commits",
                     spans=(span,),
                 ),
@@ -238,7 +257,7 @@ class HotspotsStep(PipelineStep):
                     "hotspot_score",
                     h.file_id,
                     h.hotspot_score,
-                    f"Hotspot-Rang {h.rank} von {len(hotspots)}",
+                    f"Hotspot rank {h.rank} of {len(hotspots)}",
                     unit="ratio",
                     spans=(span,),
                 ),
@@ -278,84 +297,9 @@ class HotspotsStep(PipelineStep):
         )
 
 
-class CalibrationParams(HistoryParams):
-    calibration_months: int = Field(default=6, ge=1)
-    """Test window: the last 6 months before HEAD [POC]."""
-    train_months: int = Field(default=12, ge=1)
-    """Training window: 12 months up to HEAD − ``calibration_months``."""
-    top_k: int = Field(default=10, ge=1)
-
-
-@register_step
-class CalibrationStep(PipelineStep):
-    """Hotspot score in the training window vs. bugfix commits per file in the test window: Spearman ρ,
-    Precision@10, base rate and lift. Complexity is the HEAD complexity (the only one available at stage 5);
-    this slightly favours the hotspot metric and is documented in the methodology."""
-
-    id: ClassVar[str] = "analyze.calibration"
-    module_id: ClassVar[str] = "be-14"
-    stage = Stage.ANALYZE
-    scope = Scope.HEAD
-    version: ClassVar[str] = "1"
-    requires: ClassVar[tuple[str, ...]] = ("history.commits",)
-    optional_requires: ClassVar[tuple[str, ...]] = ("complexity.functions", "metrics.loc")
-    provides: ClassVar[tuple[str, ...]] = ("evolution.calibration", "metrics/analyze.calibration")
-    Params: ClassVar[type[StepParams]] = CalibrationParams
-
-    def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        assert isinstance(params, CalibrationParams)
-        log = ctx.inputs.get("history.commits", CommitLog)
-        complexity = file_complexity(
-            ctx.inputs.maybe("complexity.functions", FunctionComplexityTable),
-            ctx.inputs.maybe("metrics.loc", LocTable),
-            None,
-        )
-        head = ctx.clock.now()
-        split = sub_months(head, params.calibration_months)
-        train_start = sub_months(split, params.train_months)
-        revisions, _ = revision_counts(log, params, split, train_start)
-        scored = score_files(revisions, complexity)
-        renames = rename_map(log)
-        bugfixes: Counter[str] = Counter()
-        fix_commits = 0
-        for commit in window_commits(log, params, head, (head - split).days):
-            if commit.is_bugfix:
-                fix_commits += 1
-                bugfixes.update(touched(commit, renames))
-        order = ranked(scored, revisions)
-        rho = spearman([scored[p][0] for p in order], [float(bugfixes[p]) for p in order]) if order else None
-        top = order[: params.top_k]
-        precision = r6(sum(bugfixes[p] > 0 for p in top) / len(top)) if top else None
-        base_rate = r6(sum(bugfixes[p] > 0 for p in order) / len(order)) if order else None
-        lift = r6(precision / base_rate) if precision is not None and base_rate else None
-        calibration = Calibration(
-            train_window=(train_start, split),
-            test_window=(split, head),
-            spearman_rho=r6(rho[0]) if rho else None,
-            spearman_p=r6(rho[1]) if rho else None,
-            precision_at_10=precision,
-            base_rate=base_rate,
-            lift=lift,
-            files_considered=len(order),
-            bugfix_commits_in_test_window=fix_commits,
-        )
-        rows = [
-            ("calibration_spearman_rho", REPO, calibration.spearman_rho),
-            ("calibration_precision_at_10", REPO, precision),
-            ("calibration_lift", REPO, lift),
-        ]
-        coverage = (
-            None if order else reduced(self, "no changed files with known complexity in the training window")
-        )
-        return StepResult(
-            artifacts={"evolution.calibration": calibration},
-            metrics=metric_table(self.id, rows),
-            coverage=coverage,
-        )
-
-
 class HotspotViewParams(StepParams):
-    max_rows: int = Field(default=100, ge=1)
+    complexity_share: float = Field(default=0.8, gt=0.0, le=1.0)
+    """Target share of the complexity concentration statement."""
 
 
 @register_step
@@ -366,17 +310,39 @@ class HotspotsViewStep(PipelineStep):
     scope = Scope.HEAD
     version: ClassVar[str] = "1"
     requires: ClassVar[tuple[str, ...]] = ("evolution.hotspots",)
-    optional_requires: ClassVar[tuple[str, ...]] = ("evolution.calibration",)
+    optional_requires: ClassVar[tuple[str, ...]] = ("complexity.functions", "metrics.loc", "universal.files")
     provides: ClassVar[tuple[str, ...]] = ("view.hotspots",)
     Params: ClassVar[type[StepParams]] = HotspotViewParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         assert isinstance(params, HotspotViewParams)
         table = ctx.inputs.get("evolution.hotspots", HotspotTable)
+        complexity = file_complexity(
+            ctx.inputs.maybe("complexity.functions", FunctionComplexityTable),
+            ctx.inputs.maybe("metrics.loc", LocTable),
+            ctx.inputs.maybe("universal.files", UniversalIndex),
+        )
+        revisions = {h.file_id: h.revisions for h in table.hotspots}
+        ids = sorted({file_id(p) for p in complexity} | set(revisions))
+        files = tuple(
+            HotspotFile(
+                file_id=fid,
+                revisions=revisions.get(fid),
+                complexity=complexity[path].value
+                if (path := fid.removeprefix("file:")) in complexity
+                else None,
+                complexity_metric=complexity[path].metric if path in complexity else None,
+            )
+            for fid in ids
+        )
+        concentration = complexity_concentration(complexity, params.complexity_share)
         view = HotspotsView(
-            hotspots=table.hotspots[: params.max_rows],
+            files=files,
+            window_days=table.window_days,
+            pareto_code_share=table.pareto_code_share,
+            pareto_change_share=table.pareto_change_share,
             pareto_statement=pareto_statement(table),
-            calibration=ctx.inputs.maybe("evolution.calibration", Calibration),
-            color_metrics=("hotspot_score", "revisions_12m", "relative_churn", "defect_density"),
+            complexity_file_share=concentration[0] if concentration else None,
+            complexity_share=concentration[1] if concentration else None,
         )
         return StepResult(artifacts={"view.hotspots": view})

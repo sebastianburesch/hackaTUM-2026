@@ -74,11 +74,29 @@ class TimelineSeries(Model):
     points: tuple[SeriesPoint, ...]
 
 
+class StyleFit(Model):
+    style: NonEmptyStr
+    fit: float = Field(ge=0.0, le=1.0)
+
+
+class StyleSnapshot(Model):
+    """Recognized architecture template at one snapshot (``model.architecture`` of that snapshot)."""
+
+    snapshot_sha: Sha
+    date: datetime
+    style: NonEmptyStr
+    confidence: float = Field(ge=0.0, le=1.0)
+    alternatives: tuple[StyleFit, ...] = ()
+    """Other templates with their fit, best first."""
+
+
 class TimelineSeriesSet(Model):
     series: tuple[TimelineSeries, ...]
     events: tuple[EventMarker, ...] = ()
     module_series: tuple[TimelineSeries, ...] = ()
     """Per-module values per snapshot (LOC, complexity, test ratio, …)."""
+    styles: tuple[StyleSnapshot, ...] = ()
+    """Architecture template per snapshot (oldest first)."""
 
 
 class BaselineBand(Model):
@@ -128,3 +146,6 @@ class DriftReport(Model):
     api_stability: ApiStability | None = None
     flagged_snapshots: tuple[str, ...] = ()
     """Snapshots with implausible coverage jumps (13.3)."""
+    score_series: tuple[SeriesPoint, ...] = ()
+    """Drift score per snapshot: share (0–100) of the directional metrics with a baseline band whose value is on
+    the worse side of the band; ``None`` where no such metric has a value."""

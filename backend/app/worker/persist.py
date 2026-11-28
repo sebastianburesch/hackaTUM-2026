@@ -1,4 +1,4 @@
-"""After a successful run: persist findings (ranked), measures, snippets, summary and coverage into the DB
+"""After a successful run: persist findings (ranked), snippets, summary and coverage into the DB
 (Abschnitt 10). Everything persisted here is derived from artifacts; nothing is recomputed."""
 
 from typing import Any
@@ -6,7 +6,6 @@ from typing import Any
 from app.bootstrap import Backend
 from app.contracts.artifacts import Key
 from app.domain.models.findings import FindingList, RankedFingerprints, SnippetSet
-from app.domain.models.measures import MeasurePlan
 from app.domain.models.report import Report
 from app.domain.models.scores import ScoreSet
 from app.pipeline.artifacts import RunArtifacts
@@ -32,7 +31,6 @@ def persist_outcome(
         artifacts, head_snapshot, Key.FINDINGS_ALL
     )
     ranked_keys = _load(artifacts, head_snapshot, Key.REPORT_TOP_FINDINGS)
-    plan = _load(artifacts, head_snapshot, Key.REPORT_PLAN)
     snippets = _load(artifacts, head_snapshot, Key.FINDINGS_SNIPPETS)
     report = _load(artifacts, head_snapshot, Key.REPORT)
     scores = _load(artifacts, head_snapshot, Key.SCORES)
@@ -56,8 +54,6 @@ def persist_outcome(
             (rank + 1, by_fp[fp]) for fp, rank in sorted(order.items(), key=lambda kv: kv[1]) if fp in by_fp
         ]
     backend.metadata.findings.replace(analysis_id, ranked)
-    if isinstance(plan, MeasurePlan):
-        backend.metadata.measures.replace(analysis_id, [(i + 1, m) for i, m in enumerate(plan.measures)])
     if isinstance(snippets, SnippetSet):
         backend.metadata.snippets.put_many(analysis_id, snippets.snippets)
 
@@ -73,6 +69,7 @@ def persist_outcome(
             capped=report.overall.capped,
             trend=report.overall.trend.model_dump(mode="json"),
             dimensions={d.dimension.value: d.grade.value if d.grade else None for d in report.dimensions},
+            dimension_scores={d.dimension.value: d.score for d in report.dimensions},
             top_findings=list(report.top_findings),
         )
     elif isinstance(scores, ScoreSet):

@@ -83,7 +83,6 @@ analyses = Table(
     Column("coverage", JSONB),
     Column("tool_versions", JSONB),
     Column("data_snapshots", JSONB),
-    Column("robustness", JSONB),
     Column("error", JSONB),
     Column("created_at", ts, nullable=False, server_default=text("now()")),
     Column("started_at", ts),
@@ -252,50 +251,11 @@ findings = Table(
     Index("ix_findings_analysis_rule", "analysis_id", "rule_id"),
 )
 
-measures = Table(
-    "measures",
-    metadata,
-    Column("id", BigInteger, primary_key=True, autoincrement=True),
-    Column("analysis_id", UUID(as_uuid=False), ForeignKey("analyses.id", ondelete="CASCADE"), nullable=False),
-    Column("measure_id", Text, nullable=False),
-    Column("type", Text, nullable=False),
-    Column("rank", Integer, nullable=False),
-    Column("finding_fingerprints", ARRAY(Text), nullable=False),
-    Column("expected_impact", JSONB, nullable=False),
-    Column("effort", Text, nullable=False),
-    Column("data", JSONB, nullable=False),
-    Index("ix_measures_analysis_rank", "analysis_id", "rank"),
-)
-
-comparisons = Table(
-    "comparisons",
-    metadata,
-    _uuid_pk(),
-    Column("project_id", UUID(as_uuid=False), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
-    Column(
-        "base_analysis_id", UUID(as_uuid=False), ForeignKey("analyses.id", ondelete="CASCADE"), nullable=False
-    ),
-    Column(
-        "head_analysis_id", UUID(as_uuid=False), ForeignKey("analyses.id", ondelete="CASCADE"), nullable=False
-    ),
-    Column("config_hash", String(64), nullable=False),
-    Column("preset", Text),
-    Column("status", Text, nullable=False, server_default=text("'queued'")),
-    Column("verdict", Text),
-    Column("data", JSONB),
-    Column("created_at", ts, nullable=False, server_default=text("now()")),
-    Column("finished_at", ts),
-    UniqueConstraint(
-        "base_analysis_id", "head_analysis_id", "config_hash", name="uq_comparisons_pair_config"
-    ),
-)
-
 llm_calls = Table(
     "llm_calls",
     metadata,
     _uuid_pk(),
     Column("analysis_id", UUID(as_uuid=False), ForeignKey("analyses.id", ondelete="SET NULL")),
-    Column("comparison_id", UUID(as_uuid=False), ForeignKey("comparisons.id", ondelete="SET NULL")),
     Column("purpose", Text, nullable=False),
     Column("prompt_hash", String(64), nullable=False),
     Column("provider", Text, nullable=False),
@@ -318,7 +278,8 @@ exports = Table(
     metadata,
     _uuid_pk(),
     Column("analysis_id", UUID(as_uuid=False), ForeignKey("analyses.id", ondelete="CASCADE")),
-    Column("comparison_id", UUID(as_uuid=False), ForeignKey("comparisons.id", ondelete="CASCADE")),
+    Column("base_sha", String(40)),
+    Column("head_sha", String(40)),
     Column("type", Text, nullable=False),
     Column("status", Text, nullable=False, server_default=text("'queued'")),
     Column("path", Text),

@@ -1,1 +1,0 @@
-{"algorithm_version":"fixture-1","baseline":{"cycle_count":0,"files_in_cycles":0,"largest_cycle_size":0,"modules_in_cycles":0,"propagation_cost":0.666667},"candidates":[],"scenarios":[{"k":"all","metrics":{"cycle_count":0,"files_in_cycles":0,"largest_cycle_size":0,"modules_in_cycles":0,"propagation_cost":0.666667}}]}

@@ -9,6 +9,7 @@ import socket
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -16,7 +17,6 @@ import structlog
 from sqlalchemy import create_engine
 
 from app.adapters.datasources import (
-    codecov,
     epss,
     kev,
     osv,
@@ -46,10 +46,11 @@ from app.pipeline.registry import StepRegistry
 from app.pipeline.rules import NonProductionFilter, load_non_production_filter, load_rule_catalog
 from app.pipeline.stubs import FixtureSource
 from app.ports.git import GitPort
-from app.ports.metadata import Metadata, NotFound, RepositoryRecord
+from app.ports.metadata import AnalysisRecord, Metadata, NotFound, RepositoryRecord
 from app.ports.services import DataSnapshotPort, LinkProvider, LlmClient, ProgressReporter
 from app.ports.tools import ToolName, ToolRunner
 from app.services.analyses import AnalysisService
+from app.services.compare import CompareService
 from app.services.reads import AnalysisArtifacts
 from app.settings import Settings, load_settings
 from app.steps import all_language_plugins, all_steps
@@ -63,7 +64,7 @@ class ProgressFeed(Protocol):
 
 def collect_data_sources() -> dict[str, DataSource]:
     sources: dict[str, DataSource] = {}
-    for module in (osv, epss, kev, codecov, registry_npm, registry_pypi, registry_maven, registry_go):
+    for module in (osv, epss, kev, registry_npm, registry_pypi, registry_maven, registry_go):
         for source in module.SOURCES:
             if source.id in sources:
                 raise ValueError(f"duplicate data source id {source.id!r}")
@@ -106,6 +107,28 @@ class Backend:
     def workspace(self, job_id: str, mirror: Path | None) -> Workspace:
         return Workspace(self.tools, self.settings.workspaces_dir, job_id, mirror)
 
+    @cached_property
+    def compare(self) -> CompareService:
+        """Comparison of two snapshots of an analysis (synchronous, cached in-process)."""
+        return CompareService(self.metadata.artifacts, self.store, self.rules, self._git_of, self._links_of)
+
+    def _repository_of(self, analysis: AnalysisRecord) -> RepositoryRecord | None:
+        if analysis.repository_id is None:
+            return None
+        return self.metadata.projects.repository_by_id(analysis.repository_id)
+
+    def _git_of(self, analysis: AnalysisRecord) -> GitPort | None:
+        """The mirror of the analysed repository for the rename map, if it still exists."""
+        repo = self._repository_of(analysis)
+        if repo is None:
+            return None
+        mirror = self.mirrors.path_for(self.mirror_source(repo))
+        return self.git(mirror) if (mirror / "HEAD").exists() else None
+
+    def _links_of(self, analysis: AnalysisRecord) -> LinkProvider:
+        repo = self._repository_of(analysis)
+        return self.links({"": repo} if repo is not None else {})
+
     def links(self, repos: dict[str, RepositoryRecord]) -> LinkProvider:
         return RepoLinkProvider({key: RepoLocation(r.host, r.owner, r.repo) for key, r in repos.items()})
 
@@ -125,11 +148,6 @@ class Backend:
             except NotFound:  # unknown job ids are orphans as well
                 continue
         return len(janitor(root, active))
-
-    def isolated_run_stores(self, scratch: Path) -> tuple[Metadata, FilesystemBlobCache]:
-        """Fresh, empty metadata and blob cache for the robustness check (two independent runs, Abschnitt 9.10).
-        Artifacts still go to the shared CAS, which is content-addressed and therefore unaffected."""
-        return memory_metadata(), FilesystemBlobCache(scratch / "blob-cache")
 
     def mirror_source(self, repo: RepositoryRecord, local_path: str | None = None) -> MirrorSource:
         if local_path is not None and not self.settings.allow_local_sources:

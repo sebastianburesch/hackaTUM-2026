@@ -1,26 +1,17 @@
-/** FE-05 acceptance against the recorded API (MSW): risk profile, lint mode and the "keine Coverage" rule. */
-import { render, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+/** FE-05 acceptance against the recorded API: duplication, lint by severity, tests (never "coverage"). */
+import { screen } from "@testing-library/react";
 
-import { createQueryClient, Providers } from "../../app/providers";
-import { buildRoutes } from "../../app/router";
-import { server } from "../../mocks/server";
+import { A, renderAt, withMockServer } from "../../mocks/render";
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+withMockServer();
 
-describe("FE-05 quality", () => {
-  it("never shows a coverage number without imported data", async () => {
-    const router = createMemoryRouter(buildRoutes(), { initialEntries: ["/projects/demo-project/a/demo-analysis/quality"] });
-    render(
-      <Providers client={createQueryClient()}>
-        <RouterProvider router={router} />
-      </Providers>,
-    );
-    expect(await screen.findByRole("list", { name: "Risikoprofile" })).toBeInTheDocument();
-    expect(screen.getByText("Neutrale Baseline-Konfiguration (Repo hat keine eigene)")).toBeInTheDocument();
-    expect(screen.getByText("Keine Coverage-Daten importiert")).toBeInTheDocument();
-    expect(screen.getAllByText(/keine Cov/).length).toBeGreaterThan(0);
-  });
+describe("FE-05 quality & testing", () => {
+  it("shows duplication, lint, tests and dead code", async () => {
+    renderAt(`${A}/quality`);
+    expect(await screen.findByText("Duplicated lines")).toBeInTheDocument();
+    expect(screen.getByText("Lint density")).toBeInTheDocument();
+    expect(screen.getByText("Style consistency")).toBeInTheDocument();
+    expect(screen.getByText("Code changes with test changes")).toBeInTheDocument();
+    expect(screen.getByText(/Dead-code candidates/)).toBeInTheDocument();
+  }, 20_000);
 });

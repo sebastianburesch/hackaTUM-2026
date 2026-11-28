@@ -23,6 +23,6 @@ describe("FE-15 system view", () => {
     expect(await screen.findByText("GET /api/owners")).toBeInTheDocument();
     expect(screen.getByText("owner-api.service.ts:13", { exact: false })).toBeInTheDocument();
     expect(router.state.location.search).toContain("edge=http");
-    expect(screen.getAllByText(/^Kaputter Vertrag über Repo-Grenzen/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^Broken contract across repositories/).length).toBeGreaterThan(0);
   });
 });

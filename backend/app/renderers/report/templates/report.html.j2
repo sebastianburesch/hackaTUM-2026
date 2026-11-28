@@ -14,27 +14,25 @@
 <div class="page">
 <main class="summary">
   <header class="head">
-    <span class="grade {{ p.grade_class }}" title="{{ t('grade') }}">{{ p.grade }}</span>
+    <span class="score {{ p.score_class }}" title="{{ t('score') }}">{{ p.score }}</span>
     <div class="who">
       <h1>{{ p.title }}: {{ p.subject }}</h1>
       <div class="muted">
         {{ t('commit') }}
         {% for c in p.commits %}{% if p.commit_link and loop.length == 1 %}<a href="{{ p.commit_link }}"><code>{{ c.short }}</code></a>{% else %}<code title="{{ c.sha }}">{{ c.key ~ ' ' if c.key and loop.length > 1 }}{{ c.short }}</code>{% endif %}{{ ', ' if not loop.last }}{% endfor %}
-        · {{ t('date') }} {{ p.date }} · Score {{ p.score }} / 100
+        · {{ t('date') }} {{ p.date }} · {{ t('score') }} {{ p.score }} / 100
       </div>
     </div>
   </header>
   <div class="grid">
     <section class="col">
       <p class="verdict">{{ p.verdict }}</p>
-      {% if p.cap_reason %}<p class="small warning">{{ p.cap_reason }}</p>{% endif %}
       <h2>{{ t('summary') }}</h2>
-      <ul class="summary-list">{% for s in p.summary %}<li>{{ s }}</li>{% endfor %}</ul>
+      <p>{{ p.summary }}</p>
       <h2>{{ t('dimensions') }}</h2>
       {% for d in p.dimensions %}
       <div class="dim">
         <span>{{ d.label }}{% if d.not_iso %} <span class="badge">{{ t('not_iso') }}</span>{% endif %}</span>
-        <span class="grade small-grade {{ d.grade_class }}">{{ d.grade }}</span>
         <span class="bar"><span style="width: {{ d.width }}%"></span></span>
         <span class="num">{{ d.score }}</span>
         {% if d.trend != '–' %}<span class="trend">{{ d.trend }}</span>{% endif %}
@@ -60,15 +58,14 @@
         </tbody>
       </table>
       {% else %}<p class="muted">{{ t('no_findings') }}</p>{% endif %}
-      <h2 style="margin-top: 3mm">{{ t('drift') }}</h2>
+      <h2 style="margin-top: 3mm">{{ t('actions') }}</h2>
+      {% if p.actions %}
+      <ol class="actions">{% for a in p.actions %}<li><b>{{ a.title }}</b> <span class="small muted">({{ a.findings }} · {{ t('effort') }} {{ a.effort }})</span><div class="small">{{ a.description }}</div></li>{% endfor %}</ol>
+      {% else %}<p class="muted">{{ t('no_actions') }}</p>{% endif %}
+      <h2>{{ t('drift') }}</h2>
       <div class="box">
         {% if p.drift %}<p>{{ p.drift }}</p>{% else %}<p class="muted">{{ t('drift_missing') }}</p>{% endif %}
-        {% for d in p.drift_rows %}<div class="small drift-{{ d.status }}">{{ d.metric }}: {{ d.delta }}</div>{% endfor %}
       </div>
-      {% if p.plan_statement %}
-      <h2>{{ t('plan_teaser') }}</h2>
-      <p>{{ p.plan_statement }} <span class="small muted">({{ t('expected') }})</span></p>
-      {% endif %}
     </section>
     <section class="col">
       <h2>{{ t('map') }}</h2>
@@ -81,7 +78,6 @@
     <div><b>{{ t('commit') }}:</b> {% for c in p.commits %}<code>{{ c.sha }}</code>{{ ', ' if not loop.last }}{% endfor %}</div>
     <div><b>{{ t('tools') }}:</b> {{ p.footer.tools }}</div>
     <div><b>{{ t('data') }}:</b> {{ p.footer.data }}</div>
-    <div><b>{{ t('robustness') }}:</b> {{ p.footer.robustness }}</div>
     <div><b>{{ t('ai_cost') }}:</b> {{ p.footer.ai }}</div>
     <div><b>{{ t('coverage') }}:</b> {{ p.footer.coverage }}</div>
     <div>{{ p.footer.generated }}</div>
@@ -104,19 +100,6 @@
     </table>
   </section>
   {% endif %}
-  <section>
-    <h2>{{ t('plan') }}</h2>
-    {% if p.plan %}
-    <table>
-      <thead><tr><th>{{ t('rank') }}</th><th>{{ t('measure') }}</th><th>{{ t('expected') }}</th><th>Σ</th><th>{{ t('effort') }}</th><th>{{ t('assumptions') }}</th></tr></thead>
-      <tbody>
-      {% for m in p.plan %}
-        <tr><td class="num">{{ m.rank }}</td><td>{{ m.title }}</td><td class="num">{{ m.impact }}</td><td class="num">{{ m.cumulative }}</td><td class="num">{{ m.effort }}</td><td class="small">{{ m.assumptions }}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    {% else %}<p class="muted">{{ t('no_measures') }}</p>{% endif %}
-  </section>
   <section>
     <h2>{{ t('security') }}</h2>
     {% if p.vulns %}

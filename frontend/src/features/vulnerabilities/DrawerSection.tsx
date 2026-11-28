@@ -8,7 +8,7 @@ import { Badge } from "../../ui";
 import { ReachabilityBadge, vulnerabilityFor, type SecurityView } from "./shared";
 
 export default function SecurityDrawerSection({ finding, analysisId }: { finding: FindingOut; analysisId: string }) {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   const view = useView<SecurityView>(analysisId, "view.security", { retry: false });
   const vuln = view.data ? vulnerabilityFor(finding, view.data.vulnerabilities) : undefined;
   if (!vuln) return null;

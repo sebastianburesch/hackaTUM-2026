@@ -220,7 +220,7 @@ class SecuritySast(SecurityStep):
                 anchor=grouped_anchor(key, ident),
                 occurrences=spans[:MAX_OCCURRENCES],
                 confidence=CONFIDENCE_WEIGHT[info.confidence or "LOW"],
-                facts=(self.fact("sast_matches", ident, len(spans), f"{len(spans)} Treffer von {key}"),),
+                facts=(self.fact("sast_matches", ident, len(spans), f"{len(spans)} hits of {key}"),),
                 template_vars={
                     "rule": key.rsplit(".", 1)[-1],
                     "rule_key": key,
@@ -238,7 +238,7 @@ class SecuritySast(SecurityStep):
         note = None
         if len(groups) > params.findings_limit:
             note = self.note(
-                f"{len(groups) - params.findings_limit} weitere SAST-Gruppen nur als Kennzahl",
+                f"{len(groups) - params.findings_limit} further code pattern groups only as a metric",
                 rule_folders=len(folders),
             )
         return StepResult(metrics=self._metrics(matches, low), findings=builder.build(), coverage=note)

@@ -13,7 +13,8 @@ LlmPurpose = Literal[
     "finding_judgement",
     "executive_summary",
     "comparison_reasoning",
-    "measure_suggestion",
+    "action_suggestion",
+    "finding_action",
     "module_naming",
 ]
 

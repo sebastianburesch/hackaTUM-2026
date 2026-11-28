@@ -39,7 +39,7 @@ class PackageRegistry:
             raise ValueError("invalid public package name")
         if not self.origin.startswith("https://"):
             raise ValueError("only HTTPS registries are supported")
-        request = Request(self.origin + self.resource(name), headers={"User-Agent": "RepoScope/2"})  # noqa: S310
+        request = Request(self.origin + self.resource(name), headers={"User-Agent": "RepoMonitor/2"})  # noqa: S310
         try:
             with build_opener(NoRedirect()).open(request, timeout=5) as response:
                 content = response.read(MAX_RESPONSE + 1)

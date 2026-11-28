@@ -1,7 +1,9 @@
 """LLM client selection by ``LLM_PROVIDER`` (Abschnitt 13.5, 19.5; BE-23).
 
 ``none`` (default) → ``NullLlmClient``: no calls, the steps produce previews. ``mock`` → deterministic offline
-provider. ``anthropic`` / ``openai_compatible`` → real providers. Every real provider is wrapped in
+provider. ``anthropic`` / ``openai_compatible`` / ``check24`` → real providers. ``check24`` is the hackaTUM LLM
+proxy (https://hackatum.check24.de/llm): OpenAI-compatible chat completions behind
+``CHECK24_BASE_URL``, ``Authorization: Bearer $LLM_API_KEY``, default model ``deepseek-v4.1-flash`` (JSON mode). Every real provider is wrapped in
 :class:`GovernedLlmClient` (cache, budget guard, cost tracking).
 
 Without an API key a real provider silently degrades to ``NullLlmClient`` – the app stays fully functional
@@ -30,7 +32,9 @@ from app.ports.services import LlmClient
 
 log = structlog.get_logger("llm")
 
-PROVIDERS = ("none", "mock", "anthropic", "openai_compatible")
+PROVIDERS = ("none", "mock", "anthropic", "openai_compatible", "check24")
+CHECK24_BASE_URL = "https://llm.hackatum.check24.de/api/v1/proxy/openai/auto/v1"
+CHECK24_DEFAULT_MODEL = "deepseek-v4.1-flash"
 
 
 class UnknownLlmProvider(ValueError):
@@ -77,6 +81,20 @@ def create_llm_client(provider: str, options: Mapping[str, object]) -> LlmClient
             return NullLlmClient()
         inner = AnthropicClient(api_key, base_url=base_url, transport=transport_fn)
         model = model or ANTHROPIC_DEFAULT_MODEL
+    elif provider == "check24":
+        if not api_key:
+            log.warning("llm_disabled_no_key", provider=provider)
+            return NullLlmClient()
+        inner = OpenAICompatibleClient(
+            api_key,
+            base_url=base_url or CHECK24_BASE_URL,
+            transport=transport_fn,
+            timeout_s=120.0,
+            json_mode="json_object",
+            reasoning_headroom_tokens=2048,
+            name="check24",
+        )
+        model = model or CHECK24_DEFAULT_MODEL
     else:
         if not api_key and not base_url:
             log.warning("llm_disabled_no_key", provider=provider)

@@ -87,7 +87,6 @@ def test_universal_style_and_signatures(style_inventory, tmp_path):
     assert by_path["src/a.ts"].style.indent_width == 2
     assert by_path["src/b.ts"].style.indent == "tabs"
     assert by_path["src/c.ts"].style.line_endings == "crlf"
-    assert len(by_path["src/a.ts"].functions[0].minhash) == 64
     assert step.run(ctx, step.Params()).artifacts["universal.files"] == artifact
 
 

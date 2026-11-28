@@ -99,7 +99,6 @@ class RunnerDeps:
     cancel_requested: Callable[[], bool] = lambda: False
     prefetch: BlobPrefetch | None = None
     deadline_monotonic: float | None = None
-    locale: str = "de"
     extra_env: Mapping[str, str] = field(default_factory=dict)
     system_inputs: Mapping[str, ArtifactReader] = field(default_factory=dict)
 
@@ -519,7 +518,6 @@ class PipelineRunner:
                 stubbed_keys=self._plan.stubbed_keys,
                 tool_versions=dict(sorted(self._tool_versions.items())),
                 pipeline_version=self._config.pipeline_version,
-                locale=self._deps.locale,
                 product_name=PRODUCT_NAME,
             ),
             step_id=planned.spec.id,

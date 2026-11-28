@@ -17,12 +17,10 @@ from sqlalchemy.engine import Connection, RowMapping
 from app.adapters.memory.metadata import decode_cursor, encode_cursor
 from app.adapters.postgres import schema as t
 from app.domain.models.findings import Finding, Snippet
-from app.domain.models.measures import Measure
 from app.ports.metadata import (
     AnalysisRecord,
     AnalysisStatus,
     ArtifactRecord,
-    ComparisonRecord,
     Conflict,
     DataSnapshotRecord,
     ExportRecord,
@@ -114,7 +112,6 @@ def _analysis(row: RowMapping) -> AnalysisRecord:
         coverage=r["coverage"],
         tool_versions=r["tool_versions"],
         data_snapshots=r["data_snapshots"],
-        robustness=r["robustness"],
         error=r["error"],
         created_at=r["created_at"],
         started_at=r["started_at"],
@@ -456,9 +453,6 @@ class PgAnalyses(PgBase):
             tool_versions=tool_versions,
             data_snapshots=data_snapshots,
         )
-
-    def set_robustness(self, analysis_id: str, robustness: dict[str, Any]) -> None:
-        self._update(analysis_id, robustness=robustness)
 
     def set_job(self, analysis_id: str, job_id: str) -> None:
         self._update(analysis_id, job_id=job_id)
@@ -934,38 +928,6 @@ class PgFindings(PgBase):
         return (int(row[0]), Finding.model_validate(row[1])) if row else None
 
 
-class PgMeasures(PgBase):
-    def replace(self, analysis_id: str, measures: Sequence[tuple[int, Measure]]) -> None:
-        with self._tx() as c:
-            c.execute(delete(t.measures).where(t.measures.c.analysis_id == analysis_id))
-            if measures:
-                c.execute(
-                    insert(t.measures),
-                    [
-                        {
-                            "analysis_id": analysis_id,
-                            "measure_id": m.id,
-                            "type": m.type.value,
-                            "rank": rank,
-                            "finding_fingerprints": list(m.finding_fingerprints),
-                            "expected_impact": [i.model_dump(mode="json") for i in m.expected_impact],
-                            "effort": m.effort.value,
-                            "data": m.model_dump(mode="json"),
-                        }
-                        for rank, m in measures
-                    ],
-                )
-
-    def list_for_analysis(self, analysis_id: str) -> Sequence[tuple[int, Measure]]:
-        with self._tx() as c:
-            rows = c.execute(
-                select(t.measures.c.rank, t.measures.c.data)
-                .where(t.measures.c.analysis_id == analysis_id)
-                .order_by(t.measures.c.rank)
-            ).all()
-        return [(int(r[0]), Measure.model_validate(r[1])) for r in rows]
-
-
 class PgSnippets(PgBase):
     def put_many(self, analysis_id: str, snippets: Sequence[Snippet]) -> None:
         if not snippets:
@@ -1022,88 +984,6 @@ class PgSnippets(PgBase):
         )
 
 
-class PgComparisons(PgBase):
-    def create(
-        self,
-        *,
-        project_id: str,
-        base_analysis_id: str,
-        head_analysis_id: str,
-        config_hash: str,
-        preset: str | None,
-    ) -> ComparisonRecord:
-        with self._tx() as c:
-            row = (
-                c.execute(
-                    insert(t.comparisons)
-                    .values(
-                        project_id=project_id,
-                        base_analysis_id=base_analysis_id,
-                        head_analysis_id=head_analysis_id,
-                        config_hash=config_hash,
-                        preset=preset,
-                    )
-                    .returning(t.comparisons)
-                )
-                .mappings()
-                .one()
-            )
-        return self._record(row)
-
-    @staticmethod
-    def _record(row: RowMapping) -> ComparisonRecord:
-        r = _row_dict(row)
-        return ComparisonRecord(
-            str(r["id"]),
-            r["project_id"],
-            r["base_analysis_id"],
-            r["head_analysis_id"],
-            r["config_hash"],
-            r["status"],
-            r["verdict"],
-            r["data"],
-            r["created_at"],
-            r["finished_at"],
-            r["preset"],
-        )
-
-    def get(self, comparison_id: str) -> ComparisonRecord:
-        with self._tx() as c:
-            row = (
-                c.execute(select(t.comparisons).where(t.comparisons.c.id == comparison_id)).mappings().first()
-            )
-        if row is None:
-            raise NotFound(f"comparison {comparison_id}")
-        return self._record(row)
-
-    def find(self, base_analysis_id: str, head_analysis_id: str, config_hash: str) -> ComparisonRecord | None:
-        cc = t.comparisons.c
-        with self._tx() as c:
-            row = (
-                c.execute(
-                    select(t.comparisons).where(
-                        and_(
-                            cc.base_analysis_id == base_analysis_id,
-                            cc.head_analysis_id == head_analysis_id,
-                            cc.config_hash == config_hash,
-                        )
-                    )
-                )
-                .mappings()
-                .first()
-            )
-        return self._record(row) if row else None
-
-    def set_result(
-        self, comparison_id: str, status: str, verdict: str | None, data: dict[str, Any] | None
-    ) -> None:
-        values: dict[str, Any] = {"status": status, "verdict": verdict, "data": data}
-        if status in ("succeeded", "failed"):
-            values["finished_at"] = func.now()
-        with self._tx() as c:
-            c.execute(update(t.comparisons).where(t.comparisons.c.id == comparison_id).values(**values))
-
-
 class PgExports(PgBase):
     @staticmethod
     def _record(row: RowMapping) -> ExportRecord:
@@ -1111,7 +991,8 @@ class PgExports(PgBase):
         return ExportRecord(
             str(r["id"]),
             r["analysis_id"],
-            r["comparison_id"],
+            r["base_sha"],
+            r["head_sha"],
             r["type"],
             r["status"],
             r["path"],
@@ -1120,14 +1001,24 @@ class PgExports(PgBase):
         )
 
     def create(
-        self, *, analysis_id: str | None, comparison_id: str | None, export_type: str, job_id: str | None
+        self,
+        *,
+        analysis_id: str,
+        export_type: str,
+        job_id: str | None,
+        base_sha: str | None = None,
+        head_sha: str | None = None,
     ) -> ExportRecord:
         with self._tx() as c:
             row = (
                 c.execute(
                     insert(t.exports)
                     .values(
-                        analysis_id=analysis_id, comparison_id=comparison_id, type=export_type, job_id=job_id
+                        analysis_id=analysis_id,
+                        base_sha=base_sha,
+                        head_sha=head_sha,
+                        type=export_type,
+                        job_id=job_id,
                     )
                     .returning(t.exports)
                 )
@@ -1254,9 +1145,7 @@ def postgres_metadata(engine: Engine, dsn: str) -> tuple[Metadata, PgStepCache]:
             step_cache=step_cache,
             artifacts=PgArtifactIndex(engine),
             findings=PgFindings(engine),
-            measures=PgMeasures(engine),
             snippets=PgSnippets(engine),
-            comparisons=PgComparisons(engine),
             exports=PgExports(engine),
             llm_calls=PgLlmCalls(engine),
             data_snapshots=PgDataSnapshots(engine),

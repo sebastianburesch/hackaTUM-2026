@@ -7,7 +7,7 @@
   "dimension": "security",
   "grade": null,
   "rating": null,
-  "reason": "Sicherheit ist nicht bewertet – es fehlen Schwachstellen-Exposition.",
+  "reason": "Security is not rated – missing Vulnerability exposure.",
   "score": null,
   "subRatings": [
    {
@@ -30,7 +30,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Σ Schweregrad-Gewicht (kritisch 10, hoch 5, mittel 2, niedrig 1) × Erreichbarkeit (deklariert 0,3, importiert 0,7, Symbol erreicht 1,0) × 2 bei KEV (security.vulns); null ohne Datenstand.",
+    "definition": "Σ severity weight (critical 10, high 5, medium 2, low 1) × reachability (declared 0.3, imported 0.7, symbol reached 1.0) × 2 for KEV (security.vulns); null without a data snapshot.",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -43,8 +43,8 @@
      "kev"
     ],
     "module": "be-21",
-    "name": "Schwachstellen-Exposition",
-    "oneLiner": "Wie stark ist das Repo bekannten Schwachstellen ausgesetzt?",
+    "name": "Vulnerability exposure",
+    "oneLiner": "How strongly is the repository exposed to known vulnerabilities?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

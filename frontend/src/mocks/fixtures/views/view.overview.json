@@ -1,713 +1,702 @@
 {
+ "coverage": {
+  "gaps": [
+   {
+    "moduleId": "be-14",
+    "reason": "missing input: model.modules",
+    "status": "skipped",
+    "stepId": "analyze.change_amplification"
+   },
+   {
+    "moduleId": "be-13",
+    "reason": "tool 'jscpd' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.duplication"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "no JavaScript/TypeScript files",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.biome"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'checkstyle' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.checkstyle"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'editorconfig-checker' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.editorconfig"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "no Dockerfiles",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.hadolint"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'pmd' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.pmd"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "no Python files",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.ruff"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "no shell scripts",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.shellcheck"
+   },
+   {
+    "moduleId": "be-08",
+    "reason": "Registry data was unavailable or the package was outside the public lookup policy",
+    "status": "reduced",
+    "stepId": "analyze.outdated"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'trivy' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.config"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "maven: no transitive dependencies in the inventory (no lockfile recognized); OSV not available (DataUnavailable): no vulnerability data",
+    "status": "reduced",
+    "stepId": "analyze.security.deps"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'opengrep' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.sast"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'gitleaks' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.secrets"
+   },
+   {
+    "moduleId": "be-02",
+    "reason": "Approximate AST or text complexity when Lizard is unavailable",
+    "status": "reduced",
+    "stepId": "parse.complexity"
+   },
+   {
+    "moduleId": "be-08",
+    "reason": "Syft unavailable, inventory from direct manifest declarations",
+    "status": "reduced",
+    "stepId": "parse.dependencies"
+   },
+   {
+    "moduleId": "be-02",
+    "reason": "Text-based LOC estimate for files without SCC data",
+    "status": "reduced",
+    "stepId": "parse.loc"
+   },
+   {
+    "moduleId": "be-20",
+    "reason": "tool 'dot' not installed",
+    "status": "not_applicable",
+    "stepId": "visualize.images"
+   },
+   {
+    "moduleId": "be-20",
+    "reason": "dot not installed: built-in layered layout",
+    "status": "reduced",
+    "stepId": "visualize.layout"
+   }
+  ],
+  "importResolutionRate": 1.0,
+  "languages": [
+   {
+    "codeLines": 290,
+    "files": 17,
+    "language": "java",
+    "tier": "precise"
+   }
+  ],
+  "missingRepos": [],
+  "stubbedKeys": []
+ },
  "dimensions": [
   {
-   "benchmarkPercentile": null,
    "confidence": 0.833333,
    "dimension": "modularity",
-   "grade": "D",
-   "rating": 1.930456,
-   "reason": "Modularität: Note D, maßgeblich Kaputte Verträge (100 %). Konfidenz 83 %.",
-   "score": 28.60912,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
+     "definition": "Adjusted mutual information between folder modules and dependency clusters (D3, structure.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.ami",
-     "rating": 3.417542,
-     "source": "heuristic:be-21",
+     "name": "Folders ↔ clusters (AMI)",
+     "oneLiner": "Does the folder structure match the actual dependencies?",
+     "score": 58.35084,
+     "unit": "ratio",
      "value": 0.437631,
-     "weight": 1.0
+     "weight": 0.166667
     },
     {
-     "contributors": [
-      "1edccf921466"
-     ],
+     "definition": "Share of the client calls without a matching endpoint (D2, contracts.index).",
+     "direction": "lower_is_better",
      "metricId": "grading.broken_contract_share",
-     "rating": 0.5,
-     "source": "heuristic:be-21",
+     "name": "Broken contracts",
+     "oneLiner": "How many HTTP calls hit no endpoint?",
+     "score": 0.0,
+     "unit": "ratio",
      "value": 1.0,
-     "weight": 1.0
+     "weight": 0.166667
     },
     {
-     "contributors": [],
+     "definition": "Share of the module dependencies in the allowed direction (structure.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.conformance",
-     "rating": null,
-     "source": "heuristic:be-21",
+     "name": "Architecture conformance",
+     "oneLiner": "Does the code follow the recognized architecture?",
+     "score": null,
+     "unit": "ratio",
      "value": null,
-     "weight": 1.0
+     "weight": 0.166667
     },
     {
-     "contributors": [],
+     "definition": "Share of the file dependencies between different modules (structure.summary).",
+     "direction": "lower_is_better",
      "metricId": "grading.cross_module_edge_share",
-     "rating": 1.970588,
-     "source": "heuristic:be-21",
+     "name": "Module coupling",
+     "oneLiner": "How many dependencies cross module boundaries?",
+     "score": 29.41176,
+     "unit": "ratio",
      "value": 0.529412,
-     "weight": 1.0
+     "weight": 0.166667
     },
     {
-     "contributors": [
-      "module:order",
-      "module:payment"
-     ],
+     "definition": "Share of the code lines in modules that are part of a module cycle (structure.summary).",
+     "direction": "lower_is_better",
      "metricId": "grading.cycle_code_share",
-     "rating": 0.994253,
-     "source": "heuristic:be-21",
+     "name": "Code in module cycles",
+     "oneLiner": "How much code is in module cycles?",
+     "score": 9.88506,
+     "unit": "ratio",
      "value": 0.651724,
-     "weight": 1.0
+     "weight": 0.166667
     },
     {
-     "contributors": [],
+     "definition": "Propagation cost of the production files (alternatively of all files) from structure.summary.",
+     "direction": "lower_is_better",
      "metricId": "grading.propagation_cost",
-     "rating": 2.769896,
-     "source": "heuristic:be-21",
+     "name": "Propagation cost",
+     "oneLiner": "How far does a change spread on average?",
+     "score": 45.39792,
+     "unit": "ratio",
      "value": 0.17301,
-     "weight": 1.0
+     "weight": 0.166667
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": 28.60912,
+   "weight": 0.25
   },
   {
-   "benchmarkPercentile": null,
    "confidence": 0.6,
    "dimension": "analysability",
-   "grade": "A",
-   "rating": 4.939787,
-   "reason": "Analysierbarkeit: Note A, maßgeblich Konventions-Entropie (17 %). Konfidenz 60 %.",
-   "score": 88.79574,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
+     "definition": "McCabe complexity per function (lizard).",
+     "direction": "lower_is_better",
      "metricId": "ccn",
-     "rating": null,
-     "source": "heitlager2007",
+     "name": "Cyclomatic complexity",
+     "oneLiner": "How many independent paths does the function have?",
+     "score": null,
+     "unit": "paths",
      "value": null,
-     "weight": 1.0
+     "weight": 0.2
     },
     {
-     "contributors": [],
+     "definition": "Cognitive complexity after Campbell (2018) per function.",
+     "direction": "lower_is_better",
      "metricId": "cognitive_complexity",
-     "rating": 5.5,
-     "source": "heitlager2007",
+     "name": "Cognitive complexity",
+     "oneLiner": "How hard is the function to read?",
+     "score": 100.0,
+     "unit": "points",
      "value": 0.0,
-     "weight": 1.0
+     "weight": 0.2
     },
     {
-     "contributors": [],
+     "definition": "Normalized entropy of the conventions (quality.style).",
+     "direction": "lower_is_better",
      "metricId": "grading.convention_entropy",
-     "rating": 3.81936,
-     "source": "heuristic:be-21",
+     "name": "Convention entropy",
+     "oneLiner": "How inconsistent are naming and style?",
+     "score": 66.3872,
+     "unit": "ratio",
      "value": 0.168064,
-     "weight": 1.0
+     "weight": 0.2
     },
     {
-     "contributors": [],
+     "definition": "Sum of the lint findings per 1,000 lines of code over all severities (quality.lint, baseline mode).",
+     "direction": "lower_is_better",
      "metricId": "grading.lint_density",
-     "rating": null,
-     "source": "heuristic:be-21",
+     "name": "Lint density",
+     "oneLiner": "How many lint findings are there per 1,000 lines?",
+     "score": null,
+     "unit": "per_kloc",
      "value": null,
-     "weight": 1.0
+     "weight": 0.2
     },
     {
-     "contributors": [],
+     "definition": "Share of the files in the dominant style, weighted by code lines (quality.style).",
+     "direction": "higher_is_better",
      "metricId": "grading.style_consistency",
-     "rating": 5.5,
-     "source": "heuristic:be-21",
+     "name": "Style consistency",
+     "oneLiner": "Is the code formatted consistently?",
+     "score": 100.0,
+     "unit": "ratio",
      "value": 1.0,
-     "weight": 1.0
+     "weight": 0.2
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": 88.79574,
+   "weight": 0.2
   },
   {
-   "benchmarkPercentile": null,
    "confidence": 0.25,
    "dimension": "modifiability",
-   "grade": "A",
-   "rating": 5.5,
-   "reason": "Änderbarkeit: Note A, maßgeblich Rework-Rate (0 %). Konfidenz 25 %.",
-   "score": 100.0,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
+     "definition": "Median of the number of touched modules per commit in the window (commits without a known module excluded).",
+     "direction": "lower_is_better",
      "metricId": "change_amplification_median",
-     "rating": null,
-     "source": "heuristic:be-14",
+     "name": "Change amplification (median)",
+     "oneLiner": "How many modules does a typical commit touch?",
+     "score": null,
+     "unit": "modules",
      "value": null,
-     "weight": 1.0
+     "weight": 0.25
     },
     {
-     "contributors": [],
+     "definition": "Share of duplicated code lines (duplication.clones). Support points after Heitlager et al. 2007.",
+     "direction": "lower_is_better",
      "metricId": "grading.duplicated_line_share",
-     "rating": null,
-     "source": "heitlager2007",
+     "name": "Duplication",
+     "oneLiner": "How much code is copied?",
+     "score": null,
+     "unit": "ratio",
      "value": null,
-     "weight": 1.0
+     "weight": 0.25
     },
     {
-     "contributors": [],
+     "definition": "Coupled co-change pairs (degree of coupling ≥ 0.3 or ≥ 0.5 relative to the less frequently changed file) without a dependency path of length ≤ 2 divided by all coupled pairs.",
+     "direction": "lower_is_better",
      "metricId": "hidden_coupling_share",
-     "rating": null,
-     "source": "heuristic:be-14",
+     "name": "Share of hidden coupling",
+     "oneLiner": "How much of the shared changes has no visible code dependency?",
+     "score": null,
+     "unit": "ratio",
      "value": null,
-     "weight": 1.0
+     "weight": 0.25
     },
     {
-     "contributors": [],
+     "definition": "Share of the added lines that are deleted or rewritten again within less than 21 days (FIFO matching of the numstat events per file).",
+     "direction": "lower_is_better",
      "metricId": "rework_rate",
-     "rating": 5.5,
-     "source": "heuristic:be-14",
+     "name": "Rework rate",
+     "oneLiner": "How much new code is rewritten shortly afterwards?",
+     "score": 100.0,
+     "unit": "ratio",
      "value": 0.0,
-     "weight": 1.0
+     "weight": 0.25
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": 100.0,
+   "weight": 0.2
   },
   {
-   "benchmarkPercentile": null,
-   "confidence": 0.75,
+   "confidence": 1.0,
    "dimension": "testability",
-   "grade": "E",
-   "rating": 0.667209,
-   "reason": "Testbarkeit: Note E, maßgeblich Test-Koevolution (0 %). Konfidenz 75 %.",
-   "score": 3.34418,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
-     "metricId": "grading.imported_line_rate",
-     "rating": null,
-     "source": "heuristic:be-21",
-     "value": null,
-     "weight": 1.0
-    },
-    {
-     "contributors": [],
+     "definition": "Statically estimated share of the production files that a test references – not coverage (tests.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.static_reference_share",
-     "rating": 0.8125,
-     "source": "heuristic:be-21",
+     "name": "Production code referenced by tests",
+     "oneLiner": "How many production files are mentioned by a test?",
+     "score": 6.25,
+     "unit": "ratio",
      "value": 0.0625,
-     "weight": 1.0
+     "weight": 0.333333
     },
     {
-     "contributors": [],
+     "definition": "Share of the production commits that also change tests (tests.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.test_coevolution",
-     "rating": 0.5,
-     "source": "heuristic:be-21",
+     "name": "Tests changed together with the code",
+     "oneLiner": "Are tests changed together with the code?",
+     "score": 0.0,
+     "unit": "ratio",
      "value": 0.0,
-     "weight": 1.0
+     "weight": 0.333333
     },
     {
-     "contributors": [
-      "module:app",
-      "module:customer",
-      "module:inventory/api"
-     ],
+     "definition": "Test code lines divided by production code lines (tests.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.test_ratio",
-     "rating": 0.689127,
-     "source": "heuristic:be-21",
+     "name": "Test ratio",
+     "oneLiner": "How much test code is there per production code?",
+     "score": 3.78254,
+     "unit": "ratio",
      "value": 0.028369,
-     "weight": 1.0
+     "weight": 0.333333
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": 3.34418,
+   "weight": 0.1
   },
   {
-   "benchmarkPercentile": null,
    "confidence": 0.0,
    "dimension": "security",
-   "grade": null,
-   "rating": null,
-   "reason": "Sicherheit ist nicht bewertet – es fehlen Schwachstellen-Exposition.",
-   "score": null,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
+     "definition": "Σ severity weight (critical 10, high 5, medium 2, low 1) × reachability (declared 0.3, imported 0.7, symbol reached 1.0) × 2 for KEV (security.vulns); null without a data snapshot.",
+     "direction": "lower_is_better",
      "metricId": "grading.vuln_exposure",
-     "rating": null,
-     "source": "heuristic:be-21",
+     "name": "Vulnerability exposure",
+     "oneLiner": "How strongly is the repository exposed to known vulnerabilities?",
+     "score": null,
+     "unit": "index",
      "value": null,
      "weight": 1.0
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": null,
+   "weight": 0.15
   },
   {
-   "benchmarkPercentile": null,
    "confidence": 1.0,
    "dimension": "knowledge",
-   "grade": "C",
-   "rating": 2.5,
-   "reason": "Wissensverteilung: Note C, maßgeblich Sozio-technische Kongruenz (0 %).",
-   "score": 40.0,
-   "subRatings": [
+   "metrics": [
     {
-     "contributors": [],
+     "definition": "Proxy of the socio-technical congruence after Cataldo et al. 2008 (knowledge.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.congruence",
-     "rating": 0.5,
-     "source": "heuristic:be-21",
+     "name": "Socio-technical congruence",
+     "oneLiner": "Do the right people work together?",
+     "score": 0.0,
+     "unit": "ratio",
      "value": 0.0,
-     "weight": 1.0
+     "weight": 0.333333
     },
     {
-     "contributors": [],
+     "definition": "Share of the files whose main authors have been inactive for more than 180 days (knowledge.summary).",
+     "direction": "lower_is_better",
      "metricId": "grading.knowledge_loss_share",
-     "rating": 5.5,
-     "source": "heuristic:be-21",
+     "name": "Knowledge loss",
+     "oneLiner": "How much code belongs to inactive authors?",
+     "score": 100.0,
+     "unit": "ratio",
      "value": 0.0,
-     "weight": 1.0
+     "weight": 0.333333
     },
     {
-     "contributors": [],
+     "definition": "Truck factor after Avelino et al. 2016 (knowledge.summary).",
+     "direction": "higher_is_better",
      "metricId": "grading.truck_factor",
-     "rating": 1.5,
-     "source": "heuristic:be-21",
+     "name": "Truck factor",
+     "oneLiner": "How many people could drop out before knowledge is lost?",
+     "score": 20.0,
+     "unit": "authors",
      "value": 1.0,
-     "weight": 1.0
+     "weight": 0.333333
     }
    ],
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   }
+   "score": 40.0,
+   "weight": 0.1
   }
  ],
- "driftTeaser": {
-  "bad": 0,
-  "good": 12,
-  "sinceLabel": "03/2025"
- },
- "hero": {
-  "commitDate": "2025-05-05T16:45:00Z",
-  "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-  "coverage": {
-   "gaps": [
+ "history": {
+  "cognitiveComplexity": [
+   {
+    "date": "2024-01-15T09:00:00Z",
+    "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+    "value": 0.0
+   },
+   {
+    "date": "2024-06-03T14:30:00Z",
+    "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+    "value": 0.772727
+   },
+   {
+    "date": "2024-11-20T10:15:00Z",
+    "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+    "value": 0.566667
+   },
+   {
+    "date": "2025-02-10T08:00:00Z",
+    "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+    "value": 0.566667
+   },
+   {
+    "date": "2025-05-05T16:45:00Z",
+    "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "value": 0.548387
+   }
+  ],
+  "cutoffDate": "2025-03-01T00:00:00Z",
+  "dimensions": {
+   "analysability": [
     {
-     "moduleId": "be-14",
-     "reason": "missing input: model.modules",
-     "status": "skipped",
-     "stepId": "analyze.change_amplification"
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": 92.67506
     },
     {
-     "moduleId": "be-13",
-     "reason": "tool 'jscpd' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.duplication"
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": 90.35094
     },
     {
-     "moduleId": "be-16",
-     "reason": "keine JavaScript-/TypeScript-Dateien",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.biome"
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": 88.6346
     },
     {
-     "moduleId": "be-16",
-     "reason": "tool 'checkstyle' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.checkstyle"
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": 88.6346
     },
     {
-     "moduleId": "be-16",
-     "reason": "tool 'editorconfig-checker' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.editorconfig"
-    },
-    {
-     "moduleId": "be-16",
-     "reason": "keine Dockerfiles",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.hadolint"
-    },
-    {
-     "moduleId": "be-16",
-     "reason": "tool 'pmd' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.pmd"
-    },
-    {
-     "moduleId": "be-16",
-     "reason": "keine Python-Dateien",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.ruff"
-    },
-    {
-     "moduleId": "be-16",
-     "reason": "keine Shell-Skripte",
-     "status": "not_applicable",
-     "stepId": "analyze.lint.shellcheck"
-    },
-    {
-     "moduleId": "be-08",
-     "reason": "Registry data was unavailable or the package was outside the public lookup policy",
-     "status": "reduced",
-     "stepId": "analyze.outdated"
-    },
-    {
-     "moduleId": "be-18",
-     "reason": "tool 'trivy' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.security.config"
-    },
-    {
-     "moduleId": "be-18",
-     "reason": "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten",
-     "status": "reduced",
-     "stepId": "analyze.security.deps"
-    },
-    {
-     "moduleId": "be-18",
-     "reason": "tool 'opengrep' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.security.sast"
-    },
-    {
-     "moduleId": "be-18",
-     "reason": "tool 'gitleaks' not installed",
-     "status": "not_applicable",
-     "stepId": "analyze.security.secrets"
-    },
-    {
-     "moduleId": "be-02",
-     "reason": "Approximate AST or text complexity when Lizard is unavailable",
-     "status": "reduced",
-     "stepId": "parse.complexity"
-    },
-    {
-     "moduleId": "be-08",
-     "reason": "Syft unavailable, inventory from direct manifest declarations",
-     "status": "reduced",
-     "stepId": "parse.dependencies"
-    },
-    {
-     "moduleId": "be-02",
-     "reason": "Text-based LOC estimate for files without SCC data",
-     "status": "reduced",
-     "stepId": "parse.loc"
-    },
-    {
-     "moduleId": "be-20",
-     "reason": "tool 'dot' not installed",
-     "status": "not_applicable",
-     "stepId": "visualize.images"
-    },
-    {
-     "moduleId": "be-20",
-     "reason": "dot not installed: built-in layered layout",
-     "status": "reduced",
-     "stepId": "visualize.layout"
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 88.79574
     }
    ],
-   "importResolutionRate": 1.0,
-   "languages": [
+   "knowledge": [
     {
-     "codeLines": 290,
-     "files": 17,
-     "language": "java",
-     "tier": "precise"
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": null
+    },
+    {
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": null
+    },
+    {
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": null
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": null
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 40.0
     }
    ],
-   "missingRepos": [],
-   "stubbedKeys": []
-  },
-  "gradeLabel": "Ausreichend",
-  "managementSummary": {
-   "provenance": "template",
-   "sentences": [
+   "modifiability": [
     {
-     "refs": [
-      {
-       "id": "testability",
-       "kind": "dimension"
-      },
-      {
-       "id": "modularity",
-       "kind": "dimension"
-      },
-      {
-       "id": "grading.test_coevolution",
-       "kind": "metric"
-      },
-      {
-       "id": "grading.broken_contract_share",
-       "kind": "metric"
-      }
-     ],
-     "text": "Kritisch sind Testbarkeit (E, Test-Koevolution) und Modularität (D, Kaputte Verträge)."
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": null
     },
     {
-     "refs": [
-      {
-       "id": "c9514daed081a9bc",
-       "kind": "finding"
-      },
-      {
-       "id": "82a52fae16b64c2f",
-       "kind": "finding"
-      },
-      {
-       "id": "f65d354d6415dc4a",
-       "kind": "finding"
-      }
-     ],
-     "text": "Zuerst angehen: 1. order und payment hängen voneinander ab; 2. Aufruf ohne passenden Endpunkt: POST /check; 3. @Transactional auf privater Methode (1× in payment)."
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": null
     },
     {
-     "refs": [
-      {
-       "id": "evolution.calibration",
-       "kind": "calibration"
-      }
-     ],
-     "text": "Die Hotspot-Metrik ist an der Historie belegt: Die Top-10-Hotspots hatten 1,3× so oft Bugfixes wie der Durchschnitt (Precision@10 10 %)."
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": null
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": null
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 100.0
+    }
+   ],
+   "modularity": [
+    {
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": 86.35802
+    },
+    {
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": 31.16292
+    },
+    {
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": 26.60562
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": 26.60562
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 28.60912
+    }
+   ],
+   "security": [
+    {
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": null
+    },
+    {
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": null
+    },
+    {
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": null
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": null
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": null
+    }
+   ],
+   "testability": [
+    {
+     "date": "2024-01-15T09:00:00Z",
+     "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": 0.0
+    },
+    {
+     "date": "2024-06-03T14:30:00Z",
+     "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+     "value": 0.0
+    },
+    {
+     "date": "2024-11-20T10:15:00Z",
+     "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+     "value": 0.0
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": 0.0
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 3.34418
     }
    ]
   },
-  "overall": {
-   "capReason": "cap_by_weakest_dimension:testability",
-   "capped": true,
-   "confidence": 0.553333,
-   "grade": "D",
-   "rating": 3.396814,
-   "score": 57.93628,
-   "trend": {
-    "deltaScore": null,
-    "direction": null,
-    "reference": null,
-    "withinNoise": true
-   },
-   "verdict": "Gesamtnote D (Ausreichend), gedeckelt durch Testbarkeit: am schwächsten ist Testbarkeit, zuerst angehen: order und payment hängen voneinander ab."
-  }
- },
- "miniMapViewKey": "view.graph.module.repo:",
- "planTeaser": {
-  "fromGrade": "D",
-  "matrix": [
+  "driftScore": [
    {
-    "effortPoints": 8.31,
-    "impact": 5.66726,
-    "measureId": "m-break_cycle-c9514daed081a9bc",
-    "quadrant": "big_project"
+    "date": "2024-01-15T09:00:00Z",
+    "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+    "value": 0.0
    },
    {
-    "effortPoints": 3.48,
-    "impact": 0.7353,
-    "measureId": "m-add_tests-60ea3980c2873b8e",
-    "quadrant": "quick_win"
+    "date": "2024-06-03T14:30:00Z",
+    "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+    "value": 27.906977
    },
    {
-    "effortPoints": 3.87,
-    "impact": 0.7353,
-    "measureId": "m-add_tests-fc3a6fe3aeaf814b",
-    "quadrant": "quick_win"
+    "date": "2024-11-20T10:15:00Z",
+    "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+    "value": 0.0
    },
    {
-    "effortPoints": 1.31,
-    "impact": 0.0,
-    "measureId": "m-fix_violation-43c8b786c9cafca3",
-    "quadrant": "fill_in"
+    "date": "2025-02-10T08:00:00Z",
+    "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+    "value": 2.325581
    },
    {
-    "effortPoints": 4.37,
-    "impact": 0.0,
-    "measureId": "m-share_knowledge-1b36d74157299337",
-    "quadrant": "thankless"
-   },
-   {
-    "effortPoints": 3.98,
-    "impact": 0.0,
-    "measureId": "m-share_knowledge-2318e4405314d81f",
-    "quadrant": "thankless"
-   },
-   {
-    "effortPoints": 6.49,
-    "impact": 0.0,
-    "measureId": "m-share_knowledge-4ffad8c138eeff09",
-    "quadrant": "thankless"
-   },
-   {
-    "effortPoints": 3.55,
-    "impact": 0.0,
-    "measureId": "m-share_knowledge-eebd0050b586e0ef",
-    "quadrant": "fill_in"
-   },
-   {
-    "effortPoints": 5.43,
-    "impact": 0.0,
-    "measureId": "m-split_class-652b08518c0b5ef8",
-    "quadrant": "thankless"
-   },
-   {
-    "effortPoints": 3.66,
-    "impact": 0.0,
-    "measureId": "m-split_class-c255b3a86ade8df8",
-    "quadrant": "fill_in"
+    "date": "2025-05-05T16:45:00Z",
+    "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "value": 0.0
    }
   ],
-  "measureCount": 10,
-  "statement": "Mit Maßnahmen 1–3: D (+7) (erwartete Wirkung, Simulation)",
-  "toGrade": "D"
+  "overall": [
+   {
+    "date": "2024-01-15T09:00:00Z",
+    "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+    "value": 72.95366
+   },
+   {
+    "date": "2024-06-03T14:30:00Z",
+    "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+    "value": 47.01986
+   },
+   {
+    "date": "2024-11-20T10:15:00Z",
+    "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+    "value": 44.32422
+   },
+   {
+    "date": "2025-02-10T08:00:00Z",
+    "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+    "value": 44.32422
+   },
+   {
+    "date": "2025-05-05T16:45:00Z",
+    "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "value": 57.93628
+   }
+  ]
  },
- "sinceLast": null,
- "topFindings": [
-  {
-   "bundled": [
-    "82a52fae16b64c2f",
-    "652b08518c0b5ef8"
-   ],
-   "dimension": "modularity",
-   "effort": "S",
-   "fingerprint": "c9514daed081a9bc",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "D",
-    "fromScore": 57.93628,
-    "toGrade": "D",
-    "toScore": 63.60354
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 4,
-    "path": "src/main/java/de/example/shop/order/OrderService.java",
-    "repo": "",
-    "startLine": 4
-   },
-   "rank": 1,
-   "ruleId": "ARCH-001",
-   "severity": "medium",
-   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "order und payment hängen voneinander ab",
-   "verdict": null
+ "lastCommit": {
+  "author": "Alice Example",
+  "commitCount": 5,
+  "date": "2025-05-05T16:45:00Z",
+  "filesChanged": 1,
+  "linesAdded": 11,
+  "linesDeleted": 0,
+  "message": "test: order service test",
+  "ref": null,
+  "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d"
+ },
+ "overall": {
+  "capReason": "cap_by_weakest_dimension:testability",
+  "capped": true,
+  "confidence": 0.578333,
+  "grade": "D",
+  "rating": 3.396814,
+  "score": 57.93628,
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
   },
-  {
-   "bundled": [],
-   "dimension": "modularity",
-   "effort": "S",
-   "fingerprint": "82a52fae16b64c2f",
-   "impact": null,
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 36,
-    "path": "src/main/java/de/example/shop/order/OrderService.java",
-    "repo": "",
-    "startLine": 36
-   },
-   "rank": 2,
-   "ruleId": "CON-001",
-   "severity": "high",
-   "summary": "src/main/java/de/example/shop/order/OrderService.java ruft POST /check auf, doch kein bekannter Endpunkt passt dazu. Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf schlägt zur Laufzeit fehl oder trifft eine veraltete API.",
-   "title": "Aufruf ohne passenden Endpunkt: POST /check",
-   "verdict": null
-  },
-  {
-   "bundled": [
-    "7740781b00d27a68",
-    "660795ad6b1bcfc3"
-   ],
-   "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "f65d354d6415dc4a",
-   "impact": null,
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 39,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 39
-   },
-   "rank": 3,
-   "ruleId": "PAT-001",
-   "severity": "high",
-   "summary": "Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "@Transactional auf privater Methode (1× in payment)",
-   "verdict": null
-  },
-  {
-   "bundled": [
-    "fc3a6fe3aeaf814b"
-   ],
-   "dimension": "knowledge",
-   "effort": "M",
-   "fingerprint": "1b36d74157299337",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "D",
-    "fromScore": 57.93628,
-    "toGrade": "D",
-    "toScore": 57.93628
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/Payment.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 12,
-    "path": "src/main/java/de/example/shop/payment/Payment.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "rank": 4,
-   "ruleId": "KNO-002",
-   "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul payment hängt an einer Person",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "knowledge",
-   "effort": "M",
-   "fingerprint": "eebd0050b586e0ef",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "D",
-    "fromScore": 57.93628,
-    "toGrade": "D",
-    "toScore": 57.93628
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 19,
-    "path": "src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "rank": 5,
-   "ruleId": "KNO-002",
-   "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 2 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul inventory/internal hängt an einer Person",
-   "verdict": null
-  }
- ]
+  "verdict": "Overall score 58 of 100; the weakest area is Testability, tackle first: order and payment depend on each other."
+ },
+ "summary": {
+  "provenance": "template",
+  "text": "The overall score is 58 of 100; Testability is the weakest area (3) and Modifiability the strongest (100). Most urgent: order and payment depend on each other."
+ }
 }

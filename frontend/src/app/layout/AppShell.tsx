@@ -1,14 +1,13 @@
 /**
- * Application shell (Abschnitt 17.3, 28.11): sidebar, top bar, page outlet and the single-instance slots
- * (command palette, finding/entity drawer). For routes below `/projects/:pid/a/:aid` it loads the analysis
- * once and provides `AnalysisContext` plus the metric catalogue (for every "Warum?" popover).
+ * Application shell: sidebar, top bar, page outlet and the single-instance drawer slots. For routes below
+ * `/projects/:pid/a/:aid` it loads the analysis once and provides `AnalysisContext` plus the metric catalogue
+ * (names and definitions of the scored metrics, for every "Why?" popover).
  */
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useParams } from "react-router";
 
-import type { Schemas } from "../../lib/api";
-import { useAnalysis, useProject, useView } from "../../lib/queries";
+import { useAnalysis, useOverview, useProject } from "../../lib/queries";
 import { useDrawerState } from "../../lib/url-state";
 import { DrawerShell, LoadingState, MetricCatalogContext, type MetricDef } from "../../ui";
 import { AnalysisContext, useBuiltAnalysisCtx } from "../analysis-context";
@@ -17,12 +16,27 @@ import { registry } from "../features";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 
-type MethodologyView = Schemas["MethodologyView"];
-
 function useMetricCatalog(ctx: AnalysisCtx | null): Record<string, MetricDef> {
-  const enabled = Boolean(ctx && ctx.analysis.status === "succeeded" && ctx.views.includes("view.methodology"));
-  const { data } = useView<MethodologyView>(ctx?.analysisId, "view.methodology", { enabled });
-  return useMemo(() => Object.fromEntries((data?.metrics ?? []).map((m) => [m.id, m])), [data]);
+  const ready = Boolean(ctx && ctx.analysis.status === "succeeded");
+  const { data } = useOverview(ready ? ctx?.analysisId : undefined);
+  return useMemo(() => {
+    const catalog: Record<string, MetricDef> = {};
+    for (const dim of data?.dimensions ?? []) {
+      for (const m of dim.metrics ?? []) {
+        catalog[m.metricId] = {
+          id: m.metricId,
+          module: "",
+          name: m.name,
+          oneLiner: m.oneLiner ?? "",
+          definition: m.definition ?? "",
+          unit: m.unit ?? null,
+          direction: m.direction ?? "neutral",
+          levels: [],
+        } as unknown as MetricDef;
+      }
+    }
+    return catalog;
+  }, [data]);
 }
 
 function DrawerHost({ ctx }: { ctx: AnalysisCtx }) {
@@ -47,19 +61,6 @@ export function AppShell() {
   const project = useProject(aid ? pid : undefined);
   const ctx = useBuiltAnalysisCtx(pid, analysis.data, project.data);
   const catalog = useMetricCatalog(ctx);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const Palette = registry.slots.commandPalette;
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setPaletteOpen((open) => !open);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   return (
     <AnalysisContext.Provider value={ctx}>
@@ -67,17 +68,12 @@ export function AppShell() {
         <div className="min-h-screen lg:flex">
           <Sidebar />
           <div className="min-w-0 flex-1">
-            <Topbar onOpenPalette={() => setPaletteOpen(true)} />
+            <Topbar />
             <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 pb-24 sm:px-8 sm:py-8">
               <Outlet />
             </main>
           </div>
         </div>
-        {Palette && paletteOpen ? (
-          <Suspense fallback={null}>
-            <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={registry.commands} />
-          </Suspense>
-        ) : null}
         {ctx ? <DrawerHost ctx={ctx} /> : null}
       </MetricCatalogContext.Provider>
     </AnalysisContext.Provider>

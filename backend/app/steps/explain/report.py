@@ -1,24 +1,21 @@
 """``explain.report`` (BE-24): assembles the ``Report`` – scores with verdict and reasons from the narrative, ranked
-top findings, plan, architecture, calibration and ``meta`` (repos, config hash, tool versions, data snapshots,
-coverage incl. tiers, import resolution and failed steps, LLM usage). Contains no wall-clock data (Abschnitt 9)."""
+top findings, architecture, the executive summary and ``meta`` (repos, config hash, tool versions, coverage incl.
+tiers, import resolution and failed steps, LLM usage). Contains no wall-clock data (Abschnitt 9)."""
 
 from typing import ClassVar
 from urllib.parse import urlparse
 
 from app.contracts.stages import Scope, Stage
 from app.contracts.steps import STEP_SPECS
-from app.domain.models.analysis import Calibration
 from app.domain.models.architecture import ArchitectureModel
 from app.domain.models.common import Dimension
 from app.domain.models.findings import RankedFingerprints
 from app.domain.models.graph import ModulePartition
 from app.domain.models.history import RepoHead
 from app.domain.models.llm import LlmUsageSummary
-from app.domain.models.measures import MeasurePlan
 from app.domain.models.parse import ImportCoverage, ParseCoverage
 from app.domain.models.report import (
     ArchitectureSummary,
-    CalibrationSummary,
     CoverageSummary,
     LanguageCoverage,
     NarrativeBundle,
@@ -34,7 +31,6 @@ from app.domain.models.views import LlmUsageView
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import NoParams, PipelineStep, StepParams, StepResult
-from app.steps.explain.texts import text
 
 
 def report_repos(ctx: StepContext, head: RepoHead | None) -> tuple[ReportRepo, ...]:
@@ -74,17 +70,6 @@ def coverage_summary(ctx: StepContext) -> CoverageSummary:
     )
 
 
-def calibration_summary(calibration: Calibration | None, statement: str) -> CalibrationSummary | None:
-    if calibration is None:
-        return None
-    return CalibrationSummary(
-        precision_at_10=calibration.precision_at_10,
-        lift=calibration.lift,
-        spearman_rho=calibration.spearman_rho,
-        statement=statement,
-    )
-
-
 def view_keys(kind: str) -> tuple[str, ...]:
     """Concrete view keys the pipeline produces for this analysis kind (wildcard views are listed by the API)."""
     keys = {
@@ -104,18 +89,16 @@ class ReportStep(PipelineStep):
     module_id: ClassVar[str] = "be-24"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = (
         "scores",
         "report.top_findings",
-        "report.plan",
         "report.narrative",
         "findings.ranked_input",
     )
     optional_requires: ClassVar[tuple[str, ...]] = (
         "model.architecture",
         "model.modules",
-        "evolution.calibration",
         "coverage.parse",
         "coverage.imports",
         "timeline.series",
@@ -138,7 +121,6 @@ class ReportStep(PipelineStep):
         partition = ctx.inputs.maybe("model.modules", ModulePartition)
         usage_view = ctx.inputs.maybe("view.llm_usage", LlmUsageView)
         head = ctx.inputs.maybe("repo.head", RepoHead)
-        calibration_section = sections.get("calibration")
         verdict_section = sections.get("verdict")
         meta = ReportMeta(
             product_name=ctx.run.product_name,
@@ -153,7 +135,6 @@ class ReportStep(PipelineStep):
             # analysis meta of the API lists them (Abschnitt 16.1).
             coverage=coverage_summary(ctx),
             llm_usage=usage_view.usage if usage_view else LlmUsageSummary(enabled=False, provider="none"),
-            locale=ctx.run.locale,
         )
         dimensions = tuple(
             d.model_copy(update={"reason": sections[f"dimension.{d.dimension.value}"].text})
@@ -184,14 +165,9 @@ class ReportStep(PipelineStep):
             ),
             dimensions=dimensions,
             top_findings=ranked.top,
-            plan=ctx.inputs.get("report.plan", MeasurePlan),
             architecture=arch,
             narrative=bundle.narrative,
-            management_summary=bundle.management_summary,
-            calibration=calibration_summary(
-                ctx.inputs.maybe("evolution.calibration", Calibration),
-                calibration_section.text if calibration_section else text(ctx.run.locale, "calibration_none"),
-            ),
+            summary=bundle.summary,
             views=ViewRefs(keys=view_keys(ctx.analysis.kind)),
         )
         return StepResult(artifacts={"report": report})

@@ -15,8 +15,8 @@ from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
 
 PROXY_NOTE = (
-    "Sozio-technische Kongruenz ist ein Proxy: Abstimmung wird aus zeitnahen Änderungen am selben Modul "
-    "abgeleitet (30 Tage), nicht aus Kommunikation (Cataldo et al. 2008)."
+    "Socio-technical congruence is a proxy: coordination is derived from close-in-time changes to the same module "
+    "(30 days), not from communication (Cataldo et al. 2008)."
 )
 _OWN_FINDINGS = ("findings/analyze.ownership", "findings/analyze.conway", "findings/analyze.many_cooks")
 

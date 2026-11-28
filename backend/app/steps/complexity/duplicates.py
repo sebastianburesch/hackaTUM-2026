@@ -9,13 +9,12 @@ from typing import Any
 from pydantic import Field
 
 from app.contracts.stages import Scope
-from app.domain.algorithms.similarity import MAX_HASH, estimate_jaccard, lsh_candidates
 from app.domain.ids import file_id, repo_id
-from app.domain.models.analysis import Clone, CloneIndex, NearDuplicateIndex, NearDuplicatePair
+from app.domain.models.analysis import Clone, CloneIndex
 from app.domain.models.common import CodeSpan, LineSpan
 from app.domain.models.graph import ModulePartition
 from app.domain.models.inventory import FileInventory
-from app.domain.models.parse import LocTable, UniversalFunction, UniversalIndex
+from app.domain.models.parse import LocTable
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import StepParams, StepResult, ToolUnavailableError
@@ -161,7 +160,7 @@ class ExactDuplicates(ComplexityStep):
                 occurrences=clone.instances,
                 anchor=clone.id,
                 facts=(
-                    self.fact("clone_lines", entities[0], clone.lines, f"{clone.lines} duplizierte Zeilen"),
+                    self.fact("clone_lines", entities[0], clone.lines, f"{clone.lines} duplicated lines"),
                 ),
             )
         return StepResult(
@@ -175,80 +174,3 @@ class ExactDuplicates(ComplexityStep):
             metrics=self.metrics(metrics),
             findings=builder.build(),
         )
-
-
-class NearParams(StepParams):
-    threshold: float = Field(default=0.8, gt=0, le=1)
-
-
-@register_step
-class NearDuplicates(ComplexityStep):
-    id = "analyze.near_duplicates"
-    scope = Scope.SNAPSHOT
-    requires = ("universal.files",)
-    optional_requires = ("model.modules",)
-    provides = ("duplication.near", "metrics/analyze.near_duplicates")
-    Params = NearParams
-
-    def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        assert isinstance(params, NearParams)
-        universal = ctx.inputs.get("universal.files", UniversalIndex)
-        partition = ctx.inputs.maybe("model.modules", ModulePartition)
-        funcs: dict[str, tuple[str, UniversalFunction]] = {}
-        signatures: dict[int, dict[str, tuple[int, ...]]] = defaultdict(dict)
-        module_counts: dict[str, int] = defaultdict(int)
-        for file in universal.files:
-            for index, function in enumerate(file.functions):
-                if not function.minhash or all(value == MAX_HASH for value in function.minhash):
-                    continue
-                ident = f"{file.path}:{function.span.start_line}:{index}"
-                funcs[ident] = (file.path, function)
-                signatures[len(function.minhash)][ident] = function.minhash
-                group = partition.assignment.get(file_id(file.path)) if partition else None
-                if group is not None:
-                    module_counts[group] += 1
-        pairs = []
-        module_matches: dict[str, int] = defaultdict(int)
-        for length, hashes in sorted(signatures.items()):
-            width = min(4, length)
-            for a, b in lsh_candidates(hashes, length // width, width):
-                path_a, fun_a = funcs[a]
-                path_b, fun_b = funcs[b]
-                if (
-                    path_a == path_b
-                    and fun_a.span.end_line >= fun_b.span.start_line
-                    and fun_b.span.end_line >= fun_a.span.start_line
-                ):
-                    continue
-                similarity = estimate_jaccard(hashes[a], hashes[b])
-                if similarity < params.threshold:
-                    continue
-                pairs.append(
-                    NearDuplicatePair(
-                        a=ctx.span(path_a, fun_a.span),
-                        b=ctx.span(path_b, fun_b.span),
-                        a_function=fun_a.name,
-                        b_function=fun_b.name,
-                        jaccard=similarity,
-                    )
-                )
-                if partition:
-                    memberships = {partition.assignment.get(file_id(path)) for path in (path_a, path_b)}
-                    for module in memberships - {None}:
-                        if module is not None:
-                            module_matches[module] += 1
-        rate = len(pairs) * 1000 / len(funcs) if funcs else None
-        stats = NearDuplicateIndex(
-            pairs=tuple(pairs),
-            threshold=params.threshold,
-            functions_considered=len(funcs),
-            rate_per_1000_functions=rate,
-        )
-        metrics = {("near_duplicate_rate", repo_id()): rate}
-        metrics.update(
-            {
-                ("near_duplicate_rate", module): module_matches[module] * 1000 / count
-                for module, count in module_counts.items()
-            }
-        )
-        return StepResult(artifacts={"duplication.near": stats}, metrics=self.metrics(metrics))

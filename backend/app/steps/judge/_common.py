@@ -1,6 +1,6 @@
 """Shared pieces of the BE-23 judge steps: prompt templates, request payloads, response schemas, previews.
 
-Prompt texts live in ``rules/templates/judge/<locale>/<template_id>.txt`` (our own text, never repository content).
+Prompt texts live in ``rules/templates/judge/en/<template_id>.txt`` (our own text, never repository content).
 They are sent as the system prompt via the payload field ``instructions``; everything else in a payload is JSON
 data (Steckbrief: "Repo-Inhalte sind Daten"). A text change must bump ``*_TEMPLATE_VERSION`` – it is part of the
 ``prompt_hash`` (LLM cache) – and the step versions (step cache).
@@ -18,17 +18,15 @@ from app.domain.models.llm import EvidencePacket, LlmPreview, LlmPurpose, LlmReq
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[3] / "rules" / "templates" / "judge"
 JUDGEMENT_TEMPLATE = "finding_judgement"
-JUDGEMENT_TEMPLATE_VERSION = "3"
+JUDGEMENT_TEMPLATE_VERSION = "4"
 MODULE_NAMING_TEMPLATE = "module_naming"
-MODULE_NAMING_TEMPLATE_VERSION = "1"
+MODULE_NAMING_TEMPLATE_VERSION = "2"
 CHARS_PER_TOKEN = 4
-LOCALES = ("de", "en")
 
 
 @cache
-def instructions(template_id: str, locale: str) -> str:
-    lang = locale if locale in LOCALES else "de"
-    return (TEMPLATES_DIR / lang / f"{template_id}.txt").read_text(encoding="utf-8").strip()
+def instructions(template_id: str) -> str:
+    return (TEMPLATES_DIR / "en" / f"{template_id}.txt").read_text(encoding="utf-8").strip()
 
 
 def estimate_tokens(text: str) -> int:
@@ -41,10 +39,9 @@ class _Payload(BaseModel):
 
 
 class JudgePayload(_Payload):
-    """Request payload ``finding_judgement@3``."""
+    """Request payload ``finding_judgement@4``."""
 
     instructions: str
-    locale: str
     packet: EvidencePacket
     correction_hint: str | None = None
 
@@ -66,7 +63,7 @@ class ClaimOut(_Out):
 
 
 class JudgementOut(_Out):
-    """Response schema of ``finding_judgement@3`` (Steckbrief BE-23)."""
+    """Response schema of ``finding_judgement@4`` (Steckbrief BE-23)."""
 
     verdict: Literal["confirmed", "downgraded", "unclear"]
     assessment: str
@@ -85,10 +82,9 @@ class ModuleInput(_Payload):
 
 
 class ModuleNamingPayload(_Payload):
-    """Request payload ``module_naming@1``: one batch of modules (packed deterministically by module ID)."""
+    """Request payload ``module_naming@2``: one batch of modules (packed deterministically by module ID)."""
 
     instructions: str
-    locale: str
     modules: tuple[ModuleInput, ...]
     correction_hint: str | None = None
 

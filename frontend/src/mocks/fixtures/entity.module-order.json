@@ -62,6 +62,11 @@
   },
   {
    "entityId": "module:order",
+   "metricId": "cognitive_complexity_mean",
+   "value": 0.1
+  },
+  {
+   "entityId": "module:order",
    "metricId": "cut_import_count",
    "value": 1.0
   },
@@ -119,11 +124,6 @@
    "entityId": "module:order",
    "metricId": "module_file_count",
    "value": 5.0
-  },
-  {
-   "entityId": "module:order",
-   "metricId": "near_duplicate_rate",
-   "value": 0.0
   },
   {
    "entityId": "module:order",

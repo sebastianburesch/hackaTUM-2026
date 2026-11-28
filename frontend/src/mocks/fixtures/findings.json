@@ -38,7 +38,7 @@
      "context": null,
      "entityId": "module:order",
      "id": "28ad48d04a52",
-     "label": "2 Module im Zyklus",
+     "label": "2 modules in the cycle",
      "metricId": "cycle_member_count",
      "source": {
       "moduleId": "be-11",
@@ -72,7 +72,7 @@
      "context": null,
      "entityId": "module:order",
      "id": "878735f0b10c",
-     "label": "Module im Laufzeit-Zyklus",
+     "label": "modules in the runtime cycle",
      "metricId": "runtime_cycle_members",
      "source": {
       "moduleId": "be-11",
@@ -121,7 +121,7 @@
      }
     ],
     "pattern": "dependency_inversion",
-    "text": "Kehre Abhängigkeiten über Schnittstellen um. Zu trennende Importe: order → payment (1)."
+    "text": "Invert dependencies through interfaces. Imports to cut: order → payment (1)."
    },
    "impact": [
     {
@@ -175,9 +175,9 @@
    "ruleId": "ARCH-001",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+   "summary": "Modules that need each other cannot be changed, tested or extracted individually.",
    "tags": [],
-   "title": "order und payment hängen voneinander ab"
+   "title": "order and payment depend on each other"
   },
   {
    "category": "contracts",
@@ -193,7 +193,7 @@
      "context": null,
      "entityId": "file:src/main/java/de/example/shop/order/OrderService.java",
      "id": "04629b6d9597",
-     "label": "1 Aufruf(e) ohne passenden Endpunkt in src/main/java/de/example/shop/order/OrderService.java",
+     "label": "1 call(s) without a matching endpoint in src/main/java/de/example/shop/order/OrderService.java",
      "metricId": "contracts.broken_calls",
      "source": {
       "moduleId": "be-19",
@@ -219,7 +219,7 @@
    "fix": {
     "actions": [],
     "pattern": "fix_contract",
-    "text": "Gleiche den Aufruf POST /check mit der Server-API ab (Pfad, Methode, Präfix) oder entferne ihn, wenn der Endpunkt bewusst abgeschafft wurde."
+    "text": "Align the call POST /check with the server API (path, method, prefix) or remove it if the endpoint was deliberately retired."
    },
    "impact": [],
    "isCandidate": false,
@@ -263,9 +263,9 @@
    "ruleId": "CON-001",
    "scope": "repo",
    "severity": "high",
-   "summary": "src/main/java/de/example/shop/order/OrderService.java ruft POST /check auf, doch kein bekannter Endpunkt passt dazu. Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf schlägt zur Laufzeit fehl oder trifft eine veraltete API.",
+   "summary": "src/main/java/de/example/shop/order/OrderService.java calls POST /check, but no known endpoint matches it. The client calls an endpoint that does not exist on the server – the call fails at runtime or hits an outdated API.",
    "tags": [],
-   "title": "Aufruf ohne passenden Endpunkt: POST /check"
+   "title": "Call without a matching endpoint: POST /check"
   },
   {
    "category": "design",
@@ -465,9 +465,9 @@
    "ruleId": "DES-003",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.",
+   "summary": "A class that touches several technical concerns changes for many reasons.",
    "tags": [],
-   "title": "Klasse vermischt Verantwortlichkeiten"
+   "title": "Class mixes responsibilities"
   },
   {
    "category": "patterns",
@@ -484,7 +484,7 @@
      "context": null,
      "entityId": "module:payment",
      "id": "6cf608f865d0",
-     "label": "1× „@Transactional auf privater Methode“ in 1 Dateien",
+     "label": "1× “@Transactional on a private method” in 1 files",
      "metricId": "curated_hits",
      "source": {
       "moduleId": "be-16",
@@ -510,7 +510,7 @@
    "fix": {
     "actions": [],
     "pattern": "curated_fix",
-    "text": "Annotation auf eine öffentliche Methode einer Spring-Bean verschieben oder TransactionTemplate verwenden."
+    "text": "Move the annotation to a public method of a Spring bean or use TransactionTemplate."
    },
    "impact": [],
    "isCandidate": false,
@@ -554,12 +554,12 @@
    "ruleId": "PAT-001",
    "scope": "repo",
    "severity": "high",
-   "summary": "Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "summary": "Spring proxies only apply to public calls from outside; the transaction is silently not opened. A known, error-prone pattern was found several times.",
    "tags": [
     "curated",
     "transactional-private"
    ],
-   "title": "@Transactional auf privater Methode (1× in payment)"
+   "title": "@Transactional on a private method (1× in payment)"
   },
   {
    "category": "patterns",
@@ -576,7 +576,7 @@
      "context": null,
      "entityId": "module:payment",
      "id": "6cf608f865d0",
-     "label": "1× „Feldinjektion mit @Autowired“ in 1 Dateien",
+     "label": "1× “Field injection with @Autowired” in 1 files",
      "metricId": "curated_hits",
      "source": {
       "moduleId": "be-16",
@@ -602,7 +602,7 @@
    "fix": {
     "actions": [],
     "pattern": "curated_fix",
-    "text": "Konstruktorinjektion: `private final OrderRepository repo;` plus Konstruktor-Parameter."
+    "text": "Constructor injection: `private final OrderRepository repo;` plus a constructor parameter."
    },
    "impact": [],
    "isCandidate": false,
@@ -646,12 +646,12 @@
    "ruleId": "PAT-001",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Felder, die der Container per Reflection setzt, lassen sich im Test nur mit Framework oder Reflection befüllen und verstecken Abhängigkeiten. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "summary": "Fields that the container sets via reflection can only be filled in tests with a framework or reflection and hide dependencies. A known, error-prone pattern was found several times.",
    "tags": [
     "curated",
     "field-injection"
    ],
-   "title": "Feldinjektion mit @Autowired (1× in payment)"
+   "title": "Field injection with @Autowired (1× in payment)"
   },
   {
    "category": "architecture",
@@ -728,9 +728,9 @@
    "ruleId": "ARCH-008",
    "scope": "repo",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "summary": "A file that works almost only with another module probably belongs there.",
    "tags": [],
-   "title": "Datei liegt vermutlich im falschen Modul"
+   "title": "File probably lives in the wrong module"
   },
   {
    "category": "knowledge",
@@ -749,7 +749,7 @@
      "context": null,
      "entityId": "module:payment",
      "id": "8acc5fe7d868",
-     "label": "Ohne eine Person wären 100 % der 3 Dateien ohne Wissensträger",
+     "label": "Without one person, 100% of the 3 files would have no knowledge holder",
      "metricId": "truck_factor",
      "source": {
       "moduleId": "be-15",
@@ -789,7 +789,7 @@
    "fix": {
     "actions": [],
     "pattern": "knowledge_transfer",
-    "text": "Verteile das Wissen über payment: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+    "text": "Spread the knowledge of payment: pair programming, reviews by a second person and small changes by further team members."
    },
    "impact": [
     {
@@ -855,9 +855,9 @@
    "ruleId": "KNO-002",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "summary": "Truck factor 1: without the most important person, 100% of the 3 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
    "tags": [],
-   "title": "Modul payment hängt an einer Person"
+   "title": "Module payment depends on a single person"
   },
   {
    "category": "testing",
@@ -876,7 +876,7 @@
      "context": null,
      "entityId": "module:payment",
      "id": "8b8e67b4501c",
-     "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "label": "0 of 3 production files are referenced by tests (static estimate)",
      "metricId": "static_reference_share",
      "source": {
       "moduleId": "be-17",
@@ -916,7 +916,7 @@
    "fix": {
     "actions": [],
     "pattern": "add_characterization_tests",
-    "text": "Sichere die meistgeänderten Klassen von payment mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+    "text": "Cover the most frequently changed classes of payment with first tests (characterization tests) before you change them."
    },
    "impact": [
     {
@@ -1009,9 +1009,9 @@
    "ruleId": "TST-001",
    "scope": "repo",
    "severity": "low",
-   "summary": "Keine der 3 Produktivdateien (101 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "summary": "None of the 3 production files (101 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
    "tags": [],
-   "title": "payment ohne Testreferenzen"
+   "title": "payment without test references"
   },
   {
    "category": "architecture",
@@ -1097,9 +1097,9 @@
    "ruleId": "ARCH-009",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+   "summary": "Persistence entities in API signatures couple clients to the database schema.",
    "tags": [],
-   "title": "Datenmodell sickert in die API"
+   "title": "Data model leaks into the API"
   },
   {
    "category": "knowledge",
@@ -1118,7 +1118,7 @@
      "context": null,
      "entityId": "module:customer",
      "id": "a9343f7e5002",
-     "label": "Ohne eine Person wären 100 % der 3 Dateien ohne Wissensträger",
+     "label": "Without one person, 100% of the 3 files would have no knowledge holder",
      "metricId": "truck_factor",
      "source": {
       "moduleId": "be-15",
@@ -1158,7 +1158,7 @@
    "fix": {
     "actions": [],
     "pattern": "knowledge_transfer",
-    "text": "Verteile das Wissen über customer: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+    "text": "Spread the knowledge of customer: pair programming, reviews by a second person and small changes by further team members."
    },
    "impact": [
     {
@@ -1224,9 +1224,9 @@
    "ruleId": "KNO-002",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "summary": "Truck factor 1: without the most important person, 100% of the 3 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
    "tags": [],
-   "title": "Modul customer hängt an einer Person"
+   "title": "Module customer depends on a single person"
   },
   {
    "category": "testing",
@@ -1245,7 +1245,7 @@
      "context": null,
      "entityId": "module:customer",
      "id": "51c48378d01c",
-     "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "label": "0 of 3 production files are referenced by tests (static estimate)",
      "metricId": "static_reference_share",
      "source": {
       "moduleId": "be-17",
@@ -1285,7 +1285,7 @@
    "fix": {
     "actions": [],
     "pattern": "add_characterization_tests",
-    "text": "Sichere die meistgeänderten Klassen von customer mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+    "text": "Cover the most frequently changed classes of customer with first tests (characterization tests) before you change them."
    },
    "impact": [
     {
@@ -1378,9 +1378,9 @@
    "ruleId": "TST-001",
    "scope": "repo",
    "severity": "low",
-   "summary": "Keine der 3 Produktivdateien (42 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "summary": "None of the 3 production files (42 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
    "tags": [],
-   "title": "customer ohne Testreferenzen"
+   "title": "customer without test references"
   },
   {
    "category": "maintenance",
@@ -1397,7 +1397,7 @@
      "context": null,
      "entityId": "module:customer",
      "id": "93e5c2edbef3",
-     "label": "1 Dateien ohne eingehende Abhängigkeit und ohne Änderung im Fenster",
+     "label": "1 files without an incoming dependency and without a change in the window",
      "metricId": "dead_code_candidates",
      "source": {
       "moduleId": "be-16",
@@ -1423,7 +1423,7 @@
    "fix": {
     "actions": [],
     "pattern": "remove_dead_code",
-    "text": "Prüfe Reflection, Konfiguration und externe Aufrufer; wird die Datei wirklich nicht genutzt, entferne sie."
+    "text": "Check reflection, configuration and external callers; if the file is really unused, remove it."
    },
    "impact": [],
    "isCandidate": true,
@@ -1467,9 +1467,9 @@
    "ruleId": "MNT-001",
    "scope": "repo",
    "severity": "low",
-   "summary": "1 Dateien (Customer.java) haben keine eingehende Abhängigkeit, keine Endpunkte und wurden seit 365 Tagen nicht geändert. Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
+   "summary": "1 files (Customer.java) have no incoming dependency, no endpoints and were not changed for 365 days. These files seem to be used nowhere (candidate, please verify).",
    "tags": [],
-   "title": "Kandidat für toten Code in customer"
+   "title": "Dead code candidate in customer"
   },
   {
    "category": "knowledge",
@@ -1487,7 +1487,7 @@
      "context": null,
      "entityId": "module:inventory/internal",
      "id": "1610cb451eaa",
-     "label": "Ohne eine Person wären 100 % der 2 Dateien ohne Wissensträger",
+     "label": "Without one person, 100% of the 2 files would have no knowledge holder",
      "metricId": "truck_factor",
      "source": {
       "moduleId": "be-15",
@@ -1520,7 +1520,7 @@
    "fix": {
     "actions": [],
     "pattern": "knowledge_transfer",
-    "text": "Verteile das Wissen über inventory/internal: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+    "text": "Spread the knowledge of inventory/internal: pair programming, reviews by a second person and small changes by further team members."
    },
    "impact": [
     {
@@ -1576,9 +1576,9 @@
    "ruleId": "KNO-002",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 2 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "summary": "Truck factor 1: without the most important person, 100% of the 2 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
    "tags": [],
-   "title": "Modul inventory/internal hängt an einer Person"
+   "title": "Module inventory/internal depends on a single person"
   },
   {
    "category": "design",
@@ -1633,7 +1633,7 @@
      }
     ],
     "pattern": "extract_class",
-    "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+    "text": "Split the class along its independent method groups (Extract Class)."
    },
    "impact": [
     {
@@ -1749,9 +1749,9 @@
    "ruleId": "DES-002",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+   "summary": "Method groups without shared fields indicate several classes in one.",
    "tags": [],
-   "title": "Klasse zerfällt in unabhängige Teile"
+   "title": "Class falls apart into independent parts"
   },
   {
    "category": "contracts",
@@ -1770,7 +1770,7 @@
      "context": null,
      "entityId": "file:src/main/java/de/example/shop/order/OrderController.java",
      "id": "7ea5d6eb3f12",
-     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "label": "1 endpoint(s) without a caller",
      "metricId": "contracts.orphan_endpoints",
      "source": {
       "moduleId": "be-19",
@@ -1836,9 +1836,9 @@
    "ruleId": "CON-002",
    "scope": "repo",
    "severity": "low",
-   "summary": "GET /api/orders/{} wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "summary": "GET /api/orders/{} is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
    "tags": [],
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/order/OrderController.java"
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/order/OrderController.java"
   },
   {
    "category": "contracts",
@@ -1855,7 +1855,7 @@
      "context": null,
      "entityId": "file:src/main/java/de/example/shop/customer/CustomerController.java",
      "id": "5404e71bb5b8",
-     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "label": "1 endpoint(s) without a caller",
      "metricId": "contracts.orphan_endpoints",
      "source": {
       "moduleId": "be-19",
@@ -1921,9 +1921,9 @@
    "ruleId": "CON-002",
    "scope": "repo",
    "severity": "low",
-   "summary": "GET /api/customers/count wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "summary": "GET /api/customers/count is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
    "tags": [],
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/customer/CustomerController.java"
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/customer/CustomerController.java"
   },
   {
    "category": "knowledge",
@@ -1943,7 +1943,7 @@
      "context": null,
      "entityId": "module:order",
      "id": "1e8e6c9ea83f",
-     "label": "Ohne eine Person wären 80 % der 5 Dateien ohne Wissensträger",
+     "label": "Without one person, 80% of the 5 files would have no knowledge holder",
      "metricId": "truck_factor",
      "source": {
       "moduleId": "be-15",
@@ -1990,7 +1990,7 @@
    "fix": {
     "actions": [],
     "pattern": "knowledge_transfer",
-    "text": "Verteile das Wissen über order: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+    "text": "Spread the knowledge of order: pair programming, reviews by a second person and small changes by further team members."
    },
    "impact": [
     {
@@ -2066,9 +2066,9 @@
    "ruleId": "KNO-002",
    "scope": "repo",
    "severity": "medium",
-   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 80 % der 5 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "summary": "Truck factor 1: without the most important person, 80% of the 5 files would have no knowledge holder. If one person drops out, nobody knows this module any more.",
    "tags": [],
-   "title": "Modul order hängt an einer Person"
+   "title": "Module order depends on a single person"
   },
   {
    "category": "contracts",
@@ -2085,7 +2085,7 @@
      "context": null,
      "entityId": "file:src/main/java/de/example/shop/payment/PaymentController.java",
      "id": "634ee8f1a664",
-     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "label": "1 endpoint(s) without a caller",
      "metricId": "contracts.orphan_endpoints",
      "source": {
       "moduleId": "be-19",
@@ -2151,9 +2151,9 @@
    "ruleId": "CON-002",
    "scope": "repo",
    "severity": "low",
-   "summary": "GET /api/payments/stock wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "summary": "GET /api/payments/stock is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
    "tags": [],
-   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/payment/PaymentController.java"
+   "title": "Endpoints nobody calls: 1 in src/main/java/de/example/shop/payment/PaymentController.java"
   },
   {
    "category": "architecture",
@@ -2230,9 +2230,9 @@
    "ruleId": "ARCH-008",
    "scope": "repo",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "summary": "A file that works almost only with another module probably belongs there.",
    "tags": [],
-   "title": "Datei liegt vermutlich im falschen Modul"
+   "title": "File probably lives in the wrong module"
   }
  ],
  "nextCursor": null,

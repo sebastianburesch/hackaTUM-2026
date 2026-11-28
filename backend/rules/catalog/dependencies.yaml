@@ -4,24 +4,24 @@
 - id: DEP-001
   module: be-08
   status: stable
-  title_template: Stark veraltete Abhängigkeit
-  summary_template: Mehrere Major-Versionen Rückstand erschweren Sicherheitsupdates.
+  title_template: Severely outdated dependency
+  summary_template: Lagging several major versions behind makes security updates harder.
   dimension: security
   category: dependencies
   default_severity: low
   confidence: 1.0
   literature: []
   explain:
-    one_liner: Mehrere Major-Versionen Rückstand erschweren Sicherheitsupdates.
+    one_liner: Lagging several major versions behind makes security updates harder.
 - id: LIC-001
   module: be-08
   status: stable
-  title_template: Copyleft-Abhängigkeit in einer Library
-  summary_template: Copyleft-Lizenzen können Auflagen für Nutzer der Library bedeuten.
+  title_template: Copyleft dependency in a library
+  summary_template: Copyleft licenses can impose obligations on the users of the library.
   dimension: security
   category: licenses
   default_severity: info
   confidence: 1.0
   literature: []
   explain:
-    one_liner: Copyleft-Lizenzen können Auflagen für Nutzer der Library bedeuten.
+    one_liner: Copyleft licenses can impose obligations on the users of the library.

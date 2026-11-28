@@ -1,5 +1,5 @@
 {
- "explain": "Die Testreferenzierung wird aus Importen und Namenskonventionen geschätzt; sie misst nicht, welcher Code bei Tests ausgeführt wird.",
+ "explain": "Test referencing is estimated from imports and naming conventions; it does not measure which code is executed by tests.",
  "finding": {
   "category": "testing",
   "confidence": 0.8,
@@ -17,7 +17,7 @@
     "context": null,
     "entityId": "module:payment",
     "id": "8b8e67b4501c",
-    "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+    "label": "0 of 3 production files are referenced by tests (static estimate)",
     "metricId": "static_reference_share",
     "source": {
      "moduleId": "be-17",
@@ -57,7 +57,7 @@
   "fix": {
    "actions": [],
    "pattern": "add_characterization_tests",
-   "text": "Sichere die meistgeänderten Klassen von payment mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+   "text": "Cover the most frequently changed classes of payment with first tests (characterization tests) before you change them."
   },
   "impact": [
    {
@@ -150,9 +150,9 @@
   "ruleId": "TST-001",
   "scope": "repo",
   "severity": "low",
-  "summary": "Keine der 3 Produktivdateien (101 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+  "summary": "None of the 3 production files (101 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
   "tags": [],
-  "title": "payment ohne Testreferenzen"
+  "title": "payment without test references"
  },
  "preview": null,
  "rank": 8,
@@ -162,8 +162,8 @@
   "id": "TST-001",
   "literature": [],
   "module": "be-17",
-  "oneLiner": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
-  "title": "{% if module is defined %}{{ module }}{% else %}Modul{% endif %} ohne Testreferenzen"
+  "oneLiner": "No test references this module directly (static estimate, no tests executed).",
+  "title": "{% if module is defined %}{{ module }}{% else %}Module{% endif %} without test references"
  },
  "snippets": [
   {

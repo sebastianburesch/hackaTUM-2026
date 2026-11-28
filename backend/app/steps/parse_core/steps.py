@@ -10,11 +10,10 @@ from functools import partial
 from pathlib import Path, PurePosixPath
 from typing import TypeVar
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.contracts.stages import Scope, Stage
 from app.contracts.steps import REPO_ONLY
-from app.domain.algorithms.similarity import DEFAULT_PERMUTATIONS, DEFAULT_SHINGLE, MinHasher
 from app.domain.models.common import CoverageNote, LineSpan
 from app.domain.models.inventory import FileInventory, InventoryFile
 from app.domain.models.parse import (
@@ -259,20 +258,14 @@ class Complexity(ParseStep):
         )
 
 
-class UniversalParams(StepParams):
-    permutations: int = Field(default=DEFAULT_PERMUTATIONS, ge=1, le=512)
-    shingle_size: int = Field(default=DEFAULT_SHINGLE, ge=1, le=32)
-
-
 @register_step
 class Universal(ParseStep):
     id = "parse.universal"
+    version = "2.0.0"
     optional_requires = ("complexity.functions", "syntax.files")
     provides = ("universal.files",)
-    Params = UniversalParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
-        assert isinstance(params, UniversalParams)
         complexity = ctx.inputs.maybe("complexity.functions", FunctionComplexityTable)
         syntax = ctx.inputs.maybe("syntax.files", SyntaxIndex)
         syntax_files = syntax.by_path() if syntax is not None else {}
@@ -280,12 +273,11 @@ class Universal(ParseStep):
         if complexity is not None:
             for function in complexity.functions:
                 spans[function.path].append((function.name, function.span))
-        hasher = MinHasher(params.permutations)
 
         def metrics(entry: InventoryFile, functions: tuple[tuple[str, LineSpan], ...]) -> UniversalFile:
             text = read_blob(ctx, entry).decode(errors="replace")
             language = entry.language or "unknown"
-            return universal("blob", language, text, functions, hasher, params.shingle_size)
+            return universal("blob", language, text, functions)
 
         files = []
         for entry in self.entries(ctx):
@@ -296,8 +288,6 @@ class Universal(ParseStep):
                 self.version,
                 entry.blob,
                 entry.language or "",
-                str(params.permutations),
-                str(params.shingle_size),
                 json.dumps([(name, span.model_dump()) for name, span in functions], sort_keys=True),
             )
             measured = stash(
@@ -308,12 +298,4 @@ class Universal(ParseStep):
                 partial(metrics, entry, functions),
             )
             files.append(measured.model_copy(update={"path": entry.path}))
-        return StepResult(
-            artifacts={
-                "universal.files": UniversalIndex(
-                    files=tuple(files),
-                    minhash_permutations=params.permutations,
-                    shingle_size=params.shingle_size,
-                )
-            }
-        )
+        return StepResult(artifacts={"universal.files": UniversalIndex(files=tuple(files))})

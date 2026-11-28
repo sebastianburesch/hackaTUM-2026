@@ -9,10 +9,8 @@ from app.renderers.pptx.context import DeckContext
 from app.renderers.pptx.kit import Box, Cell, Deck, Para, inches
 
 
-def _date(value: datetime | None, locale: str) -> str:
-    if value is None:
-        return "–"
-    return value.strftime("%Y-%m-%d") if locale == "en" else value.strftime("%d.%m.%Y")
+def _date(value: datetime | None) -> str:
+    return "–" if value is None else value.strftime("%Y-%m-%d")
 
 
 class ComparisonDeck:
@@ -35,12 +33,10 @@ class ComparisonDeck:
     def _side(self, which: str) -> str:
         side = self.c.base if which == "base" else self.c.head
         sha = side.commit_sha[:7] if side.commit_sha else "–"
-        return f"{sha} ({_date(side.commit_date, self.t.locale)}, {side.grade or '–'})"
+        return f"{sha} ({_date(side.commit_date)}, {self.t('score')} {self.t.score(side.score)})"
 
     def title(self) -> None:
-        subtitle = f"{self._side('base')} → {self._side('head')}" + (
-            f" · {self.c.preset}" if self.c.preset else ""
-        )
+        subtitle = f"{self._side('base')} → {self._side('head')}"
         slide = self.d.slide(
             "Title",
             self.t("deck.compare_title"),
@@ -59,8 +55,8 @@ class ComparisonDeck:
         slide = self.d.slide(
             "Overview",
             self.t("cmp.verdict", kind=kind),
-            f"{verdict.reasoning} ({verdict.reasoning_provenance}). Signifikanz per Bootstrap/Permutation (BE-26)."
-            "\n\nQuellen: Efron 1979 (Bootstrap)",
+            f"{verdict.reasoning} Significance via bootstrap/permutation (BE-26)."
+            "\n\nSources: Efron 1979 (bootstrap)",
         )
         box = self.d.content
         token = {"improved": "drift-good", "worsened": "drift-bad"}.get(verdict.kind, "drift-neutral")
@@ -81,10 +77,10 @@ class ComparisonDeck:
         wf = self.c.waterfall
         categories = [self.t("cmp.base")]
         base: list[float | None] = [0.0]
-        value: list[float | None] = [wf.base_rating]
+        value: list[float | None] = [wf.base_score]
         up: list[float | None] = [None]
         down: list[float | None] = [None]
-        running = wf.base_rating
+        running = wf.base_score
         for item in wf.items:
             categories.append(self.t.dimension(item.dimension))
             if item.contribution >= 0:
@@ -99,14 +95,15 @@ class ComparisonDeck:
             running += item.contribution
         categories.append(self.t("cmp.head"))
         base.append(0.0)
-        value.append(wf.head_rating)
+        value.append(wf.head_score)
         up.append(None)
         down.append(None)
         notes = (
-            "Beitrag je Dimension = Gewicht × Δ-Rating; die Beiträge summieren sich exakt zur Gesamtveränderung.\n"
+            "Contribution per area = weight × Δscore; the contributions add up exactly to the change of the "
+            "overall score.\n"
             + "\n".join(
-                f"{self.t.dimension(i.dimension)}: w={self.t.number(i.weight, 2)}, Δ={self.t.number(i.delta_rating, 2)}, "
-                f"Beitrag {self.t.number(i.contribution, 3)}"
+                f"{self.t.dimension(i.dimension)}: w={self.t.number(i.weight, 2)}, Δ={self.t.number(i.delta_score, 1)}, "
+                f"contribution {self.t.number(i.contribution, 2)}"
                 for i in wf.items
             )
         )
@@ -146,7 +143,7 @@ class ComparisonDeck:
         slide = self.d.slide(
             "Comparison",
             self.t("cmp.dims"),
-            "Deltas außerhalb des Rauschbands sind farbig markiert; „–“ = nicht vergleichbar (nie 0).",
+            "Deltas outside the noise band are coloured; “–” = not comparable (never 0).",
         )
         box = self.d.content
         if rows:
@@ -173,10 +170,10 @@ class ComparisonDeck:
             ("cmp.arch.resolved_violations", arch.resolved_violations),
         ]
         notes = (
-            f"Drift-Klasse {arch.drift_class}. Propagation-Cost-Δ {self.t.number(arch.propagation_cost_delta, 3)}, "
-            f"Jaccard-Distanz der Kantenmenge {self.t.number(arch.edge_set_jaccard_distance, 2)}.\n"
+            f"Drift class {arch.drift_class}. Propagation cost Δ {self.t.number(arch.propagation_cost_delta, 3)}, "
+            f"Jaccard distance of the edge set {self.t.number(arch.edge_set_jaccard_distance, 2)}.\n"
             + "\n".join(f"{self.t(key)}: {', '.join(items) or '–'}" for key, items in groups)
-            + "\n\nQuellen: MacCormack et al. 2006 (Propagation Cost)"
+            + "\n\nSources: MacCormack et al. 2006 (propagation cost)"
         )
         slide = self.d.slide("Comparison", self.t("cmp.arch", drift_class=arch.drift_class), notes)
         box = self.d.content
@@ -236,14 +233,14 @@ class ComparisonDeck:
         era = self.c.era
         survival = self.ctx.survival
         notes = (
-            "KI-Indikatoren sind Indizien, keine Beweise (Abschnitt 2.5).\n"
+            "AI indicators are indications, not proof (section 2.5).\n"
             + ("\n".join(f"{s.label}: {s.evidence}" for s in era.signals) if era is not None else "")
             + (
                 f"\nLog-Rank p = {self.t.number(survival.logrank_p, 3)}"
                 if survival is not None and survival.logrank_p is not None
                 else ""
             )
-            + "\n\nQuellen: Kaplan & Meier 1958"
+            + "\n\nSources: Kaplan & Meier 1958"
         )
         slide = self.d.slide("Chart", self.t("cmp.era"), notes)
         box = self.d.content
@@ -294,16 +291,13 @@ class ComparisonDeck:
         self.d.finish(slide)
 
     def methodology(self) -> None:
-        method = self.ctx.methodology
         lines = [
-            "Waterfall: Beiträge w_d · Δrating_d summieren sich exakt zur Veränderung der Gesamtnote.",
-            "Findings werden per Fingerprint bzw. Mitglieder-Überlappung zugeordnet (neu/behoben/verändert).",
-            "Signifikanz über Bootstrap-Konfidenzintervalle; Werte im Rauschband gelten als unverändert.",
-            "„–“ bedeutet nicht vergleichbar (z. B. Modul fehlt in einem Snapshot), nie 0.",
+            "Waterfall: the contributions weight × Δscore per area add up exactly to the change of the overall score.",
+            "Findings are matched by fingerprint or member overlap (new / resolved / changed).",
+            "Significance via bootstrap confidence intervals; values inside the noise band count as unchanged.",
+            "“–” means not comparable (e.g. a module is missing in one commit), never 0.",
+            "No code of the analysed repository was executed.",
         ]
-        if method is not None:
-            lines.append(method.determinism)
-            lines.append(method.security_promise)
         slide = self.d.slide("Appendix", self.t("cmp.method"), "\n".join(lines))
         self.d.text(slide, self.d.content, [Para.of(f"• {line}", "body") for line in lines])
         self.d.finish(slide)

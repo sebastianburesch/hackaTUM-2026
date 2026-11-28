@@ -1,26 +1,17 @@
-/** FE-14 acceptance against the recorded API (MSW): entity flow through the layers, leak marked; impact on the file graph. */
-import { render, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+/** FE-14 acceptance against the recorded API: layers and endpoints; an endpoint opens its code. */
+import { fireEvent, screen, within } from "@testing-library/react";
 
-import { createQueryClient, Providers } from "../../app/providers";
-import { buildRoutes } from "../../app/router";
-import { server } from "../../mocks/server";
+import { A, renderAt, withMockServer } from "../../mocks/render";
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+withMockServer();
 
 describe("FE-14 data flow", () => {
-  it("shows the Order flow with layers, endpoints and the entity leak", async () => {
-    const router = createMemoryRouter(buildRoutes(), { initialEntries: ["/projects/demo-project/a/demo-analysis/dataflow"] });
-    render(
-      <Providers client={createQueryClient()}>
-        <RouterProvider router={router} />
-      </Providers>,
-    );
-    expect(await screen.findByRole("list", { name: "Schichten" })).toBeInTheDocument();
-    expect(screen.getAllByLabelText("Entity-Leak").length).toBeGreaterThan(0);
-    expect(screen.getByText("/api/orders/{}", { exact: false })).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: /Pfad in der Modulkarte zeigen/ })).toBeInTheDocument();
-  });
+  it("shows the layers and opens the code of an endpoint", async () => {
+    renderAt(`${A}/dataflow`);
+    expect(await screen.findByRole("list", { name: /layer/i })).toBeInTheDocument();
+    const endpoint = screen.getAllByText("/api/orders/{}", { exact: false })[0];
+    fireEvent.click(endpoint as HTMLElement);
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Set up IDE links")).toBeInTheDocument();
+  }, 20_000);
 });

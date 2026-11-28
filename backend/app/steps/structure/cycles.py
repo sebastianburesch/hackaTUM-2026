@@ -109,7 +109,9 @@ class Cycles(StructureStep):
                 entities=cycle.members,
                 edges=(*selected_cuts, *route_edges),
                 facts=(
-                    self.fact("cycle_member_count", anchor, len(members), f"{len(members)} Module im Zyklus"),
+                    self.fact(
+                        "cycle_member_count", anchor, len(members), f"{len(members)} modules in the cycle"
+                    ),
                     self.fact("cut_import_count", anchor, cut_count, f"{cut_count:g} Importe zu trennen"),
                     self.fact("cycle_path", anchor, path_text, path_text),
                     self.fact(
@@ -122,7 +124,7 @@ class Cycles(StructureStep):
                         "runtime_cycle_members",
                         anchor,
                         len(runtime_members & members),
-                        "Module im Laufzeit-Zyklus",
+                        "modules in the runtime cycle",
                     ),
                 ),
                 fix_actions=actions,
@@ -131,7 +133,7 @@ class Cycles(StructureStep):
                     "product_cycle": cycle.is_runtime,
                     "cut_plan": plan,
                     "pair_title": (
-                        " und ".join(graph.entity_index[ident].name for ident in cycle.members)
+                        " and ".join(graph.entity_index[ident].name for ident in cycle.members)
                         if len(members) == 2
                         else ""
                     ),
@@ -163,9 +165,7 @@ class Cycles(StructureStep):
                 entities=cycle.members,
                 edges=selected,
                 facts=(
-                    self.fact(
-                        "file_cycle_members", cycle.members[0], len(members), f"{len(members)} Dateien"
-                    ),
+                    self.fact("file_cycle_members", cycle.members[0], len(members), f"{len(members)} files"),
                 ),
             )
             reports += 1

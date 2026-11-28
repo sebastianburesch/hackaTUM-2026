@@ -103,7 +103,6 @@ def handle(job: JobRecord, env: HandlerEnv) -> HandlerResult:
             log=log,
             cancel_requested=env.cancel_check(job.id),
             deadline_monotonic=env.deadline_monotonic,
-            locale=backend.settings.report_locale,
             system_inputs=readers,
         ),
     )

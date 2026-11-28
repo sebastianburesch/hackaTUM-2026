@@ -326,13 +326,13 @@ class OverviewTree implements vscode.TreeDataProvider<vscode.TreeItem> {
 
   getChildren(item?: vscode.TreeItem): vscode.TreeItem[] {
     const s = this.state.session;
-    if (!s) return [new vscode.TreeItem("Keine Analyse geladen – „RepoScope: Aktualisieren“")];
+    if (!s) return [new vscode.TreeItem("No analysis loaded – run “RepoMonitor: Refresh”")];
     if (!item) {
-      const grade = new vscode.TreeItem(s.overview ? `Note ${s.overview.grade ?? "–"} · ${s.overview.label}` : (s.projectName ?? "RepoScope"));
-      grade.description = s.exactMatch ? "HEAD analysiert" : s.analyzedSha ? `Analyse ${s.analyzedSha.slice(0, 8)}` : s.offline ? "offline" : "";
-      grade.tooltip = s.overview?.verdict;
-      grade.command = { command: "reposcope.openReport", title: "Report öffnen" };
-      return [grade, section("Zuerst beheben", "fix"), section("Hotspots", "hotspots"), section("Maßnahmenplan", "plan")];
+      const grade = new vscode.TreeItem(s.overview ? `Score ${s.overview.score === null ? "–" : Math.round(s.overview.score)} / 100` : (s.projectName ?? "RepoMonitor"));
+      grade.description = s.exactMatch ? "HEAD analysed" : s.analyzedSha ? `analysis ${s.analyzedSha.slice(0, 8)}` : s.offline ? "offline" : "";
+      grade.tooltip = s.overview?.summary;
+      grade.command = { command: "reposcope.openReport", title: "Open report" };
+      return [grade, section("Top actions", "plan"), section("Most relevant findings", "fix"), section("Change hotspots", "hotspots")];
     }
     if (item.contextValue === "fix") {
       return this.state
@@ -343,23 +343,23 @@ class OverviewTree implements vscode.TreeDataProvider<vscode.TreeItem> {
         .map((f) => {
           const t = new vscode.TreeItem(`#${f.rank} ${f.title}`);
           t.description = f.ruleId;
-          t.command = { command: "reposcope.showFinding", title: "Anzeigen", arguments: [f.fingerprint] };
+          t.command = { command: "reposcope.showFinding", title: "Show", arguments: [f.fingerprint] };
           return t;
         });
     }
     if (item.contextValue === "hotspots") {
       return s.hotspots.map((h) => {
         const t = new vscode.TreeItem(h.path.split("/").slice(-1)[0] ?? h.path);
-        t.description = h.score.toFixed(2);
+        t.description = `${h.score} changes`;
         t.tooltip = h.path;
-        t.command = { command: "vscode.open", title: "Öffnen", arguments: [vscode.Uri.file(path.join(s.root, h.path))] };
+        t.command = { command: "vscode.open", title: "Open", arguments: [vscode.Uri.file(path.join(s.root, h.path))] };
         return t;
       });
     }
     if (item.contextValue === "plan") {
-      return s.measures.map((m, i) => {
+      return s.actions.map((m, i) => {
         const t = new vscode.TreeItem(`${i + 1}. ${m.title}`);
-        t.description = `Aufwand ${m.effort}`;
+        t.description = `${m.findings} finding${m.findings === 1 ? "" : "s"}${m.effort ? ` · effort ${m.effort}` : ""}`;
         return t;
       });
     }

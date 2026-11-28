@@ -53,7 +53,6 @@ class Settings:
     job_timeout_min: int = 90
     api_token: str | None = None
     cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://localhost:8080")
-    report_locale: str = "de"
     llm_provider: str = "none"
     llm_model: str | None = None
     llm_model_cheap: str | None = None
@@ -141,7 +140,6 @@ def load_settings() -> Settings:
         job_timeout_min=_int("JOB_TIMEOUT_MIN", 90),
         api_token=_str("API_TOKEN"),
         cors_origins=tuple(o.strip() for o in cors.split(",") if o.strip()),
-        report_locale=_str("REPORT_LOCALE", "de") or "de",
         llm_provider=_str("LLM_PROVIDER", "none") or "none",
         llm_model=_str("LLM_MODEL"),
         llm_model_cheap=_str("LLM_MODEL_CHEAP"),

@@ -1,22 +1,24 @@
-import { AlertTriangle, ChevronRight, Network } from "lucide-react";
+import { ChevronRight, Network } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { useAnalysisCtx } from "../../app/analysis-context";
+import { AnalysisCodeDrawer } from "../../app/code-drawer";
 import type { Schemas } from "../../lib/api";
 import { cn } from "../../lib/cn";
 import { useView } from "../../lib/queries";
-import { useDrawerState, useUrlState } from "../../lib/url-state";
-import { Badge, Button, Card, CardHeader, EmptyState, ErrorState, LoadingState, PageHeader } from "../../ui";
+import { useUrlState } from "../../lib/url-state";
+import { Badge, Button, Card, CardHeader, EmptyState, ErrorState, LoadingState, PageHeader, type CodeTarget } from "../../ui";
 
 type Dataflow = Schemas["DataflowView"];
 type Flow = Schemas["DataflowEntry"];
 type FileGraph = Schemas["CompactFileGraph"];
 
-/** Layer order of "Folge den Daten" (Abschnitt BE-19 `analyze.dataflow`). */
+/** Layer order of "follow the data" (BE-19 `analyze.dataflow`). */
 export const LAYERS = ["entity", "repository", "service", "resource", "client", "ui"] as const;
 
-/** Modules touched by a flow (for "Pfad in der Modulkarte zeigen"). */
+/** Modules touched by a flow (for "show on module map"). */
 export function modulesOfFlow(flow: Flow, fg: FileGraph | undefined): string[] {
   if (!fg) return [];
   const index = new Map(fg.paths.map((p, i) => [p, i]));
@@ -70,8 +72,7 @@ export default function DataflowPage() {
 function FlowView({ flow, modules }: { flow: Flow; modules: string[] }) {
   const { t } = useTranslation("dataflow");
   const ctx = useAnalysisCtx();
-  const drawer = useDrawerState();
-  const leaks = new Set(flow.leaks);
+  const [code, setCode] = useState<CodeTarget | null>(null);
   const layers = LAYERS.filter((l) => flow.layers[l]?.length);
   const extra = Object.keys(flow.layers).filter((l) => !(LAYERS as readonly string[]).includes(l));
   return (
@@ -79,7 +80,7 @@ function FlowView({ flow, modules }: { flow: Flow; modules: string[] }) {
       <Card>
         <CardHeader
           title={flow.entityName}
-          subtitle={t("flowSubtitle", { reach: flow.reach, endpoints: flow.endpoints.length, leaks: flow.leaks.length })}
+          subtitle={`${flow.reach} files · ${flow.endpoints.length} endpoints`}
           actions={
             modules.length ? (
               <Link to={`/projects/${ctx.projectId}/a/${ctx.analysisId}/architecture?focus=${encodeURIComponent(modules.join(","))}`}>
@@ -105,11 +106,10 @@ function FlowView({ flow, modules }: { flow: Flow; modules: string[] }) {
                     <li key={path}>
                       <button
                         type="button"
-                        onClick={() => drawer.openEntity(`file:${path}`)}
+                        onClick={() => setCode({ path })}
                         title={path}
-                        className={cn("flex w-full items-center gap-1 truncate rounded-xs px-1 text-left font-mono text-caption hover:underline", leaks.has(path) ? "bg-danger-bg text-danger-text" : "text-link")}
+                        className="flex w-full items-center gap-1 truncate rounded-xs px-1 text-left font-mono text-caption text-link hover:underline"
                       >
-                        {leaks.has(path) ? <AlertTriangle aria-label={t("leak")} className="size-3 shrink-0" /> : null}
                         <span className="truncate">{path.split("/").slice(-1)[0]}</span>
                       </button>
                     </li>
@@ -121,44 +121,30 @@ function FlowView({ flow, modules }: { flow: Flow; modules: string[] }) {
         </ol>
         <p className="mt-2 text-caption text-fg-secondary">{t("whatDoISee")}</p>
       </Card>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader title={t("endpoints", { count: flow.endpoints.length })} />
-          {flow.endpoints.length ? (
-            <ul className="space-y-1 text-small">
-              {flow.endpoints.map((e) => (
-                <li key={e.id} className="flex items-center gap-2">
+      <Card>
+        <CardHeader title={t("endpoints", { count: flow.endpoints.length })} subtitle="Click an endpoint to see the code that implements it" />
+        {flow.endpoints.length ? (
+          <ul className="space-y-1 text-small">
+            {flow.endpoints.map((e) => (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  disabled={!e.span}
+                  onClick={() => e.span && setCode({ path: e.span.path, repo: e.span.repo, start: e.span.startLine, end: e.span.endLine, title: `${e.method} ${e.route}` })}
+                  className="flex w-full items-center gap-2 rounded-sm px-1 py-0.5 text-left hover:bg-surface-subtle disabled:cursor-default"
+                >
                   <Badge>{e.method}</Badge>
-                  <code className="min-w-0 flex-1 truncate font-mono text-caption text-fg">{e.route}</code>
-                  {e.span ? (
-                    <button type="button" onClick={() => drawer.openEntity(`file:${e.span?.path ?? ""}`)} className="text-caption text-link hover:underline">
-                      {e.span.path.split("/").slice(-1)[0]}:{e.span.startLine}
-                    </button>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-small text-fg-secondary">{t("none")}</p>
-          )}
-        </Card>
-        <Card>
-          <CardHeader title={t("leaks", { count: flow.leaks.length })} subtitle={t("leaksHint")} />
-          {flow.leaks.length ? (
-            <ul className="space-y-1">
-              {flow.leaks.map((p) => (
-                <li key={p}>
-                  <button type="button" onClick={() => drawer.openEntity(`file:${p}`)} className="font-mono text-caption text-danger-text hover:underline">
-                    {p}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-small text-fg-secondary">{t("noLeaks")}</p>
-          )}
-        </Card>
-      </div>
+                  <code className="min-w-0 flex-1 truncate font-mono text-caption text-link">{e.route}</code>
+                  {e.span ? <span className="text-caption text-fg-secondary">{e.span.path.split("/").slice(-1)[0]}:{e.span.startLine}</span> : null}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-small text-fg-secondary">{t("none")}</p>
+        )}
+      </Card>
+      <AnalysisCodeDrawer target={code} onClose={() => setCode(null)} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clonePath, ideUrl } from "./ide-links";
+import { clonePath, ideUrl } from "./ide";
 
 describe("ide links", () => {
   it("builds vscode, cursor and idea deep links from the configured clone path", () => {

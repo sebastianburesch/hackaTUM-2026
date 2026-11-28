@@ -38,15 +38,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/analyses/{aid}/artifacts/metrics.parquet": {
+    "/api/v1/analyses/{aid}/actions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Metrics Parquet */
-        get: operations["metrics_parquet_api_v1_analyses__aid__artifacts_metrics_parquet_get"];
+        get?: never;
+        put?: never;
+        /**
+         * Actions
+         * @description The top actions for the ``limit`` most relevant findings (``null`` = all). The default limit is precomputed
+         *     by the pipeline (``view.actions``); other limits ask the LLM now (answers are cached by prompt hash).
+         */
+        post: operations["actions_api_v1_analyses__aid__actions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{aid}/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Compare Snapshots
+         * @description Side-by-side comparison of two analysed commits of this analysis (computed on request, cached).
+         */
+        get: operations["compare_snapshots_api_v1_analyses__aid__compare_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -55,15 +79,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/analyses/{aid}/dsm": {
+    "/api/v1/analyses/{aid}/compare/exports": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Dsm */
-        get: operations["dsm_api_v1_analyses__aid__dsm_get"];
+        get?: never;
+        put?: never;
+        /**
+         * Export Comparison
+         * @description Export of the comparison of two snapshots of the analysis (PowerPoint or report).
+         */
+        post: operations["export_comparison_api_v1_analyses__aid__compare_exports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{aid}/compare/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Compare Options
+         * @description The commits of this analysis that can be compared (timeline snapshots and HEAD) and the presets.
+         */
+        get: operations["compare_options_api_v1_analyses__aid__compare_options_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -177,7 +224,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/analyses/{aid}/findings/{fingerprint}/judgement": {
+    "/api/v1/analyses/{aid}/findings/{fingerprint}/action": {
         parameters: {
             query?: never;
             header?: never;
@@ -186,8 +233,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Request Judgement */
-        post: operations["request_judgement_api_v1_analyses__aid__findings__fingerprint__judgement_post"];
+        /**
+         * Finding Action Endpoint
+         * @description A concrete action for one finding (LLM; without an LLM the rule's fix suggestion).
+         */
+        post: operations["finding_action_endpoint_api_v1_analyses__aid__findings__fingerprint__action_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -203,40 +253,6 @@ export interface paths {
         };
         /** Graph */
         get: operations["graph_api_v1_analyses__aid__graph_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/analyses/{aid}/measures": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Measures */
-        get: operations["measures_api_v1_analyses__aid__measures_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/analyses/{aid}/methodology": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Methodology */
-        get: operations["methodology_api_v1_analyses__aid__methodology_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -279,40 +295,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/analyses/{aid}/robustness-check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Robustness Check */
-        post: operations["robustness_check_api_v1_analyses__aid__robustness_check_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/analyses/{aid}/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Search */
-        get: operations["search_api_v1_analyses__aid__search_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/analyses/{aid}/snippet": {
         parameters: {
             query?: never;
@@ -322,23 +304,6 @@ export interface paths {
         };
         /** Snippet */
         get: operations["snippet_api_v1_analyses__aid__snippet_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/analyses/{aid}/timeline": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Timeline */
-        get: operations["timeline_api_v1_analyses__aid__timeline_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -375,40 +340,6 @@ export interface paths {
         get: operations["view_api_v1_analyses__aid__views__view_key__get"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comparisons/{cid}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Comparison */
-        get: operations["get_comparison_api_v1_comparisons__cid__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comparisons/{cid}/exports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Export Comparison */
-        post: operations["export_comparison_api_v1_comparisons__cid__exports_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -555,43 +486,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/projects/{pid}/compare-presets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Compare Presets
-         * @description Presets come from BE-26 (``app.comparison.presets``); empty until BE-26 is implemented.
-         */
-        get: operations["compare_presets_api_v1_projects__pid__compare_presets_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/projects/{pid}/comparisons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create Comparison */
-        post: operations["create_comparison_api_v1_projects__pid__comparisons_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/projects/{pid}/repos": {
         parameters: {
             query?: never;
@@ -647,6 +541,31 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActionsIn */
+        ActionsIn: {
+            /**
+             * Limit
+             * @default 100
+             */
+            limit: number | null;
+        };
+        /**
+         * ActionsView
+         * @description ``view.actions`` (BE-23) and ``POST /analyses/{aid}/actions``: the top actions derived from the most relevant
+         *     findings (ranked order). Written by the LLM; without an LLM (or on an invalid answer) the findings are grouped by
+         *     their fix pattern.
+         */
+        ActionsView: {
+            /** Actions */
+            actions: components["schemas"]["SuggestedAction"][];
+            /** Findingsconsidered */
+            findingsConsidered: number;
+            /** Limit */
+            limit?: number | null;
+            /** Model */
+            model?: string | null;
+            provenance: components["schemas"]["Provenance"];
+        };
         /** AnalysisOut */
         AnalysisOut: {
             /** Commitdate */
@@ -695,10 +614,6 @@ export interface components {
             repoKey: string | null;
             /** Repositoryid */
             repositoryId: string | null;
-            /** Robustness */
-            robustness: {
-                [key: string]: unknown;
-            } | null;
             /** Stages */
             stages: components["schemas"]["StageProgress"][];
             /** Startedat */
@@ -792,22 +707,75 @@ export interface components {
             /** Removed */
             removed: string[];
         };
-        /**
-         * ArchitectureInsightsView
-         * @description ``view.architecture.insights`` (BE-11): architecture as answers instead of a ball of wool.
-         */
-        ArchitectureInsightsView: {
-            /** Areamatrix */
-            areaMatrix: components["schemas"]["AreaCell"][];
+        /** ArchitectureDiff */
+        ArchitectureDiff: {
             /**
-             * Attention
+             * Addededges
              * @default []
              */
-            attention: components["schemas"]["FindingCardData"][];
-            /** Cycles */
-            cycles: components["schemas"]["CycleOverview"][];
-            /** Heaviestmodules */
-            heaviestModules: components["schemas"]["EntityRow"][];
+            addedEdges: string[];
+            /**
+             * Addedmodules
+             * @default []
+             */
+            addedModules: string[];
+            /** Basestyle */
+            baseStyle?: string | null;
+            /** Basestyleconfidence */
+            baseStyleConfidence?: number | null;
+            /**
+             * Changededges
+             * @default []
+             */
+            changedEdges: string[];
+            /**
+             * Driftclass
+             * @enum {string}
+             */
+            driftClass: "refactoring" | "erosion" | "restructuring" | "stable";
+            /** Edgesetjaccarddistance */
+            edgeSetJaccardDistance?: number | null;
+            /**
+             * Growingedges
+             * @default []
+             */
+            growingEdges: components["schemas"]["ModuleEdgeGrowth"][];
+            /** Headstyle */
+            headStyle?: string | null;
+            /** Headstyleconfidence */
+            headStyleConfidence?: number | null;
+            /**
+             * Newcycles
+             * @default []
+             */
+            newCycles: string[];
+            /**
+             * Newviolations
+             * @default []
+             */
+            newViolations: string[];
+            /** Propagationcostdelta */
+            propagationCostDelta?: number | null;
+            /**
+             * Removededges
+             * @default []
+             */
+            removedEdges: string[];
+            /**
+             * Removedmodules
+             * @default []
+             */
+            removedModules: string[];
+            /**
+             * Resolvedcycles
+             * @default []
+             */
+            resolvedCycles: string[];
+            /**
+             * Resolvedviolations
+             * @default []
+             */
+            resolvedViolations: string[];
         };
         /**
          * ArchitectureLayersView
@@ -895,6 +863,11 @@ export interface components {
              * @default []
              */
             explicitConfigs: string[];
+            /**
+             * History
+             * @default []
+             */
+            history: components["schemas"]["StylePoint"][];
         };
         /** ArchitectureSummary */
         ArchitectureSummary: {
@@ -917,25 +890,6 @@ export interface components {
             moduleCount: number;
             /** Style */
             style: string;
-        };
-        /** AreaCell */
-        AreaCell: {
-            /**
-             * Incycle
-             * @default false
-             */
-            inCycle: boolean;
-            /**
-             * Isviolation
-             * @default false
-             */
-            isViolation: boolean;
-            /** Source */
-            source: string;
-            /** Target */
-            target: string;
-            /** Weight */
-            weight: number;
         };
         /** AuthorInfo */
         AuthorInfo: {
@@ -986,108 +940,10 @@ export interface components {
             upper: number;
         };
         /**
-         * Calibration
-         * @description Artifact ``evolution.calibration``: the hotspot metric validated against the repo's own bugfix
-         *     history [POC].
-         */
-        Calibration: {
-            /**
-             * Baserate
-             * @default null
-             */
-            baseRate: number | null;
-            /** Bugfixcommitsintestwindow */
-            bugfixCommitsInTestWindow: number;
-            /** Filesconsidered */
-            filesConsidered: number;
-            /**
-             * Lift
-             * @default null
-             */
-            lift: number | null;
-            /**
-             * Precisionat10
-             * @default null
-             */
-            precisionAt10: number | null;
-            /**
-             * Spearmanp
-             * @default null
-             */
-            spearmanP: number | null;
-            /**
-             * Spearmanrho
-             * @default null
-             */
-            spearmanRho: number | null;
-            /** Testwindow */
-            testWindow: [
-                string,
-                string
-            ];
-            /** Trainwindow */
-            trainWindow: [
-                string,
-                string
-            ];
-        };
-        /** CalibrationSummary */
-        CalibrationSummary: {
-            /** Lift */
-            lift?: number | null;
-            /** Precisionat10 */
-            precisionAt10?: number | null;
-            /** Spearmanrho */
-            spearmanRho?: number | null;
-            /** Statement */
-            statement: string;
-        };
-        /**
          * Capability
          * @enum {string}
          */
         Capability: "types" | "functions" | "fields" | "field_access" | "calls" | "imports" | "type_refs" | "annotations" | "identifiers" | "comments" | "cognitive" | "endpoints" | "http_calls" | "messages" | "signatures";
-        /**
-         * CareView
-         * @description ``view.care`` (BE-16): "Team & Pflege", part maintenance.
-         */
-        CareView: {
-            /**
-             * Crossmodulecommitshare
-             * @default null
-             */
-            crossModuleCommitShare: number | null;
-            /**
-             * Deadcodefingerprints
-             * @default []
-             */
-            deadCodeFingerprints: string[];
-            /**
-             * Deviations
-             * @default []
-             */
-            deviations: components["schemas"]["StyleDeviation"][];
-            /**
-             * Lintdensityperkloc
-             * @default null
-             */
-            lintDensityPerKloc: number | null;
-            /**
-             * Outdateddependencyshare
-             * @default null
-             */
-            outdatedDependencyShare: number | null;
-            /**
-             * Reworkrate
-             * @default null
-             */
-            reworkRate: number | null;
-            /**
-             * Styleconsistency
-             * @default null
-             */
-            styleConsistency: number | null;
-        };
         /** Claim */
         Claim: {
             /**
@@ -1203,6 +1059,25 @@ export interface components {
              * @default null
              */
             toolVersion: string | null;
+        };
+        /** CloneView */
+        CloneView: {
+            /**
+             * Findingfingerprint
+             * @default null
+             */
+            findingFingerprint: string | null;
+            /** Id */
+            id: string;
+            /** Instances */
+            instances: components["schemas"]["CodeSpan"][];
+            /** Lines */
+            lines: number;
+            /**
+             * Tokens
+             * @default null
+             */
+            tokens: number | null;
         };
         /** CoChangePair */
         CoChangePair: {
@@ -1394,83 +1269,112 @@ export interface components {
              */
             tests: number[];
         };
-        /** ComparePreset */
-        ComparePreset: {
+        /** CompareExportIn */
+        CompareExportIn: {
+            /** Base */
+            base: string;
+            /** Head */
+            head: string;
             /**
-             * Available
-             * @default true
+             * Type
+             * @enum {string}
              */
-            available: boolean;
-            /** Baselabel */
-            baseLabel?: string | null;
+            type: "pptx" | "report_html" | "report_pdf";
+        };
+        /**
+         * CompareOptions
+         * @description ``GET /analyses/{aid}/compare/options``.
+         */
+        CompareOptions: {
+            /** Analysisid */
+            analysisId: string;
+            /**
+             * Presets
+             * @default []
+             */
+            presets: components["schemas"]["ComparePresetOption"][];
+            /** Snapshots */
+            snapshots: components["schemas"]["CompareSnapshot"][];
+        };
+        /** ComparePresetOption */
+        ComparePresetOption: {
             /** Basesha */
-            baseSha: string | null;
-            /** Headlabel */
-            headLabel?: string | null;
+            baseSha: string;
             /** Headsha */
-            headSha: string | null;
+            headSha: string;
             /** Id */
             id: string;
             /** Label */
             label: string;
-            /** Reason */
-            reason?: string | null;
         };
-        /** CompareSide */
-        CompareSide: {
-            /** Preset */
-            preset?: string | null;
-            /** Ref */
-            ref?: string | null;
-            /** Sha */
-            sha?: string | null;
-        };
-        /** ComparisonAccepted */
-        ComparisonAccepted: {
-            /** Comparisonid */
-            comparisonId: string;
-            /** Jobids */
-            jobIds: string[];
-        };
-        /** ComparisonIn */
-        ComparisonIn: {
-            base: components["schemas"]["CompareSide"];
-            head: components["schemas"]["CompareSide"];
-            /** Repokey */
-            repoKey?: string | null;
+        /**
+         * CompareSnapshot
+         * @description A commit that can be compared: a timeline snapshot or HEAD of the analysis.
+         */
+        CompareSnapshot: {
             /**
-             * System
-             * @default false
-             */
-            system: boolean;
-        };
-        /** ComparisonOut */
-        ComparisonOut: {
-            /** Baseanalysisid */
-            baseAnalysisId: string;
-            /**
-             * Createdat
+             * Date
              * Format: date-time
              */
-            createdAt: string;
-            /** Data */
-            data: {
-                [key: string]: unknown;
-            } | null;
-            /** Finishedat */
-            finishedAt: string | null;
-            /** Headanalysisid */
-            headAnalysisId: string;
-            /** Id */
-            id: string;
-            /** Preset */
-            preset: string | null;
-            /** Projectid */
-            projectId: string;
-            /** Status */
-            status: string;
-            /** Verdict */
-            verdict: string | null;
+            date: string;
+            /**
+             * Ishead
+             * @default false
+             */
+            isHead: boolean;
+            /** Label */
+            label?: string | null;
+            /**
+             * Markers
+             * @default []
+             */
+            markers: string[];
+            /** Score */
+            score?: number | null;
+            /** Sha */
+            sha: string;
+        };
+        /** Comparison */
+        Comparison: {
+            architecture: components["schemas"]["ArchitectureDiff"];
+            base: components["schemas"]["ComparisonSide"];
+            /** Compareurl */
+            compareUrl?: string | null;
+            /** Dimensiondeltas */
+            dimensionDeltas: components["schemas"]["MetricDelta"][];
+            era?: components["schemas"]["EraIndicators"] | null;
+            findingCounts?: components["schemas"]["FindingCounts"];
+            /**
+             * Findings
+             * @default []
+             */
+            findings: components["schemas"]["FindingDelta"][];
+            head: components["schemas"]["ComparisonSide"];
+            /**
+             * Metricdeltas
+             * @default []
+             */
+            metricDeltas: components["schemas"]["MetricDelta"][];
+            /**
+             * Moduletable
+             * @default []
+             */
+            moduleTable: components["schemas"]["MetricDelta"][];
+            verdict: components["schemas"]["Verdict"];
+            waterfall: components["schemas"]["Waterfall"];
+        };
+        /** ComparisonSide */
+        ComparisonSide: {
+            /** Analysisid */
+            analysisId: string;
+            /** Commitdate */
+            commitDate: string | null;
+            /** Commitsha */
+            commitSha: string | null;
+            /** Label */
+            label?: string | null;
+            /** Score */
+            score: number | null;
         };
         /**
          * ConfigUrl
@@ -1619,18 +1523,6 @@ export interface components {
              */
             stubbedKeys: string[];
         };
-        /** CycleOverview */
-        CycleOverview: {
-            /**
-             * Findingfingerprint
-             * @default null
-             */
-            findingFingerprint: string | null;
-            /** Isruntime */
-            isRuntime: boolean;
-            /** Members */
-            members: string[];
-        };
         /** CycleSummary */
         CycleSummary: {
             /**
@@ -1659,11 +1551,6 @@ export interface components {
             endpoints: string[];
             /** Entityid */
             entityId: string;
-            /**
-             * Entityleaks
-             * @default []
-             */
-            entityLeaks: string[];
             /** Entityname */
             entityName: string;
             /**
@@ -1717,11 +1604,6 @@ export interface components {
             layers: {
                 [key: string]: string[];
             };
-            /**
-             * Leaks
-             * @default []
-             */
-            leaks: string[];
             /** Reach */
             reach: number;
         };
@@ -1732,6 +1614,34 @@ export interface components {
         DataflowView: {
             /** Flows */
             flows: components["schemas"]["DataflowEntry"][];
+        };
+        /**
+         * DeadCodeCandidate
+         * @description One file that looks unused (``MNT-001`` is a candidate finding: please verify before deleting).
+         */
+        DeadCodeCandidate: {
+            /** Confidence */
+            confidence: number;
+            /** Entityid */
+            entityId: string;
+            /** Fingerprint */
+            fingerprint: string;
+            /**
+             * Lines
+             * @default null
+             */
+            lines: number | null;
+            /**
+             * Module
+             * @default null
+             */
+            module: string | null;
+            /** Name */
+            name: string;
+            /** Reason */
+            reason: string;
+            /** @default null */
+            span: components["schemas"]["CodeSpan"] | null;
         };
         /** DeclaredDependency */
         DeclaredDependency: {
@@ -1774,6 +1684,11 @@ export interface components {
              * @default null
              */
             meanMajorLag: number | null;
+            /**
+             * Outdated
+             * @default []
+             */
+            outdated: components["schemas"]["OutdatedDependency"][];
             /**
              * Outdatedshare
              * @default null
@@ -1822,27 +1737,52 @@ export interface components {
         Dimension: "modularity" | "analysability" | "modifiability" | "testability" | "security" | "knowledge";
         /** DimensionScore */
         DimensionScore: {
-            /** Benchmarkpercentile */
-            benchmarkPercentile?: number | null;
+            /**
+             * Benchmarkpercentile
+             * @default null
+             */
+            benchmarkPercentile: number | null;
             /** Confidence */
             confidence: number;
             dimension: components["schemas"]["Dimension"];
-            grade?: components["schemas"]["Grade"] | null;
-            /** Rating */
-            rating?: number | null;
+            /** @default null */
+            grade: components["schemas"]["Grade"] | null;
+            /**
+             * Rating
+             * @default null
+             */
+            rating: number | null;
             /**
              * Reason
              * @default
              */
             reason: string;
-            /** Score */
-            score?: number | null;
+            /**
+             * Score
+             * @default null
+             */
+            score: number | null;
             /**
              * Subratings
              * @default []
              */
             subRatings: components["schemas"]["SubRating"][];
             trend?: components["schemas"]["Trend"];
+        };
+        /** DimensionSummary */
+        DimensionSummary: {
+            /** Confidence */
+            confidence: number;
+            dimension: components["schemas"]["Dimension"];
+            /**
+             * Metrics
+             * @default []
+             */
+            metrics: components["schemas"]["MetricContribution"][];
+            /** Score */
+            score?: number | null;
+            /** Weight */
+            weight: number;
         };
         /**
          * DimensionView
@@ -1887,48 +1827,11 @@ export interface components {
              * @default []
              */
             modules: components["schemas"]["ModuleDrift"][];
-        };
-        /** DriftTeaser */
-        DriftTeaser: {
-            /** Bad */
-            bad: number;
-            /** Good */
-            good: number;
-            /** Sincelabel */
-            sinceLabel: string;
-        };
-        /** DsmCell */
-        DsmCell: {
-            /** Col */
-            col: number;
             /**
-             * Kind
-             * @enum {string}
+             * Scoreseries
+             * @default []
              */
-            kind: "forward" | "backward" | "cycle";
-            /** Row */
-            row: number;
-            /** Weight */
-            weight: number;
-        };
-        /**
-         * DsmView
-         * @description Artifact ``view.dsm.module``. Cell (i, j) = weight of the dependency of row i on column j; allowed
-         *     dependencies lie ABOVE the diagonal, entries BELOW are backward dependencies (BE-20 convention).
-         */
-        DsmView: {
-            /** Cells */
-            cells: components["schemas"]["DsmCell"][];
-            /** Entities */
-            entities: string[];
-            /** Labels */
-            labels: string[];
-            /**
-             * Ordering
-             * @default layer_then_name
-             * @constant
-             */
-            ordering: "layer_then_name";
+            scoreSeries: components["schemas"]["SeriesPoint"][];
         };
         /** Edge */
         Edge: {
@@ -2043,6 +1946,41 @@ export interface components {
                 [key: string]: number | null;
             };
         };
+        /** EraIndicators */
+        EraIndicators: {
+            /** Signals */
+            signals: components["schemas"]["EraSignal"][];
+            /** Windowafter */
+            windowAfter: [
+                string,
+                string
+            ];
+            /** Windowbefore */
+            windowBefore: [
+                string,
+                string
+            ];
+        };
+        /** EraSignal */
+        EraSignal: {
+            /** After */
+            after: number | null;
+            /** Before */
+            before: number | null;
+            /** Direction */
+            direction: ("better" | "worse" | "neutral") | null;
+            /** Evidence */
+            evidence: string;
+            /** Id */
+            id: string;
+            /**
+             * Isindication
+             * @default true
+             */
+            isIndication: boolean;
+            /** Label */
+            label: string;
+        };
         /** EventMarker */
         EventMarker: {
             /**
@@ -2141,6 +2079,16 @@ export interface components {
             /** Startline */
             startLine: number;
         };
+        /**
+         * ExecutiveSummary
+         * @description Short summary of the analysis: at most two sentences (LLM, or the text block without an LLM).
+         */
+        ExecutiveSummary: {
+            /** @default template */
+            provenance: components["schemas"]["Provenance"];
+            /** Text */
+            text: string;
+        };
         /** ExportIn */
         ExportIn: {
             /**
@@ -2153,8 +2101,8 @@ export interface components {
         ExportOut: {
             /** Analysisid */
             analysisId: string | null;
-            /** Comparisonid */
-            comparisonId: string | null;
+            /** Basesha */
+            baseSha?: string | null;
             /**
              * Createdat
              * Format: date-time
@@ -2162,6 +2110,8 @@ export interface components {
             createdAt: string;
             /** Downloadurl */
             downloadUrl: string | null;
+            /** Headsha */
+            headSha?: string | null;
             /** Id */
             id: string;
             /** Status */
@@ -2409,6 +2359,24 @@ export interface components {
             title: string;
         };
         /**
+         * FindingAction
+         * @description ``POST /analyses/{aid}/findings/{fp}/action``: a concrete action for one finding.
+         */
+        FindingAction: {
+            /** Fingerprint */
+            fingerprint: string;
+            /** Model */
+            model?: string | null;
+            provenance: components["schemas"]["Provenance"];
+            /**
+             * Steps
+             * @default []
+             */
+            steps: string[];
+            /** Title */
+            title: string;
+        };
+        /**
          * FindingCardData
          * @description Everything a compact ``FindingCard`` needs (FE-02, FE-12, PowerPoint, report, VS Code).
          */
@@ -2419,20 +2387,29 @@ export interface components {
              */
             bundled: string[];
             dimension: components["schemas"]["Dimension"];
-            effort?: components["schemas"]["Effort"] | null;
+            /** @default null */
+            effort: components["schemas"]["Effort"] | null;
             /** Fingerprint */
             fingerprint: string;
-            impact?: components["schemas"]["GradeImpact"] | null;
+            /** @default null */
+            impact: components["schemas"]["GradeImpact"] | null;
             /**
              * Iscandidate
              * @default false
              */
             isCandidate: boolean;
-            /** Primaryentity */
-            primaryEntity?: string | null;
-            primarySpan?: components["schemas"]["CodeSpan"] | null;
-            /** Rank */
-            rank?: number | null;
+            /**
+             * Primaryentity
+             * @default null
+             */
+            primaryEntity: string | null;
+            /** @default null */
+            primarySpan: components["schemas"]["CodeSpan"] | null;
+            /**
+             * Rank
+             * @default null
+             */
+            rank: number | null;
             /** Ruleid */
             ruleId: string;
             severity: components["schemas"]["Severity"];
@@ -2440,8 +2417,58 @@ export interface components {
             summary: string;
             /** Title */
             title: string;
-            /** Verdict */
-            verdict?: ("confirmed" | "downgraded" | "unclear") | null;
+            /**
+             * Verdict
+             * @default null
+             */
+            verdict: ("confirmed" | "downgraded" | "unclear") | null;
+        };
+        /** FindingCounts */
+        FindingCounts: {
+            /**
+             * Changed
+             * @default 0
+             */
+            changed: number;
+            /**
+             * New
+             * @default 0
+             */
+            new: number;
+            /**
+             * Persisting
+             * @default 0
+             */
+            persisting: number;
+            /**
+             * Resolved
+             * @default 0
+             */
+            resolved: number;
+        };
+        /** FindingDelta */
+        FindingDelta: {
+            /** Basefingerprint */
+            baseFingerprint?: string | null;
+            dimension?: components["schemas"]["Dimension"] | null;
+            /**
+             * Facts
+             * @default []
+             */
+            facts: string[];
+            /** Fingerprint */
+            fingerprint: string;
+            /** Ruleid */
+            ruleId: string;
+            /** Severity */
+            severity?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "new" | "resolved" | "persisting" | "changed";
+            /** Title */
+            title: string;
         };
         /**
          * FindingDetail
@@ -2770,20 +2797,17 @@ export interface components {
              */
             status: "ok";
         };
-        /** Hero */
-        Hero: {
+        /** HistoryPoint */
+        HistoryPoint: {
             /**
-             * Commitdate
+             * Date
              * Format: date-time
              */
-            commitDate: string;
-            /** Commitsha */
-            commitSha: string;
-            coverage: components["schemas"]["CoverageSummary"];
-            /** Gradelabel */
-            gradeLabel: string;
-            managementSummary: components["schemas"]["ManagementSummary"];
-            overall: components["schemas"]["OverallScore"];
+            date: string;
+            /** Sha */
+            sha: string;
+            /** Value */
+            value: number | null;
         };
         /** Hotspot */
         Hotspot: {
@@ -2815,6 +2839,26 @@ export interface components {
             /** Revisions */
             revisions: number;
         };
+        /** HotspotFile */
+        HotspotFile: {
+            /**
+             * Complexity
+             * @default null
+             */
+            complexity: number | null;
+            /**
+             * Complexitymetric
+             * @default null
+             */
+            complexityMetric: ("ccn_sum" | "nloc" | "indent_complexity") | null;
+            /** Fileid */
+            fileId: string;
+            /**
+             * Revisions
+             * @default null
+             */
+            revisions: number | null;
+        };
         /**
          * HotspotTable
          * @description Artifact ``evolution.hotspots``.
@@ -2837,23 +2881,38 @@ export interface components {
         };
         /**
          * HotspotsView
-         * @description ``view.hotspots`` (BE-14).
+         * @description ``view.hotspots`` (BE-14): change hotspots and complexity hotspots, each with a concentration statement.
          */
         HotspotsView: {
-            /** @default null */
-            calibration: components["schemas"]["Calibration"] | null;
             /**
-             * Colormetrics
-             * @default []
+             * Complexityfileshare
+             * @default null
              */
-            colorMetrics: string[];
-            /** Hotspots */
-            hotspots: components["schemas"]["Hotspot"][];
+            complexityFileShare: number | null;
+            /**
+             * Complexityshare
+             * @default null
+             */
+            complexityShare: number | null;
+            /** Files */
+            files: components["schemas"]["HotspotFile"][];
+            /**
+             * Paretochangeshare
+             * @default null
+             */
+            paretoChangeShare: number | null;
+            /**
+             * Paretocodeshare
+             * @default null
+             */
+            paretoCodeShare: number | null;
             /**
              * Paretostatement
              * @default null
              */
             paretoStatement: string | null;
+            /** Windowdays */
+            windowDays: number;
         };
         /**
          * HttpCall
@@ -2968,22 +3027,6 @@ export interface components {
              */
             typeOnly: boolean;
         };
-        /** ImportedCoverage */
-        ImportedCoverage: {
-            /** Commitsha */
-            commitSha: string;
-            /** Commitsbehind */
-            commitsBehind: number;
-            /**
-             * Fetchedat
-             * Format: date-time
-             */
-            fetchedAt: string;
-            /** Linerate */
-            lineRate: number;
-            /** Source */
-            source: string;
-        };
         /** InfraIndex */
         InfraIndex: {
             /** Services */
@@ -3040,11 +3083,6 @@ export interface components {
              * @default false
              */
             tooLarge: boolean;
-        };
-        /** JobAccepted */
-        JobAccepted: {
-            /** Jobid */
-            jobId: string;
         };
         /** JobOut */
         JobOut: {
@@ -3195,6 +3233,35 @@ export interface components {
             language: string;
         };
         /**
+         * LastCommit
+         * @description Static facts about the analysed commit (FE-02).
+         */
+        LastCommit: {
+            /** Author */
+            author?: string | null;
+            /** Commitcount */
+            commitCount?: number | null;
+            /**
+             * Date
+             * Format: date-time
+             */
+            date: string;
+            /** Fileschanged */
+            filesChanged?: number | null;
+            /** Linesadded */
+            linesAdded?: number | null;
+            /** Linesdeleted */
+            linesDeleted?: number | null;
+            /** Message */
+            message?: string | null;
+            /** Ref */
+            ref?: string | null;
+            /** Sha */
+            sha: string;
+            /** Url */
+            url?: string | null;
+        };
+        /**
          * Layer
          * @enum {string}
          */
@@ -3283,13 +3350,6 @@ export interface components {
             /** Total */
             total: number;
         };
-        /** LiteratureView */
-        LiteratureView: {
-            /** Citation */
-            citation: string;
-            /** Id */
-            id: string;
-        };
         /**
          * LlmPreview
          * @description What would be sent with the LLM switched off (Abschnitt 2.4).
@@ -3309,7 +3369,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "finding_judgement" | "executive_summary" | "comparison_reasoning" | "measure_suggestion" | "module_naming";
+            purpose: "finding_judgement" | "executive_summary" | "comparison_reasoning" | "action_suggestion" | "finding_action" | "module_naming";
             /** Request */
             request: {
                 [key: string]: unknown;
@@ -3431,8 +3491,11 @@ export interface components {
              * @default 0
              */
             previewEstimatedCostEur: number;
-            /** Provider */
-            provider?: string | null;
+            /**
+             * Provider
+             * @default null
+             */
+            provider: string | null;
             /**
              * Rejected
              * @default 0
@@ -3483,13 +3546,6 @@ export interface components {
              */
             toolVersion: string | null;
         };
-        /** ManagementSummary */
-        ManagementSummary: {
-            /** @default template */
-            provenance: components["schemas"]["Provenance"];
-            /** Sentences */
-            sentences: components["schemas"]["RefSentence"][];
-        };
         /** Manifest */
         Manifest: {
             /**
@@ -3517,55 +3573,6 @@ export interface components {
         ManifestIndex: {
             /** Manifests */
             manifests: components["schemas"]["Manifest"][];
-        };
-        /**
-         * MatrixPoint
-         * @description Point of the impact/effort matrix (FE-09).
-         */
-        MatrixPoint: {
-            /** Effortpoints */
-            effortPoints: number;
-            /** Impact */
-            impact: number;
-            /** Measureid */
-            measureId: string;
-            /**
-             * Quadrant
-             * @enum {string}
-             */
-            quadrant: "quick_win" | "big_project" | "fill_in" | "thankless";
-        };
-        /** Measure */
-        Measure: {
-            /** Actions */
-            actions: components["schemas"]["MeasureAction"][];
-            /**
-             * Assumptions
-             * @default []
-             */
-            assumptions: string[];
-            effort: components["schemas"]["Effort"];
-            /** Expectedimpact */
-            expectedImpact: components["schemas"]["GradeImpact"][];
-            /** Findingfingerprints */
-            findingFingerprints: string[];
-            /** Id */
-            id: string;
-            /**
-             * Literature
-             * @default []
-             */
-            literature: string[];
-            /**
-             * Priority
-             * @default 0
-             */
-            priority: number;
-            /** Rationale */
-            rationale: string;
-            /** Title */
-            title: string;
-            type: components["schemas"]["MeasureType"];
         };
         /**
          * MeasureAction
@@ -3602,44 +3609,6 @@ export interface components {
                 [key: string]: string | number | boolean;
             };
         };
-        /** MeasureList */
-        MeasureList: {
-            /** Measures */
-            measures: components["schemas"]["Measure"][];
-        };
-        /** MeasureOut */
-        MeasureOut: {
-            measure: components["schemas"]["Measure"];
-            /** Rank */
-            rank: number;
-        };
-        /** MeasurePlan */
-        MeasurePlan: {
-            /**
-             * Gradepath
-             * @default []
-             */
-            gradePath: string[];
-            /**
-             * Matrix
-             * @default []
-             */
-            matrix: components["schemas"]["MatrixPoint"][];
-            /** Measures */
-            measures: components["schemas"]["Measure"][];
-            /**
-             * Statement
-             * @default
-             */
-            statement: string;
-            /** Steps */
-            steps: components["schemas"]["PlanStep"][];
-        };
-        /**
-         * MeasureType
-         * @enum {string}
-         */
-        MeasureType: "break_cycle" | "fix_violation" | "route_via_api" | "split_class" | "reduce_complexity" | "remove_duplication" | "upgrade_dependency" | "remove_secret" | "share_knowledge" | "add_tests";
         /** MessageRef */
         MessageRef: {
             /**
@@ -3656,38 +3625,27 @@ export interface components {
             topic: string;
         };
         /**
-         * MethodologyView
-         * @description ``view.methodology`` (FE-11).
+         * MetricContribution
+         * @description One metric of a dimension score: how the dimension score is aggregated (FE-02).
          */
-        MethodologyView: {
-            calibration?: components["schemas"]["CalibrationSummary"] | null;
-            coverage: components["schemas"]["CoverageSummary"];
-            /**
-             * Datasnapshots
-             * @default []
-             */
-            dataSnapshots: components["schemas"]["DataSnapshotRef"][];
-            /** Determinism */
-            determinism: string;
-            /** Literature */
-            literature: components["schemas"]["LiteratureView"][];
-            llmUsage: components["schemas"]["LlmUsageSummary"];
-            /** Metrics */
-            metrics: components["schemas"]["MetricDef"][];
-            robustness?: components["schemas"]["Robustness"] | null;
-            /** Rules */
-            rules: components["schemas"]["RuleSummary"][];
-            /** Securitypromise */
-            securityPromise: string;
-            /**
-             * Thresholds
-             * @default []
-             */
-            thresholds: components["schemas"]["ThresholdView"][];
-            /** Toolversions */
-            toolVersions: {
-                [key: string]: string;
-            };
+        MetricContribution: {
+            /** Definition */
+            definition?: string | null;
+            direction?: components["schemas"]["Direction"] | null;
+            /** Metricid */
+            metricId: string;
+            /** Name */
+            name: string;
+            /** Oneliner */
+            oneLiner?: string | null;
+            /** Score */
+            score?: number | null;
+            /** Unit */
+            unit?: string | null;
+            /** Value */
+            value?: number | null;
+            /** Weight */
+            weight: number;
         };
         /**
          * MetricDef
@@ -3730,6 +3688,48 @@ export interface components {
             unit?: string | null;
             /** Whyimportant */
             whyImportant?: string | null;
+        };
+        /** MetricDelta */
+        MetricDelta: {
+            /** Base */
+            base: number | null;
+            /** Cihigh */
+            ciHigh?: number | null;
+            /** Cilow */
+            ciLow?: number | null;
+            /** Delta */
+            delta: number | null;
+            direction?: components["schemas"]["Direction"] | null;
+            /**
+             * Entityid
+             * @default repo:
+             */
+            entityId: string;
+            /** Group */
+            group?: string | null;
+            /** Head */
+            head: number | null;
+            /** Improved */
+            improved?: boolean | null;
+            /** Metricid */
+            metricId: string;
+            /** Name */
+            name?: string | null;
+            /** Normalization */
+            normalization?: string | null;
+            /** Pvalue */
+            pValue?: number | null;
+            /** Relative */
+            relative?: number | null;
+            /** Significant */
+            significant?: boolean | null;
+            /** Unit */
+            unit?: string | null;
+            /**
+             * Withinnoise
+             * @default true
+             */
+            withinNoise: boolean;
         };
         /** MetricDrift */
         MetricDrift: {
@@ -3819,6 +3819,41 @@ export interface components {
             metricId: string;
             /** Moduleid */
             moduleId: string;
+        };
+        /** ModuleEdgeGrowth */
+        ModuleEdgeGrowth: {
+            /** Basesites */
+            baseSites: number | null;
+            /** Filesshare */
+            filesShare?: number | null;
+            /** Growthqualifies */
+            growthQualifies: boolean | null;
+            /** Headsites */
+            headSites: number;
+            /** Outgoingshare */
+            outgoingShare?: number | null;
+            /**
+             * Projection
+             * @default broad
+             * @enum {string}
+             */
+            projection: "broad" | "product";
+            /**
+             * Reverseexists
+             * @default false
+             */
+            reverseExists: boolean;
+            /**
+             * Samecycle
+             * @default false
+             */
+            sameCycle: boolean;
+            /** Sitesperkloc */
+            sitesPerKloc?: number | null;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
         };
         /** ModuleInfo */
         ModuleInfo: {
@@ -4034,8 +4069,8 @@ export interface components {
          * @description Artifact ``report.narrative``.
          */
         NarrativeBundle: {
-            managementSummary: components["schemas"]["ManagementSummary"];
             narrative: components["schemas"]["Narrative"];
+            summary: components["schemas"]["ExecutiveSummary"];
         };
         /** NarrativeSection */
         NarrativeSection: {
@@ -4052,34 +4087,6 @@ export interface components {
             /** Title */
             title: string;
         };
-        /**
-         * NearDuplicateIndex
-         * @description Artifact ``duplication.near`` (MinHash/LSH on function level, BE-13).
-         */
-        NearDuplicateIndex: {
-            /** Functionsconsidered */
-            functionsConsidered: number;
-            /** Pairs */
-            pairs: components["schemas"]["NearDuplicatePair"][];
-            /**
-             * Rateper1000Functions
-             * @default null
-             */
-            ratePer1000Functions: number | null;
-            /** Threshold */
-            threshold: number;
-        };
-        /** NearDuplicatePair */
-        NearDuplicatePair: {
-            a: components["schemas"]["CodeSpan"];
-            /** Afunction */
-            aFunction: string;
-            b: components["schemas"]["CodeSpan"];
-            /** Bfunction */
-            bFunction: string;
-            /** Jaccard */
-            jaccard: number;
-        };
         /** NeighbourOut */
         NeighbourOut: {
             /**
@@ -4088,6 +4095,25 @@ export interface components {
              */
             direction: "in" | "out";
             edge: components["schemas"]["Edge"];
+        };
+        /** OutdatedDependency */
+        OutdatedDependency: {
+            /** Entityid */
+            entityId: string;
+            /** Majorlag */
+            majorLag: number;
+            /**
+             * Manifestline
+             * @default null
+             */
+            manifestLine: number | null;
+            /**
+             * Manifestpath
+             * @default null
+             */
+            manifestPath: string | null;
+            /** Name */
+            name: string;
         };
         /** OverallScore */
         OverallScore: {
@@ -4116,21 +4142,44 @@ export interface components {
             verdict: string;
         };
         /**
+         * OverviewHistory
+         * @description Series over the analysed snapshots (oldest first, HEAD last).
+         */
+        OverviewHistory: {
+            /**
+             * Cognitivecomplexity
+             * @default []
+             */
+            cognitiveComplexity: components["schemas"]["HistoryPoint"][];
+            /** Cutoffdate */
+            cutoffDate?: string | null;
+            /** Dimensions */
+            dimensions?: {
+                [key: string]: components["schemas"]["HistoryPoint"][];
+            };
+            /**
+             * Driftscore
+             * @default []
+             */
+            driftScore: components["schemas"]["HistoryPoint"][];
+            /**
+             * Overall
+             * @default []
+             */
+            overall: components["schemas"]["HistoryPoint"][];
+        };
+        /**
          * OverviewView
-         * @description ``view.overview`` (FE-02): answers in 5 seconds: how are we doing, is it getting better, what is the
-         *     biggest risk, what do we do.
+         * @description ``view.overview`` (FE-02): score, summary, the analysed commit, the six dimensions and their history.
          */
         OverviewView: {
+            coverage: components["schemas"]["CoverageSummary"];
             /** Dimensions */
-            dimensions: components["schemas"]["DimensionScore"][];
-            driftTeaser?: components["schemas"]["DriftTeaser"] | null;
-            hero: components["schemas"]["Hero"];
-            /** Minimapviewkey */
-            miniMapViewKey?: string | null;
-            planTeaser: components["schemas"]["PlanTeaser"];
-            sinceLast?: components["schemas"]["SinceLast"] | null;
-            /** Topfindings */
-            topFindings: components["schemas"]["FindingCardData"][];
+            dimensions: components["schemas"]["DimensionSummary"][];
+            history?: components["schemas"]["OverviewHistory"];
+            lastCommit: components["schemas"]["LastCommit"];
+            overall: components["schemas"]["OverallScore"];
+            summary: components["schemas"]["ExecutiveSummary"];
         };
         /**
          * OwnershipTable
@@ -4209,49 +4258,6 @@ export interface components {
              */
             syntaxErrorFiles: string[];
         };
-        /** PlanStep */
-        PlanStep: {
-            /** Cumulativeimpact */
-            cumulativeImpact: components["schemas"]["GradeImpact"][];
-            /** Measureid */
-            measureId: string;
-            /** Rank */
-            rank: number;
-        };
-        /** PlanTeaser */
-        PlanTeaser: {
-            fromGrade: components["schemas"]["Grade"] | null;
-            /**
-             * Matrix
-             * @default []
-             */
-            matrix: components["schemas"]["MatrixPoint"][];
-            /** Measurecount */
-            measureCount: number;
-            /** Statement */
-            statement: string;
-            toGrade: components["schemas"]["Grade"] | null;
-        };
-        /**
-         * PlanView
-         * @description ``view.plan`` (BE-22).
-         */
-        PlanView: {
-            /** Assumptionsnote */
-            assumptionsNote: string;
-            /** Gradepath */
-            gradePath: string[];
-            /** Matrix */
-            matrix: components["schemas"]["MatrixPoint"][];
-            /** Measures */
-            measures: components["schemas"]["Measure"][];
-            /** Simulatoravailable */
-            simulatorAvailable: boolean;
-            /** Statement */
-            statement: string;
-            /** Steps */
-            steps: components["schemas"]["PlanStep"][];
-        };
         /**
          * ProcessMetrics
          * @description Artifact ``evolution.process`` (monthly process series and commit shape).
@@ -4321,70 +4327,84 @@ export interface components {
         Provenance: "template" | "llm";
         /**
          * QualityComplexityView
-         * @description ``view.quality.complexity`` (BE-13).
+         * @description ``view.quality.complexity`` (BE-13): duplication.
          */
         QualityComplexityView: {
             /**
-             * Clonefingerprints
+             * Clonecount
+             * @default 0
+             */
+            cloneCount: number;
+            /**
+             * Clones
              * @default []
              */
-            cloneFingerprints: string[];
+            clones: components["schemas"]["CloneView"][];
             /**
              * Duplicatedlineshare
              * @default null
              */
             duplicatedLineShare: number | null;
-            /**
-             * Nearduplicaterate
-             * @default null
-             */
-            nearDuplicateRate: number | null;
-            /** Profiles */
-            profiles: components["schemas"]["RiskProfile"][];
-            /**
-             * Worstfunctions
-             * @default []
-             */
-            worstFunctions: components["schemas"]["EntityRow"][];
         };
         /**
          * QualityLintView
-         * @description ``view.quality.lint`` (BE-16).
+         * @description ``view.quality.lint`` (BE-16): lint results and style consistency.
          */
         QualityLintView: {
-            /**
-             * Conventionentropy
-             * @default null
-             */
-            conventionEntropy: number | null;
-            /**
-             * Curatedrulefingerprints
-             * @default []
-             */
-            curatedRuleFingerprints: string[];
-            /**
-             * Declaredstandards
-             * @default []
-             */
-            declaredStandards: string[];
             /** Densityperkloc */
             densityPerKloc?: {
                 [key: string]: number;
             };
             /**
+             * Lintdensityperkloc
+             * @default null
+             */
+            lintDensityPerKloc: number | null;
+            /**
              * Mode
              * @enum {string}
              */
             mode: "baseline" | "repo_config";
+            /**
+             * Rules
+             * @default []
+             */
+            rules: components["schemas"]["LintRuleCount"][];
+            /**
+             * Styleconsistency
+             * @default null
+             */
+            styleConsistency: number | null;
+            /**
+             * Tools
+             * @default []
+             */
+            tools: string[];
             /** Toolsnotapplicable */
             toolsNotApplicable?: {
                 [key: string]: string;
             };
+        };
+        /**
+         * QualityMaintenanceView
+         * @description ``view.quality.maintenance`` (BE-16): rework, cross-module commits and dead-code candidates.
+         */
+        QualityMaintenanceView: {
             /**
-             * Toprules
+             * Crossmodulecommitshare
+             * @default null
+             */
+            crossModuleCommitShare: number | null;
+            /**
+             * Deadcode
              * @default []
              */
-            topRules: components["schemas"]["LintRuleCount"][];
+            deadCode: components["schemas"]["DeadCodeCandidate"][];
+            /**
+             * Reworkrate
+             * @default null
+             */
+            reworkRate: number | null;
         };
         /**
          * QualityTestsView
@@ -4397,22 +4417,10 @@ export interface components {
              */
             coevolution: number | null;
             /**
-             * Importedcoveragelinerate
-             * @default null
-             */
-            importedCoverageLineRate: number | null;
-            /**
-             * Importedcoveragesource
-             * @default null
-             */
-            importedCoverageSource: string | null;
-            /**
              * Modules
              * @default []
              */
             modules: components["schemas"]["EntityRow"][];
-            /** Nocoveragenote */
-            noCoverageNote: string;
             /**
              * Staticreference2Hopshare
              * @default null
@@ -4461,14 +4469,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "dimension" | "finding" | "calibration" | "metric" | "measure" | "module" | "view";
-        };
-        /** RefSentence */
-        RefSentence: {
-            /** Refs */
-            refs: components["schemas"]["Ref"][];
-            /** Text */
-            text: string;
+            kind: "dimension" | "finding" | "metric" | "module" | "view";
         };
         /**
          * RepoHead
@@ -4575,15 +4576,12 @@ export interface components {
          */
         Report: {
             architecture: components["schemas"]["ArchitectureSummary"];
-            /** @default null */
-            calibration: components["schemas"]["CalibrationSummary"] | null;
             /** Dimensions */
             dimensions: components["schemas"]["DimensionScore"][];
-            managementSummary: components["schemas"]["ManagementSummary"];
             meta: components["schemas"]["ReportMeta"];
             narrative: components["schemas"]["Narrative"];
             overall: components["schemas"]["OverallScore"];
-            plan: components["schemas"]["MeasurePlan"];
+            summary: components["schemas"]["ExecutiveSummary"];
             /** Topfindings */
             topFindings: string[];
             views: components["schemas"]["ViewRefs"];
@@ -4609,19 +4607,12 @@ export interface components {
              */
             kind: "repo" | "system";
             llmUsage: components["schemas"]["LlmUsageSummary"];
-            /**
-             * Locale
-             * @default de
-             */
-            locale: string;
             /** Pipelineversion */
             pipelineVersion: string;
             /** Productname */
             productName: string;
             /** Repos */
             repos: components["schemas"]["ReportRepo"][];
-            /** @default null */
-            robustness: components["schemas"]["Robustness"] | null;
             /** Toolversions */
             toolVersions?: {
                 [key: string]: string;
@@ -4764,20 +4755,6 @@ export interface components {
             /** Profiles */
             profiles: components["schemas"]["RiskProfile"][];
         };
-        /** Robustness */
-        Robustness: {
-            /**
-             * Checkedat
-             * Format: date-time
-             */
-            checkedAt: string;
-            /** Referenceanalysisid */
-            referenceAnalysisId: string;
-            /** Reporthashequal */
-            reportHashEqual: boolean;
-            /** Top10Jaccard */
-            top10Jaccard: number;
-        };
         /** RuleSummary */
         RuleSummary: {
             /** Dimension */
@@ -4807,29 +4784,6 @@ export interface components {
             };
             /** Weightsprofile */
             weightsProfile: string;
-        };
-        /** SearchHit */
-        SearchHit: {
-            /** Detail */
-            detail?: string | null;
-            /** Id */
-            id: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "module" | "file" | "symbol" | "endpoint" | "finding" | "metric" | "view";
-            /** Label */
-            label: string;
-            /** Score */
-            score: number;
-        };
-        /** SearchOut */
-        SearchOut: {
-            /** Hits */
-            hits: components["schemas"]["SearchHit"][];
-            /** Query */
-            query: string;
         };
         /**
          * SecurityView
@@ -4909,71 +4863,6 @@ export interface components {
              */
             returnType: string | null;
             span: components["schemas"]["LineSpan"];
-        };
-        /**
-         * SimCandidate
-         * @description Candidate file edge whose removal resolves cycles; indices refer to ``view.filegraph``.
-         */
-        SimCandidate: {
-            /**
-             * Edgeid
-             * @default null
-             */
-            edgeId: string | null;
-            /**
-             * Modulepair
-             * @default null
-             */
-            modulePair: [
-                string,
-                string
-            ] | null;
-            /** Rank */
-            rank: number;
-            /** Sourceindex */
-            sourceIndex: number;
-            /** Targetindex */
-            targetIndex: number;
-            /** Weight */
-            weight: number;
-        };
-        /** SimMetrics */
-        SimMetrics: {
-            /** Cyclecount */
-            cycleCount: number;
-            /** Filesincycles */
-            filesInCycles: number;
-            /** Largestcyclesize */
-            largestCycleSize: number;
-            /** Modulesincycles */
-            modulesInCycles: number;
-            /** Propagationcost */
-            propagationCost: number;
-        };
-        /** SimScenario */
-        SimScenario: {
-            /** K */
-            k: number | "all";
-            metrics: components["schemas"]["SimMetrics"];
-        };
-        /** SimulatorPayload */
-        SimulatorPayload: {
-            /** Algorithmversion */
-            algorithmVersion: string;
-            baseline: components["schemas"]["SimMetrics"];
-            /** Candidates */
-            candidates: components["schemas"]["SimCandidate"][];
-            /** Scenarios */
-            scenarios: components["schemas"]["SimScenario"][];
-        };
-        /** SinceLast */
-        SinceLast: {
-            /** New */
-            new: number;
-            /** Previousanalysisid */
-            previousAnalysisId: string;
-            /** Resolved */
-            resolved: number;
         };
         /**
          * SnapshotList
@@ -5173,6 +5062,11 @@ export interface components {
             counts: {
                 [key: string]: number;
             };
+            /**
+             * Planned
+             * @default 0
+             */
+            planned: number;
             /** Stage */
             stage: number;
         };
@@ -5356,6 +5250,40 @@ export interface components {
              */
             trailingWhitespaceShare: number | null;
         };
+        /** StyleFit */
+        StyleFit: {
+            /** Fit */
+            fit: number;
+            /** Style */
+            style: string;
+        };
+        /**
+         * StylePoint
+         * @description Best-matching architecture template at one snapshot.
+         */
+        StylePoint: {
+            /** Confidence */
+            confidence: number;
+            /**
+             * Date
+             * Format: date-time
+             */
+            date: string;
+            /**
+             * Runnerup
+             * @default null
+             */
+            runnerUp: string | null;
+            /**
+             * Runnerupfit
+             * @default null
+             */
+            runnerUpFit: number | null;
+            /** Sha */
+            sha: string;
+            /** Style */
+            style: string;
+        };
         /**
          * StyleProfile
          * @description Artifact ``quality.style``.
@@ -5383,6 +5311,28 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /**
+         * StyleSnapshot
+         * @description Recognized architecture template at one snapshot (``model.architecture`` of that snapshot).
+         */
+        StyleSnapshot: {
+            /**
+             * Alternatives
+             * @default []
+             */
+            alternatives: components["schemas"]["StyleFit"][];
+            /** Confidence */
+            confidence: number;
+            /**
+             * Date
+             * Format: date-time
+             */
+            date: string;
+            /** Snapshotsha */
+            snapshotSha: string;
+            /** Style */
+            style: string;
+        };
         /** SubMetricView */
         SubMetricView: {
             /**
@@ -5408,8 +5358,11 @@ export interface components {
             contributors: string[];
             /** Metricid */
             metricId: string;
-            /** Rating */
-            rating?: number | null;
+            /**
+             * Rating
+             * @default null
+             */
+            rating: number | null;
             /** Source */
             source: string;
             /** Value */
@@ -5428,6 +5381,22 @@ export interface components {
             name: string;
             /** Root */
             root: string;
+        };
+        /**
+         * SuggestedAction
+         * @description One action the team should take; several findings can belong to one action (FE-12 "Findings & Actions").
+         */
+        SuggestedAction: {
+            /** Description */
+            description: string;
+            dimension?: components["schemas"]["Dimension"] | null;
+            effort?: components["schemas"]["Effort"] | null;
+            /** Findingfingerprints */
+            findingFingerprints: string[];
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
         };
         /** SurvivalCurve */
         SurvivalCurve: {
@@ -5753,8 +5722,6 @@ export interface components {
              * @default null
              */
             coevolution: number | null;
-            /** @default null */
-            importedCoverage: components["schemas"]["ImportedCoverage"] | null;
             /**
              * Modules
              * @default []
@@ -5785,17 +5752,6 @@ export interface components {
              */
             testRatio: number | null;
         };
-        /** ThresholdView */
-        ThresholdView: {
-            /** Description */
-            description: string;
-            /** Metricid */
-            metricId: string;
-            /** Source */
-            source: string;
-            /** Value */
-            value: number | string;
-        };
         /**
          * Tier
          * @description Analysis depth available for a file (Abschnitt 1.2, Stufe 2).
@@ -5824,8 +5780,11 @@ export interface components {
             entityId: string;
             /** Metricid */
             metricId: string;
-            /** Normalization */
-            normalization?: string | null;
+            /**
+             * Normalization
+             * @default null
+             */
+            normalization: string | null;
             /** Points */
             points: components["schemas"]["SeriesPoint"][];
         };
@@ -5843,30 +5802,11 @@ export interface components {
             moduleSeries: components["schemas"]["TimelineSeries"][];
             /** Series */
             series: components["schemas"]["TimelineSeries"][];
-        };
-        /**
-         * TimelineView
-         * @description ``view.timeline`` (BE-25).
-         */
-        TimelineView: {
-            /** @default null */
-            apiStability: components["schemas"]["ApiStability"] | null;
             /**
-             * Cutofflabel
-             * @default null
-             */
-            cutoffLabel: string | null;
-            /** Drift */
-            drift: components["schemas"]["MetricDrift"][];
-            /**
-             * Moduledrift
+             * Styles
              * @default []
              */
-            moduleDrift: components["schemas"]["ModuleDrift"][];
-            /** @default null */
-            scoreSeries: components["schemas"]["TimelineSeries"] | null;
-            /** Series */
-            series: components["schemas"]["TimelineSeries"][];
+            styles: components["schemas"]["StyleSnapshot"][];
         };
         /** TopicInfo */
         TopicInfo: {
@@ -5994,11 +5934,6 @@ export interface components {
         };
         /** UniversalFunction */
         UniversalFunction: {
-            /**
-             * Minhash
-             * @default []
-             */
-            minhash: number[];
             /** Name */
             name: string;
             span: components["schemas"]["LineSpan"];
@@ -6007,16 +5942,6 @@ export interface components {
         UniversalIndex: {
             /** Files */
             files: components["schemas"]["UniversalFile"][];
-            /**
-             * Minhashpermutations
-             * @default 0
-             */
-            minhashPermutations: number;
-            /**
-             * Shinglesize
-             * @default 0
-             */
-            shingleSize: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -6030,6 +5955,18 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** Verdict */
+        Verdict: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "improved" | "worsened" | "mixed" | "unchanged";
+            /** Reasoning */
+            reasoning: string;
+            /** Significant */
+            significant: boolean;
         };
         /** VersionOut */
         VersionOut: {
@@ -6129,6 +6066,25 @@ export interface components {
              */
             version: string | null;
         };
+        /** Waterfall */
+        Waterfall: {
+            /** Basescore */
+            baseScore: number;
+            /** Headscore */
+            headScore: number;
+            /** Items */
+            items: components["schemas"]["WaterfallItem"][];
+        };
+        /** WaterfallItem */
+        WaterfallItem: {
+            /** Contribution */
+            contribution: number;
+            /** Deltascore */
+            deltaScore: number;
+            dimension: components["schemas"]["Dimension"];
+            /** Weight */
+            weight: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -6202,7 +6158,117 @@ export interface operations {
             };
         };
     };
-    metrics_parquet_api_v1_analyses__aid__artifacts_metrics_parquet_get: {
+    actions_api_v1_analyses__aid__actions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActionsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionsView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    compare_snapshots_api_v1_analyses__aid__compare_get: {
+        parameters: {
+            query: {
+                base: string;
+                head: string;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Comparison"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_comparison_api_v1_analyses__aid__compare_exports_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareExportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    compare_options_api_v1_analyses__aid__compare_options_get: {
         parameters: {
             query?: never;
             header?: {
@@ -6221,42 +6287,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    dsm_api_v1_analyses__aid__dsm_get: {
-        parameters: {
-            query?: {
-                level?: string;
-            };
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DsmView"];
+                    "application/json": components["schemas"]["CompareOptions"];
                 };
             };
             /** @description Validation Error */
@@ -6488,7 +6519,7 @@ export interface operations {
             };
         };
     };
-    request_judgement_api_v1_analyses__aid__findings__fingerprint__judgement_post: {
+    finding_action_endpoint_api_v1_analyses__aid__findings__fingerprint__action_post: {
         parameters: {
             query?: never;
             header?: {
@@ -6503,12 +6534,12 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Successful Response */
-            202: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobAccepted"];
+                    "application/json": components["schemas"]["FindingAction"];
                 };
             };
             /** @description Validation Error */
@@ -6545,72 +6576,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GraphView"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    measures_api_v1_analyses__aid__measures_get: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeasureOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    methodology_api_v1_analyses__aid__methodology_get: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MethodologyView"];
                 };
             };
             /** @description Validation Error */
@@ -6694,75 +6659,6 @@ export interface operations {
             };
         };
     };
-    robustness_check_api_v1_analyses__aid__robustness_check_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["JobAccepted"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    search_api_v1_analyses__aid__search_get: {
-        parameters: {
-            query: {
-                q: string;
-                limit?: number;
-            };
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SearchOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
     snippet_api_v1_analyses__aid__snippet_get: {
         parameters: {
             query: {
@@ -6788,41 +6684,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SnippetOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    timeline_api_v1_analyses__aid__timeline_get: {
-        parameters: {
-            query?: {
-                metrics?: string | null;
-            };
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                aid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TimelineSeriesSet"];
                 };
             };
             /** @description Validation Error */
@@ -6890,76 +6751,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_comparison_api_v1_comparisons__cid__get: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                cid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComparisonOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    export_comparison_api_v1_comparisons__cid__exports_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                cid: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExportIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExportOut"];
                 };
             };
             /** @description Validation Error */
@@ -7354,78 +7145,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalysisRequestOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    compare_presets_api_v1_projects__pid__compare_presets_get: {
-        parameters: {
-            query?: {
-                repo_key?: string | null;
-            };
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                pid: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComparePreset"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_comparison_api_v1_projects__pid__comparisons_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                authorization?: string | null;
-            };
-            path: {
-                pid: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ComparisonIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComparisonAccepted"];
                 };
             };
             /** @description Validation Error */

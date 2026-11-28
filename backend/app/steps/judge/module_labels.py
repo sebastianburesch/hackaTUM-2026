@@ -146,8 +146,8 @@ class ModuleLabelParams(StepParams):
     max_endpoints: int = Field(default=5, ge=0)
 
 
-def fallback_label(module: ModuleInfo, locale: str) -> ModuleLabel:
-    prefix = "Folder" if locale == "en" else "Ordner"
+def fallback_label(module: ModuleInfo) -> ModuleLabel:
+    prefix = "Folder"
     return ModuleLabel(
         module_id=module.id,
         name=module.name,
@@ -240,14 +240,13 @@ def check_label(label: LabelOut, item: ModuleInput) -> str | None:
     return None
 
 
-def _request(batch: tuple[ModuleInput, ...], locale: str, max_out: int, hint: str | None) -> LlmRequest:
+def _request(batch: tuple[ModuleInput, ...], max_out: int, hint: str | None) -> LlmRequest:
     return LlmRequest(
         purpose="module_naming",
         template_id=MODULE_NAMING_TEMPLATE,
         template_version=MODULE_NAMING_TEMPLATE_VERSION,
         payload=ModuleNamingPayload(
-            instructions=instructions(MODULE_NAMING_TEMPLATE, locale),
-            locale=locale,
+            instructions=instructions(MODULE_NAMING_TEMPLATE),
             modules=batch,
             correction_hint=hint,
         ),
@@ -256,16 +255,14 @@ def _request(batch: tuple[ModuleInput, ...], locale: str, max_out: int, hint: st
     )
 
 
-def label_batch(
-    llm: LlmClient, batch: tuple[ModuleInput, ...], locale: str, max_out: int
-) -> dict[str, LabelOut]:
+def label_batch(llm: LlmClient, batch: tuple[ModuleInput, ...], max_out: int) -> dict[str, LabelOut]:
     """Valid labels of one batch (module ID → label). At most one correction attempt; labels that stay invalid
     fall back to the folder name in the step."""
     by_id = {m.module_id: m for m in batch}
     valid: dict[str, LabelOut] = {}
     hint: str | None = None
     for _attempt in range(2):
-        response = llm.complete_json(_request(batch, locale, max_out, hint))
+        response = llm.complete_json(_request(batch, max_out, hint))
         if response is None:
             break
         try:
@@ -310,12 +307,11 @@ class JudgeModuleLabelsStep(PipelineStep):
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         assert isinstance(params, ModuleLabelParams)
         partition = ctx.inputs.get("model.modules", ModulePartition)
-        locale = ctx.run.locale
         llm_labels: dict[str, LabelOut] = {}
         if ctx.llm.enabled:
             inputs = module_inputs(partition, ctx.inputs.maybe("model.graph", CodeGraph), params)
             for batch in batches(inputs, params.batch_max_chars):
-                llm_labels |= label_batch(ctx.llm, batch, locale, params.max_output_tokens)
+                llm_labels |= label_batch(ctx.llm, batch, params.max_output_tokens)
         labels = tuple(
             ModuleLabel(
                 module_id=m.id,
@@ -324,7 +320,7 @@ class JudgeModuleLabelsStep(PipelineStep):
                 provenance=Provenance.LLM,
             )
             if m.id in llm_labels
-            else fallback_label(m, locale)
+            else fallback_label(m)
             for m in partition.modules
         )
         return StepResult(

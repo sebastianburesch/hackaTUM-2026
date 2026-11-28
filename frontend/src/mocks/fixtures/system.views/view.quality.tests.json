@@ -1,19 +1,6 @@
 {
  "coevolution": 0.0,
- "importedCoverageLineRate": null,
- "importedCoverageSource": null,
  "modules": [
-  {
-   "entityId": "module:environments",
-   "findingFingerprints": [],
-   "label": "environments",
-   "values": {
-    "production_lines": 3.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
   {
    "entityId": "module:owner",
    "findingFingerprints": [],
@@ -21,18 +8,6 @@
    "values": {
     "production_lines": 59.0,
     "static_reference_share": 0.0,
-    "test_lines": 0.0,
-    "test_ratio": 0.0
-   }
-  },
-  {
-   "entityId": "module:typescript:backend:app",
-   "findingFingerprints": [],
-   "label": "app",
-   "values": {
-    "production_lines": 4.0,
-    "static_reference_share": 0.0,
-    "test_lines": 0.0,
     "test_ratio": 0.0
    }
   },
@@ -43,7 +18,6 @@
    "values": {
     "production_lines": 30.0,
     "static_reference_share": 0.0,
-    "test_lines": 0.0,
     "test_ratio": 0.0
    }
   },
@@ -54,12 +28,30 @@
    "values": {
     "production_lines": 13.0,
     "static_reference_share": 0.0,
-    "test_lines": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:typescript:backend:app",
+   "findingFingerprints": [],
+   "label": "app",
+   "values": {
+    "production_lines": 4.0,
+    "static_reference_share": 0.0,
+    "test_ratio": 0.0
+   }
+  },
+  {
+   "entityId": "module:environments",
+   "findingFingerprints": [],
+   "label": "environments",
+   "values": {
+    "production_lines": 3.0,
+    "static_reference_share": 0.0,
     "test_ratio": 0.0
    }
   }
  ],
- "noCoverageNote": "Keine importierten Messdaten aus Testläufen. Gezeigt wird die statisch geschätzte Testreferenzierung: welche Produktivdateien Tests direkt oder über zwei Importe referenzieren – kein Maß dafür, welcher Code beim Testen tatsächlich ausgeführt wird.",
  "staticReference2HopShare": 0.0,
  "staticReferenceShare": 0.0,
  "testRatio": 0.0

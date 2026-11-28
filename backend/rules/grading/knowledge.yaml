@@ -6,34 +6,34 @@ thresholds:
   doa_author_normalized:
     value: 0.75
     source: avelino2016
-    description: DOA-Autor einer Datei ab normalisiertem DOA > 0,75 …
+    description: DOA author of a file from a normalized DOA > 0.75 …
   doa_author_absolute:
     value: 3.293
     source: avelino2016
-    description: … und absolutem DOA ≥ 3,293.
+    description: … and an absolute DOA ≥ 3.293.
   truck_factor_coverage:
     value: 0.5
     source: avelino2016
-    description: Truck Factor = Personen, nach deren Wegfall mehr als 50 % der Dateien verwaist sind.
+    description: Truck factor = people after whose loss more than 50% of the files are orphaned.
   inactive_days:
     value: 180
     source: heuristic:be-15
-    description: Wissensverlust, wenn alle DOA-Autoren einer Datei seit über 180 Tagen (vor HEAD) inaktiv sind.
+    description: Knowledge loss when all DOA authors of a file have been inactive for more than 180 days (before HEAD).
   minor_contributor_share:
     value: 0.05
     source: bird2011
-    description: Neben-Autor mit weniger als 5 % der Änderungen einer Datei.
+    description: Minor author with less than 5% of the changes of a file.
   knowledge_island_share:
     value: 0.8
     source: heuristic:be-15
-    description: "[POC] Wissensinsel: Hotspot, an dem eine Person mehr als 80 % der Änderungen gemacht hat."
+    description: "[POC] Knowledge island: a hotspot on which one person made more than 80% of the changes."
   conway_gap_coverage:
     value: 0.5
     source: heuristic:be-15
-    description: KNO-003, wenn die Autorengruppen gekoppelter Module disjunkt sind und weniger als 50 % der nötigen
-      Abstimmungspaare innerhalb von 30 Tagen am selben Modul gearbeitet haben.
+    description: KNO-003 when the author groups of coupled modules are disjoint and less than 50% of the necessary
+      coordination pairs worked on the same module within 30 days.
   many_cooks_min_minor_authors:
     value: 3
     source: heuristic:be-15
-    description: KNO-004 ab drei Neben-Autoren und mindestens zehn Änderungen in den letzten 365 Tagen.
+    description: KNO-004 from three minor authors and at least ten changes in the last 365 days.
 sub_ratings: []

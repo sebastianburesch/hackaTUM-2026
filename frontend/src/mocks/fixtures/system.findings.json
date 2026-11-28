@@ -16,7 +16,7 @@
      "context": null,
      "entityId": "repo:frontend",
      "id": "7b36f51728bd",
-     "label": "GET /api/vets hat keinen Endpunkt in backend",
+     "label": "GET /api/vets has no endpoint in backend",
      "metricId": "system.broken_contracts",
      "source": {
       "moduleId": "be-27",
@@ -42,7 +42,7 @@
    "fix": {
     "actions": [],
     "pattern": "fix_contract",
-    "text": "Gleiche den Aufruf GET /api/vets mit der API des Ziel-Repos ab oder entferne ihn, wenn der Endpunkt abgeschafft wurde."
+    "text": "Align the call GET /api/vets with the API of the target repository or remove it if the endpoint was retired."
    },
    "impact": [],
    "isCandidate": false,
@@ -86,9 +86,9 @@
    "ruleId": "SYS-001",
    "scope": "system",
    "severity": "high",
-   "summary": "frontend ruft in frontend/src/app/owners/owner-api.service.ts GET /api/vets auf, doch backend bietet keinen passenden Endpunkt an. Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "summary": "frontend calls GET /api/vets in frontend/src/app/owners/owner-api.service.ts, but backend offers no matching endpoint. A repository calls an endpoint of another repository that does not exist there.",
    "tags": [],
-   "title": "Kaputter Vertrag über Repo-Grenzen: GET /api/vets"
+   "title": "Broken contract across repositories: GET /api/vets"
   },
   {
    "category": "design",
@@ -147,7 +147,7 @@
      }
     ],
     "pattern": "extract_class",
-    "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+    "text": "Split the class along its independent method groups (Extract Class)."
    },
    "impact": [
     {
@@ -263,9 +263,9 @@
    "ruleId": "DES-002",
    "scope": "system",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+   "summary": "Method groups without shared fields indicate several classes in one.",
    "tags": [],
-   "title": "Klasse zerfällt in unabhängige Teile"
+   "title": "Class falls apart into independent parts"
   },
   {
    "category": "patterns",
@@ -282,7 +282,7 @@
      "context": null,
      "entityId": "module:typescript:frontend:app",
      "id": "858ab4cdba41",
-     "label": "1× „subscribe() ohne unsubscribe/takeUntil“ in 1 Dateien",
+     "label": "1× “subscribe() without unsubscribe/takeUntil” in 1 files",
      "metricId": "curated_hits",
      "source": {
       "moduleId": "be-16",
@@ -308,7 +308,7 @@
    "fix": {
     "actions": [],
     "pattern": "curated_fix",
-    "text": "takeUntilDestroyed(), async-Pipe oder explizites unsubscribe in ngOnDestroy."
+    "text": "takeUntilDestroyed(), the async pipe or an explicit unsubscribe in ngOnDestroy."
    },
    "impact": [],
    "isCandidate": false,
@@ -352,12 +352,12 @@
    "ruleId": "PAT-001",
    "scope": "system",
    "severity": "medium",
-   "summary": "Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "summary": "Unfinished subscriptions keep components in memory and trigger effects after destruction. A known, error-prone pattern was found several times.",
    "tags": [
     "curated",
     "rxjs-unmanaged-subscribe"
    ],
-   "title": "subscribe() ohne unsubscribe/takeUntil (1× in app)"
+   "title": "subscribe() without unsubscribe/takeUntil (1× in app)"
   },
   {
    "category": "contracts",
@@ -440,9 +440,9 @@
    "ruleId": "CON-003",
    "scope": "system",
    "severity": "medium",
-   "summary": "Für das kafka-Topic visits.booked wurde kein Consumer gefunden. Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.",
+   "summary": "No Consumer was found for the kafka topic visits.booked. Messages are sent that nobody receives, or expected that nobody sends.",
    "tags": [],
-   "title": "Topic ohne Consumer: visits.booked"
+   "title": "Topic without Consumer: visits.booked"
   },
   {
    "category": "architecture",
@@ -519,9 +519,9 @@
    "ruleId": "ARCH-008",
    "scope": "system",
    "severity": "low",
-   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "summary": "A file that works almost only with another module probably belongs there.",
    "tags": [],
-   "title": "Datei liegt vermutlich im falschen Modul"
+   "title": "File probably lives in the wrong module"
   },
   {
    "category": "design",
@@ -582,7 +582,7 @@
      }
     ],
     "pattern": "extract_class",
-    "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+    "text": "Split the class along its independent method groups (Extract Class)."
    },
    "impact": [
     {
@@ -681,9 +681,9 @@
    "ruleId": "DES-002",
    "scope": "system",
    "severity": "medium",
-   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+   "summary": "Method groups without shared fields indicate several classes in one.",
    "tags": [],
-   "title": "Klasse zerfällt in unabhängige Teile"
+   "title": "Class falls apart into independent parts"
   },
   {
    "category": "contracts",
@@ -703,7 +703,7 @@
      "context": null,
      "entityId": "repo:backend",
      "id": "a0e726ee04ef",
-     "label": "1 Endpunkt(e) ohne Aufrufer in backend",
+     "label": "1 endpoint(s) without a caller in backend",
      "metricId": "system.orphan_endpoints",
      "source": {
       "moduleId": "be-27",
@@ -769,9 +769,9 @@
    "ruleId": "CON-002",
    "scope": "system",
    "severity": "low",
-   "summary": "POST /api/owners wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "summary": "POST /api/owners is not called by any known client. Unused endpoints are maintenance effort and attack surface without benefit – or their client lies outside the analysis.",
    "tags": [],
-   "title": "Endpunkte, die niemand aufruft: 1 in backend"
+   "title": "Endpoints nobody calls: 1 in backend"
   },
   {
    "category": "testing",
@@ -791,7 +791,7 @@
      "context": null,
      "entityId": "module:owner",
      "id": "78952e95e130",
-     "label": "0 von 4 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "label": "0 of 4 production files are referenced by tests (static estimate)",
      "metricId": "static_reference_share",
      "source": {
       "moduleId": "be-17",
@@ -838,7 +838,7 @@
    "fix": {
     "actions": [],
     "pattern": "add_characterization_tests",
-    "text": "Sichere die meistgeänderten Klassen von owner mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+    "text": "Cover the most frequently changed classes of owner with first tests (characterization tests) before you change them."
    },
    "impact": [
     {
@@ -948,9 +948,9 @@
    "ruleId": "TST-001",
    "scope": "system",
    "severity": "low",
-   "summary": "Keine der 4 Produktivdateien (59 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "summary": "None of the 4 production files (59 lines of code) is imported by a test or matched by naming convention. No test references this module directly (static estimate, no tests executed).",
    "tags": [],
-   "title": "owner ohne Testreferenzen"
+   "title": "owner without test references"
   }
  ],
  "nextCursor": null,

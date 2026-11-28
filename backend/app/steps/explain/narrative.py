@@ -1,37 +1,39 @@
-"""``explain.narrative`` (BE-24): verdict, dimension reasons, finding texts and the management summary – all from
-text blocks (``texts.py``). Every management-summary sentence carries at least one reference [POC:
-``management_summary``]: (1) critical dimensions with the responsible metric (or the status of all dimensions),
-(2) "Zuerst angehen" with the top 3, (3) the calibration sentence or a scope sentence."""
+"""``explain.narrative`` (BE-24): verdict, dimension reasons, finding texts and the executive summary.
 
+The executive summary has at most two sentences. With an LLM it is written by the model from the scores and the top
+findings (``executive_summary@1``, our own prompt in ``rules/templates/explain/en/``); without an LLM, or when the
+answer is invalid, it comes from the text blocks (``texts.py``). The LLM never changes scores or ranking."""
+
+import re
+from functools import cache
+from pathlib import Path
 from typing import ClassVar
 
-from pydantic import Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.contracts.stages import Scope, Stage
-from app.domain.models.analysis import Calibration
-from app.domain.models.common import Grade, Provenance
+from app.domain.models.common import Provenance, Severity
 from app.domain.models.findings import Finding, FindingList, RankedFingerprints
-from app.domain.models.llm import JudgementSet
-from app.domain.models.measures import MeasurePlan
-from app.domain.models.report import (
-    ManagementSummary,
-    Narrative,
-    NarrativeBundle,
-    NarrativeSection,
-    Ref,
-    RefSentence,
-)
+from app.domain.models.llm import JudgementSet, LlmRequest
+from app.domain.models.report import ExecutiveSummary, Narrative, NarrativeBundle, NarrativeSection, Ref
 from app.domain.models.rules import RuleCatalog
 from app.domain.models.scores import DimensionScore, ScoreSet, SubRating
 from app.domain.models.timeline import DriftReport
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
-from app.steps.explain.texts import dimension_label, fmt_value, grade_label, join, text
+from app.ports.services import LlmClient
+from app.steps.explain.texts import dimension_label, fmt_score, fmt_value, join, text
 
-CRITICAL_GRADES = frozenset({Grade.D, Grade.E})
 BAD_DRIFT = frozenset({"bad", "emerging_bad"})
 GOOD_DRIFT = frozenset({"good", "emerging_good"})
+
+SUMMARY_TEMPLATE = "executive_summary"
+SUMMARY_TEMPLATE_VERSION = "1"
+TEMPLATES_DIR = Path(__file__).resolve().parents[3] / "rules" / "templates" / "explain" / "en"
+MAX_SUMMARY_SENTENCES = 2
+MAX_SUMMARY_CHARS = 360
+_SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
 
 
 def metric_name(rules: RuleCatalog, metric_id: str) -> str:
@@ -44,96 +46,142 @@ def weakest_sub_rating(dim: DimensionScore) -> SubRating | None:
     return min(rated, key=lambda s: (s.rating, s.metric_id)) if rated else None
 
 
-def dimension_reason(locale: str, rules: RuleCatalog, dim: DimensionScore) -> str:
+def dimension_reason(rules: RuleCatalog, dim: DimensionScore) -> str:
     weakest = weakest_sub_rating(dim)
     unit = rules.metrics[weakest.metric_id].unit if weakest and weakest.metric_id in rules.metrics else None
     missing = [metric_name(rules, s.metric_id) for s in dim.sub_ratings if s.rating is None][:3]
     return text(
-        locale,
         "dimension",
-        name=dimension_label(locale, dim.dimension),
-        grade=dim.grade.value if dim.grade else None,
+        name=dimension_label(dim.dimension),
+        score=fmt_score(dim.score),
         metric=metric_name(rules, weakest.metric_id) if weakest else None,
         value=fmt_value(weakest.value, unit) if weakest else None,
-        missing=join(locale, missing),
+        missing=join(missing),
         confidence=dim.confidence,
     )
 
 
-def _dimension_item(locale: str, rules: RuleCatalog, dim: DimensionScore) -> str:
-    weakest = weakest_sub_rating(dim)
-    grade = dim.grade.value if dim.grade else "–"
-    if weakest is None:
-        return f"{dimension_label(locale, dim.dimension)} ({grade})"
-    return f"{dimension_label(locale, dim.dimension)} ({grade}, {metric_name(rules, weakest.metric_id)})"
-
-
-def management_summary(
-    locale: str,
-    rules: RuleCatalog,
-    scores: ScoreSet,
-    top: list[Finding],
-    calibration: Calibration | None,
-    findings_total: int,
-    stubbed: int,
-) -> ManagementSummary:
-    rated = [d for d in scores.dimensions if d.grade is not None]
-    critical = sorted(
-        (d for d in rated if d.grade in CRITICAL_GRADES), key=lambda d: (d.rating, d.dimension.value)
-    )
-    sentences: list[RefSentence] = []
-    if critical:
-        refs = tuple(Ref(kind="dimension", id=d.dimension.value) for d in critical) + tuple(
-            Ref(kind="metric", id=w.metric_id) for d in critical if (w := weakest_sub_rating(d))
-        )
-        items = join(locale, [_dimension_item(locale, rules, d) for d in critical])
-        sentences.append(
-            RefSentence(text=text(locale, "critical", items=items, many=len(critical) > 1), refs=refs)
-        )
-    elif rated:
-        items = join(
-            locale, [f"{dimension_label(locale, d.dimension)} {d.grade.value}" for d in rated if d.grade]
-        )
-        refs = tuple(Ref(kind="dimension", id=d.dimension.value) for d in rated)
-        sentences.append(RefSentence(text=text(locale, "status", items=items), refs=refs))
-    if top:
-        items = "; ".join(f"{i}. {f.title}" for i, f in enumerate(top[:3], start=1))
-        refs = tuple(Ref(kind="finding", id=f.fingerprint) for f in top[:3])
-        sentences.append(RefSentence(text=text(locale, "first", items=items), refs=refs))
-    if calibration is not None and calibration.lift is not None and calibration.precision_at_10 is not None:
-        block = "calibration" if calibration.lift >= 1.2 else "calibration_weak"
-        sentence = text(locale, block, lift=calibration.lift, precision=calibration.precision_at_10)
-        sentences.append(
-            RefSentence(text=sentence, refs=(Ref(kind="calibration", id="evolution.calibration"),))
-        )
-    else:
-        sentence = text(
-            locale, "scope", findings=findings_total, confidence=scores.overall.confidence, stubbed=stubbed
-        )
-        sentences.append(RefSentence(text=sentence, refs=(Ref(kind="view", id="view.methodology"),)))
-    return ManagementSummary(sentences=tuple(sentences), provenance=Provenance.TEMPLATE)
-
-
-def verdict(locale: str, scores: ScoreSet, top: list[Finding]) -> str:
-    rated = [d for d in scores.dimensions if d.rating is not None]
-    weakest = min(rated, key=lambda d: (d.rating, d.dimension.value)) if rated else None
-    capped = scores.overall.cap_reason.rsplit(":", 1)[-1] if scores.overall.cap_reason else None
-    capped_label = next(
-        (dimension_label(locale, d.dimension) for d in scores.dimensions if d.dimension.value == capped), None
-    )
+def verdict(scores: ScoreSet, top: list[Finding]) -> str:
+    rated = [d for d in scores.dimensions if d.score is not None]
+    weakest = min(rated, key=lambda d: (d.score or 0.0, d.dimension.value)) if rated else None
     return text(
-        locale,
         "verdict",
-        grade=scores.overall.grade.value,
-        label=grade_label(locale, scores.overall.grade),
-        capped=capped_label,
-        weakest=dimension_label(locale, weakest.dimension) if weakest else None,
+        score=fmt_score(scores.overall.score),
+        weakest=dimension_label(weakest.dimension) if weakest else None,
         top=top[0].title if top else None,
     )
 
 
+def template_summary(scores: ScoreSet, top: list[Finding]) -> str:
+    """Two sentences: the score with the weakest and strongest area, then the most urgent finding."""
+    rated = sorted(
+        (d for d in scores.dimensions if d.score is not None),
+        key=lambda d: (d.score or 0.0, d.dimension.value),
+    )
+    weakest = rated[0] if rated else None
+    strongest = rated[-1] if len(rated) > 1 else None
+    first = text(
+        "summary_scores",
+        score=fmt_score(scores.overall.score),
+        weakest=dimension_label(weakest.dimension) if weakest else None,
+        weakest_score=fmt_score(weakest.score) if weakest else None,
+        strongest=dimension_label(strongest.dimension) if strongest else None,
+        strongest_score=fmt_score(strongest.score) if strongest else None,
+    )
+    second = text("summary_first", title=top[0].title.rstrip(".")) if top else text("summary_none")
+    return f"{first} {second}"
+
+
+# --- LLM summary ----------------------------------------------------------------------------------------------
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class SummaryDimension(_Frozen):
+    name: str
+    score: int | None
+
+
+class SummaryFinding(_Frozen):
+    title: str
+    severity: str
+    area: str
+
+
+class SummaryPayload(_Frozen):
+    """Request payload ``executive_summary@1``: aggregated facts only, never repository code."""
+
+    instructions: str
+    overall_score: int | None
+    areas: tuple[SummaryDimension, ...]
+    top_findings: tuple[SummaryFinding, ...]
+    findings_total: int
+    findings_high_or_critical: int
+
+
+class SummaryOut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    summary: str = Field(description="At most two sentences.")
+
+
+@cache
+def summary_instructions() -> str:
+    return (TEMPLATES_DIR / f"{SUMMARY_TEMPLATE}.txt").read_text(encoding="utf-8").strip()
+
+
+def summary_request(scores: ScoreSet, top: list[Finding], findings: list[Finding]) -> LlmRequest:
+    payload = SummaryPayload(
+        instructions=summary_instructions(),
+        overall_score=fmt_score(scores.overall.score),
+        areas=tuple(
+            SummaryDimension(name=dimension_label(d.dimension), score=fmt_score(d.score))
+            for d in scores.dimensions
+        ),
+        top_findings=tuple(
+            SummaryFinding(title=f.title, severity=f.severity.value, area=dimension_label(f.dimension))
+            for f in top
+        ),
+        findings_total=len(findings),
+        findings_high_or_critical=sum(f.severity in (Severity.HIGH, Severity.CRITICAL) for f in findings),
+    )
+    return LlmRequest(
+        purpose="executive_summary",
+        template_id=SUMMARY_TEMPLATE,
+        template_version=SUMMARY_TEMPLATE_VERSION,
+        payload=payload,
+        response_schema=SummaryOut,
+        max_output_tokens=200,
+    )
+
+
+def valid_summary(value: object) -> str | None:
+    """A usable answer: one paragraph, at most two sentences, at most ``MAX_SUMMARY_CHARS`` characters."""
+    if not isinstance(value, str):
+        return None
+    cleaned = " ".join(value.split())
+    if not cleaned or len(cleaned) > MAX_SUMMARY_CHARS or "http" in cleaned.lower():
+        return None
+    if len(_SENTENCE_END.findall(cleaned)) > MAX_SUMMARY_SENTENCES:
+        return None
+    return cleaned
+
+
+def executive_summary(
+    llm: LlmClient, scores: ScoreSet, top: list[Finding], findings: list[Finding]
+) -> ExecutiveSummary:
+    fallback = ExecutiveSummary(text=template_summary(scores, top), provenance=Provenance.TEMPLATE)
+    if not llm.enabled:
+        return fallback
+    response = llm.complete_json(summary_request(scores, top, findings))
+    written = valid_summary(response.content.get("summary")) if response is not None else None
+    return ExecutiveSummary(text=written, provenance=Provenance.LLM) if written else fallback
+
+
 class NarrativeParams(StepParams):
-    management_top: int = Field(default=3, ge=1)
+    summary_top: int = Field(default=5, ge=1)
 
 
 @register_step
@@ -142,35 +190,27 @@ class NarrativeStep(PipelineStep):
     module_id: ClassVar[str] = "be-24"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("scores", "report.top_findings", "findings.ranked_input")
-    optional_requires: ClassVar[tuple[str, ...]] = (
-        "judge.judgements",
-        "evolution.calibration",
-        "timeline.drift",
-        "report.plan",
-    )
+    optional_requires: ClassVar[tuple[str, ...]] = ("judge.judgements", "timeline.drift")
     provides: ClassVar[tuple[str, ...]] = ("report.narrative",)
     Params: ClassVar[type[StepParams]] = NarrativeParams
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         assert isinstance(params, NarrativeParams)
-        locale = ctx.run.locale
         scores = ctx.inputs.get("scores", ScoreSet)
         ranked = ctx.inputs.get("report.top_findings", RankedFingerprints)
         findings = ctx.inputs.get("findings.ranked_input", FindingList)
         judgements = ctx.inputs.maybe("judge.judgements", JudgementSet)
-        calibration = ctx.inputs.maybe("evolution.calibration", Calibration)
         drift = ctx.inputs.maybe("timeline.drift", DriftReport)
-        plan = ctx.inputs.maybe("report.plan", MeasurePlan)
         by_fp = {f.fingerprint: f for f in findings.findings}
         top = [by_fp[fp] for fp in ranked.top if fp in by_fp]
 
         sections = [
             NarrativeSection(
                 id="verdict",
-                title=text(locale, "verdict_title"),
-                text=verdict(locale, scores, top),
+                title=text("verdict_title"),
+                text=verdict(scores, top),
                 provenance=Provenance.TEMPLATE,
                 refs=(Ref(kind="view", id="view.overview"),),
             )
@@ -179,8 +219,8 @@ class NarrativeStep(PipelineStep):
             sections.append(
                 NarrativeSection(
                     id=f"dimension.{dim.dimension.value}",
-                    title=dimension_label(locale, dim.dimension),
-                    text=dimension_reason(locale, ctx.rules, dim),
+                    title=dimension_label(dim.dimension),
+                    text=dimension_reason(ctx.rules, dim),
                     provenance=Provenance.TEMPLATE,
                     refs=(Ref(kind="dimension", id=dim.dimension.value),),
                 )
@@ -198,36 +238,10 @@ class NarrativeStep(PipelineStep):
             sections.append(
                 NarrativeSection(
                     id="top_findings",
-                    title=text(locale, "top_title"),
+                    title=text("top_title"),
                     text="\n".join(lines),
                     provenance=Provenance.LLM if llm_used else Provenance.TEMPLATE,
                     refs=tuple(Ref(kind="finding", id=f.fingerprint) for f in top),
-                )
-            )
-        if plan is not None and plan.statement:
-            sections.append(
-                NarrativeSection(
-                    id="plan",
-                    title=text(locale, "plan_title"),
-                    text=text(locale, "plan", statement=plan.statement),
-                    provenance=Provenance.TEMPLATE,
-                    refs=tuple(Ref(kind="measure", id=s.measure_id) for s in plan.steps[:3])
-                    or (Ref(kind="view", id="view.plan"),),
-                )
-            )
-        if (
-            calibration is not None
-            and calibration.lift is not None
-            and calibration.precision_at_10 is not None
-        ):
-            block = "calibration" if calibration.lift >= 1.2 else "calibration_weak"
-            sections.append(
-                NarrativeSection(
-                    id="calibration",
-                    title=text(locale, "calibration_title"),
-                    text=text(locale, block, lift=calibration.lift, precision=calibration.precision_at_10),
-                    provenance=Provenance.TEMPLATE,
-                    refs=(Ref(kind="calibration", id="evolution.calibration"),),
                 )
             )
         if drift is not None and drift.metrics:
@@ -236,20 +250,12 @@ class NarrativeStep(PipelineStep):
             sections.append(
                 NarrativeSection(
                     id="drift",
-                    title=text(locale, "drift_title"),
-                    text=text(locale, "drift", bad=bad, good=good),
+                    title=text("drift_title"),
+                    text=text("drift", bad=bad, good=good),
                     provenance=Provenance.TEMPLATE,
-                    refs=(Ref(kind="view", id="view.timeline"),),
+                    refs=(Ref(kind="view", id="view.overview"),),
                 )
             )
-        summary = management_summary(
-            locale,
-            ctx.rules,
-            scores,
-            top[: params.management_top],
-            calibration,
-            len(findings.findings),
-            len(ctx.run.stubbed_keys),
-        )
-        bundle = NarrativeBundle(narrative=Narrative(sections=tuple(sections)), management_summary=summary)
+        summary = executive_summary(ctx.llm, scores, top[: params.summary_top], list(findings.findings))
+        bundle = NarrativeBundle(narrative=Narrative(sections=tuple(sections)), summary=summary)
         return StepResult(artifacts={"report.narrative": bundle})

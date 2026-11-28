@@ -1,116 +1,112 @@
 {
- "calibration": {
-  "baseRate": 0.076923,
-  "bugfixCommitsInTestWindow": 1,
-  "filesConsidered": 13,
-  "lift": 1.300001,
-  "precisionAt10": 0.1,
-  "spearmanP": 0.094341,
-  "spearmanRho": 0.483252,
-  "testWindow": [
-   "2024-11-05T16:45:00Z",
-   "2025-05-05T16:45:00Z"
-  ],
-  "trainWindow": [
-   "2023-11-05T16:45:00Z",
-   "2024-11-05T16:45:00Z"
-  ]
- },
- "colorMetrics": [
-  "hotspot_score",
-  "revisions_12m",
-  "relative_churn",
-  "defect_density"
- ],
- "hotspots": [
+ "complexityFileShare": 0.470588,
+ "complexityShare": 0.8,
+ "files": [
   {
-   "complexity": 19.0,
+   "complexity": 1.0,
    "complexityMetric": "ccn_sum",
-   "fileId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-   "hasTests": false,
-   "hotspotScore": 1.0,
-   "isCandidate": false,
-   "rank": 1,
-   "relativeChurn": 1.131579,
-   "revisions": 2
+   "fileId": "file:src/main/java/de/example/shop/ShopApplication.java",
+   "revisions": null
   },
   {
-   "complexity": 10.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:src/main/java/de/example/shop/payment/Payment.java",
-   "hasTests": false,
-   "hotspotScore": 0.109375,
-   "isCandidate": false,
-   "rank": 2,
-   "relativeChurn": 1.2,
-   "revisions": 1
+   "complexity": 1.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/customer/Customer.java",
+   "revisions": null
+  },
+  {
+   "complexity": 1.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+   "revisions": null
   },
   {
    "complexity": 5.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/main/java/de/example/shop/customer/CustomerService.java",
-   "hasTests": false,
-   "hotspotScore": 0.09375,
-   "isCandidate": false,
-   "rank": 3,
-   "relativeChurn": 1.291667,
    "revisions": 1
+  },
+  {
+   "complexity": 5.0,
+   "complexityMetric": "nloc",
+   "fileId": "file:src/main/java/de/example/shop/inventory/api/InventoryApi.java",
+   "revisions": null
+  },
+  {
+   "complexity": 2.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+   "revisions": null
+  },
+  {
+   "complexity": 1.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+   "revisions": null
+  },
+  {
+   "complexity": 2.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/order/Order.java",
+   "revisions": null
+  },
+  {
+   "complexity": 2.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/order/OrderController.java",
+   "revisions": null
+  },
+  {
+   "complexity": 2.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/order/OrderRepository.java",
+   "revisions": null
   },
   {
    "complexity": 3.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/main/java/de/example/shop/order/OrderService.java",
-   "hasTests": true,
-   "hotspotScore": 0.078125,
-   "isCandidate": false,
-   "rank": 4,
-   "relativeChurn": 1.142857,
+   "revisions": 1
+  },
+  {
+   "complexity": 10.0,
+   "complexityMetric": "nloc",
+   "fileId": "file:src/main/java/de/example/shop/payment/Payment.java",
    "revisions": 1
   },
   {
    "complexity": 2.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/main/java/de/example/shop/payment/PaymentController.java",
-   "hasTests": false,
-   "hotspotScore": 0.046875,
-   "isCandidate": false,
-   "rank": 5,
-   "relativeChurn": 1.266667,
+   "revisions": 1
+  },
+  {
+   "complexity": 19.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "revisions": 2
+  },
+  {
+   "complexity": 1.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:src/main/java/de/example/shop/reporting/ReportService.java",
    "revisions": 1
   },
   {
    "complexity": 2.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/main/java/de/example/shop/shipping/ShippingService.java",
-   "hasTests": false,
-   "hotspotScore": 0.046875,
-   "isCandidate": false,
-   "rank": 6,
-   "relativeChurn": 1.307692,
-   "revisions": 1
-  },
-  {
-   "complexity": 1.0,
-   "complexityMetric": "ccn_sum",
-   "fileId": "file:src/main/java/de/example/shop/reporting/ReportService.java",
-   "hasTests": false,
-   "hotspotScore": 0.015625,
-   "isCandidate": false,
-   "rank": 7,
-   "relativeChurn": 1.3,
    "revisions": 1
   },
   {
    "complexity": 1.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/test/java/de/example/shop/order/OrderServiceTest.java",
-   "hasTests": false,
-   "hotspotScore": 0.015625,
-   "isCandidate": false,
-   "rank": 8,
-   "relativeChurn": 1.375,
    "revisions": 1
   }
  ],
- "paretoStatement": "63 % des Codes ziehen 89 % der Änderungen der letzten 365 Tage an."
+ "paretoChangeShare": 0.888889,
+ "paretoCodeShare": 0.631034,
+ "paretoStatement": "63% of the code attracts 89% of all changes in the last 365 days.",
+ "windowDays": 365
 }

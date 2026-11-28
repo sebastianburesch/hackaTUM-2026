@@ -1,8 +1,8 @@
 # BE-09 partition parameters (SPLIT_SHARE, DOMINANT_SHARE, target band) [MVP].
 module: be-09
 thresholds:
-  split_share: { value: 0.35, source: heuristic:ADR-0011, description: "Modul mit mehr Anteil wird geteilt" }
-  dominant_share: { value: 0.9, source: heuristic:ADR-0011, description: "gemeinsamer Präfix wird übersprungen" }
-  module_band_min: { value: 8, source: heuristic:ADR-0011, description: "Zielband Modulanzahl" }
-  module_band_max: { value: 30, source: heuristic:ADR-0011, description: "Zielband Modulanzahl" }
+  split_share: { value: 0.35, source: heuristic:ADR-0011, description: "a module with a larger share is split" }
+  dominant_share: { value: 0.9, source: heuristic:ADR-0011, description: "a common prefix is skipped" }
+  module_band_min: { value: 8, source: heuristic:ADR-0011, description: "target band of the module count" }
+  module_band_max: { value: 30, source: heuristic:ADR-0011, description: "target band of the module count" }
 sub_ratings: []

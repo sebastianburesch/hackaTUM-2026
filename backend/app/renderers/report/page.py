@@ -15,7 +15,7 @@ from app.domain.models.comparison import Comparison
 from app.domain.models.findings import Finding, RankedFingerprints
 from app.domain.models.report import Report
 from app.domain.models.scores import GradeImpact, Trend
-from app.domain.models.views import FindingCardData, MethodologyView, OverviewView, SecurityView, TimelineView
+from app.domain.models.views import ActionsView, FindingCardData, OverviewView, SecurityView
 from app.renderers.report.texts import Texts
 
 TOP_N = 5
@@ -30,25 +30,29 @@ class ReportContext:
     findings: tuple[Finding, ...] = ()
     ranked: RankedFingerprints | None = None
     overview: OverviewView | None = None
-    timeline: TimelineView | None = None
     security: SecurityView | None = None
-    methodology: MethodologyView | None = None
+    actions: ActionsView | None = None
 
     def finding(self, fingerprint: str) -> Finding | None:
         return next((f for f in self.findings if f.fingerprint == fingerprint), None)
 
 
-def _date(value: datetime | None, locale: str) -> str:
-    if value is None:
-        return "–"
-    return value.strftime("%Y-%m-%d") if locale == "en" else value.strftime("%d.%m.%Y")
+def _date(value: datetime | None) -> str:
+    return "–" if value is None else value.strftime("%Y-%m-%d")
+
+
+def _score_class(score: float | None) -> str:
+    """Colour band of a 0–100 score (same thresholds as the UI)."""
+    if score is None:
+        return "score-none"
+    return "score-good" if score >= 70 else "score-fair" if score >= 50 else "score-poor"
 
 
 def _impact(t: Texts, impact: GradeImpact | None) -> str:
     if impact is None:
         return "–"
     sign = "+" if impact.delta_score >= 0 else ""
-    return f"{impact.from_grade.value}→{impact.to_grade.value} ({sign}{t.number(impact.delta_score)})"
+    return f"{t.score(impact.from_score)}→{t.score(impact.to_score)} ({sign}{t.number(impact.delta_score)})"
 
 
 def _overall(impacts: Sequence[GradeImpact]) -> GradeImpact | None:
@@ -110,8 +114,6 @@ def repo_label(report: Report) -> str:
 
 
 def _cards(report: Report, ctx: ReportContext) -> list[FindingCardData]:
-    if ctx.overview is not None and ctx.overview.top_findings:
-        return list(ctx.overview.top_findings[:TOP_N])
     cards = []
     for rank, fingerprint in enumerate(report.top_findings[:TOP_N], start=1):
         f = ctx.finding(fingerprint)
@@ -135,9 +137,17 @@ def _cards(report: Report, ctx: ReportContext) -> list[FindingCardData]:
     return cards
 
 
+def _drift(t: Texts, overview: OverviewView | None) -> str | None:
+    points = [
+        p for p in (overview.history.drift_score if overview is not None else ()) if p.value is not None
+    ]
+    if not points:
+        return None
+    return t("drift_value", value=t.number(points[-1].value, 0))
+
+
 def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes], t: Texts) -> dict[str, Any]:
     meta = report.meta
-    method = ctx.methodology
     commit_link = next((_sha_link(f.links.commit) for f in ctx.findings if _sha_link(f.links.commit)), None)
     top = []
     for index, card in enumerate(_cards(report, ctx), start=1):
@@ -159,42 +169,25 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
         {
             "label": t.dimension(d.dimension),
             "not_iso": not d.dimension.is_iso25010,
-            "grade": d.grade.value if d.grade else "–",
-            "grade_class": f"grade-{d.grade.value.lower()}" if d.grade else "grade-none",
-            "score": t.number(d.score),
+            "score": t.score(d.score),
             "width": round(d.score, 1) if d.score is not None else 0,
             "trend": _trend(t, d.trend),
         }
         for d in report.dimensions
     ]
-    teaser = ctx.overview.drift_teaser if ctx.overview is not None else None
-    drift_rows = [
-        {"metric": d.metric_id, "status": d.status, "delta": t.number(d.delta_vs_baseline)}
-        for d in (ctx.timeline.drift if ctx.timeline is not None else ())
-        if d.status in ("good", "bad", "emerging_good", "emerging_bad")
-    ][:3]
-    tools = method.tool_versions if method is not None else meta.tool_versions
-    snapshots = method.data_snapshots if method is not None else meta.data_snapshots
-    robustness = method.robustness if method is not None and method.robustness else meta.robustness
+    actions = [
+        {
+            "rank": index,
+            "title": a.title,
+            "description": a.description,
+            "findings": t("action_findings", count=len(a.finding_fingerprints)),
+            "effort": a.effort.value if a.effort else "–",
+        }
+        for index, a in enumerate(ctx.actions.actions if ctx.actions is not None else (), start=1)
+    ]
     llm = meta.llm_usage
     coverage = meta.coverage
     blob = images.get("module_graph") or next(iter(images.values()), None)
-    measures = {m.id: m for m in report.plan.measures}
-    plan_rows = []
-    for step in sorted(report.plan.steps, key=lambda s: s.rank):
-        measure = measures.get(step.measure_id)
-        if measure is None:
-            continue
-        plan_rows.append(
-            {
-                "rank": step.rank,
-                "title": measure.title,
-                "impact": _impact(t, _overall(measure.expected_impact)),
-                "cumulative": _impact(t, _overall(step.cumulative_impact)),
-                "effort": measure.effort.value,
-                "assumptions": "; ".join(measure.assumptions),
-            }
-        )
     fix_first = []
     entries = ctx.ranked.fix_first if ctx.ranked is not None else ()
     for entry in entries[:FIX_FIRST_N]:
@@ -237,41 +230,29 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
             {"key": r.key, "name": r.name, "sha": r.commit_sha, "short": r.commit_sha[:7]} for r in meta.repos
         ],
         "commit_link": commit_link,
-        "date": _date(meta.head_date, t.locale),
-        "grade": report.overall.grade.value,
-        "grade_class": f"grade-{report.overall.grade.value.lower()}",
-        "score": t.number(report.overall.score),
+        "date": _date(meta.head_date),
+        "score": t.score(report.overall.score),
+        "score_class": _score_class(report.overall.score),
         "verdict": report.overall.verdict,
-        "cap_reason": report.overall.cap_reason if report.overall.capped else None,
-        "summary": [s.text for s in report.management_summary.sentences],
+        "summary": report.summary.text,
         "dimensions": dimensions,
         "top": top,
         "map": image_data_uri(blob),
         "architecture": t(
             "architecture", style=arch.style, modules=arch.module_count, confidence=t.percent(arch.confidence)
         ),
-        "drift": t("drift_summary", bad=teaser.bad, good=teaser.good, since=teaser.since_label)
-        if teaser
-        else None,
-        "drift_rows": drift_rows,
-        "plan_statement": report.plan.statement or " → ".join(report.plan.grade_path),
+        "drift": _drift(t, ctx.overview),
+        "actions": actions,
         "footer": {
-            "tools": ", ".join(f"{k} {v}" for k, v in sorted(tools.items())) or "–",
-            "data": ", ".join(f"{s.source} {_date(s.fetched_at, t.locale)}" for s in snapshots)
+            "tools": ", ".join(f"{k} {v}" for k, v in sorted(meta.tool_versions.items())) or "–",
+            "data": ", ".join(f"{s.source} {_date(s.fetched_at)}" for s in meta.data_snapshots)
             or t("no_snapshots"),
-            "robustness": t(
-                "robustness_value",
-                jaccard=t.number(robustness.top10_jaccard, 2),
-                equal=t("yes") if robustness.report_hash_equal else t("no"),
-            )
-            if robustness is not None
-            else t("robustness_none"),
             "ai": t("ai_value", calls=llm.calls, cost=t.number(llm.cost_eur, 2), provider=llm.provider or "–")
             if llm.enabled
             else t("ai_off"),
             "coverage": ", ".join(f"{c.language} ({c.tier.value})" for c in coverage.languages)
             + f" · Imports {t.percent(coverage.import_resolution_rate)}",
-            "promise": method.security_promise if method is not None else t("no_code_run"),
+            "promise": t("no_code_run"),
             "stubbed": t("stubbed", count=len(coverage.stubbed_keys)) if coverage.stubbed_keys else None,
             "generated": t(
                 "generated",
@@ -281,7 +262,6 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
             ),
         },
         "fix_first": fix_first,
-        "plan": plan_rows,
         "vulns": vulns,
         "security_notes": list(security.coverage_notes) if security is not None else [],
     }
@@ -308,15 +288,15 @@ def comparison_page(comparison: Comparison, t: Texts, product: str) -> dict[str,
         "title": t("compare_title"),
         "base": {
             "short": c.base.commit_sha[:7] if c.base.commit_sha else "–",
-            "date": _date(c.base.commit_date, t.locale),
-            "grade": c.base.grade.value if c.base.grade else "–",
-            "score": t.number(c.base.score),
+            "date": _date(c.base.commit_date),
+            "score": t.score(c.base.score),
+            "score_class": _score_class(c.base.score),
         },
         "head": {
             "short": c.head.commit_sha[:7] if c.head.commit_sha else "–",
-            "date": _date(c.head.commit_date, t.locale),
-            "grade": c.head.grade.value if c.head.grade else "–",
-            "score": t.number(c.head.score),
+            "date": _date(c.head.commit_date),
+            "score": t.score(c.head.score),
+            "score_class": _score_class(c.head.score),
         },
         "compare_link": _sha_link(c.compare_url),
         "verdict": t(f"verdict.{c.verdict.kind}"),
@@ -332,7 +312,7 @@ def comparison_page(comparison: Comparison, t: Texts, product: str) -> dict[str,
             }
             for i in wf.items
         ],
-        "rating": f"{t.number(wf.base_rating, 2)} → {t.number(wf.head_rating, 2)}",
+        "rating": f"{t.score(c.base.score)} → {t.score(c.head.score)}",
         "dimensions": [
             {
                 "label": t.dimension(d.metric_id),

@@ -9,9 +9,8 @@ through the layers ``entity → repository → service → resource → client �
 - ui: importers of the clients
 
 Roles come from the architecture layer of the file (``model.architecture``) and naming/annotation conventions.
-``reach`` = number of distinct files reached outside the entity file. Entity leaks (D5): resource files whose
-endpoint signatures mention the entity type. Flows sorted by reach, at most 60; ≤ 40 files per layer, ranked by
-number of importers.
+``reach`` = number of distinct files reached outside the entity file. Flows sorted by reach, at most 60; ≤ 40 files
+per layer, ranked by number of importers.
 """
 
 import re
@@ -123,10 +122,6 @@ class FileGraph:
         return sum(n for (x, y), n in self.edge_count.items() if (x in a and y in b) or (x in b and y in a))
 
 
-def _mentions(text: str | None, name: str) -> bool:
-    return bool(text) and re.search(rf"(?<![\w.]){re.escape(name)}(?!\w)", text or "") is not None
-
-
 class FlowParams(StepParams):
     max_flows: int = Field(default=60, ge=1, le=60)
 
@@ -137,7 +132,7 @@ class DataflowStep(PipelineStep):
     module_id: ClassVar[str] = "be-19"
     stage = Stage.ANALYZE
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("contracts.index", "model.graph", "syntax.files")
     optional_requires: ClassVar[tuple[str, ...]] = ("model.architecture",)
     provides: ClassVar[tuple[str, ...]] = ("contracts.dataflow",)
@@ -194,16 +189,6 @@ def compute_dataflow(
             http_calls = sorted({m.call_id for m in matched})
             clients = {file_id(calls[m.call_id].span.path) for m in matched}
             ui = {u for c in clients for u in fg.used_by.get(c, set())} - clients
-            leaks = sorted(
-                path_of(r) or r
-                for r in resources
-                if r in files
-                and any(
-                    s.is_endpoint
-                    and (_mentions(s.return_type, name) or any(_mentions(p, name) for p in s.parameter_types))
-                    for s in files[r].signatures
-                )
-            )
             members: dict[FlowLayer, set[str]] = {
                 "entity": {fid},
                 "repository": repositories,
@@ -247,7 +232,6 @@ def compute_dataflow(
                     layers=layer_files,
                     endpoints=tuple(flow_endpoints),
                     http_calls=tuple(http_calls),
-                    entity_leaks=tuple(leaks),
                     layer_edges=layer_edges,
                 )
             )
@@ -261,7 +245,7 @@ class DataflowViewStep(PipelineStep):
     module_id: ClassVar[str] = "be-19"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("contracts.dataflow",)
     optional_requires: ClassVar[tuple[str, ...]] = ("contracts.index",)
     provides: ClassVar[tuple[str, ...]] = ("view.dataflow",)
@@ -278,7 +262,6 @@ class DataflowViewStep(PipelineStep):
                 reach=flow.reach,
                 layers={layer.layer: layer.files for layer in flow.layers},
                 endpoints=tuple(endpoints[e] for e in flow.endpoints if e in endpoints),
-                leaks=flow.entity_leaks,
             )
             for flow in flows.flows
         )

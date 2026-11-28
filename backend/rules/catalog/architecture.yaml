@@ -4,8 +4,8 @@
 - id: ARCH-003
   module: be-10
   status: stable
-  title_template: Verstoß gegen die erkannte Architektur bzw. Schichtrichtung
-  summary_template: Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.
+  title_template: Violation of the recognized architecture or layer direction
+  summary_template: Dependencies against the layer direction undermine the separation of responsibilities.
   dimension: modularity
   category: architecture
   default_severity: medium
@@ -14,14 +14,14 @@
   - martin2002
   fix:
     pattern: dependency_inversion
-    template: '{{ advice | default("Abhängigkeit auf eine erlaubte Schnittstelle verlagern.") }}'
+    template: '{{ advice | default("Move the dependency to an allowed interface.") }}'
   explain:
-    one_liner: Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.
+    one_liner: Dependencies against the layer direction undermine the separation of responsibilities.
 - id: ARCH-007
   module: be-10
   status: stable
-  title_template: Modul-API wird umgangen
-  summary_template: Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.
+  title_template: Module API is bypassed
+  summary_template: Direct access that bypasses the module API turns internal details into public interface.
   dimension: modularity
   category: architecture
   default_severity: medium
@@ -30,6 +30,6 @@
   - parnas1972
   fix:
     pattern: route_through_module_api
-    template: 'Den Aufruf über die öffentliche Schnittstelle unter {{ api_paths | default("api") }} führen.'
+    template: 'Route the call through the public interface under {{ api_paths | default("api") }}.'
   explain:
-    one_liner: Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.
+    one_liner: Direct access that bypasses the module API turns internal details into public interface.

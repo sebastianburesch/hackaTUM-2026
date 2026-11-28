@@ -6,7 +6,7 @@ the worker image) fails the export permanently with code ``unavailable`` instead
 
 from app.contracts.artifacts import Key
 from app.domain.models.findings import FindingList, RankedFingerprints
-from app.domain.models.views import MethodologyView, OverviewView, SecurityView, TimelineView
+from app.domain.models.views import ActionsView, OverviewView, SecurityView
 from app.ports.metadata import JobRecord
 from app.renderers.report import (
     HtmlReportRenderer,
@@ -20,7 +20,7 @@ from app.worker.handlers.exporting import run_export
 
 
 def load_context(job: JobRecord, env: HandlerEnv) -> ReportContext:
-    if not job.payload.get("analysis_id"):
+    if job.payload.get("base_sha") and job.payload.get("head_sha"):
         return ReportContext()  # comparisons: everything is in the Comparison model
     artifacts = env.backend.artifacts
     analysis = env.backend.metadata.analyses.get(str(job.payload["analysis_id"]))
@@ -29,9 +29,8 @@ def load_context(job: JobRecord, env: HandlerEnv) -> ReportContext:
         findings=findings.findings if findings is not None else (),
         ranked=artifacts.maybe(analysis, Key.REPORT_TOP_FINDINGS, RankedFingerprints),
         overview=artifacts.maybe(analysis, Key.VIEW_OVERVIEW, OverviewView),
-        timeline=artifacts.maybe(analysis, Key.VIEW_TIMELINE, TimelineView),
         security=artifacts.maybe(analysis, Key.VIEW_SECURITY, SecurityView),
-        methodology=artifacts.maybe(analysis, Key.VIEW_METHODOLOGY, MethodologyView),
+        actions=artifacts.maybe(analysis, Key.VIEW_ACTIONS, ActionsView),
     )
 
 

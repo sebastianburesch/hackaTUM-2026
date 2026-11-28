@@ -4,24 +4,28 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { useAnalysisCtx } from "../../app/analysis-context";
-import { formatPercent } from "../../lib/format";
+import { formatDate, formatPercent } from "../../lib/format";
 import { useDrawerState, useUrlState } from "../../lib/url-state";
-import { Badge, Card, CardHeader, EmptyState, ErrorState, LoadingState, PageHeader, SegmentedControl, Toggle } from "../../ui";
-import { hiddenCoupling, NEXT_LEVEL, useDsm, useFileGraph, useFindingsIndex, useGraph, useInsights, useLayers, useStyle, type Level } from "./api";
+import { Badge, Card, CardHeader, EmptyState, ErrorState, LoadingState, PageHeader, SegmentedControl, TimeSeriesChart, Toggle, type TimeSeries } from "../../ui";
+import { hiddenCoupling, NEXT_LEVEL, useFileGraph, useFindingsIndex, useGraph, useLayers, useStyle, type Level, type StyleView } from "./api";
 import { GraphCanvas, type Overlay } from "./GraphCanvas";
-import { DsmPanel, InsightsPanel, LayersPanel } from "./Panels";
+import { LayersPanel } from "./Panels";
 
-type ViewMode = "graph" | "dsm" | "layers" | "insights";
+type ViewMode = "graph" | "layers";
 type OverlayKind = "none" | "size" | "findings";
 const LEVELS: Level[] = ["module", "dir", "file"];
 
-/** `/architecture?level=&scope=&view=graph|dsm|layers|insights&focus=…` (FE-03, Abschnitt 17.2 / 29). */
+/** `/architecture?level=&scope=&view=graph|layers&focus=…` (FE-03). */
 export default function ArchitecturePage() {
   const { t } = useTranslation("architecture");
   const ctx = useAnalysisCtx();
   const [state, set] = useUrlState(["view", "level", "scope", "problems", "hidden", "overlay", "focus", "repo"] as const);
-  const view = (state.view as ViewMode | null) ?? "graph";
-  const rootScope = ctx.kind === "system" && state.repo ? `repo:${state.repo}` : "repo:";
+  const view: ViewMode = state.view === "layers" ? "layers" : "graph";
+  // The module graph of a single repo is `view.graph.module.repo:`; system analyses (and some runs) only have
+  // `repo:<key>` scopes – fall back to the first module graph that exists instead of showing nothing.
+  const moduleScopes = ctx.views.filter((k) => k.startsWith("view.graph.module.")).map((k) => k.slice("view.graph.module.".length));
+  const defaultScope = moduleScopes.includes("repo:") || !moduleScopes.length ? "repo:" : (moduleScopes[0] ?? "repo:");
+  const rootScope = ctx.kind === "system" && state.repo ? `repo:${state.repo}` : defaultScope;
   const level = (state.level as Level | null) ?? "module";
   const scope = state.scope ?? rootScope;
 
@@ -29,11 +33,12 @@ export default function ArchitecturePage() {
     <div className="space-y-4">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <StyleBanner analysisId={ctx.analysisId} />
+      <StyleHistory analysisId={ctx.analysisId} />
       <SegmentedControl<ViewMode>
         label={t("viewLabel")}
         value={view}
         onChange={(v) => set({ view: v === "graph" ? null : v })}
-        options={(["graph", "dsm", "layers", "insights"] as const).map((v) => ({ value: v, label: t(`view.${v}`) }))}
+        options={(["graph", "layers"] as const).map((v) => ({ value: v, label: t(`view.${v}`) }))}
       />
       {view === "graph" ? (
         <GraphSection
@@ -48,9 +53,7 @@ export default function ArchitecturePage() {
           set={set}
         />
       ) : null}
-      {view === "dsm" ? <DsmView analysisId={ctx.analysisId} /> : null}
       {view === "layers" ? <LayersView analysisId={ctx.analysisId} /> : null}
-      {view === "insights" ? <InsightsView analysisId={ctx.analysisId} /> : null}
     </div>
   );
 }
@@ -77,6 +80,42 @@ function StyleBanner({ analysisId }: { analysisId: string }) {
         {style.data?.explicitConfigs.length ? <p className="mt-1 text-caption text-fg-secondary">{t("style.configs", { files: style.data.explicitConfigs.join(", ") })}</p> : null}
       </details>
     </Card>
+  );
+}
+
+type StylePoint = StyleView["history"][number];
+
+/** Confidence of the best-matching architecture template per snapshot; one line per template so a change is visible. */
+function StyleHistory({ analysisId }: { analysisId: string }) {
+  const { t } = useTranslation("architecture");
+  const style = useStyle(analysisId);
+  const history: StylePoint[] = style.data?.history ?? [];
+  if (history.length < 2) return null;
+  const name = (s: string) => t(`style.name.${s}`, { defaultValue: s });
+  const styles = [...new Set(history.map((p) => p.style))];
+  const series: TimeSeries[] = styles.map((s) => ({
+    name: name(s),
+    points: history.map((p, i) => {
+      // keep the line connected across a switch: the point before a change belongs to both templates
+      const next = history[i + 1];
+      const own = p.style === s || (next !== undefined && next.style === s && p.style !== s);
+      return { date: p.date, value: own ? Math.round(p.confidence * 1000) / 10 : null };
+    }),
+  }));
+  const changes = history.flatMap((p, i) => {
+    const prev = history[i - 1];
+    return prev && prev.style !== p.style ? [`${formatDate(p.date)}: ${name(prev.style)} → ${name(p.style)}`] : [];
+  });
+  return (
+    <TimeSeriesChart
+      title="Best-matching architecture over time"
+      subtitle={changes.length ? `The most confident template changed ${changes.length}× – ${changes.join(" · ")}` : `The most confident template stayed ${name(history[history.length - 1]?.style ?? "")} across all analysed snapshots`}
+      series={series}
+      unit="%"
+      yMin={0}
+      yMax={100}
+      height={240}
+    />
   );
 }
 
@@ -198,23 +237,9 @@ function GraphSection({
   );
 }
 
-function DsmView({ analysisId }: { analysisId: string }) {
-  const dsm = useDsm(analysisId);
-  if (dsm.isLoading) return <LoadingState />;
-  if (dsm.error || !dsm.data) return <ErrorState error={dsm.error} onRetry={() => void dsm.refetch()} />;
-  return <DsmPanel dsm={dsm.data} />;
-}
-
 function LayersView({ analysisId }: { analysisId: string }) {
   const layers = useLayers(analysisId);
   if (layers.isLoading) return <LoadingState />;
   if (layers.error || !layers.data) return <ErrorState error={layers.error} onRetry={() => void layers.refetch()} />;
   return <LayersPanel layers={layers.data} />;
-}
-
-function InsightsView({ analysisId }: { analysisId: string }) {
-  const insights = useInsights(analysisId);
-  if (insights.isLoading) return <LoadingState />;
-  if (insights.error || !insights.data) return <ErrorState error={insights.error} onRetry={() => void insights.refetch()} />;
-  return <InsightsPanel insights={insights.data} />;
 }

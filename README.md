@@ -1,6 +1,6 @@
-# RepoScope
+# RepoMonitor
 
-RepoScope analyses Git repositories – single repositories or whole systems of several repositories – and explains
+RepoMonitor analyses Git repositories – single repositories or whole systems of several repositories – and explains
 how maintainable, modular, testable and secure they are: a grade per dimension, the findings to fix first, each with
 facts, code excerpts and permalinks. Analyses are deterministic, never execute repository code and work fully
 without an LLM.

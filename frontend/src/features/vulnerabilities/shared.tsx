@@ -13,7 +13,7 @@ const REACH_ICON = { declared: Package, imported: FileCode, symbol_reached: Cros
 const REACH_TONE = { declared: "neutral", imported: "warning", symbol_reached: "danger" } as const;
 
 export function ReachabilityBadge({ vuln }: { vuln: Vulnerability }) {
-  const { t } = useTranslation("security");
+  const { t } = useTranslation("vulnerabilities");
   const Icon = REACH_ICON[vuln.reachability];
   return (
     <Badge tone={REACH_TONE[vuln.reachability]} title={t("reach.confidence", { value: formatPercent(vuln.reachabilityConfidence) })}>

@@ -3,10 +3,10 @@
 # without template variables; the real steps always pass all of them.
 - id: SYS-001
   module: be-27
-  title_template: 'Kaputter Vertrag über Repo-Grenzen{% if label is defined %}: {{ label }}{% endif %}'
-  summary_template: '{% if label is defined %}{{ source_repo }} ruft in {{ path }} {{ label }} auf, doch
-    {{ target_repo }} bietet keinen passenden Endpunkt an. {% endif %}Ein Repo ruft einen Endpunkt eines anderen
-    Repos auf, den es dort nicht gibt.'
+  title_template: 'Broken contract across repositories{% if label is defined %}: {{ label }}{% endif %}'
+  summary_template: '{% if label is defined %}{{ source_repo }} calls {{ label }} in {{ path }}, but
+    {{ target_repo }} offers no matching endpoint. {% endif %}A repository calls an endpoint of another
+    repository that does not exist there.'
   dimension: modularity
   category: system
   default_severity: high
@@ -14,19 +14,18 @@
   literature: []
   fix:
     pattern: fix_contract
-    template: 'Gleiche den Aufruf{% if label is defined %} {{ label }}{% endif %} mit der API des Ziel-Repos ab oder
-      entferne ihn, wenn der Endpunkt abgeschafft wurde.'
+    template: 'Align the call{% if label is defined %} {{ label }}{% endif %} with the API of the target repository or
+      remove it if the endpoint was retired.'
   explain:
-    one_liner: Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.
-    why_important: Nur gemeldet, wenn das Ziel-Repo überhaupt Endpunkte hat; Ziel = Repo mit dem längsten
-      gemeinsamen Routen-Präfix.
+    one_liner: A repository calls an endpoint of another repository that does not exist there.
+    why_important: Only reported when the target repository has endpoints at all; target = the repository with the
+      longest common route prefix.
   scope: system
 - id: SYS-002
   module: be-27
-  title_template: 'Abweichende Versionen einer gemeinsamen Library{% if library is defined %}: {{ library }}{% endif %}'
-  summary_template: '{% if library is defined %}{{ library }} wird in {{ repos | join(", ") }} mit unterschiedlichen
-    Versionen veröffentlicht bzw. genutzt. {% endif %}Repos verwenden unterschiedliche Versionen derselben gemeinsamen
-    Library.'
+  title_template: 'Diverging versions of a shared library{% if library is defined %}: {{ library }}{% endif %}'
+  summary_template: '{% if library is defined %}{{ library }} is published or used with different versions in
+    {{ repos | join(", ") }}. {% endif %}Repositories use different versions of the same shared library.'
   dimension: modifiability
   category: system
   default_severity: medium
@@ -34,17 +33,17 @@
   literature: []
   fix:
     pattern: upgrade_dependency
-    template: 'Bringe alle Nutzer{% if library is defined %} von {{ library }}{% endif %} auf die veröffentlichte
-      Version oder dokumentiere bewusst abweichende Versionen.'
+    template: 'Bring all users{% if library is defined %} of {{ library }}{% endif %} to the published version or
+      document deliberately diverging versions.'
   explain:
-    one_liner: Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.
+    one_liner: Repositories use different versions of the same shared library.
   scope: system
 - id: SYS-003
   module: be-27
-  title_template: 'Versteckte Kopplung über Repo-Grenzen{% if a is defined %}: {{ a }} und {{ b }}{% endif %}'
-  summary_template: '{% if a is defined %}{{ a }} und {{ b }} wurden {{ times }}-mal innerhalb von 48 Stunden
-    gemeinsam geändert. {% endif %}Beide Seiten eines Vertrags werden regelmäßig gemeinsam geändert – Änderungen
-    sind nur koordiniert möglich.'
+  title_template: 'Hidden coupling across repositories{% if a is defined %}: {{ a }} and {{ b }}{% endif %}'
+  summary_template: '{% if a is defined %}{{ a }} and {{ b }} were changed together {{ times }} times within 48 hours.
+    {% endif %}Both sides of a contract are regularly changed together – changes are only possible in a
+    coordinated way.'
   dimension: modifiability
   category: system
   default_severity: medium
@@ -54,27 +53,26 @@
   literature:
   - zimmermann2005
   explain:
-    one_liner: Beide Seiten eines Vertrags werden regelmäßig innerhalb von 48 Stunden gemeinsam geändert.
+    one_liner: Both sides of a contract are regularly changed together within 48 hours.
   scope: system
 - id: SYS-004
   module: be-27
-  title_template: 'Abweichende Kopien derselben .proto-Datei{% if name is defined %}: {{ name }}{% endif %}'
-  summary_template: '{% if name is defined %}{{ name }} liegt in {{ source_repo }} und {{ target_repo }} in
-    unterschiedlichen Fassungen vor. {% endif %}Mehrere Repos haben unterschiedliche Kopien desselben
-    Protobuf-Vertrags.'
+  title_template: 'Diverging copies of the same .proto file{% if name is defined %}: {{ name }}{% endif %}'
+  summary_template: '{% if name is defined %}{{ name }} exists in different versions in {{ source_repo }} and
+    {{ target_repo }}. {% endif %}Several repositories have different copies of the same Protobuf contract.'
   dimension: modularity
   category: system
   default_severity: medium
   confidence: 1.0
   literature: []
   explain:
-    one_liner: Mehrere Repos haben unterschiedliche Kopien desselben Protobuf-Vertrags.
+    one_liner: Several repositories have different copies of the same Protobuf contract.
   scope: system
 - id: SYS-005
   module: be-27
-  title_template: 'Dienst, den kein anderer Dienst aufruft{% if repo is defined %}: {{ repo }}{% endif %}'
-  summary_template: '{% if repo is defined %}{{ repo }} bietet {{ n }} Endpunkt(e) an, die aus keinem anderen Repo
-    erreicht werden. {% endif %}Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.'
+  title_template: 'Service no other service calls{% if repo is defined %}: {{ repo }}{% endif %}'
+  summary_template: '{% if repo is defined %}{{ repo }} offers {{ n }} endpoint(s) that no other repository
+    reaches. {% endif %}No caller of this service was found in the other repositories.'
   dimension: modularity
   category: system
   default_severity: info
@@ -82,6 +80,6 @@
   candidate: true
   literature: []
   explain:
-    one_liner: Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.
-    why_important: Externe Aufrufer (Browser, Partner) sind unsichtbar, daher Kandidat.
+    one_liner: No caller of this service was found in the other repositories.
+    why_important: External callers (browsers, partners) are invisible, hence a candidate.
   scope: system

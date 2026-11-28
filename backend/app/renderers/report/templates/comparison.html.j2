@@ -14,10 +14,10 @@
 <div class="page">
 <main class="summary">
   <header class="head">
-    <span class="grade grade-{{ p.head.grade | lower if p.head.grade != '–' else 'none' }}">{{ p.head.grade }}</span>
+    <span class="score {{ p.head.score_class }}">{{ p.head.score }}</span>
     <div class="who">
       <h1>{{ p.title }}: {% if p.compare_link %}<a href="{{ p.compare_link }}">{{ p.base.short }} → {{ p.head.short }}</a>{% else %}{{ p.base.short }} → {{ p.head.short }}{% endif %}</h1>
-      <div class="muted">{{ p.base.date }} ({{ p.base.grade }}, {{ p.base.score }}) → {{ p.head.date }} ({{ p.head.grade }}, {{ p.head.score }})</div>
+      <div class="muted">{{ p.base.date }} ({{ p.base.score }}) → {{ p.head.date }} ({{ p.head.score }})</div>
     </div>
   </header>
   <div class="grid">

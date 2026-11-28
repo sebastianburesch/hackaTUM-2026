@@ -14,15 +14,15 @@ afterAll(() => server.close());
 
 describe("FE-06 security", () => {
   it("shows the data status and its gaps", async () => {
-    const router = createMemoryRouter(buildRoutes(), { initialEntries: ["/projects/demo-project/a/demo-analysis/security"] });
+    const router = createMemoryRouter(buildRoutes(), { initialEntries: ["/projects/demo-project/a/demo-analysis/vulnerabilities"] });
     render(
       <Providers client={createQueryClient()}>
         <RouterProvider router={router} />
       </Providers>,
     );
-    expect(await screen.findByText("Datenstand")).toBeInTheDocument();
-    expect(screen.getByText(/OSV nicht verfügbar/)).toBeInTheDocument();
-    expect(screen.getByText("Keine bekannten Schwachstellen.")).toBeInTheDocument();
+    expect(await screen.findByText("Data status")).toBeInTheDocument();
+    expect(screen.getByText(/OSV not available/)).toBeInTheDocument();
+    expect(screen.getByText("No known vulnerabilities.")).toBeInTheDocument();
   });
 
   it("matches a SEC finding to its advisory by alias", () => {

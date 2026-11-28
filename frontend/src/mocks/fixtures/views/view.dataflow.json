@@ -35,9 +35,6 @@
      "src/main/java/de/example/shop/payment/PaymentService.java"
     ]
    },
-   "leaks": [
-    "src/main/java/de/example/shop/order/OrderController.java"
-   ],
    "reach": 4
   },
   {
@@ -49,7 +46,6 @@
      "src/main/java/de/example/shop/payment/Payment.java"
     ]
    },
-   "leaks": [],
    "reach": 0
   }
  ]

@@ -312,10 +312,10 @@ class SecurityDeps(SecurityStep):
         notes.extend(self._lockfile_notes(inventory, manifests))
         if unversioned:
             notes.append(
-                f"{len(unversioned)} Abhängigkeiten ohne exakte Version (kein Lockfile?) nicht geprüft"
+                f"{len(unversioned)} dependencies without an exact version (no lockfile?) not checked"
             )
         if usage is None:
-            notes.append("Keine Importdaten (deps.external_usage): Erreichbarkeit nur 'declared'")
+            notes.append("no import data (deps.external_usage): reachability only 'declared'")
         snapshots: list[DataSnapshot] = []
         query = OsvQuery(
             packages=tuple(
@@ -330,9 +330,9 @@ class SecurityDeps(SecurityStep):
                 osv = json.loads(snapshot.content)
                 snapshots.append(snapshot)
             except (DataUnavailable, ValueError) as exc:
-                notes.append(f"OSV nicht verfügbar ({type(exc).__name__}): keine Schwachstellendaten")
+                notes.append(f"OSV not available ({type(exc).__name__}): no vulnerability data")
         if osv and osv.get("truncated"):
-            notes.append("OSV-Antwort gekürzt (Seitenumbruch bzw. mehr als 400 Advisories)")
+            notes.append("OSV answer truncated (pagination or more than 400 advisories)")
         advisories = self._advisories(osv, candidates) if osv else []
         cves = tuple(sorted({cve for _, advisory in advisories for cve in advisory.cves}))
         epss = self._lookup(ctx, "epss", cves, snapshots, notes)
@@ -421,11 +421,11 @@ class SecurityDeps(SecurityStep):
         ecosystems = {p.ecosystem for p in inventory.packages if p.ecosystem in OSV_ECOSYSTEM}
         transitive = {p.ecosystem for p in inventory.packages if p.direct is not True}
         for eco in sorted(ecosystems - transitive):
-            notes.append(f"{eco}: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt)")
+            notes.append(f"{eco}: no transitive dependencies in the inventory (no lockfile recognized)")
         kinds = {m.ecosystem for m in manifests.manifests} if manifests else set()
         if "gradle" in kinds and "maven" not in kinds:
             notes.append(
-                "Gradle-only: Versionen nur aus statisch lesbaren Deklarationen, kein aufgelöster Graph"
+                "Gradle only: versions only from statically readable declarations, no resolved graph"
             )
         return notes
 
@@ -461,7 +461,7 @@ class SecurityDeps(SecurityStep):
             data: dict[str, Any] = json.loads(snapshot.content)
             return data
         except (DataUnavailable, ValueError) as exc:
-            notes.append(f"{source.upper()} nicht verfügbar ({type(exc).__name__})")
+            notes.append(f"{source.upper()} not available ({type(exc).__name__})")
             return None
 
     def _findings(self, ctx: StepContext, vulns: list[Vulnerability]) -> tuple[Finding, ...]:
@@ -496,7 +496,7 @@ class SecurityDeps(SecurityStep):
                         "vuln_priority",
                         dep,
                         max(v.priority for v in items),
-                        f"Priorität {max(v.priority for v in items):.2f}",
+                        f"priority {max(v.priority for v in items):.2f}",
                     ),
                     self.fact(
                         "advisory_count", dep, len(ids), f"{len(ids)} Advisories: {', '.join(ids[:5])}"

@@ -1,35 +1,24 @@
 /**
- * i18n (Abschnitt 17.6): one namespace per feature (`src/locales/<lang>/<feature>.json`) plus `common`.
- * German is the default, English is prepared. No hard-coded UI texts – always `t("<ns>:<key>")`.
+ * i18n: one namespace per feature (`src/locales/en/<feature>.json`) plus `common`. The UI is English only.
  */
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 type Bundle = Record<string, unknown>;
-const files = import.meta.glob<Bundle>("../locales/*/*.json", { eager: true, import: "default" });
+const files = import.meta.glob<Bundle>("../locales/en/*.json", { eager: true, import: "default" });
 
-const resources: Record<string, Record<string, Bundle>> = {};
+const en: Record<string, Bundle> = {};
 for (const [path, bundle] of Object.entries(files)) {
-  const match = /locales\/(\w+)\/([\w-]+)\.json$/.exec(path);
-  if (!match) continue;
-  const [, lang = "de", ns = "common"] = match;
-  resources[lang] = { ...(resources[lang] ?? {}), [ns]: bundle };
+  const match = /locales\/en\/([\w-]+)\.json$/.exec(path);
+  if (match?.[1]) en[match[1]] = bundle;
 }
 
-const stored = (() => {
-  try {
-    return localStorage.getItem("reposcope-lang");
-  } catch {
-    return null;
-  }
-})();
-
 void i18n.use(initReactI18next).init({
-  resources,
-  lng: stored ?? "de",
-  fallbackLng: "de",
+  resources: { en },
+  lng: "en",
+  fallbackLng: "en",
   defaultNS: "common",
-  ns: Object.keys(resources.de ?? { common: {} }),
+  ns: Object.keys(en),
   interpolation: { escapeValue: false },
   returnNull: false,
 });

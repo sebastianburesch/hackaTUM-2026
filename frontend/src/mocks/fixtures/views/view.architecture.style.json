@@ -17,7 +17,49 @@
   "confidence": 0.714891,
   "ruleSource": "template",
   "style": "layered",
-  "why": "Konformität gewichtet mit der Quadratwurzel der Dateirollen-Abdeckung."
+  "why": "Fit = conformance of the dependencies × square root of the file-role coverage."
  },
- "explicitConfigs": []
+ "explicitConfigs": [],
+ "history": [
+  {
+   "confidence": 0.0,
+   "date": "2024-01-15T09:00:00Z",
+   "runnerUp": "clean",
+   "runnerUpFit": 0.0,
+   "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+   "style": "derived"
+  },
+  {
+   "confidence": 0.872755,
+   "date": "2024-06-03T14:30:00Z",
+   "runnerUp": "layered",
+   "runnerUpFit": 0.786777,
+   "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+   "style": "mvc"
+  },
+  {
+   "confidence": 0.72496,
+   "date": "2024-11-20T10:15:00Z",
+   "runnerUp": "mvc",
+   "runnerUpFit": 0.716176,
+   "sha": "18f0bf0470e7c9ee649cbf6a1e1627a177527289",
+   "style": "layered"
+  },
+  {
+   "confidence": 0.72496,
+   "date": "2025-02-10T08:00:00Z",
+   "runnerUp": "mvc",
+   "runnerUpFit": 0.716176,
+   "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+   "style": "layered"
+  },
+  {
+   "confidence": 0.714891,
+   "date": "2025-05-05T16:45:00Z",
+   "runnerUp": "mvc",
+   "runnerUpFit": 0.706228,
+   "sha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "style": "layered"
+  }
+ ]
 }

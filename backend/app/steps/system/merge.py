@@ -272,11 +272,7 @@ def _loc(parts: dict[str, LocTable]) -> BaseModel:
 @merger("universal.files", UniversalIndex)
 def _universal(parts: dict[str, UniversalIndex]) -> BaseModel:
     files = [f.model_copy(update={"path": prefixed(k, f.path)}) for k, t in parts.items() for f in t.files]
-    return UniversalIndex(
-        files=tuple(sorted(files, key=lambda f: f.path)),
-        minhash_permutations=max((p.minhash_permutations for p in parts.values()), default=0),
-        shingle_size=max((p.shingle_size for p in parts.values()), default=0),
-    )
+    return UniversalIndex(files=tuple(sorted(files, key=lambda f: f.path)))
 
 
 @merger("complexity.functions", FunctionComplexityTable)

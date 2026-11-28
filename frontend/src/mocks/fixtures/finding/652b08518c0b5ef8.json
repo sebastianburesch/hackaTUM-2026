@@ -198,9 +198,9 @@
   "ruleId": "DES-003",
   "scope": "repo",
   "severity": "medium",
-  "summary": "Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.",
+  "summary": "A class that touches several technical concerns changes for many reasons.",
   "tags": [],
-  "title": "Klasse vermischt Verantwortlichkeiten"
+  "title": "Class mixes responsibilities"
  },
  "preview": null,
  "rank": 3,
@@ -212,8 +212,8 @@
    "lanza2006"
   ],
   "module": "be-12",
-  "oneLiner": "Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.",
-  "title": "Klasse vermischt Verantwortlichkeiten"
+  "oneLiner": "A class that touches several technical concerns changes for many reasons.",
+  "title": "Class mixes responsibilities"
  },
  "snippets": [
   {

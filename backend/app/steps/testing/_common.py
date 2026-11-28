@@ -66,4 +66,4 @@ def note(
 
 
 def pct(value: float) -> str:
-    return f"{round_half_up(value * 100, 0):.0f} %"
+    return f"{round_half_up(value * 100, 0):.0f}%"

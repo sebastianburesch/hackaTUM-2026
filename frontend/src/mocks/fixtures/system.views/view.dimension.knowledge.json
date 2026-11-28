@@ -1,13 +1,13 @@
 {
  "findings": [],
- "notIsoNote": "zusätzlich, nicht Teil von ISO/IEC 25010",
+ "notIsoNote": "additional, not part of ISO/IEC 25010",
  "score": {
   "benchmarkPercentile": null,
   "confidence": 0.0,
   "dimension": "knowledge",
   "grade": null,
   "rating": null,
-  "reason": "Wissensverteilung ist nicht bewertet – es fehlen Sozio-technische Kongruenz, Wissensverlust und Truck Factor.",
+  "reason": "Knowledge distribution is not rated – missing Socio-technical congruence, Knowledge loss and Truck factor.",
   "score": null,
   "subRatings": [
    {
@@ -46,7 +46,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Proxy der sozio-technischen Kongruenz nach Cataldo et al. 2008 (knowledge.summary).",
+    "definition": "Proxy of the socio-technical congruence after Cataldo et al. 2008 (knowledge.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -58,8 +58,8 @@
      "cataldo2008"
     ],
     "module": "be-21",
-    "name": "Sozio-technische Kongruenz",
-    "oneLiner": "Arbeiten die richtigen Personen zusammen?",
+    "name": "Socio-technical congruence",
+    "oneLiner": "Do the right people work together?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -79,7 +79,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der Dateien, deren Hauptautoren seit über 180 Tagen inaktiv sind (knowledge.summary).",
+    "definition": "Share of the files whose main authors have been inactive for more than 180 days (knowledge.summary).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -91,8 +91,8 @@
      "fritz2014"
     ],
     "module": "be-21",
-    "name": "Wissensverlust",
-    "oneLiner": "Wie viel Code gehört inaktiven Autoren?",
+    "name": "Knowledge loss",
+    "oneLiner": "How much code belongs to inactive authors?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,
@@ -112,7 +112,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Truck Factor nach Avelino et al. 2016 (knowledge.summary).",
+    "definition": "Truck factor after Avelino et al. 2016 (knowledge.summary).",
     "direction": "higher_is_better",
     "factTemplate": null,
     "formula": null,
@@ -124,8 +124,8 @@
      "avelino2016"
     ],
     "module": "be-21",
-    "name": "Truck Factor",
-    "oneLiner": "Wie viele Personen dürften ausfallen, bis Wissen verloren geht?",
+    "name": "Truck factor",
+    "oneLiner": "How many people could drop out before knowledge is lost?",
     "source": "heuristic:be-21",
     "status": "stable",
     "tool": null,

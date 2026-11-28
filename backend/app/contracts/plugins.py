@@ -255,7 +255,7 @@ class BaseLanguagePlugin:
 
 @runtime_checkable
 class DataSource(Protocol):
-    """External data (OSV, EPSS, KEV, Codecov, registries). Read-only, with timeout, sends only public
+    """External data (OSV, EPSS, KEV, registries). Read-only, with timeout, sends only public
     package names / CVE IDs (Abschnitt 13.4). Accessed through ``ctx.data`` which snapshots responses."""
 
     id: str
@@ -272,7 +272,6 @@ class RenderAssets:
     """Content of ``packages/design-tokens/dist/pptx-theme.json``."""
     images: Mapping[str, bytes] = field(default_factory=dict)
     snippets: tuple[SnippetView, ...] = ()
-    locale: str = "de"
 
 
 @dataclass(frozen=True)

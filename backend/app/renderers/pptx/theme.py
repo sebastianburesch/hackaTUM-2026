@@ -56,6 +56,9 @@ class DeckTheme:
         value = self.sizes.get(token)
         return round(value * factor, 1) if value else default
 
-    def grade_token(self, grade: str | None, background: bool = False) -> str:
-        base = f"grade-{grade.lower()}" if grade else "drift-neutral"
-        return f"{base}-bg" if background and grade else base
+    def score_token(self, score: float | None, background: bool = False) -> str:
+        """Colour token of a 0–100 score: good (≥ 70), fair (≥ 50), poor (same bands as the UI)."""
+        if score is None:
+            return "drift-neutral"
+        base = "grade-a" if score >= 70 else "grade-c" if score >= 50 else "grade-e"
+        return f"{base}-bg" if background else base

@@ -4,12 +4,11 @@
  * (unique names, routes and nav keys; each slot provided by exactly one feature) so integration errors are
  * loud and early instead of silently shadowed routes.
  */
-import type { EntityDetailSection, FeatureModule, FeatureNav, FeatureSlots, FindingDetailSection, PaletteCommand } from "./contracts";
+import type { EntityDetailSection, FeatureModule, FeatureNav, FeatureSlots, FindingDetailSection } from "./contracts";
 
 export interface FeatureRegistry {
   modules: FeatureModule[];
   nav: (FeatureNav & { feature: string })[];
-  commands: PaletteCommand[];
   drawerSections: FindingDetailSection[];
   entitySections: EntityDetailSection[];
   slots: FeatureSlots;
@@ -27,7 +26,6 @@ export function buildRegistry(modules: FeatureModule[]): FeatureRegistry {
   const names = new Set<string>();
   const routes = new Map<string, string>();
   const navKeys = new Map<string, string>();
-  const commandIds = new Map<string, string>();
   const sectionIds = new Map<string, string>();
   const slots: FeatureSlots = {};
   const slotOwners: Partial<Record<keyof FeatureSlots, string>> = {};
@@ -47,11 +45,6 @@ export function buildRegistry(modules: FeatureModule[]): FeatureRegistry {
       if (owner) throw new FeatureContractError(`nav key ${module.nav.key} registered by ${owner} and ${module.name}`);
       navKeys.set(module.nav.key, module.name);
     }
-    for (const command of module.commands ?? []) {
-      const owner = commandIds.get(command.id);
-      if (owner) throw new FeatureContractError(`command ${command.id} registered by ${owner} and ${module.name}`);
-      commandIds.set(command.id, module.name);
-    }
     for (const section of [...(module.drawerSections ?? []), ...(module.entitySections ?? [])]) {
       const owner = sectionIds.get(section.id);
       if (owner) throw new FeatureContractError(`drawer section ${section.id} registered by ${owner} and ${module.name}`);
@@ -69,7 +62,6 @@ export function buildRegistry(modules: FeatureModule[]): FeatureRegistry {
   return {
     modules: sorted,
     nav: sorted.flatMap((m) => (m.nav ? [{ ...m.nav, feature: m.name }] : [])).sort((a, b) => a.order - b.order || a.key.localeCompare(b.key)),
-    commands: sorted.flatMap((m) => m.commands ?? []),
     drawerSections: sorted.flatMap((m) => m.drawerSections ?? []).sort((a, b) => a.order - b.order),
     entitySections: sorted.flatMap((m) => m.entitySections ?? []).sort((a, b) => a.order - b.order),
     slots,

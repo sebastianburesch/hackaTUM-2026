@@ -6,22 +6,22 @@ thresholds:
   baseline_days:
     value: 365
     source: heuristic:be-25
-    description: Baseline-Band aus den Snapshots im Jahr vor dem Stichtag (Default 01.03.2025).
+    description: Baseline band from the snapshots in the year before the cutoff (default 2025-03-01).
   band_k:
     value: 2.0
     source: rousseeuw1993
-    description: Band = Median ± max(2 · 1,4826 · MAD, 5 % des Medians) (robuste Streuung, MAD-Skalierung 1,4826).
+    description: Band = median ± max(2 · 1.4826 · MAD, 5% of the median) (robust spread, MAD scaling 1.4826).
   band_min_relative:
     value: 0.05
     source: heuristic:be-25
-    description: Mindestbreite des Bands 5 % des Medians, damit konstante Reihen nicht bei jeder Kleinigkeit driften.
+    description: Minimum width of the band is 5% of the median so that constant series do not drift at every trifle.
   min_baseline_points:
     value: 2
     source: heuristic:be-25
-    description: Ein Band braucht mindestens zwei Baseline-Punkte, sonst „zu wenige Daten“.
+    description: A band needs at least two baseline points, otherwise “insufficient data”.
   import_coverage_jump:
     value: 0.15
     source: heuristic:be-25
-    description: Springt die Import-Auflösungsrate zwischen zwei Snapshots um mehr als 15 Prozentpunkte, wird der
-      spätere Snapshot markiert und Drift auf ihm hat reduzierte Konfidenz.
+    description: If the import resolution rate jumps by more than 15 percentage points between two snapshots, the
+      later snapshot is flagged and drift resting on it has reduced confidence.
 sub_ratings: []

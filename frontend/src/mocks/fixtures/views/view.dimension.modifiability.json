@@ -18,8 +18,8 @@
    "rank": null,
    "ruleId": "PAT-001",
    "severity": "high",
-   "summary": "Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "@Transactional auf privater Methode (1× in payment)",
+   "summary": "Spring proxies only apply to public calls from outside; the transaction is silently not opened. A known, error-prone pattern was found several times.",
+   "title": "@Transactional on a private method (1× in payment)",
    "verdict": null
   }
  ],
@@ -30,7 +30,7 @@
   "dimension": "modifiability",
   "grade": "A",
   "rating": 5.5,
-  "reason": "Änderbarkeit: Note A, maßgeblich Rework-Rate (0 %). Konfidenz 25 %.",
+  "reason": "Modifiability: 100 of 100, driven by Rework rate (0%). Confidence 25%.",
   "score": 100.0,
   "subRatings": [
    {
@@ -77,7 +77,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Median der Anzahl berührter Module je Commit im Fenster (Commits ohne bekanntes Modul ausgenommen).",
+    "definition": "Median of the number of touched modules per commit in the window (commits without a known module excluded).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -89,8 +89,8 @@
      "hassan2009"
     ],
     "module": "be-14",
-    "name": "Change Amplification (Median)",
-    "oneLiner": "Wie viele Module berührt ein typischer Commit?",
+    "name": "Change amplification (median)",
+    "oneLiner": "How many modules does a typical commit touch?",
     "source": null,
     "status": "stable",
     "tool": null,
@@ -110,7 +110,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil duplizierter Codezeilen (duplication.clones). Stützstellen nach Heitlager et al. 2007.",
+    "definition": "Share of duplicated code lines (duplication.clones). Support points after Heitlager et al. 2007.",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -122,8 +122,8 @@
      "heitlager2007"
     ],
     "module": "be-21",
-    "name": "Duplikation",
-    "oneLiner": "Wie viel Code ist kopiert?",
+    "name": "Duplication",
+    "oneLiner": "How much code is copied?",
     "source": null,
     "status": "stable",
     "tool": null,
@@ -143,7 +143,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Gekoppelte Co-Change-Paare (Kopplungsgrad ≥ 0,3 bzw. ≥ 0,5 relativ zur selteneren Datei) ohne Abhängigkeitspfad der Länge ≤ 2 geteilt durch alle gekoppelten Paare.",
+    "definition": "Coupled co-change pairs (degree of coupling ≥ 0.3 or ≥ 0.5 relative to the less frequently changed file) without a dependency path of length ≤ 2 divided by all coupled pairs.",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -157,8 +157,8 @@
      "wong2011"
     ],
     "module": "be-14",
-    "name": "Anteil versteckter Kopplung",
-    "oneLiner": "Wie viel der gemeinsamen Änderungen hat keine sichtbare Code-Abhängigkeit?",
+    "name": "Share of hidden coupling",
+    "oneLiner": "How much of the shared changes has no visible code dependency?",
     "source": "heuristic:be-14",
     "status": "stable",
     "tool": null,
@@ -178,7 +178,7 @@
   {
    "contributors": [],
    "definition": {
-    "definition": "Anteil der hinzugefügten Zeilen, die innerhalb von weniger als 21 Tagen wieder gelöscht bzw. umgeschrieben werden (FIFO-Abgleich der numstat-Ereignisse pro Datei).",
+    "definition": "Share of the added lines that are deleted or rewritten again within less than 21 days (FIFO matching of the numstat events per file).",
     "direction": "lower_is_better",
     "factTemplate": null,
     "formula": null,
@@ -191,8 +191,8 @@
      "tornhill2015"
     ],
     "module": "be-14",
-    "name": "Rework-Rate",
-    "oneLiner": "Wie viel neuer Code wird kurz darauf wieder umgeschrieben?",
+    "name": "Rework rate",
+    "oneLiner": "How much new code is rewritten shortly afterwards?",
     "source": "heuristic:be-14",
     "status": "stable",
     "tool": null,

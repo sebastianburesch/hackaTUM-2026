@@ -8,7 +8,7 @@ import { cn } from "../../lib/cn";
 import { formatNumber } from "../../lib/format";
 import { useView } from "../../lib/queries";
 import { useDrawerState, useUrlState } from "../../lib/url-state";
-import { Badge, Card, CardHeader, EmptyState, ErrorState, FindingCard, GradeBadge, LoadingState, PageHeader } from "../../ui";
+import { Badge, Card, CardHeader, EmptyState, ErrorState, FindingCard, LoadingState, PageHeader } from "../../ui";
 
 type SystemView = Schemas["SystemView"];
 type Connection = Schemas["SystemConnection"];
@@ -25,7 +25,7 @@ const KIND_STROKE: Record<string, string> = {
 
 export const connectionId = (c: Connection) => `${c.kind}:${c.sourceRepo}>${c.targetRepo}`;
 
-/** `/system` (FE-15): repos (or subsystems) as nodes with grade, connections by kind, contracts with lines, system findings. */
+/** `/system` (FE-15): repos (or subsystems) as nodes, connections by kind, contracts with lines, system findings. */
 export default function SystemPage() {
   const { t } = useTranslation("system");
   const ctx = useAnalysisCtx();
@@ -105,7 +105,7 @@ function SystemGraph({ data, selected, onSelect }: { data: SystemView; selected:
               {r.key}
             </text>
             <text x={p.x} y={p.y + 14} textAnchor="middle" className="fill-fg-secondary text-[10px]">
-              {r.grade ? t("graph.grade", { grade: r.grade }) : r.role ?? ""}
+              {r.role ?? ""}
             </text>
           </g>
         );
@@ -141,7 +141,6 @@ function RepoList({ repos }: { repos: Repo[] }) {
       <ul className="space-y-2">
         {repos.map((r) => (
           <li key={r.key} className="flex items-center gap-3">
-            <GradeBadge grade={r.grade} size="sm" />
             <div className="min-w-0 flex-1">
               <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="text-small font-semibold text-link hover:underline">
                 {r.key}

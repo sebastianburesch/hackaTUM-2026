@@ -4,8 +4,7 @@ from app.domain.models.analysis import StructureSummary
 from app.domain.models.graph import CodeGraph, EdgeKind, MisplacedCandidate, ModulePartition
 from app.domain.models.history import CoChangePair, CoChangeTable
 from app.domain.models.metrics import MetricTable
-from app.domain.models.views import ArchitectureInsightsView
-from app.steps.structure import BlastRadius, Coupling, Cycles, Erosion, Insights, Propagation, Summary
+from app.steps.structure import BlastRadius, Coupling, Cycles, Erosion, Propagation, Summary
 from tests.support import load_fixture_artifacts, make_context
 
 
@@ -108,11 +107,3 @@ def test_summary_includes_cycle(tmp_path):
     assert output.largest_module_cycle == 2
 
 
-def test_insights_map_cycle_and_findings(tmp_path):
-    step = Insights()
-    output = step.run(make_context(step, tmp=tmp_path), step.Params()).artifacts["view.architecture.insights"]
-    assert isinstance(output, ArchitectureInsightsView)
-    assert any(
-        c.source == "module:order" and c.target == "module:payment" and c.in_cycle for c in output.area_matrix
-    )
-    assert output.heaviest_modules

@@ -19,14 +19,12 @@ from pydantic import BaseModel
 from app.contracts.stages import Scope
 from app.contracts.steps import STEP_SPECS, SYSTEM_MERGED_KEYS, StepSpec
 from app.domain.models.analysis import (
-    Calibration,
     ClassDesignTable,
     CloneIndex,
     DataFlowSet,
     HotspotTable,
     KnowledgeSummary,
     LintSummary,
-    NearDuplicateIndex,
     ProcessMetrics,
     RiskProfiles,
     StructureSummary,
@@ -50,7 +48,6 @@ from app.domain.models.llm import (
     LlmRawSet,
     ModuleLabels,
 )
-from app.domain.models.measures import MeasureList, MeasurePlan, SimulatorPayload
 from app.domain.models.metrics import MetricTable
 from app.domain.models.parse import (
     DependencyEdges,
@@ -68,28 +65,25 @@ from app.domain.models.system import SystemGraph
 from app.domain.models.testing import TestInventory, TestSummary
 from app.domain.models.timeline import DriftReport, SnapshotList, TimelineSeriesSet
 from app.domain.models.views import (
-    ArchitectureInsightsView,
+    ActionsView,
     ArchitectureLayersView,
     ArchitectureStyleView,
-    CareView,
     DataflowView,
     DependenciesView,
     DimensionView,
     FindingsIndexView,
     HotspotsView,
     LlmUsageView,
-    MethodologyView,
     OverviewView,
-    PlanView,
     QualityComplexityView,
     QualityLintView,
+    QualityMaintenanceView,
     QualityTestsView,
     SecurityView,
     SystemView,
     TeamView,
-    TimelineView,
 )
-from app.domain.models.visual import CompactFileGraph, DsmView, GraphView, ImageSet, TreemapView
+from app.domain.models.visual import CompactFileGraph, GraphView, ImageSet, TreemapView
 
 
 class Key:
@@ -120,7 +114,6 @@ class Key:
     CONTRACTS_INDEX = "contracts.index"
     HISTORY_COCHANGE = "history.cochange"
     HISTORY_OWNERSHIP = "history.ownership"
-    VIEW_DSM_MODULE = "view.dsm.module"
     VIEW_TREEMAP = "view.treemap"
     VIEW_FILEGRAPH = "view.filegraph"
     VIEW_IMAGES = "view.images"
@@ -128,9 +121,7 @@ class Key:
     DESIGN_CLASSES = "design.classes"
     COMPLEXITY_PROFILE = "complexity.profile"
     DUPLICATION_CLONES = "duplication.clones"
-    DUPLICATION_NEAR = "duplication.near"
     EVOLUTION_HOTSPOTS = "evolution.hotspots"
-    EVOLUTION_CALIBRATION = "evolution.calibration"
     EVOLUTION_SURVIVAL = "evolution.survival"
     EVOLUTION_PROCESS = "evolution.process"
     KNOWLEDGE_SUMMARY = "knowledge.summary"
@@ -143,8 +134,6 @@ class Key:
     FINDINGS_ALL = "findings.all"
     FINDINGS_SNIPPETS = "findings.snippets"
     FINDINGS_RANKED_INPUT = "findings.ranked_input"
-    MEASURES_CANDIDATES = "measures.candidates"
-    SIMULATOR_PAYLOAD = "simulator.payload"
     TIMELINE_SERIES = "timeline.series"
     TIMELINE_DRIFT = "timeline.drift"
     JUDGE_CANDIDATES = "judge.candidates"
@@ -154,30 +143,25 @@ class Key:
     JUDGE_PREVIEWS = "judge.previews"
     JUDGE_MODULE_LABELS = "judge.module_labels"
     REPORT_TOP_FINDINGS = "report.top_findings"
-    REPORT_PLAN = "report.plan"
     REPORT_NARRATIVE = "report.narrative"
     REPORT = "report"
-    EXPORT_METRICS_PARQUET = "export.metrics_parquet"
     SYSTEM_GRAPH = "system.graph"
     VIEW_OVERVIEW = "view.overview"
     VIEW_FINDINGS_INDEX = "view.findings_index"
-    VIEW_METHODOLOGY = "view.methodology"
     VIEW_ARCHITECTURE_STYLE = "view.architecture.style"
     VIEW_ARCHITECTURE_LAYERS = "view.architecture.layers"
-    VIEW_ARCHITECTURE_INSIGHTS = "view.architecture.insights"
     VIEW_HOTSPOTS = "view.hotspots"
     VIEW_QUALITY_COMPLEXITY = "view.quality.complexity"
     VIEW_QUALITY_LINT = "view.quality.lint"
     VIEW_QUALITY_TESTS = "view.quality.tests"
-    VIEW_CARE = "view.care"
+    VIEW_QUALITY_MAINTENANCE = "view.quality.maintenance"
     VIEW_SECURITY = "view.security"
     VIEW_TEAM = "view.team"
     VIEW_DEPENDENCIES = "view.dependencies"
     VIEW_DATAFLOW = "view.dataflow"
-    VIEW_PLAN = "view.plan"
-    VIEW_TIMELINE = "view.timeline"
     VIEW_SYSTEM = "view.system"
     VIEW_LLM_USAGE = "view.llm_usage"
+    VIEW_ACTIONS = "view.actions"
 
     @staticmethod
     def findings(step_id: str) -> str:
@@ -223,7 +207,6 @@ ARTIFACT_TYPES: dict[str, type[BaseModel]] = {
     Key.HISTORY_COCHANGE: CoChangeTable,
     Key.HISTORY_OWNERSHIP: OwnershipTable,
     "view.graph.*": GraphView,
-    Key.VIEW_DSM_MODULE: DsmView,
     Key.VIEW_TREEMAP: TreemapView,
     Key.VIEW_FILEGRAPH: CompactFileGraph,
     Key.VIEW_IMAGES: ImageSet,
@@ -234,9 +217,7 @@ ARTIFACT_TYPES: dict[str, type[BaseModel]] = {
     Key.DESIGN_CLASSES: ClassDesignTable,
     Key.COMPLEXITY_PROFILE: RiskProfiles,
     Key.DUPLICATION_CLONES: CloneIndex,
-    Key.DUPLICATION_NEAR: NearDuplicateIndex,
     Key.EVOLUTION_HOTSPOTS: HotspotTable,
-    Key.EVOLUTION_CALIBRATION: Calibration,
     Key.EVOLUTION_SURVIVAL: SurvivalCurves,
     Key.EVOLUTION_PROCESS: ProcessMetrics,
     Key.KNOWLEDGE_SUMMARY: KnowledgeSummary,
@@ -249,8 +230,6 @@ ARTIFACT_TYPES: dict[str, type[BaseModel]] = {
     Key.FINDINGS_ALL: FindingList,
     Key.FINDINGS_SNIPPETS: SnippetSet,
     Key.FINDINGS_RANKED_INPUT: FindingList,
-    Key.MEASURES_CANDIDATES: MeasureList,
-    Key.SIMULATOR_PAYLOAD: SimulatorPayload,
     Key.TIMELINE_SERIES: TimelineSeriesSet,
     Key.TIMELINE_DRIFT: DriftReport,
     Key.JUDGE_CANDIDATES: JudgeCandidates,
@@ -260,37 +239,32 @@ ARTIFACT_TYPES: dict[str, type[BaseModel]] = {
     Key.JUDGE_PREVIEWS: LlmPreviewSet,
     Key.JUDGE_MODULE_LABELS: ModuleLabels,
     Key.REPORT_TOP_FINDINGS: RankedFingerprints,
-    Key.REPORT_PLAN: MeasurePlan,
     Key.REPORT_NARRATIVE: NarrativeBundle,
     Key.REPORT: Report,
-    Key.EXPORT_METRICS_PARQUET: BinaryArtifact,
     Key.SYSTEM_GRAPH: SystemGraph,
     Key.VIEW_OVERVIEW: OverviewView,
     Key.VIEW_FINDINGS_INDEX: FindingsIndexView,
     "view.dimension.*": DimensionView,
-    Key.VIEW_METHODOLOGY: MethodologyView,
     Key.VIEW_ARCHITECTURE_STYLE: ArchitectureStyleView,
     Key.VIEW_ARCHITECTURE_LAYERS: ArchitectureLayersView,
-    Key.VIEW_ARCHITECTURE_INSIGHTS: ArchitectureInsightsView,
     Key.VIEW_HOTSPOTS: HotspotsView,
     Key.VIEW_QUALITY_COMPLEXITY: QualityComplexityView,
     Key.VIEW_QUALITY_LINT: QualityLintView,
     Key.VIEW_QUALITY_TESTS: QualityTestsView,
-    Key.VIEW_CARE: CareView,
+    Key.VIEW_QUALITY_MAINTENANCE: QualityMaintenanceView,
     Key.VIEW_SECURITY: SecurityView,
     Key.VIEW_TEAM: TeamView,
     Key.VIEW_DEPENDENCIES: DependenciesView,
     Key.VIEW_DATAFLOW: DataflowView,
-    Key.VIEW_PLAN: PlanView,
-    Key.VIEW_TIMELINE: TimelineView,
     Key.VIEW_SYSTEM: SystemView,
     Key.VIEW_LLM_USAGE: LlmUsageView,
+    Key.VIEW_ACTIONS: ActionsView,
 }
 
 PER_STEP_PATTERNS = ("findings/*", "metrics/*")
 """Patterns whose producer is the step named in the key itself."""
 
-BINARY_KEYS = frozenset({Key.EXPORT_METRICS_PARQUET, "view.images.*"})
+BINARY_KEYS = frozenset({"view.images.*"})
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,6 @@ from pydantic import Field
 from app.domain.models.common import Model, NonEmptyStr
 from app.domain.models.findings import Finding
 from app.domain.models.graph import Edge, Entity
-from app.domain.models.measures import Measure
 from app.domain.models.metrics import MetricDef, MetricRow
 from app.ports.metadata import AnalysisRecord, ExportRecord, JobRecord, ProjectRecord, RepositoryRecord
 
@@ -118,6 +117,8 @@ class AnalysisSummaryOut(Model):
 class StageProgress(Model):
     stage: int
     counts: dict[str, int]
+    planned: int = 0
+    """Steps of this stage in the execution plan (HEAD run); ``sum(counts) / planned`` is the stage progress."""
 
 
 class SystemPartOut(Model):
@@ -132,7 +133,6 @@ class AnalysisOut(AnalysisSummaryOut):
     coverage: dict[str, Any] | None
     tool_versions: dict[str, str] | None
     data_snapshots: list[dict[str, Any]] | None
-    robustness: dict[str, Any] | None
     system_parts: list[SystemPartOut] | None
     stages: list[StageProgress]
     views: list[str]
@@ -169,11 +169,6 @@ class FindingPageOut(Model):
     ranks: list[int]
     next_cursor: str | None
     total: int
-
-
-class MeasureOut(Model):
-    rank: int
-    measure: Measure
 
 
 class JobOut(Model):
@@ -213,14 +208,26 @@ class JobAccepted(Model):
     job_id: str
 
 
+class ActionsIn(Model):
+    limit: int | None = Field(default=100, ge=1)
+    """Findings handed to the LLM, most relevant first; ``null`` = all findings."""
+
+
 class ExportIn(Model):
     type: Literal["pptx", "sarif", "report_html", "report_pdf", "report_md"]
+
+
+class CompareExportIn(Model):
+    type: Literal["pptx", "report_html", "report_pdf"]
+    base: NonEmptyStr
+    head: NonEmptyStr
 
 
 class ExportOut(Model):
     id: str
     analysis_id: str | None
-    comparison_id: str | None
+    base_sha: str | None = None
+    head_sha: str | None = None
     type: str
     status: str
     created_at: datetime
@@ -232,43 +239,13 @@ class ExportOut(Model):
         return cls(
             id=e.id,
             analysis_id=e.analysis_id,
-            comparison_id=e.comparison_id,
+            base_sha=e.base_sha,
+            head_sha=e.head_sha,
             type=e.type,
             status=e.status,
             created_at=e.created_at,
             download_url=url,
         )
-
-
-class CompareSide(Model):
-    sha: str | None = None
-    ref: str | None = None
-    preset: str | None = None
-
-
-class ComparisonIn(Model):
-    repo_key: str | None = None
-    system: bool = False
-    base: CompareSide
-    head: CompareSide
-
-
-class ComparisonAccepted(Model):
-    comparison_id: str
-    job_ids: list[str]
-
-
-class ComparisonOut(Model):
-    id: str
-    project_id: str
-    base_analysis_id: str
-    head_analysis_id: str
-    status: str
-    verdict: str | None
-    preset: str | None
-    data: dict[str, Any] | None
-    created_at: datetime
-    finished_at: datetime | None
 
 
 class MetricValuesOut(Model):
@@ -289,19 +266,6 @@ class EntityDetailOut(Model):
     neighbours: list[NeighbourOut]
     cochange_partners: list[tuple[str, float]]
     children: list[Entity]
-
-
-class SearchHit(Model):
-    kind: Literal["module", "file", "symbol", "endpoint", "finding", "metric", "view"]
-    id: str
-    label: str
-    detail: str | None = None
-    score: float
-
-
-class SearchOut(Model):
-    query: str
-    hits: list[SearchHit]
 
 
 class SnippetOut(Model):

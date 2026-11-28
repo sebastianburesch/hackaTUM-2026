@@ -2,111 +2,111 @@
 # Generated from one table together with rules/grading/model.yaml; keep both in sync.
 - id: grading.cycle_code_share
   module: be-21
-  name: Code in Modulzyklen
-  one_liner: Wie viel Code steckt in Modulzyklen?
-  definition: Anteil der Codezeilen in Modulen, die Teil eines Modulzyklus sind (structure.summary).
+  name: Code in module cycles
+  one_liner: How much code is in module cycles?
+  definition: Share of the code lines in modules that are part of a module cycle (structure.summary).
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
   literature:
   - maccormack2006
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.conformance
   module: be-21
-  name: Architektur-Konformität
-  one_liner: Hält sich der Code an die erkannte Architektur?
-  definition: Anteil der Modulabhängigkeiten in erlaubter Richtung (structure.summary).
+  name: Architecture conformance
+  one_liner: Does the code follow the recognized architecture?
+  definition: Share of the module dependencies in the allowed direction (structure.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
   literature:
   - martin2002
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.propagation_cost
   module: be-21
-  name: Propagation Cost (Bewertung)
-  one_liner: Wie weit breitet sich eine Änderung im Mittel aus?
-  definition: Propagation Cost der Produktivdateien (ersatzweise aller Dateien) aus structure.summary.
+  name: Propagation cost
+  one_liner: How far does a change spread on average?
+  definition: Propagation cost of the production files (alternatively of all files) from structure.summary.
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
   literature:
   - maccormack2006
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.cross_module_edge_share
   module: be-21
-  name: Modulkopplung
-  one_liner: Wie viele Abhängigkeiten gehen über Modulgrenzen?
-  definition: Anteil der Dateiabhängigkeiten zwischen verschiedenen Modulen (structure.summary).
+  name: Module coupling
+  one_liner: How many dependencies cross module boundaries?
+  definition: Share of the file dependencies between different modules (structure.summary).
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
   literature:
   - parnas1972
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.ami
   module: be-21
-  name: Ordner ↔ Cluster (AMI)
-  one_liner: Passt die Ordnerstruktur zu den tatsächlichen Abhängigkeiten?
-  definition: Adjusted Mutual Information zwischen Ordner-Modulen und Abhängigkeits-Clustern (D3, structure.summary).
+  name: Folders ↔ clusters (AMI)
+  one_liner: Does the folder structure match the actual dependencies?
+  definition: Adjusted mutual information between folder modules and dependency clusters (D3, structure.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
   literature:
   - vinh2010
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.broken_contract_share
   module: be-21
-  name: Kaputte Verträge
-  one_liner: Wie viele HTTP-Aufrufe treffen keinen Endpunkt?
-  definition: Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).
+  name: Broken contracts
+  one_liner: How many HTTP calls hit no endpoint?
+  definition: Share of the client calls without a matching endpoint (D2, contracts.index).
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.lint_density
   module: be-21
-  name: Lint-Dichte
-  one_liner: Wie viele Lint-Befunde gibt es je 1000 Zeilen?
-  definition: Summe der Lint-Befunde je 1000 Codezeilen über alle Schweregrade (quality.lint, Baseline-Modus).
+  name: Lint density
+  one_liner: How many lint findings are there per 1,000 lines?
+  definition: Sum of the lint findings per 1,000 lines of code over all severities (quality.lint, baseline mode).
   unit: per_kloc
   direction: lower_is_better
   levels:
   - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.style_consistency
   module: be-21
-  name: Stil-Konsistenz
-  one_liner: Ist der Code einheitlich formatiert?
-  definition: Nach Codezeilen gewichteter Anteil der Dateien im dominanten Stil (quality.style).
+  name: Style consistency
+  one_liner: Is the code formatted consistently?
+  definition: Share of the files in the dominant style, weighted by code lines (quality.style).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.convention_entropy
   module: be-21
-  name: Konventions-Entropie
-  one_liner: Wie uneinheitlich sind Benennungen und Stil?
-  definition: Normalisierte Entropie der Konventionen (quality.style).
+  name: Convention entropy
+  one_liner: How inconsistent are naming and style?
+  definition: Normalized entropy of the conventions (quality.style).
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
   literature:
   - shannon1948
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.duplicated_line_share
   module: be-21
-  name: Duplikation
-  one_liner: Wie viel Code ist kopiert?
-  definition: Anteil duplizierter Codezeilen (duplication.clones). Stützstellen nach Heitlager et al. 2007.
+  name: Duplication
+  one_liner: How much code is copied?
+  definition: Share of duplicated code lines (duplication.clones). Support points after Heitlager et al. 2007.
   unit: ratio
   direction: lower_is_better
   levels:
@@ -115,50 +115,40 @@
   - heitlager2007
 - id: grading.test_ratio
   module: be-21
-  name: Test-Ratio
-  one_liner: Wie viel Testcode gibt es je Produktivcode?
-  definition: Testcodezeilen geteilt durch Produktivcodezeilen (tests.summary).
+  name: Test ratio
+  one_liner: How much test code is there per production code?
+  definition: Test code lines divided by production code lines (tests.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.test_coevolution
   module: be-21
-  name: Test-Koevolution
-  one_liner: Werden Tests zusammen mit dem Code geändert?
-  definition: Anteil der Produktiv-Commits, die auch Tests ändern (tests.summary).
+  name: Tests changed together with the code
+  one_liner: Are tests changed together with the code?
+  definition: Share of the production commits that also change tests (tests.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.static_reference_share
   module: be-21
-  name: Statische Testreferenzierung
-  one_liner: Wie viele Produktivdateien werden von einem Test erwähnt?
-  definition: Statisch geschätzter Anteil der Produktivdateien, die ein Test referenziert – keine Coverage (tests.summary).
+  name: Production code referenced by tests
+  one_liner: How many production files are mentioned by a test?
+  definition: Statically estimated share of the production files that a test references – not coverage (tests.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
-  source: heuristic:be-21
-- id: grading.imported_line_rate
-  module: be-21
-  name: Importierte Coverage
-  one_liner: Welche Zeilenabdeckung meldet die externe Quelle?
-  definition: Line Rate aus einer importierten Coverage-Quelle mit Commit-Bezug (tests.summary.imported_coverage).
-  unit: ratio
-  direction: higher_is_better
-  levels:
-  - repo
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.vuln_exposure
   module: be-21
-  name: Schwachstellen-Exposition
-  one_liner: Wie stark ist das Repo bekannten Schwachstellen ausgesetzt?
-  definition: Σ Schweregrad-Gewicht (kritisch 10, hoch 5, mittel 2, niedrig 1) × Erreichbarkeit (deklariert 0,3,
-    importiert 0,7, Symbol erreicht 1,0) × 2 bei KEV (security.vulns); null ohne Datenstand.
+  name: Vulnerability exposure
+  one_liner: How strongly is the repository exposed to known vulnerabilities?
+  definition: Σ severity weight (critical 10, high 5, medium 2, low 1) × reachability (declared 0.3, imported 0.7, symbol
+    reached 1.0) × 2 for KEV (security.vulns); null without a data snapshot.
   unit: index
   direction: lower_is_better
   levels:
@@ -166,40 +156,40 @@
   literature:
   - cvss
   - kev
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.truck_factor
   module: be-21
-  name: Truck Factor
-  one_liner: Wie viele Personen dürften ausfallen, bis Wissen verloren geht?
-  definition: Truck Factor nach Avelino et al. 2016 (knowledge.summary).
+  name: Truck factor
+  one_liner: How many people could drop out before knowledge is lost?
+  definition: Truck factor after Avelino et al. 2016 (knowledge.summary).
   unit: authors
   direction: higher_is_better
   levels:
   - repo
   literature:
   - avelino2016
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.knowledge_loss_share
   module: be-21
-  name: Wissensverlust
-  one_liner: Wie viel Code gehört inaktiven Autoren?
-  definition: Anteil der Dateien, deren Hauptautoren seit über 180 Tagen inaktiv sind (knowledge.summary).
+  name: Knowledge loss
+  one_liner: How much code belongs to inactive authors?
+  definition: Share of the files whose main authors have been inactive for more than 180 days (knowledge.summary).
   unit: ratio
   direction: lower_is_better
   levels:
   - repo
   literature:
   - fritz2014
-  source: heuristic:be-21
+  source: "heuristic:be-21"
 - id: grading.congruence
   module: be-21
-  name: Sozio-technische Kongruenz
-  one_liner: Arbeiten die richtigen Personen zusammen?
-  definition: Proxy der sozio-technischen Kongruenz nach Cataldo et al. 2008 (knowledge.summary).
+  name: Socio-technical congruence
+  one_liner: Do the right people work together?
+  definition: Proxy of the socio-technical congruence after Cataldo et al. 2008 (knowledge.summary).
   unit: ratio
   direction: higher_is_better
   levels:
   - repo
   literature:
   - cataldo2008
-  source: heuristic:be-21
+  source: "heuristic:be-21"
