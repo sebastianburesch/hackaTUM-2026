@@ -1,3 +1,78 @@
 {
-  "title": "Methodology"
+  "title": "Methodology",
+  "subtitle": "How every number is produced – definitions, formulas, thresholds, sources and limits",
+  "promise": {
+    "title": "Safety & determinism"
+  },
+  "robustness": {
+    "title": "Robustness",
+    "subtitle": "Two independent runs: identical top findings?",
+    "jaccard": "Top-10 Jaccard {{value}}",
+    "identical": "Report hash identical",
+    "different": "Report hash differs",
+    "none": "No robustness check yet.",
+    "start": "Start robustness check",
+    "queued": "Check queued"
+  },
+  "calibration": {
+    "title": "Calibration",
+    "precisionAt10": "Precision@10",
+    "lift": "Lift",
+    "spearmanRho": "Spearman ρ"
+  },
+  "llm": {
+    "title": "AI cost counter",
+    "enabled": "LLM enabled ({{provider}})",
+    "disabled": "LLM disabled – the analysis is complete without AI. Below the requests that would be made.",
+    "tokens": "Tokens",
+    "cost": "Cost",
+    "cache": "Cache rate",
+    "share": "Findings with AI",
+    "rejected": "Rejected answers",
+    "preview": "Estimated if enabled",
+    "previews_one": "View {{count}} prepared request",
+    "previews_other": "View {{count}} prepared requests",
+    "estimate": "≈ {{tokens}} tokens, {{cost}} €"
+  },
+  "coverage": {
+    "title": "Coverage",
+    "imports": "Import resolution {{rate}}",
+    "language": "Language",
+    "tier": "Depth",
+    "files": "Files",
+    "loc": "Lines of code",
+    "tiers": {
+      "precise": "precise",
+      "broad": "broad",
+      "universal": "universal"
+    },
+    "noGaps": "No failed steps.",
+    "missingRepos": "Missing repositories: {{repos}}"
+  },
+  "data": {
+    "title": "Tools & data status",
+    "snapshot": "{{source}} fetched on {{date}}",
+    "noSnapshots": "No external data sources queried."
+  },
+  "exports": {
+    "title": "Downloads",
+    "sarif": "SARIF",
+    "report_html": "Report (HTML)",
+    "report_pdf": "Report (PDF)",
+    "report_md": "Report (Markdown)",
+    "download": "Download file",
+    "running": "Export running ({{status}}) …"
+  },
+  "metrics": {
+    "title": "Metrics",
+    "count": "{{count}} metrics",
+    "search": "Search metric …"
+  },
+  "rules": {
+    "title": "Rules",
+    "count": "{{count}} rules"
+  },
+  "literature": {
+    "title": "Literature"
+  }
 }
