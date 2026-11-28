@@ -45,7 +45,7 @@ describe("app shell", () => {
   });
 
   it("shows placeholders for modules that are not built yet", async () => {
-    renderAt("/projects/demo-project/a/demo-analysis/hotspots");
+    renderAt("/projects/demo-project/a/demo-analysis/sql");
     expect(await screen.findByText("Wird gebaut")).toBeInTheDocument();
   });
 

@@ -1,3 +1,47 @@
 {
-  "title": "Security"
+  "title": "Security",
+  "subtitle": "Vulnerabilities prioritised by reachability, plus secrets, code patterns and configuration",
+  "noneFound": "Nothing found.",
+  "reach": {
+    "declared": "Declared",
+    "imported": "Imported",
+    "symbol_reached": "Symbol reached",
+    "confidence": "confidence {{value}}"
+  },
+  "data": {
+    "title": "Data status",
+    "snapshot": "{{source}} fetched on {{date}}",
+    "none": "No external vulnerability data queried."
+  },
+  "vulns": {
+    "title": "Vulnerabilities in dependencies",
+    "subtitle": "{{count}} entries, sorted by priority",
+    "none": "No known vulnerabilities.",
+    "noneWithGaps": "Note: see data status – not all sources were queried.",
+    "package": "Package",
+    "severity": "Severity",
+    "reach": "Reachability",
+    "kev": "Actively exploited (KEV)",
+    "fix": "Fixed in",
+    "upgrade": "Upgrade to {{version}}",
+    "noFix": "no fix available",
+    "manifest": "Manifest line"
+  },
+  "secrets": {
+    "title": "Secrets",
+    "hint": "Values are redacted"
+  },
+  "sast": {
+    "title": "Code patterns (SAST)",
+    "hint": "CWE/OWASP categories"
+  },
+  "config": {
+    "title": "Configuration",
+    "hint": "Docker, CI and infrastructure"
+  },
+  "section": {
+    "title": "Advisory",
+    "importers_one": "{{count}} import site",
+    "importers_other": "{{count}} import sites"
+  }
 }

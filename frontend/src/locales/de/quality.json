@@ -1,3 +1,76 @@
 {
-  "title": "Qualität"
+  "title": "Qualität",
+  "subtitle": "Komplexität, Duplikation, Lint, Coding Standard und Tests",
+  "none": "Keine Daten verfügbar.",
+  "metric": {
+    "ccn": "Zyklomatische Komplexität",
+    "cognitive": "Cognitive Complexity",
+    "nloc": "Codezeilen",
+    "ccn_sum": "CCN gesamt",
+    "loc_code": "Codezeilen",
+    "test_ratio": "Test-Ratio",
+    "static_reference_share": "Statisch referenziert"
+  },
+  "profile": {
+    "title": "Risikoprofile",
+    "subtitle": "Anteil der Codezeilen nach Komplexitätsklasse (SIG-Methode)",
+    "repo": "Ganzes Repository",
+    "surrogate": "Ersatzmetrik",
+    "bucket": {
+      "0": "niedrig ({{range}})",
+      "1": "mittel ({{range}})",
+      "2": "hoch ({{range}})",
+      "3": "sehr hoch ({{range}})"
+    }
+  },
+  "duplication": {
+    "title": "Duplikation",
+    "lines": "Duplizierte Zeilen",
+    "near": "Beinahe-Duplikate",
+    "clone": "Klon {{n}} ansehen",
+    "none": "Keine Klone gefunden."
+  },
+  "complexity": {
+    "title": "Komplexeste Funktionen",
+    "subtitle": "Kandidaten für Vereinfachung",
+    "function": "Funktion"
+  },
+  "lint": {
+    "title": "Lint",
+    "density": "Lint-Dichte pro Modul",
+    "noDensity": "Keine Lint-Befunde.",
+    "rule": "Regel",
+    "tool": "Tool",
+    "count": "Anzahl",
+    "mode": {
+      "baseline": "Neutrale Baseline-Konfiguration (Repo hat keine eigene)",
+      "repo_config": "Konfiguration des Repos"
+    },
+    "curated": "Kuratierte Regeln mit Treffern",
+    "curatedLink": "Befund {{n}}",
+    "skipped": "Nicht anwendbar:"
+  },
+  "standard": {
+    "title": "Coding Standard",
+    "subtitle": "Deklarierte Regeln und tatsächlich gelebter Stil",
+    "consistency": "Stil-Konsistenz",
+    "entropy": "Konventions-Entropie",
+    "entropyHint": "0 = einheitlich, höher = gemischt",
+    "declared": "Deklariert:",
+    "noneDeclared": "keine Konfiguration gefunden",
+    "noDeviations": "Keine auffälligen Abweichungen."
+  },
+  "tests": {
+    "title": "Tests",
+    "ratio": "Test-Ratio",
+    "ratioHint": "Testcode zu Produktivcode",
+    "coevolution": "Koevolution",
+    "coevolutionHint": "Änderungen, bei denen Tests mitgeändert wurden",
+    "staticRef": "Statisch referenziert",
+    "staticRefHint": "Produktivdateien, die ein Test importiert – keine Coverage",
+    "coverage": "Importierte Coverage",
+    "coverageSource": "Quelle: {{source}}",
+    "noCoverage": "Keine Coverage-Daten importiert",
+    "module": "Modul"
+  }
 }

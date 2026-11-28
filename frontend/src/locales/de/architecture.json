@@ -1,3 +1,117 @@
 {
-  "title": "Architektur"
+  "title": "Architektur",
+  "subtitle": "Module, Abhängigkeiten und wo die Struktur bricht",
+  "viewLabel": "Darstellung",
+  "view": {
+    "graph": "Graph",
+    "dsm": "DSM",
+    "layers": "Schichten",
+    "insights": "Bereiche"
+  },
+  "style": {
+    "detected": "Erkannter Stil:",
+    "confidence": "Konfidenz {{value}}",
+    "alternatives": "Alternativen:",
+    "configs": "Explizite Architekturregeln: {{files}}",
+    "name": {
+      "layered": "Schichtenarchitektur",
+      "hexagonal": "Hexagonal",
+      "clean": "Clean Architecture",
+      "feature_sliced": "Feature-Sliced",
+      "modular_monolith": "Modularer Monolith",
+      "microservices": "Microservices",
+      "mvc": "MVC",
+      "unknown": "nicht erkennbar"
+    }
+  },
+  "crumb": {
+    "label": "Ebene",
+    "repo": "Repository"
+  },
+  "graph": {
+    "empty": "Keine Knoten auf dieser Ebene.",
+    "summary": "{{nodes}} Knoten, {{edges}} Abhängigkeiten. Problemkanten: {{problems}}",
+    "hiddenTitle": "Versteckte Kopplung: {{a}} und {{b}} ändern sich zu {{p}} % gemeinsam, ohne Import-Beziehung",
+    "weight": "Gewicht {{w}}",
+    "size": "{{size}} Codezeilen",
+    "drillHint": "Doppelklick für Details",
+    "problemsOnly": "Nur Probleme",
+    "hidden": "Versteckte Kopplung (gestrichelt)",
+    "overlay": "Färbung",
+    "overlayKind": {
+      "none": "keine",
+      "size": "Größe (LOC)",
+      "findings": "Anzahl Findings"
+    },
+    "clearFocus": "Fokus aufheben",
+    "noLevel": "Für diese Ebene gibt es keine Darstellung.",
+    "noLevelBody": "Die Detailebene wurde für diese Analyse nicht vorberechnet.",
+    "whatDoISee": "Was sehe ich? Kästen sind Module (Größe = Codezeilen), Pfeile Abhängigkeiten (Dicke = Anzahl Importe). Rot: Zyklus oder Schichtverletzung. Klick öffnet Details, Doppelklick geht eine Ebene tiefer.",
+    "noHidden": "Keine versteckte Kopplung über Modulgrenzen gefunden."
+  },
+  "edge": {
+    "normal": "normal",
+    "cycle": "Zyklus",
+    "violation": "Verletzung",
+    "contract": "Vertrag"
+  },
+  "layer": {
+    "presentation": "Präsentation",
+    "application": "Anwendung",
+    "domain": "Domäne",
+    "persistence": "Persistenz",
+    "infrastructure": "Infrastruktur",
+    "shared": "Gemeinsam"
+  },
+  "list": {
+    "module": "Module",
+    "dir": "Verzeichnisse",
+    "file": "Dateien",
+    "subsystem": "Teilsysteme",
+    "findings_one": "{{count}} Finding",
+    "findings_other": "{{count}} Findings"
+  },
+  "dsm": {
+    "title": "Abhängigkeitsmatrix (DSM)",
+    "legend": "Zeile hängt von Spalte ab. Einträge unterhalb der Diagonale laufen rückwärts gegen die Schichtung.",
+    "empty": "Keine Matrix verfügbar.",
+    "ordering": "Sortierung: {{ordering}}",
+    "kind": {
+      "forward": "vorwärts",
+      "backward": "rückwärts",
+      "cycle": "Zyklus"
+    }
+  },
+  "layers": {
+    "title": "Schichten",
+    "subtitle": "{{count}} Findings zu Schichtverletzungen",
+    "empty": "Keine Schichten erkannt",
+    "emptyBody": "Schichtregeln gelten nur, wenn das Repo genug Dateien mit Schichtnamen hat.",
+    "files_one": "{{count}} Datei",
+    "files_other": "{{count}} Dateien",
+    "violations_one": "{{count}} Verletzung",
+    "violations_other": "{{count}} Verletzungen",
+    "violationLink": "Verletzung {{n}} ansehen"
+  },
+  "insights": {
+    "attention": "Braucht Aufmerksamkeit",
+    "attentionHint": "Die wichtigsten Architektur-Findings",
+    "none": "Nichts gefunden.",
+    "cycles": "Zyklen",
+    "cyclesHint": "Module, die sich gegenseitig brauchen",
+    "runtime": "Laufzeit",
+    "typeOnly": "nur Typen",
+    "details": "Details",
+    "noCycles": "Keine Zyklen.",
+    "heaviest": "Schwerste Module",
+    "module": "Modul",
+    "findings": "Findings",
+    "areas": "Bereichsmatrix",
+    "areasHint": "Wer hängt von wem ab (Zeile → Spalte)"
+  },
+  "metric": {
+    "loc_code": "Codezeilen",
+    "fan_in": "Fan-in",
+    "fan_out": "Fan-out"
+  }
 }
