@@ -95,6 +95,7 @@ def month_start(value: datetime, offset: int) -> datetime:
 @register_step
 class Snapshots(RepositoryStep):
     id = "repository.snapshots"
+    version = "1.0.1"
     scope = Scope.HISTORY
     requires = ("repo.head",)
     provides = ("repo.snapshots",)
@@ -110,8 +111,12 @@ class Snapshots(RepositoryStep):
         selected[head.sha]["head"] = None
         dates = {head.sha: end}
 
-        def add(when: datetime, marker: SnapshotMarker, label: str | None = None) -> None:
-            sha = git.first_parent_before(head.sha, when)
+        def add(
+            when: datetime, marker: SnapshotMarker, label: str | None = None, *, inclusive: bool = False
+        ) -> None:
+            # Git's --before includes the matching second. Pinned dates are strictly before midnight.
+            boundary = when if inclusive else when - timedelta(seconds=1)
+            sha = git.first_parent_before(head.sha, boundary)
             if sha is None:
                 return
             if sha not in dates:
@@ -134,7 +139,7 @@ class Snapshots(RepositoryStep):
             for name, sha in sorted(git.tags()):
                 tagged = git.commit_meta(sha).committer_date.astimezone(UTC)
                 if start <= tagged <= end:
-                    add(tagged + timedelta(microseconds=1), "tag", name)
+                    add(tagged, "tag", name, inclusive=True)
 
         span = (end.year - start.year) * 12 + end.month - start.month
         step = max(params.baseline_step_months, math.ceil((span + 1) / params.max_snapshots))
