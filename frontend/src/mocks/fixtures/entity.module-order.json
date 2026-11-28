@@ -55,6 +55,11 @@
   },
   {
    "entityId": "module:order",
+   "metricId": "cognitive_complexity_high_risk_share",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
    "metricId": "cut_import_count",
    "value": 1.0
   },
@@ -100,6 +105,11 @@
   },
   {
    "entityId": "module:order",
+   "metricId": "near_duplicate_rate",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
    "metricId": "pagerank",
    "value": 0.13338
   },
@@ -107,6 +117,16 @@
    "entityId": "module:order",
    "metricId": "propagation_cost",
    "value": 0.375
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "unit_complexity_high_risk_share",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "unit_size_high_risk_share",
+   "value": 0.0
   }
  ],
  "neighbours": [

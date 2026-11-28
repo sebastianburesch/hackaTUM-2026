@@ -210,15 +210,22 @@ RUN uv sync --frozen --no-dev --extra analysis
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-13.dockerfile-fragment ---
-# BE-13 · Komplexität & Duplikation – tool installation for the worker image (Abschnitt 19.2). Owned by BE-13.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# Binary and hashes: https://github.com/kucherenko/jscpd/releases/tag/v5.4.3
+ARG TARGETARCH
+ARG JSCPD_VERSION=5.4.3
+ARG JSCPD_AMD64_SHA256=291452d6005e3fa17b531552bf76f87ff85bc4ae31533e0c17a7997f84079868
+ARG JSCPD_ARM64_SHA256=f363875348817f8e999ca090266b1265ba29322d6b5d1f6280aa0d136ab1ca9e
+RUN case "${TARGETARCH}" in \
+      amd64) jscpd_arch=x64; jscpd_sha=${JSCPD_AMD64_SHA256} ;; \
+      arm64) jscpd_arch=arm64; jscpd_sha=${JSCPD_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/jscpd.tar.gz "https://github.com/kucherenko/jscpd/releases/download/v${JSCPD_VERSION}/jscpd-linux-${jscpd_arch}-musl.tar.gz" \
+ && echo "${jscpd_sha}  /tmp/jscpd.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/jscpd \
+ && tar -xzf /tmp/jscpd.tar.gz -C /opt/tools/jscpd jscpd \
+ && rm /tmp/jscpd.tar.gz \
+ && register-tool jscpd /opt/tools/jscpd/jscpd "${JSCPD_VERSION}"
 
 # --- be-14.dockerfile-fragment ---
 # BE-14 · Evolution – tool installation for the worker image (Abschnitt 19.2). Owned by BE-14.

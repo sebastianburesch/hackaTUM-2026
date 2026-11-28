@@ -1,7 +1,7 @@
 {
  "commitDate": null,
  "commitSha": null,
- "configHash": "76e1f1b8eb8c7d2840ded3544160ee630cddabe9a33515109737e3baac93441f",
+ "configHash": "a00d0078f908482e4d40916b8941a599eac3951384bff8a5e1e639f2be708548",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -25,6 +25,13 @@
     "reason": "missing input: history.commits",
     "status": "skipped",
     "step_id": "analyze.change_entropy"
+   },
+   {
+    "details": {},
+    "module_id": "be-13",
+    "reason": "tool 'jscpd' not installed",
+    "status": "not_applicable",
+    "step_id": "analyze.duplication"
    },
    {
     "details": {},
@@ -85,7 +92,6 @@
   ],
   "stubbed_keys": [
    "complexity.functions",
-   "complexity.profile",
    "contracts.dataflow",
    "contracts.index",
    "contracts.specs",
@@ -95,9 +101,6 @@
    "deps.internal",
    "deps.inventory",
    "deps.manifests",
-   "design.classes",
-   "duplication.clones",
-   "duplication.near",
    "evolution.calibration",
    "evolution.hotspots",
    "evolution.process",
@@ -105,16 +108,10 @@
    "findings/analyze.change_amplification",
    "findings/analyze.change_coupling",
    "findings/analyze.coding_standard",
-   "findings/analyze.cohesion",
-   "findings/analyze.complexity_findings",
-   "findings/analyze.concerns",
    "findings/analyze.contracts",
    "findings/analyze.conway",
    "findings/analyze.curated_rules",
    "findings/analyze.dead_code",
-   "findings/analyze.duplication",
-   "findings/analyze.entity_leak",
-   "findings/analyze.god_class",
    "findings/analyze.hotspots",
    "findings/analyze.licenses",
    "findings/analyze.lint.biome",
@@ -156,16 +153,10 @@
    "metrics/analyze.change_coupling",
    "metrics/analyze.change_entropy",
    "metrics/analyze.coding_standard",
-   "metrics/analyze.cohesion",
-   "metrics/analyze.complexity_profile",
-   "metrics/analyze.concerns",
    "metrics/analyze.contracts",
    "metrics/analyze.conway",
    "metrics/analyze.curated_rules",
    "metrics/analyze.dead_code",
-   "metrics/analyze.duplication",
-   "metrics/analyze.entity_leak",
-   "metrics/analyze.god_class",
    "metrics/analyze.hotspots",
    "metrics/analyze.lint.biome",
    "metrics/analyze.lint.checkstyle",
@@ -175,10 +166,8 @@
    "metrics/analyze.lint.ruff",
    "metrics/analyze.lint.shellcheck",
    "metrics/analyze.many_cooks",
-   "metrics/analyze.near_duplicates",
    "metrics/analyze.outdated",
    "metrics/analyze.ownership",
-   "metrics/analyze.responsibilities",
    "metrics/analyze.rework",
    "metrics/analyze.security.config",
    "metrics/analyze.security.deps",
@@ -219,7 +208,6 @@
    "view.methodology",
    "view.overview",
    "view.plan",
-   "view.quality.complexity",
    "view.quality.lint",
    "view.quality.tests",
    "view.security",
@@ -228,11 +216,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T15:34:36.113051Z",
+ "createdAt": "2026-11-28T15:46:34.308871Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T15:34:45.462206Z",
+ "finishedAt": "2026-11-28T15:46:43.486506Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -265,9 +253,10 @@
   },
   {
    "counts": {
+    "not_applicable": 1,
     "skipped": 8,
-    "stubbed": 37,
-    "succeeded": 9
+    "stubbed": 27,
+    "succeeded": 18
    },
    "stage": 5
   },
@@ -280,13 +269,13 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 19,
-    "succeeded": 3
+    "stubbed": 18,
+    "succeeded": 4
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T15:34:45.408044Z",
+ "startedAt": "2026-11-28T15:46:43.411167Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -359,7 +348,9 @@
   "plugin:broad-typescript": "1.0.0",
   "plugin:broad-visual-basic": "1.0.0",
   "plugin:broad-zig": "1.0.0",
+  "plugin:go": "1.0.0+tree-sitter-language-pack/0.13.0",
   "plugin:java": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:python": "1.0.0+cpython-3.12-ast",
   "plugin:typescript": "1.0.0+tree-sitter-language-pack/0.13.0"
  },
  "views": [

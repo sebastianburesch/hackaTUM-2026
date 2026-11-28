@@ -307,6 +307,25 @@
    "whyImportant": null
   },
   {
+   "definition": "Statisch erkannte Fremdzugriffe aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "atfd",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Statisch erkannte Fremdzugriffe",
+   "oneLiner": "Statisch erkannte Fremdzugriffe",
+   "source": "lanza2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anteil kürzester Abhängigkeitspfade durch den Knoten im statischen Abhängigkeitsgraphen.",
    "direction": "neutral",
    "factTemplate": null,
@@ -365,7 +384,7 @@
    "module": "be-13",
    "name": "Zyklomatische Komplexität",
    "oneLiner": "Wie viele unabhängige Pfade hat die Funktion?",
-   "source": null,
+   "source": "mccabe1976",
    "status": "draft",
    "tool": "lizard",
    "unit": "paths",
@@ -394,6 +413,28 @@
    "whyImportant": null
   },
   {
+   "definition": "Zeilen im Klon aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "clone_lines",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen im Klon",
+   "oneLiner": "Zeilen im Klon",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Cognitive Complexity nach Campbell (2018) pro Funktion.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -408,10 +449,32 @@
    "module": "be-13",
    "name": "Cognitive Complexity",
    "oneLiner": "Wie schwer ist die Funktion zu lesen?",
-   "source": null,
+   "source": "campbell2018",
    "status": "draft",
    "tool": null,
    "unit": "points",
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in schwer verständlichen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cognitive_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in schwer verständlichen Funktionen",
+   "oneLiner": "Zeilen in schwer verständlichen Funktionen",
+   "source": "campbell2018",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -429,7 +492,7 @@
    "module": "be-12",
    "name": "Verantwortungsbereiche",
    "oneLiner": "Wie viele technische Bereiche berührt die Klasse?",
-   "source": null,
+   "source": "lanza2006",
    "status": "draft",
    "tool": null,
    "unit": "concerns",
@@ -557,6 +620,47 @@
    "name": "Vererbungstiefe",
    "oneLiner": "Vererbungstiefe",
    "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil duplizierter Zeilen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "duplicated_line_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Anteil duplizierter Zeilen",
+   "oneLiner": "Anteil duplizierter Zeilen",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Endpunkte mit Persistenztypen aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "entity_leak_count",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Endpunkte mit Persistenztypen",
+   "oneLiner": "Endpunkte mit Persistenztypen",
+   "source": "heuristic:be-12",
    "status": "stable",
    "tool": null,
    "unit": null,
@@ -761,6 +865,25 @@
    "whyImportant": null
   },
   {
+   "definition": "Erreichte fremde Module aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "foreign_modules",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Erreichte fremde Module",
+   "oneLiner": "Erreichte fremde Module",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Perzentilrang der Änderungen × Perzentilrang der Komplexität.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -782,6 +905,142 @@
    "whyImportant": null
   },
   {
+   "definition": "Importe nach application aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_application",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach application",
+   "oneLiner": "Importe nach application",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach domain aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_domain",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach domain",
+   "oneLiner": "Importe nach domain",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach infrastructure aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_infrastructure",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach infrastructure",
+   "oneLiner": "Importe nach infrastructure",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach persistence aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_persistence",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach persistence",
+   "oneLiner": "Importe nach persistence",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach presentation aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_presentation",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach presentation",
+   "oneLiner": "Importe nach presentation",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach shared aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_shared",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach shared",
+   "oneLiner": "Importe nach shared",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil hoher Einrückungskomplexität aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "indent_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Anteil hoher Einrückungskomplexität",
+   "oneLiner": "Anteil hoher Einrückungskomplexität",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Instabilität im statischen Abhängigkeitsgraphen.",
    "direction": "neutral",
    "factTemplate": null,
@@ -798,6 +1057,25 @@
    "name": "Instabilität",
    "oneLiner": "Instabilität",
    "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "God-Class-Kandidat aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "is_god_class",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "God-Class-Kandidat",
+   "oneLiner": "God-Class-Kandidat",
+   "source": "lanza2006",
    "status": "stable",
    "tool": null,
    "unit": null,
@@ -884,7 +1162,7 @@
    "module": "be-12",
    "name": "LCOM4",
    "oneLiner": "In wie viele unabhängige Teile zerfällt die Klasse?",
-   "source": null,
+   "source": "hitz1995",
    "status": "draft",
    "tool": null,
    "unit": "components",
@@ -1036,6 +1314,28 @@
    "whyImportant": null
   },
   {
+   "definition": "Beinahe-Duplikate je 1.000 Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "near_duplicate_rate",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Beinahe-Duplikate je 1.000 Funktionen",
+   "oneLiner": "Beinahe-Duplikate je 1.000 Funktionen",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Normalisierte gegenseitige Information im statischen Abhängigkeitsgraphen.",
    "direction": "neutral",
    "factTemplate": null,
@@ -1096,6 +1396,28 @@
    "name": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
    "oneLiner": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
    "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Parameter pro Funktion aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "parameter_count",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Parameter pro Funktion",
+   "oneLiner": "Parameter pro Funktion",
+   "source": "heuristic:be-13",
    "status": "stable",
    "tool": null,
    "unit": null,
@@ -1323,6 +1645,91 @@
    "whyImportant": null
   },
   {
+   "definition": "Kohäsion öffentlicher Methoden aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "tcc",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Kohäsion öffentlicher Methoden",
+   "oneLiner": "Kohäsion öffentlicher Methoden",
+   "source": "bieman1995",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in komplexen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in komplexen Funktionen",
+   "oneLiner": "Zeilen in komplexen Funktionen",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Codezeilen pro Funktion aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_nloc",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Codezeilen pro Funktion",
+   "oneLiner": "Codezeilen pro Funktion",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in großen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_size_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in großen Funktionen",
+   "oneLiner": "Zeilen in großen Funktionen",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Summe der zyklomatischen Komplexität aller Methoden der Klasse.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -1337,7 +1744,7 @@
    "module": "be-12",
    "name": "Weighted Methods per Class",
    "oneLiner": "Wie viel Logik steckt in der Klasse?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "complexity",

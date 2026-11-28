@@ -147,8 +147,8 @@
  },
  "snippets": [
   {
-   "content": "import org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
-   "firstLine": 4,
+   "content": "import de.example.shop.inventory.api.InventoryApi;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
+   "firstLine": 3,
    "highlight": [
     29,
     29

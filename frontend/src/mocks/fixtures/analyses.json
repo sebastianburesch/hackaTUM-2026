@@ -2,10 +2,10 @@
  {
   "commitDate": "2025-05-05T16:45:00Z",
   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-  "createdAt": "2026-11-28T15:34:36.112937Z",
+  "createdAt": "2026-11-28T15:46:34.308764Z",
   "deduplicatedTo": null,
   "error": null,
-  "finishedAt": "2026-11-28T15:34:42.838957Z",
+  "finishedAt": "2026-11-28T15:46:40.838531Z",
   "id": "demo-analysis",
   "jobId": "demo-job-1",
   "kind": "repo",
@@ -13,7 +13,7 @@
   "ref": null,
   "repoKey": "layered-java",
   "repositoryId": "demo-id-11",
-  "startedAt": "2026-11-28T15:34:36.113795Z",
+  "startedAt": "2026-11-28T15:46:34.309553Z",
   "status": "succeeded",
   "summary": {
    "capped": false,
