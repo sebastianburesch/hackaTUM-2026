@@ -48,7 +48,7 @@ COPY backend/docker/register-tool.py /usr/local/bin/register-tool
 RUN chmod 0755 /usr/local/bin/register-tool \
  && register-tool git /usr/bin/git "$(git --version | cut -d' ' -f3)" \
  && python -c "from pathlib import Path; from app.adapters.git.hardening import install_hardening; install_hardening(Path('/opt/reposcope'))" \
- && mkdir -p /data/artifacts /data/repo-cache /data/workspaces \
+ && mkdir -p /data/artifacts /data/repo-cache/parse-cache /data/workspaces \
  && chown -R 10001:10001 /data
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -414,6 +414,10 @@ ARG OPENGREP_RULES_SHA256=9a5f1cd5c625418cc1c776120123e2d4371df9bb66e099426b17c3
 ARG TRIVY_VERSION=0.76.2
 ARG TRIVY_AMD64_SHA256=bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
 ARG TRIVY_ARM64_SHA256=ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3
+# opengrep writes a log, settings and a version cache below $HOME, which is read-only in the worker container.
+ENV SEMGREP_LOG_FILE=/tmp/opengrep/semgrep.log \
+    SEMGREP_SETTINGS_FILE=/tmp/opengrep/settings.yml \
+    SEMGREP_VERSION_CACHE_PATH=/tmp/opengrep/version
 RUN case "${TARGETARCH}" in \
       amd64) gl_arch=x64; gl_sha=${GITLEAKS_AMD64_SHA256}; og_arch=x86; og_sha=${OPENGREP_AMD64_SHA256}; tv_arch=64bit; tv_sha=${TRIVY_AMD64_SHA256} ;; \
       arm64) gl_arch=arm64; gl_sha=${GITLEAKS_ARM64_SHA256}; og_arch=aarch64; og_sha=${OPENGREP_ARM64_SHA256}; tv_arch=ARM64; tv_sha=${TRIVY_ARM64_SHA256} ;; \
@@ -429,6 +433,8 @@ RUN case "${TARGETARCH}" in \
  && curl -fsSL -o /opt/tools/opengrep/opengrep "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_manylinux_${og_arch}" \
  && echo "${og_sha}  /opt/tools/opengrep/opengrep" | sha256sum -c - \
  && chmod 0755 /opt/tools/opengrep/opengrep \
+ && mkdir -p /home/reposcope && HOME=/home/reposcope /opt/tools/opengrep/opengrep --version \
+ && chown -R 10001:10001 /home/reposcope \
  && register-tool opengrep /opt/tools/opengrep/opengrep "${OPENGREP_VERSION}" --version-args --version \
  && curl -fsSL -o /tmp/opengrep-rules.tar.gz "https://codeload.github.com/opengrep/opengrep-rules/tar.gz/${OPENGREP_RULES_COMMIT}" \
  && echo "${OPENGREP_RULES_SHA256}  /tmp/opengrep-rules.tar.gz" | sha256sum -c - \
@@ -436,7 +442,7 @@ RUN case "${TARGETARCH}" in \
  && tar -xzf /tmp/opengrep-rules.tar.gz -C /app/rules/security/opengrep-rules --strip-components=1 --wildcards \
       --exclude='*.test.yaml' --exclude='*.fixed.*' \
       '*/LICENSE' '*/python/*.yaml' '*/java/*.yaml' '*/javascript/*.yaml' '*/typescript/*.yaml' '*/go/*.yaml' \
-      '*/kotlin/*.yaml' '*/csharp/*.yaml' '*/php/*.yaml' '*/ruby/*.yaml' '*/scala/*.yaml' '*/rust/*.yaml' \
+      '*/kotlin/*.yaml' '*/csharp/*.yaml' '*/php/*.yaml' '*/ruby/*.yaml' '*/scala/*.yaml' \
       '*/c/*.yaml' '*/swift/*.yaml' \
  && rm /tmp/opengrep-rules.tar.gz \
  && curl -fsSL -o /tmp/trivy.tar.gz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-${tv_arch}.tar.gz" \
@@ -467,7 +473,7 @@ ARG GRAPHVIZ_VERSION=2.42.2-7+deb12u1
 RUN apt-get update \
  && apt-get install -y --no-install-recommends "graphviz=${GRAPHVIZ_VERSION}" \
  && rm -rf /var/lib/apt/lists/* \
- && register-tool dot /usr/bin/dot "${GRAPHVIZ_VERSION}"
+ && register-tool dot /usr/bin/dot "${GRAPHVIZ_VERSION}" --version-args -V
 
 # --- be-21.dockerfile-fragment ---
 # BE-21 · Bewertung – tool installation for the worker image (Abschnitt 19.2). Owned by BE-21.

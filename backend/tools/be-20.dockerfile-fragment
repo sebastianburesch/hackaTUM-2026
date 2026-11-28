@@ -7,4 +7,4 @@ ARG GRAPHVIZ_VERSION=2.42.2-7+deb12u1
 RUN apt-get update \
  && apt-get install -y --no-install-recommends "graphviz=${GRAPHVIZ_VERSION}" \
  && rm -rf /var/lib/apt/lists/* \
- && register-tool dot /usr/bin/dot "${GRAPHVIZ_VERSION}"
+ && register-tool dot /usr/bin/dot "${GRAPHVIZ_VERSION}" --version-args -V

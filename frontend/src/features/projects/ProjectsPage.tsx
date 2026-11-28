@@ -7,7 +7,7 @@ import type { Grade, ProjectOut } from "../../lib/api";
 import { formatDate, shortSha } from "../../lib/format";
 import { useAnalysis, useProjects } from "../../lib/queries";
 import { Badge, Button, Card, EmptyState, ErrorState, GradeBadge, LoadingState, PageHeader, Sparkline, TrendIndicator } from "../../ui";
-import { headline, runTarget, useDeleteProject, useProjectAnalyses, useStartAnalysis, type AnalysisSummary } from "./api";
+import { headline, runUrl, runUrlFor, useDeleteProject, useProjectAnalyses, useStartAnalysis, type AnalysisSummary } from "./api";
 import { EXAMPLES } from "./examples";
 
 interface Trend {
@@ -85,8 +85,8 @@ function ProjectCard({ project }: { project: ProjectOut }) {
   const reanalyse = () =>
     start.mutate(project.id, {
       onSuccess: (out) => {
-        const job = runTarget(out);
-        if (job) void navigate(`/runs/${job}`);
+        const url = runUrlFor(out);
+        if (url) void navigate(url);
       },
     });
 
@@ -123,7 +123,7 @@ function ProjectCard({ project }: { project: ProjectOut }) {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {active?.jobId ? (
-            <Link to={`/runs/${active.jobId}`}>
+            <Link to={runUrl(active.jobId, [[active.jobId, active.id]])}>
               <Button size="sm">{t("progress")}</Button>
             </Link>
           ) : (

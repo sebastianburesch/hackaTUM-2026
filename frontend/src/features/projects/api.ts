@@ -18,6 +18,20 @@ export function runTarget(out: AnalysisRequestOut): string | null {
   return out.systemJobId ?? out.jobIds[0] ?? null;
 }
 
+/** Link to the run page; `analyses=job:analysis,…` lets it show live progress before the job has a result. */
+export function runUrl(jobId: string, pairs: [string | null | undefined, string | null | undefined][]): string {
+  const known = pairs.filter((p): p is [string, string] => Boolean(p[0] && p[1])).map(([j, a]) => `${j}:${a}`);
+  return known.length ? `/runs/${jobId}?analyses=${encodeURIComponent(known.join(","))}` : `/runs/${jobId}`;
+}
+
+export function runUrlFor(out: AnalysisRequestOut): string | null {
+  const job = runTarget(out);
+  if (!job) return null;
+  const pairs: [string | null, string | null][] = out.jobIds.map((j, i) => [j, out.analysisIds[i] ?? null]);
+  pairs.push([out.systemJobId ?? null, out.systemAnalysisId ?? null]);
+  return runUrl(job, pairs);
+}
+
 export function useStartAnalysis() {
   const client = useQueryClient();
   return useMutation({

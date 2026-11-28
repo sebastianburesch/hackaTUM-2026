@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { Button, Card, PageHeader, Toggle } from "../../ui";
-import { runTarget, useCreateProject, type RepoIn } from "./api";
+import { runUrlFor, useCreateProject, type RepoIn } from "./api";
 import { EXAMPLES } from "./examples";
 import { parseRepoUrl, REPO_KEY_RE, suggestKey } from "./repo-url";
 
@@ -61,8 +61,7 @@ export default function NewProjectPage() {
       { body: { name: name.trim(), repos }, settings: { llm, cutoffDate: cutoff || null } },
       {
         onSuccess: ({ project, run }) => {
-          const job = runTarget(run);
-          void navigate(job ? `/runs/${job}` : `/projects/${project.id}`);
+          void navigate(runUrlFor(run) ?? `/projects/${project.id}`);
         },
       },
     );

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, Check, Circle, Loader2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 
 import type { Grade } from "../../lib/api";
 import { apiGet, type Schemas } from "../../lib/api";
@@ -30,6 +30,11 @@ export default function RunPage() {
   const { t } = useTranslation("run");
   const { jobId } = useParams();
   const job = useJob(jobId);
+  const [params] = useSearchParams();
+  const known = useMemo(
+    () => new Map((params.get("analyses") ?? "").split(",").filter(Boolean).map((pair) => pair.split(":") as [string, string])),
+    [params],
+  );
 
   if (job.isLoading) return <LoadingState />;
   if (job.error || !job.data) return <ErrorState error={job.error ?? new Error("job")} onRetry={() => void job.refetch()} />;
@@ -37,17 +42,18 @@ export default function RunPage() {
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} subtitle={t(system ? "subtitleSystem" : "subtitle", { count: job.data.dependsOn.length })} />
-      {system ? job.data.dependsOn.map((id) => <JobRun key={id} jobId={id} />) : null}
-      <JobRun jobId={job.data.id} job={job.data} primary />
+      {system ? job.data.dependsOn.map((id) => <JobRun key={id} jobId={id} known={known.get(id)} />) : null}
+      <JobRun jobId={job.data.id} job={job.data} known={known.get(job.data.id)} primary />
     </div>
   );
 }
 
-function JobRun({ jobId, job: given, primary = false }: { jobId: string; job?: Job; primary?: boolean }) {
+function JobRun({ jobId, job: given, known, primary = false }: { jobId: string; job?: Job; known?: string; primary?: boolean }) {
   const { t } = useTranslation("run");
   const fetched = useJob(given ? undefined : jobId);
   const job = given ?? fetched.data;
-  const analysisId = (job?.resultRef?.analysis_id as string | undefined) ?? undefined;
+  // While the job runs it has no result yet; the link carries the analysis id (`?analyses=job:analysis`).
+  const analysisId = (job?.resultRef?.analysis_id as string | undefined) ?? known;
   if (!job) return <Skeleton className="h-40 w-full" />;
   if (!analysisId) {
     return (
