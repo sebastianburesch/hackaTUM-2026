@@ -1,65 +1,109 @@
 # Finding rules of BE-16 (Abschnitt 13.6, 25). Owned by BE-16.
-# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
-# thresholds_ref and the explanation card, then set status: stable.
-- id: MNT-001
-  module: be-16
-  status: draft
-  title_template: Kandidat für toten Code
-  summary_template: Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).
-  dimension: analysability
-  category: maintenance
-  default_severity: low
-  confidence: 0.5
-  literature: []
-  explain:
-    one_liner: Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).
-  candidate: true
-- id: PAT-001
-  module: be-16
-  status: draft
-  title_template: Fehleranfälliges Code-Muster
-  summary_template: Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.
-  dimension: per_rule
-  category: patterns
-  default_severity: medium
-  confidence: 1.0
-  literature: []
-  explain:
-    one_liner: Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.
+# The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder, which emits
+# the rules without template variables; the real steps always pass all variables.
 - id: STD-001
   module: be-16
-  status: draft
-  title_template: Verstöße gegen den Coding Standard
-  summary_template: Gehäufte Verstöße gegen den Coding Standard erschweren Lesen und Review.
+  title_template: '{{ count | default("Gehäufte") }} Verstöße gegen {{ tool | default("den Linter") }}{% if rule is defined %}/{{ rule }}{% endif %}{% if module is defined %} in {{ module }}{% endif %}'
+  summary_template: '{% if rule is defined %}Die Regel {{ tool }}/{{ rule }} schlägt {{ count }}-mal in {{ files }} Dateien an
+    (Modus {{ mode }}){% if message %}, z. B. „{{ message }}“{% endif %}. {% endif %}Gehäufte Verstöße gegen den Coding
+    Standard erschweren Lesen und Review.'
   dimension: analysability
   category: standards
   default_severity: low
+  severity_rules:
+    - { when: "lint_severity is defined and lint_severity in ('high', 'critical')", severity: medium }
+    - { when: "lint_severity is defined and lint_severity == 'info'", severity: info }
   confidence: 1.0
-  literature: []
+  literature: [sarif]
+  fix:
+    pattern: apply_linter_rule
+    template: '{% if rule is defined %}Behebe die Stellen von {{ tool }}/{{ rule }} gesammelt (oft automatisch fixbar) und
+      halte die Regel in der CI aktiv.{% else %}Behebe die Verstöße gesammelt und aktiviere den Linter in der CI.{% endif %}'
+  effort_model: lint_cleanup
   explain:
     one_liner: Gehäufte Verstöße gegen den Coding Standard erschweren Lesen und Review.
+    why_important: Gezählt wird im Baseline-Modus mit fester Konfiguration, damit Repos und Zeitpunkte vergleichbar sind.
 - id: STD-002
   module: be-16
-  status: draft
-  title_template: Uneinheitliche Namenskonventionen
-  summary_template: Uneinheitliche Benennung erhöht den Leseaufwand.
+  title_template: 'Uneinheitliche Namenskonventionen{% if language is defined %} in {{ language }}{% endif %}'
+  summary_template: '{% if language is defined %}Bei {{ language }}-Bezeichnern ({{ details }}) ist die Konventions-Entropie
+    {{ entropy | num(2) }}; dominanter Stil für {{ kind }} ist {{ dominant }}. {% endif %}Uneinheitliche Benennung erhöht
+    den Leseaufwand.'
   dimension: analysability
   category: standards
   default_severity: low
+  severity_rules:
+    - { when: "entropy is defined and entropy >= 0.75", severity: medium }
   confidence: 1.0
-  literature:
-  - shannon1948
+  literature: [shannon1948]
+  thresholds_ref: grading/quality.yaml#naming_entropy
+  fix:
+    pattern: naming_convention
+    template: '{% if dominant is defined %}Lege {{ dominant }} für {{ kind }} als Konvention fest (Linter-Regel) und benenne
+      abweichende Bezeichner beim nächsten Anfassen um.{% else %}Lege eine Namenskonvention fest und prüfe sie im Linter.{% endif %}'
+  effort_model: naming_cleanup
   explain:
     one_liner: Uneinheitliche Benennung erhöht den Leseaufwand.
 - id: STD-003
   module: be-16
-  status: draft
-  title_template: Modul weicht vom Stil des Repos ab
-  summary_template: Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.
+  title_template: '{% if module is defined %}{{ module }} weicht{% else %}Modul weicht{% endif %} vom Stil des Repos ab'
+  summary_template: '{% if module is defined %}Nur {{ consistency | pct(0) }} des Codes in {{ module }} folgen dem dominanten
+    Stil (Repo: {{ repo_consistency | pct(0) }}); {{ deviating_files }} von {{ files }} Dateien weichen ab{% if reasons %},
+    vor allem {{ reasons }}{% endif %}. {% endif %}Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.'
   dimension: analysability
   category: standards
   default_severity: low
+  severity_rules:
+    - { when: "gap is defined and gap >= 0.6", severity: medium }
   confidence: 1.0
   literature: []
+  thresholds_ref: grading/quality.yaml#style_module_gap
+  fix:
+    pattern: apply_formatter
+    template: '{% if module is defined %}Formatiere {{ module }} einmalig mit dem Formatter des Repos (eigener Commit) und
+      erzwinge ihn danach in der CI.{% else %}Formatter einmalig anwenden und in der CI erzwingen.{% endif %}'
+  effort_model: reformat
   explain:
     one_liner: Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.
+- id: PAT-001
+  module: be-16
+  title_template: '{{ pattern | default("Fehleranfälliges Code-Muster") }}{% if count is defined %} ({{ count }}× in {{ module }}){% endif %}'
+  summary_template: '{% if rationale is defined %}{{ rationale }} {% endif %}Ein bekanntes, fehleranfälliges Muster wurde
+    mehrfach gefunden.'
+  dimension: per_rule
+  category: patterns
+  default_severity: medium
+  severity_rules:
+    - { when: "curated_severity is defined and curated_severity == 'high'", severity: high }
+    - { when: "curated_severity is defined and curated_severity == 'low'", severity: low }
+    - { when: "curated_severity is defined and curated_severity == 'info'", severity: info }
+  confidence: 0.9
+  literature: []
+  fix:
+    pattern: curated_fix
+    template: '{{ fix_example | default("Muster an allen Fundstellen ersetzen.") }}'
+  effort_model: pattern_fix
+  explain:
+    one_liner: Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.
+    why_important: Die Regeln sind kuratiert (rules/curated/), sprachübergreifend und begründet; die Dimension kommt aus der Regel.
+- id: MNT-001
+  module: be-16
+  title_template: 'Kandidat für toten Code{% if module is defined %} in {{ module }}{% endif %}'
+  summary_template: '{% if count is defined %}{{ count }} Dateien ({{ files }}{% if count > 5 %}, …{% endif %}) haben keine
+    eingehende Abhängigkeit, keine Endpunkte und wurden seit {{ window_days }} Tagen nicht geändert. {% endif %}Diese Dateien
+    werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).'
+  dimension: analysability
+  category: maintenance
+  default_severity: low
+  severity_rules:
+    - { when: "lines is defined and lines >= 1000", severity: medium }
+  confidence: 0.5
+  candidate: true
+  literature: []
+  fix:
+    pattern: remove_dead_code
+    template: Prüfe Reflection, Konfiguration und externe Aufrufer; wird die Datei wirklich nicht genutzt, entferne sie.
+  effort_model: dead_code_removal
+  explain:
+    one_liner: Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).
+    why_important: Heuristik ohne Laufzeitdaten – Reflection, Framework-Verdrahtung und externe Aufrufer sind möglich.
