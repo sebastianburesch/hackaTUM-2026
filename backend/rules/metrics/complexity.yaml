@@ -9,6 +9,7 @@
   direction: lower_is_better
   levels: [function]
   literature: [mccabe1976]
+  source: mccabe1976
   tool: lizard
 - id: cognitive_complexity
   module: be-13
@@ -20,3 +21,76 @@
   direction: lower_is_better
   levels: [function]
   literature: [campbell2018]
+  source: campbell2018
+- id: unit_complexity_high_risk_share
+  module: be-13
+  name: Zeilen in komplexen Funktionen
+  one_liner: Zeilen in komplexen Funktionen
+  definition: Zeilen in komplexen Funktionen aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heitlager2007
+- id: unit_size_high_risk_share
+  module: be-13
+  name: Zeilen in großen Funktionen
+  one_liner: Zeilen in großen Funktionen
+  definition: Zeilen in großen Funktionen aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heuristic:be-13
+- id: cognitive_complexity_high_risk_share
+  module: be-13
+  name: Zeilen in schwer verständlichen Funktionen
+  one_liner: Zeilen in schwer verständlichen Funktionen
+  definition: Zeilen in schwer verständlichen Funktionen aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: campbell2018
+- id: indent_complexity_high_risk_share
+  module: be-13
+  name: Anteil hoher Einrückungskomplexität
+  one_liner: Anteil hoher Einrückungskomplexität
+  definition: Anteil hoher Einrückungskomplexität aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heuristic:be-13
+- id: unit_nloc
+  module: be-13
+  name: Codezeilen pro Funktion
+  one_liner: Codezeilen pro Funktion
+  definition: Codezeilen pro Funktion aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heitlager2007
+- id: parameter_count
+  module: be-13
+  name: Parameter pro Funktion
+  one_liner: Parameter pro Funktion
+  definition: Parameter pro Funktion aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heuristic:be-13
+- id: duplicated_line_share
+  module: be-13
+  name: Anteil duplizierter Zeilen
+  one_liner: Anteil duplizierter Zeilen
+  definition: Anteil duplizierter Zeilen aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heitlager2007
+- id: clone_lines
+  module: be-13
+  name: Zeilen im Klon
+  one_liner: Zeilen im Klon
+  definition: Zeilen im Klon aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heitlager2007
+- id: near_duplicate_rate
+  module: be-13
+  name: Beinahe-Duplikate je 1.000 Funktionen
+  one_liner: Beinahe-Duplikate je 1.000 Funktionen
+  definition: Beinahe-Duplikate je 1.000 Funktionen aus statischer Analyse.
+  direction: lower_is_better
+  levels: [function, file, module, repo]
+  source: heuristic:be-13

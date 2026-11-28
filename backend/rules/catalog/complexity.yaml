@@ -3,9 +3,9 @@
 # thresholds_ref and the explanation card, then set status: stable.
 - id: CPX-001
   module: be-13
-  status: draft
+  status: stable
   title_template: Sehr hohe zyklomatische Komplexität
-  summary_template: Viele Ausführungspfade machen eine Funktion schwer zu testen und fehleranfällig.
+  summary_template: Viele Ausführungspfade machen eine Funktion schwer zu testen. Ein Zielwert von 10 Pfaden vereinfacht die Tests.
   dimension: analysability
   category: complexity
   default_severity: medium
@@ -19,7 +19,7 @@
     template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
 - id: CPX-002
   module: be-13
-  status: draft
+  status: stable
   title_template: Schwer verständliche Funktion
   summary_template: Tief verschachtelte Kontrollflüsse sind schwer zu lesen.
   dimension: analysability
@@ -36,7 +36,7 @@
     template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
 - id: CPX-003
   module: be-13
-  status: draft
+  status: stable
   title_template: Sehr lange Funktion
   summary_template: Lange Funktionen erledigen meist mehrere Aufgaben auf einmal.
   dimension: analysability
@@ -52,7 +52,7 @@
     template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
 - id: DUP-001
   module: be-13
-  status: draft
+  status: stable
   title_template: Duplizierter Codeblock
   summary_template: Kopierter Code muss bei jeder Änderung an mehreren Stellen angepasst werden.
   dimension: modifiability

@@ -1,0 +1,30 @@
+persistence:
+  imports: [jakarta.persistence, javax.persistence, org.springframework.data, sqlalchemy, django.db, typeorm]
+  names: [Entity, EntityManager, JpaRepository, Query, Repository, Table, Document, Session]
+http:
+  imports: [org.springframework.web, jakarta.ws.rs, javax.ws.rs, fastapi, flask, requests, httpx, '@angular/common/http', express, axios]
+  names: [RestController, Controller, RestTemplate, WebClient, HttpClient, Path, FeignClient]
+messaging:
+  imports: [org.springframework.kafka, org.springframework.jms, org.springframework.amqp, celery, kafka, confluent_kafka, kafkajs]
+  names: [KafkaTemplate, KafkaListener, JmsListener, RabbitListener, SendTo, MessageMapping]
+security:
+  imports: [org.springframework.security, cryptography, jose]
+  names: [PreAuthorize, Secured, Authentication, SecurityContext]
+scheduling:
+  imports: [org.springframework.scheduling, apscheduler]
+  names: [Scheduled, EnableScheduling, Cron]
+filesystem:
+  imports: [java.nio.file, java.io, pathlib, node:fs, fs]
+  names: [Files, File, FileInputStream]
+external_api:
+  imports: [com.amazonaws, software.amazon.awssdk, boto3, '@aws-sdk']
+  names: [S3Client, LambdaClient, ObjectStore]
+ui:
+  imports: [react, vue, svelte, javafx]
+  names: [Component, JSX, View]
+payment:
+  imports: [com.stripe, stripe]
+  names: [PaymentIntent, Stripe]
+email:
+  imports: [jakarta.mail, javax.mail, smtplib, nodemailer]
+  names: [JavaMailSender, MailMessage]
