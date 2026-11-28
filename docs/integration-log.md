@@ -24,3 +24,8 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
 - Known leftover: the folder `web/` (previous prototype) could not be deleted because Windows locks native
   `node_modules` binaries in it. It is ignored by git and Docker; delete it manually.
 - The backbone is now frozen: changes only via CCR (`docs/contracts/`).
+
+## 2026-11-28 – BE-01 repository and history
+
+- Integrated six live repository steps. The fixture API runs completed with live repository artifacts, and the refreshed MSW fixtures reflect their step status.
+- The backend fixture generator still builds hand-authored artifacts. Its only changes were process-dependent ordering of syntax capability sets, so the committed backend fixtures were retained.

@@ -1,16 +1,22 @@
 {
- "configHash": "9be36d66bbb844641e39fcbb3b536cb252b6fb0b10b7dbb297bfbeb139a4bc3b",
+ "configHash": "ac630e9791a7ee4eb65bd45eaeb26f8a5e98bbb4c16a38c4f3d0a5dbef4f3807",
  "pipelineVersion": "2.0.0",
  "productName": "RepoScope",
  "realSteps": [
   "analyze.findings",
   "explain.metrics_export",
   "parse.imports",
-  "parse.syntax"
+  "parse.syntax",
+  "repository.fetch",
+  "repository.history",
+  "repository.identities",
+  "repository.inventory",
+  "repository.profile",
+  "repository.snapshots"
  ],
- "rulesVersion": "35a9e759b97c13ede84708a2a75af4e24c8e27212bc4b520d0d4939145bc39e3",
+ "rulesVersion": "97de45f1cc64bc41b923c74a9cadd2730792e5c01f5fdce56efc1c76f9bd83e1",
  "stubFixture": "layered-java",
  "toolVersions": {
-  "git": "git version 2.56.0.windows.2"
+  "git": "git version 2.54.0 (Apple Git-157)"
  }
 }

@@ -1,7 +1,7 @@
 {
  "commitDate": "2025-05-05T16:45:00Z",
  "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
- "configHash": "9be36d66bbb844641e39fcbb3b536cb252b6fb0b10b7dbb297bfbeb139a4bc3b",
+ "configHash": "ac630e9791a7ee4eb65bd45eaeb26f8a5e98bbb4c16a38c4f3d0a5dbef4f3807",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -68,12 +68,9 @@
    "findings/analyze.style_consistency",
    "findings/analyze.szz",
    "findings/analyze.tests",
-   "history.authors",
    "history.cochange",
-   "history.commits",
    "history.ownership",
    "infra.services",
-   "inventory.files",
    "judge.candidates",
    "judge.judgements",
    "judge.module_labels",
@@ -132,9 +129,6 @@
    "model.modules",
    "quality.lint",
    "quality.style",
-   "repo.head",
-   "repo.profile",
-   "repo.snapshots",
    "report",
    "report.narrative",
    "report.plan",
@@ -176,11 +170,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T13:35:13.355012Z",
+ "createdAt": "2026-11-28T14:56:48.933362Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T13:35:16.795792Z",
+ "finishedAt": "2026-11-28T14:56:54.599936Z",
  "id": "demo-analysis",
  "jobId": "demo-job-1",
  "kind": "repo",
@@ -188,12 +182,12 @@
  "projectId": "demo-project",
  "ref": null,
  "repoKey": "layered-java",
- "repositoryId": "demo-id-13",
+ "repositoryId": "demo-id-11",
  "robustness": null,
  "stages": [
   {
    "counts": {
-    "stubbed": 10
+    "succeeded": 14
    },
    "stage": 1
   },
@@ -238,7 +232,7 @@
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T13:35:15.282877Z",
+ "startedAt": "2026-11-28T14:56:48.934847Z",
  "status": "succeeded",
  "summary": {
   "capped": false,

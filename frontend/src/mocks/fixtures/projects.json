@@ -1,193 +1,24 @@
 [
  {
   "archived": false,
-  "createdAt": "2026-11-28T13:35:13.355012Z",
-  "id": "demo-system-project",
-  "latestAnalyses": [
-   {
-    "commitDate": "2024-09-10T11:00:00Z",
-    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "createdAt": "2026-11-28T13:35:13.355012Z",
-    "deduplicatedTo": null,
-    "error": null,
-    "finishedAt": "2026-11-28T13:35:15.218856Z",
-    "id": "demo-system-part-1",
-    "jobId": "demo-job-2",
-    "kind": "repo",
-    "projectId": "demo-system-project",
-    "ref": null,
-    "repoKey": "backend",
-    "repositoryId": "demo-id-11",
-    "startedAt": "2026-11-28T13:35:13.355012Z",
-    "status": "succeeded",
-    "summary": {
-     "capped": false,
-     "dimensions": {
-      "analysability": "C",
-      "knowledge": "C",
-      "modifiability": "C",
-      "modularity": "D",
-      "security": "A",
-      "testability": "D"
-     },
-     "findings": 11,
-     "grade": "C",
-     "head_snapshot": "660f9972e9082a2694a3c4937ac73397183e9af5",
-     "score": 51.0,
-     "stubbed": true,
-     "top_findings": [
-      "c9514daed081a9bc",
-      "499603eeacf044de",
-      "810aef7b0bdd7d0b",
-      "d0fa19357873cba6",
-      "7001492c1805684f"
-     ],
-     "trend": {
-      "delta_score": null,
-      "direction": null,
-      "reference": null,
-      "within_noise": true
-     }
-    }
-   },
-   {
-    "commitDate": "2024-09-11T09:30:00Z",
-    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "createdAt": "2026-11-28T13:35:13.355012Z",
-    "deduplicatedTo": null,
-    "error": null,
-    "finishedAt": "2026-11-28T13:35:17.645196Z",
-    "id": "demo-system-part-2",
-    "jobId": "demo-job-3",
-    "kind": "repo",
-    "projectId": "demo-system-project",
-    "ref": null,
-    "repoKey": "frontend",
-    "repositoryId": "demo-id-12",
-    "startedAt": "2026-11-28T13:35:16.885504Z",
-    "status": "succeeded",
-    "summary": {
-     "capped": false,
-     "dimensions": {
-      "analysability": "C",
-      "knowledge": "C",
-      "modifiability": "C",
-      "modularity": "D",
-      "security": "A",
-      "testability": "D"
-     },
-     "findings": 11,
-     "grade": "C",
-     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "score": 51.0,
-     "stubbed": true,
-     "top_findings": [
-      "c9514daed081a9bc",
-      "499603eeacf044de",
-      "810aef7b0bdd7d0b",
-      "d0fa19357873cba6",
-      "7001492c1805684f"
-     ],
-     "trend": {
-      "delta_score": null,
-      "direction": null,
-      "reference": null,
-      "within_noise": true
-     }
-    }
-   },
-   {
-    "commitDate": null,
-    "commitSha": null,
-    "createdAt": "2026-11-28T13:35:13.355012Z",
-    "deduplicatedTo": null,
-    "error": null,
-    "finishedAt": "2026-11-28T13:35:18.370400Z",
-    "id": "demo-system-analysis",
-    "jobId": "demo-job-4",
-    "kind": "system",
-    "projectId": "demo-system-project",
-    "ref": null,
-    "repoKey": null,
-    "repositoryId": null,
-    "startedAt": "2026-11-28T13:35:17.703855Z",
-    "status": "succeeded",
-    "summary": {
-     "capped": false,
-     "dimensions": {
-      "analysability": "B",
-      "knowledge": "C",
-      "modifiability": "B",
-      "modularity": "C",
-      "security": "B",
-      "testability": "D"
-     },
-     "findings": 4,
-     "grade": "C",
-     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "score": 53.333333,
-     "stubbed": true,
-     "top_findings": [
-      "7d674d79a120540b",
-      "ceaccc92c92248e5",
-      "8484235601badb5f",
-      "9219f4407fddba60"
-     ],
-     "trend": {
-      "delta_score": null,
-      "direction": null,
-      "reference": null,
-      "within_noise": true
-     }
-    }
-   }
-  ],
-  "name": "Petshop (System)",
-  "repos": [
-   {
-    "defaultBranch": null,
-    "host": "github.com",
-    "id": "demo-id-11",
-    "key": "backend",
-    "owner": "reposcope-fixtures",
-    "repo": "fullstack-backend",
-    "role": "backend",
-    "url": "https://github.com/reposcope-fixtures/fullstack-backend"
-   },
-   {
-    "defaultBranch": null,
-    "host": "github.com",
-    "id": "demo-id-12",
-    "key": "frontend",
-    "owner": "reposcope-fixtures",
-    "repo": "fullstack-frontend",
-    "role": "frontend",
-    "url": "https://github.com/reposcope-fixtures/fullstack-frontend"
-   }
-  ],
-  "settings": {},
-  "updatedAt": "2026-11-28T13:35:13.355012Z"
- },
- {
-  "archived": false,
-  "createdAt": "2026-11-28T13:35:13.355012Z",
+  "createdAt": "2026-11-28T14:56:48.933304Z",
   "id": "demo-project",
   "latestAnalyses": [
    {
     "commitDate": "2025-05-05T16:45:00Z",
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "createdAt": "2026-11-28T13:35:13.355012Z",
+    "createdAt": "2026-11-28T14:56:48.933362Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T13:35:16.795792Z",
+    "finishedAt": "2026-11-28T14:56:54.599936Z",
     "id": "demo-analysis",
     "jobId": "demo-job-1",
     "kind": "repo",
     "projectId": "demo-project",
     "ref": null,
     "repoKey": "layered-java",
-    "repositoryId": "demo-id-13",
-    "startedAt": "2026-11-28T13:35:15.282877Z",
+    "repositoryId": "demo-id-11",
+    "startedAt": "2026-11-28T14:56:48.934847Z",
     "status": "succeeded",
     "summary": {
      "capped": false,
@@ -225,7 +56,7 @@
    {
     "defaultBranch": null,
     "host": "github.com",
-    "id": "demo-id-13",
+    "id": "demo-id-11",
     "key": "layered-java",
     "owner": "reposcope-fixtures",
     "repo": "layered-java",
@@ -234,6 +65,175 @@
    }
   ],
   "settings": {},
-  "updatedAt": "2026-11-28T13:35:13.355012Z"
+  "updatedAt": "2026-11-28T14:56:48.933304Z"
+ },
+ {
+  "archived": false,
+  "createdAt": "2026-11-28T14:56:48.933446Z",
+  "id": "demo-system-project",
+  "latestAnalyses": [
+   {
+    "commitDate": "2024-09-10T11:00:00Z",
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "createdAt": "2026-11-28T14:56:48.933466Z",
+    "deduplicatedTo": null,
+    "error": null,
+    "finishedAt": "2026-11-28T14:56:55.760937Z",
+    "id": "demo-system-part-1",
+    "jobId": "demo-job-2",
+    "kind": "repo",
+    "projectId": "demo-system-project",
+    "ref": null,
+    "repoKey": "backend",
+    "repositoryId": "demo-id-12",
+    "startedAt": "2026-11-28T14:56:54.657202Z",
+    "status": "succeeded",
+    "summary": {
+     "capped": false,
+     "dimensions": {
+      "analysability": "C",
+      "knowledge": "C",
+      "modifiability": "C",
+      "modularity": "D",
+      "security": "A",
+      "testability": "D"
+     },
+     "findings": 11,
+     "grade": "C",
+     "head_snapshot": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "score": 51.0,
+     "stubbed": true,
+     "top_findings": [
+      "c9514daed081a9bc",
+      "499603eeacf044de",
+      "810aef7b0bdd7d0b",
+      "d0fa19357873cba6",
+      "7001492c1805684f"
+     ],
+     "trend": {
+      "delta_score": null,
+      "direction": null,
+      "reference": null,
+      "within_noise": true
+     }
+    }
+   },
+   {
+    "commitDate": "2024-09-11T09:30:00Z",
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "createdAt": "2026-11-28T14:56:48.933482Z",
+    "deduplicatedTo": null,
+    "error": null,
+    "finishedAt": "2026-11-28T14:56:56.787302Z",
+    "id": "demo-system-part-2",
+    "jobId": "demo-job-3",
+    "kind": "repo",
+    "projectId": "demo-system-project",
+    "ref": null,
+    "repoKey": "frontend",
+    "repositoryId": "demo-id-13",
+    "startedAt": "2026-11-28T14:56:55.796523Z",
+    "status": "succeeded",
+    "summary": {
+     "capped": false,
+     "dimensions": {
+      "analysability": "C",
+      "knowledge": "C",
+      "modifiability": "C",
+      "modularity": "D",
+      "security": "A",
+      "testability": "D"
+     },
+     "findings": 11,
+     "grade": "C",
+     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "score": 51.0,
+     "stubbed": true,
+     "top_findings": [
+      "c9514daed081a9bc",
+      "499603eeacf044de",
+      "810aef7b0bdd7d0b",
+      "d0fa19357873cba6",
+      "7001492c1805684f"
+     ],
+     "trend": {
+      "delta_score": null,
+      "direction": null,
+      "reference": null,
+      "within_noise": true
+     }
+    }
+   },
+   {
+    "commitDate": null,
+    "commitSha": null,
+    "createdAt": "2026-11-28T14:56:48.933495Z",
+    "deduplicatedTo": null,
+    "error": null,
+    "finishedAt": "2026-11-28T14:56:56.885022Z",
+    "id": "demo-system-analysis",
+    "jobId": "demo-job-4",
+    "kind": "system",
+    "projectId": "demo-system-project",
+    "ref": null,
+    "repoKey": null,
+    "repositoryId": null,
+    "startedAt": "2026-11-28T14:56:56.818251Z",
+    "status": "succeeded",
+    "summary": {
+     "capped": false,
+     "dimensions": {
+      "analysability": "B",
+      "knowledge": "C",
+      "modifiability": "B",
+      "modularity": "C",
+      "security": "B",
+      "testability": "D"
+     },
+     "findings": 4,
+     "grade": "C",
+     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "score": 53.333333,
+     "stubbed": true,
+     "top_findings": [
+      "7d674d79a120540b",
+      "ceaccc92c92248e5",
+      "8484235601badb5f",
+      "9219f4407fddba60"
+     ],
+     "trend": {
+      "delta_score": null,
+      "direction": null,
+      "reference": null,
+      "within_noise": true
+     }
+    }
+   }
+  ],
+  "name": "Petshop (System)",
+  "repos": [
+   {
+    "defaultBranch": null,
+    "host": "github.com",
+    "id": "demo-id-12",
+    "key": "backend",
+    "owner": "reposcope-fixtures",
+    "repo": "fullstack-backend",
+    "role": "backend",
+    "url": "https://github.com/reposcope-fixtures/fullstack-backend"
+   },
+   {
+    "defaultBranch": null,
+    "host": "github.com",
+    "id": "demo-id-13",
+    "key": "frontend",
+    "owner": "reposcope-fixtures",
+    "repo": "fullstack-frontend",
+    "role": "frontend",
+    "url": "https://github.com/reposcope-fixtures/fullstack-frontend"
+   }
+  ],
+  "settings": {},
+  "updatedAt": "2026-11-28T14:56:48.933446Z"
  }
 ]
