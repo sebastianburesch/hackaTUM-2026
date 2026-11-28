@@ -1,8 +1,15 @@
-"""BE-15 · Wissen & Team (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-15 · Wissen & Team (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.knowledge.conway import ConwayStep
+from app.steps.knowledge.many_cooks import ManyCooksStep
+from app.steps.knowledge.ownership import OwnershipModelStep, OwnershipStep
+from app.steps.knowledge.view import TeamViewStep
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (
+    OwnershipModelStep,
+    OwnershipStep,
+    ConwayStep,
+    ManyCooksStep,
+    TeamViewStep,
+)
