@@ -1,3 +1,72 @@
 {
-  "title": "Vergleich"
+  "title": "Vergleich",
+  "subtitle": "Zwei Stände nebeneinander: Ist es besser oder schlechter geworden?",
+  "repo": "Repository",
+  "presets": "Voreinstellungen",
+  "noPresets": "Keine Voreinstellungen verfügbar.",
+  "base": "Vorher (Base)",
+  "head": "Nachher (Head)",
+  "fewSnapshots": "Für einen freien Vergleich braucht es mindestens zwei analysierte Stände.",
+  "pick": "Was soll verglichen werden?",
+  "pickBody": "Wähle eine Voreinstellung wie „Vor/nach KI (März 2025)“ oder zwei Stände auf der Zeitachse.",
+  "running": "Vergleich wird berechnet ({{status}}) …",
+  "failed": "Der Vergleich ist fehlgeschlagen.",
+  "verdict": {
+    "improved": "Besser geworden",
+    "worsened": "Schlechter geworden",
+    "mixed": "Gemischt",
+    "unchanged": "Unverändert"
+  },
+  "significant": "statistisch signifikant",
+  "notSignificant": "nicht signifikant",
+  "wf": {
+    "title": "Wasserfall der Dimensionsbeiträge",
+    "subtitle": "Wie viel jede Dimension zur Änderung der Gesamtbewertung beiträgt",
+    "base": "Vorher",
+    "head": "Nachher",
+    "summary": "Bewertung {{from}} → {{to}}. Größte Beiträge: {{top}}",
+    "explain": "Die Beiträge (Gewicht × Änderung der Teilnote) ergeben zusammen genau die Änderung der Gesamtbewertung."
+  },
+  "arch": {
+    "title": "Architektur-Diff",
+    "pc": "Propagation Cost {{delta}} Prozentpunkte",
+    "jaccard": "Kantenänderung (Jaccard) {{value}}",
+    "added_one": "{{count}} neue Abhängigkeit",
+    "added_other": "{{count}} neue Abhängigkeiten",
+    "removed_one": "{{count}} entfernte Abhängigkeit",
+    "removed_other": "{{count}} entfernte Abhängigkeiten",
+    "newCycles_one": "{{count}} neuer Zyklus",
+    "newCycles_other": "{{count}} neue Zyklen",
+    "newViolations_one": "{{count}} neue Verletzung",
+    "newViolations_other": "{{count}} neue Verletzungen",
+    "resolvedCycles_one": "{{count}} aufgelöster Zyklus",
+    "resolvedCycles_other": "{{count}} aufgelöste Zyklen"
+  },
+  "drift": {
+    "refactoring": "Drift-Klasse: Refactoring",
+    "erosion": "Drift-Klasse: Erosion",
+    "restructuring": "Drift-Klasse: Umbau",
+    "stable": "Drift-Klasse: stabil"
+  },
+  "deltas": "Änderungen je Dimension",
+  "noise": "im Rauschen",
+  "findings": {
+    "label": "Findings",
+    "new": "Neu",
+    "resolved": "Behoben",
+    "changed": "Verändert",
+    "none": "Keine Einträge."
+  },
+  "era": {
+    "title": "KI-Ära-Indikatoren",
+    "subtitle": "Vorher {{before}} · nachher {{after}}",
+    "indication": "Indiz",
+    "dir": {
+      "better": "besser",
+      "worse": "schlechter",
+      "neutral": "neutral"
+    },
+    "note": "Diese Signale sind Indizien, keine Beweise für KI-generierten Code. Sie zeigen Veränderungen im Entwicklungsverhalten."
+  },
+  "github": "Auf GitHub vergleichen"
 }
