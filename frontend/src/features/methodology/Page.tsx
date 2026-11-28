@@ -289,7 +289,7 @@ function Exports({ analysisId }: { analysisId: string }) {
     refetchInterval: (q) => (q.state.data && ["succeeded", "failed"].includes(q.state.data.status) ? false : 1500),
   });
   return (
-    <div className="mt-4 space-y-2">
+    <div id="exports" className="mt-4 space-y-2">
       <p className="text-caption text-fg-secondary">{t("exports.title")}</p>
       <div className="flex flex-wrap gap-2">
         {(["sarif", "report_html", "report_pdf", "report_md"] as const).map((type) => (

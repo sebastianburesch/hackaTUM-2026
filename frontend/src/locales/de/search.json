@@ -1,4 +1,26 @@
 {
   "title": "Suche",
-  "placeholder": "Dateien, Module, Findings, Befehle suchen …"
+  "placeholder": "Module, Dateien, Symbole, Endpunkte, Findings, Kennzahlen …",
+  "placeholderGlobal": "Ansichten und Befehle …",
+  "searching": "sucht …",
+  "noResults": "Nichts gefunden.",
+  "hint": "Mindestens zwei Zeichen eingeben, um in der Analyse zu suchen.",
+  "keys": "↑/↓ wählen · Enter öffnen · Esc schließen",
+  "section": {
+    "views": "Ansichten",
+    "actions": "Befehle",
+    "finding": "Findings",
+    "module": "Module",
+    "file": "Dateien",
+    "symbol": "Symbole",
+    "endpoint": "Endpunkte",
+    "metric": "Kennzahlen",
+    "view": "Ansichten (Daten)"
+  },
+  "cmd": {
+    "compareAi": "Vergleich vor/nach KI (März 2025)",
+    "export": "PowerPoint / Bericht exportieren",
+    "robustness": "Robustheit prüfen",
+    "newProject": "Neues Projekt anlegen"
+  }
 }

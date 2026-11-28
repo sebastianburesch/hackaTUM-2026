@@ -1,4 +1,26 @@
 {
   "title": "Search",
-  "placeholder": "Search files, modules, findings, commands …"
+  "placeholder": "Modules, files, symbols, endpoints, findings, metrics …",
+  "placeholderGlobal": "Views and commands …",
+  "searching": "searching …",
+  "noResults": "Nothing found.",
+  "hint": "Type at least two characters to search the analysis.",
+  "keys": "↑/↓ select · Enter open · Esc close",
+  "section": {
+    "views": "Views",
+    "actions": "Commands",
+    "finding": "Findings",
+    "module": "Modules",
+    "file": "Files",
+    "symbol": "Symbols",
+    "endpoint": "Endpoints",
+    "metric": "Metrics",
+    "view": "Views (data)"
+  },
+  "cmd": {
+    "compareAi": "Compare before/after AI (March 2025)",
+    "export": "Export PowerPoint / report",
+    "robustness": "Check robustness",
+    "newProject": "Create new project"
+  }
 }
