@@ -1,9 +1,123 @@
-# BE-16 · Qualität & Pflege – tool installation for the worker image (Abschnitt 19.2). Owned by BE-16.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# BE-16 · Qualität & Pflege – linters for the worker image (Abschnitt 19.2). Owned by BE-16.
+# Every artefact is pinned with SHA256 (digests checked against the GitHub release API, 2026-11-28).
+# ESLint is deliberately not installed (it would need the repository's node_modules). ast-grep is not needed:
+# analyze.curated_rules matches in pure Python.
+ARG TARGETARCH
+
+# ruff – https://github.com/astral-sh/ruff/releases/tag/0.17.4
+ARG RUFF_VERSION=0.17.4
+ARG RUFF_AMD64_SHA256=d1d6ec9ce1ce0c01e23532a157a677077ba1f82f7cd2cde6f0bd75e65f85df93
+ARG RUFF_ARM64_SHA256=71491cf93242d1bde15dcc628fd105f27c54738bef6b94050b9363ba6795f97e
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${RUFF_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${RUFF_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/ruff.tar.gz "https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/ruff-${arch}-unknown-linux-musl.tar.gz" \
+ && echo "${sha}  /tmp/ruff.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/ruff \
+ && tar -xzf /tmp/ruff.tar.gz -C /opt/tools/ruff --strip-components=1 "ruff-${arch}-unknown-linux-musl/ruff" \
+ && rm /tmp/ruff.tar.gz \
+ && register-tool ruff /opt/tools/ruff/ruff "${RUFF_VERSION}"
+
+# Biome – https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.6
+ARG BIOME_VERSION=2.6.6
+ARG BIOME_AMD64_SHA256=1991e0812aa489da7577fa51a96ef8d52eebd3be21a958cb9fecacfeed16e51d
+ARG BIOME_ARM64_SHA256=53378861c96a525c86571f9cbe66489c3561e861c6becf5ea21ad114c70a80e7
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x64; sha=${BIOME_AMD64_SHA256} ;; \
+      arm64) arch=arm64; sha=${BIOME_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && mkdir -p /opt/tools/biome \
+ && curl -fsSL -o /opt/tools/biome/biome "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%40${BIOME_VERSION}/biome-linux-${arch}-musl" \
+ && echo "${sha}  /opt/tools/biome/biome" | sha256sum -c - \
+ && chmod 0755 /opt/tools/biome/biome \
+ && register-tool biome /opt/tools/biome/biome "${BIOME_VERSION}"
+
+# ShellCheck – https://github.com/koalaman/shellcheck/releases/tag/v0.11.0
+ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_AMD64_SHA256=b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
+ARG SHELLCHECK_ARM64_SHA256=68a8133197a50beb8803f8d42f9908d1af1c5540d4bb05fdfca8c1fa47decefc
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${SHELLCHECK_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${SHELLCHECK_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/shellcheck.tar.gz "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${arch}.tar.gz" \
+ && echo "${sha}  /tmp/shellcheck.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/shellcheck \
+ && tar -xzf /tmp/shellcheck.tar.gz -C /opt/tools/shellcheck --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck" \
+ && rm /tmp/shellcheck.tar.gz \
+ && register-tool shellcheck /opt/tools/shellcheck/shellcheck "${SHELLCHECK_VERSION}"
+
+# hadolint – https://github.com/hadolint/hadolint/releases/tag/v2.15.1
+ARG HADOLINT_VERSION=2.15.1
+ARG HADOLINT_AMD64_SHA256=c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
+ARG HADOLINT_ARM64_SHA256=f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${HADOLINT_AMD64_SHA256} ;; \
+      arm64) arch=arm64; sha=${HADOLINT_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && mkdir -p /opt/tools/hadolint \
+ && curl -fsSL -o /opt/tools/hadolint/hadolint "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-${arch}" \
+ && echo "${sha}  /opt/tools/hadolint/hadolint" | sha256sum -c - \
+ && chmod 0755 /opt/tools/hadolint/hadolint \
+ && register-tool hadolint /opt/tools/hadolint/hadolint "${HADOLINT_VERSION}"
+
+# editorconfig-checker – https://github.com/editorconfig-checker/editorconfig-checker/releases/tag/v4.0.2
+ARG EC_VERSION=4.0.2
+ARG EC_AMD64_SHA256=44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003
+ARG EC_ARM64_SHA256=abad76da8c9950fdc2a314bcd66969172aa823e9c595fa7e3a389a91e34d025e
+RUN case "${TARGETARCH}" in \
+      amd64) sha=${EC_AMD64_SHA256} ;; \
+      arm64) sha=${EC_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/ec.tar.gz "https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v${EC_VERSION}/editorconfig-checker-linux-${TARGETARCH}.tar.gz" \
+ && echo "${sha}  /tmp/ec.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/editorconfig-checker \
+ && tar -xzf /tmp/ec.tar.gz -C /opt/tools/editorconfig-checker editorconfig-checker \
+ && rm /tmp/ec.tar.gz \
+ && register-tool editorconfig-checker /opt/tools/editorconfig-checker/editorconfig-checker "${EC_VERSION}" --version-args -version
+
+# Java runtime for PMD and Checkstyle – Eclipse Temurin 21 JRE,
+# https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.9%2B10
+ARG TEMURIN_VERSION=21.0.9_10
+ARG TEMURIN_TAG=jdk-21.0.9%2B10
+ARG TEMURIN_AMD64_SHA256=aeab55d064a1a27a3744b0880b9b414077b4ed2b1790817eea3df60aec946431
+ARG TEMURIN_ARM64_SHA256=1d041073c65e834bdb4da732485a54ff829859dcd1549e7992f15bd73341be29
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x64; sha=${TEMURIN_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${TEMURIN_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/jre.tar.gz "https://github.com/adoptium/temurin21-binaries/releases/download/${TEMURIN_TAG}/OpenJDK21U-jre_${arch}_linux_hotspot_${TEMURIN_VERSION}.tar.gz" \
+ && echo "${sha}  /tmp/jre.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/jre \
+ && tar -xzf /tmp/jre.tar.gz -C /opt/tools/jre --strip-components=1 \
+ && rm /tmp/jre.tar.gz
+
+# PMD – https://github.com/pmd/pmd/releases/tag/pmd_releases%2F7.29.0 (started via the JRE, no shell wrapper)
+ARG PMD_VERSION=7.29.0
+ARG PMD_SHA256=d27177c185b837fa57f097e482d1253468aa035379c5eb2671fa0a279109b179
+RUN curl -fsSL -o /tmp/pmd.zip "https://github.com/pmd/pmd/releases/download/pmd_releases%2F${PMD_VERSION}/pmd-dist-${PMD_VERSION}-bin.zip" \
+ && echo "${PMD_SHA256}  /tmp/pmd.zip" | sha256sum -c - \
+ && python -m zipfile -e /tmp/pmd.zip /tmp/pmd \
+ && mkdir -p /opt/tools/pmd \
+ && mv "/tmp/pmd/pmd-bin-${PMD_VERSION}/lib" /opt/tools/pmd/lib \
+ && rm -rf /tmp/pmd /tmp/pmd.zip \
+ && register-tool pmd /opt/tools/jre/bin/java "${PMD_VERSION}" \
+      --prefix-args -XX:-UsePerfData -Xmx1g -cp "/opt/tools/pmd/lib/*" net.sourceforge.pmd.cli.PmdCli \
+      --version-args --version
+
+# Checkstyle – https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.4.0
+ARG CHECKSTYLE_VERSION=14.4.0
+ARG CHECKSTYLE_SHA256=c0a521e54eabd1ece4ff7bd84cf231b012615745ed3aa4fb27ab0ca73097250c
+RUN mkdir -p /opt/tools/checkstyle \
+ && curl -fsSL -o /opt/tools/checkstyle/checkstyle-all.jar "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${CHECKSTYLE_VERSION}/checkstyle-${CHECKSTYLE_VERSION}-all.jar" \
+ && echo "${CHECKSTYLE_SHA256}  /opt/tools/checkstyle/checkstyle-all.jar" | sha256sum -c - \
+ && register-tool checkstyle /opt/tools/jre/bin/java "${CHECKSTYLE_VERSION}" \
+      --prefix-args -XX:-UsePerfData -Xmx1g -jar /opt/tools/checkstyle/checkstyle-all.jar \
+      --version-args --version
