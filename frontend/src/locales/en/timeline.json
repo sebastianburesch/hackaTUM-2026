@@ -1,3 +1,70 @@
 {
-  "title": "History & drift"
+  "title": "History & drift",
+  "subtitle": "Development across the whole history, cut-off {{cutoff}}",
+  "subtitleNoCutoff": "Development across the whole history",
+  "metrics": "Metrics",
+  "none": "No data.",
+  "noSeries": "No history available",
+  "noSeriesBody": "The time series is computed from historical snapshots (timeline phase).",
+  "metric": {
+    "loc_code": "Lines of code",
+    "propagation_cost": "Propagation cost",
+    "largest_cycle": "Largest cycle",
+    "cycle_count": "Number of cycles",
+    "files": "Files",
+    "test_ratio": "Test ratio",
+    "hotspot_share": "Hotspot share",
+    "score:overall": "Overall score"
+  },
+  "chart": {
+    "title": "Metrics over time",
+    "subtitle": "Vertical lines: tags and cut-off; shaded: baseline band before the cut-off",
+    "explain": "Each point is an analysed snapshot. If a metric leaves the shaded band after the cut-off, that is drift."
+  },
+  "score": {
+    "title": "Overall score",
+    "summary": "{{count}} snapshots, latest {{value}} points"
+  },
+  "drift": {
+    "title": "Drift since the cut-off",
+    "subtitle": "Compared with the baseline band before {{cutoff}}",
+    "metric": "Metric",
+    "status": "Status",
+    "band": "Baseline band",
+    "delta": "Δ vs baseline",
+    "sustained": "sustained",
+    "reduced": "(little data)",
+    "s": {
+      "good": "good",
+      "bad": "bad",
+      "neutral": "neutral",
+      "within": "within band",
+      "emerging_good": "emerging good",
+      "emerging_bad": "emerging bad",
+      "insufficient_data": "insufficient data"
+    }
+  },
+  "api": {
+    "title": "API stability",
+    "subtitle": "Endpoints since the cut-off",
+    "added_one": "{{count}} added",
+    "added_other": "{{count}} added",
+    "removed_one": "{{count}} removed",
+    "removed_other": "{{count}} removed",
+    "stable": "No endpoint changes."
+  },
+  "modules": {
+    "title": "Drift per module",
+    "subtitle": "Before/after per metric",
+    "module": "Module",
+    "before": "Before",
+    "after": "After"
+  },
+  "points": {
+    "title": "Snapshots",
+    "subtitle": "Open an analysis or compare with the current state",
+    "open": "Open analysis",
+    "compare": "Compare with HEAD",
+    "head": "current state"
+  }
 }
