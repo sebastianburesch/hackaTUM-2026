@@ -1,75 +1,127 @@
 # Finding rules of BE-18 (Abschnitt 13.6, 25). Owned by BE-18.
-# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
-# thresholds_ref and the explanation card, then set status: stable.
+# Severity comes only from severity_rules (first match wins); the template variables are set by the steps in
+# app/steps/security/. Bands for CVSS: >= 9 critical, >= 7 high, >= 4 medium [MVP: _severity].
 - id: SEC-001
   module: be-18
-  status: draft
-  title_template: Erreichbare bekannte Schwachstelle
-  summary_template: Eine Abhängigkeit mit bekannter Schwachstelle wird im Code verwendet.
+  status: stable
+  title_template: "Erreichbare Schwachstelle in {{ package }} {{ version }}{% if kev %} (aktiv ausgenutzt){% endif %}"
+  summary_template: >-
+    {{ package }} ({{ ecosystem }}) hat {{ n }} bekannte Schwachstelle{% if n != 1 %}n{% endif %} ({{ ids }}) und wird
+    im Code verwendet (Erreichbarkeit: {{ reach }}){% if cvss is not none %}, CVSS bis {{ '%.1f' % cvss }}{% endif %}{% if epss is not none %},
+    EPSS {{ '%.1f' % (epss * 100) }} %{% endif %}.
   dimension: security
   category: security
-  default_severity: high
-  confidence: 1.0
+  default_severity: low
+  severity_rules:
+  - { when: "kev", severity: critical }
+  - { when: "band == 'critical'", severity: critical }
+  - { when: "band == 'high'", severity: high }
+  - { when: "band == 'medium'", severity: medium }
+  confidence: 0.9
   literature:
   - cvss
   - epss
   - kev
   explain:
     one_liner: Eine Abhängigkeit mit bekannter Schwachstelle wird im Code verwendet.
+    why_important: Erreichbare Schwachstellen sind der kürzeste Weg von einem öffentlichen Advisory zu einem Vorfall.
   fix:
     pattern: upgrade_dependency
-    template: Aktualisiere auf die kleinste Version, die die Schwachstelle behebt.
+    template: >-
+      {% if fixed %}Aktualisiere {{ package }} mindestens auf {{ fixed }}.{% else %}Für {{ package }} ist keine
+      behobene Version bekannt: Abhängigkeit ersetzen oder den betroffenen Aufruf absichern.{% endif %}
+  effort_model: dependency_upgrade
 - id: SEC-002
   module: be-18
-  status: draft
-  title_template: Bekannte Schwachstelle in nicht importierter Abhängigkeit
-  summary_template: Eine deklarierte, aber nicht importierte Abhängigkeit hat eine bekannte Schwachstelle.
+  status: stable
+  title_template: "Bekannte Schwachstelle in nicht importierter Abhängigkeit {{ package }} {{ version }}"
+  summary_template: >-
+    {{ package }} ({{ ecosystem }}) ist deklariert, wird aber nicht importiert und hat {{ n }} bekannte
+    Schwachstelle{% if n != 1 %}n{% endif %} ({{ ids }}). Prüfe, ob die Abhängigkeit noch gebraucht wird.
   dimension: security
   category: security
-  default_severity: low
-  confidence: 1.0
+  default_severity: info
+  severity_rules:
+  - { when: "kev", severity: medium }
+  - { when: "band in ('critical', 'high')", severity: low }
+  confidence: 0.7
   literature:
   - cvss
   explain:
     one_liner: Eine deklarierte, aber nicht importierte Abhängigkeit hat eine bekannte Schwachstelle.
+    why_important: Ungenutzte Abhängigkeiten vergrößern die Angriffsfläche ohne Nutzen; transitive Nutzung bleibt möglich.
   fix:
     pattern: upgrade_dependency
-    template: Aktualisiere auf die kleinste Version, die die Schwachstelle behebt.
+    template: >-
+      {% if fixed %}Entferne {{ package }} oder aktualisiere mindestens auf {{ fixed }}.{% else %}Entferne
+      {{ package }}, falls die Abhängigkeit nicht gebraucht wird.{% endif %}
+  effort_model: dependency_upgrade
 - id: SEC-003
   module: be-18
-  status: draft
-  title_template: Secret bzw. Schlüsseldatei in der Git-Historie
-  summary_template: Ein Geheimnis in der Historie bleibt auch nach dem Löschen abrufbar und muss rotiert werden.
+  status: stable
+  title_template: >-
+    {% if kind == 'key_file' %}Schlüsseldatei {{ path }} in der Git-Historie{% else %}Secret ({{ rule }}) in
+    {{ path }}{% if not in_head %} – nur noch in der Historie{% endif %}{% endif %}
+  summary_template: >-
+    Zuerst in Commit {{ commit }} ({{ n }} Commit{% if n != 1 %}s{% endif %}). Ein Geheimnis in der Historie bleibt
+    auch nach dem Löschen abrufbar und muss rotiert werden. Der Wert wird weder geprüft noch gespeichert.
   dimension: security
   category: security
   default_severity: critical
-  confidence: 1.0
+  severity_rules:
+  - { when: "generic", severity: high }
+  confidence: 0.9
   literature: []
   explain:
     one_liner: Ein Geheimnis in der Historie bleibt auch nach dem Löschen abrufbar und muss rotiert werden.
+    why_important: Jeder mit Lesezugriff auf das Repository – auch auf alte Klone – kann den Schlüssel verwenden.
+  fix:
+    pattern: rotate_secret
+    template: >-
+      Rotiere bzw. widerrufe den Schlüssel sofort, lade ihn künftig aus einem Secret-Store und bereinige die Historie
+      nur zusätzlich (Rotation ist die eigentliche Abhilfe).
+  effort_model: secret_rotation
 - id: SEC-004
   module: be-18
-  status: draft
-  title_template: Unsicheres Code-Muster
-  summary_template: Ein bekanntes unsicheres Muster (SAST) wurde gefunden.
+  status: stable
+  title_template: "Unsicheres Code-Muster {{ rule }} in {{ path }}"
+  summary_template: >-
+    {{ n }} Treffer der Regel {{ rule_key }}{% if cwe %} ({{ cwe }}){% endif %}{% if owasp %}, OWASP {{ owasp }}{% endif %}.
+    {{ description }}
   dimension: security
   category: security
-  default_severity: medium
-  confidence: 1.0
+  default_severity: low
+  severity_rules:
+  - { when: "level == 'error' and confidence_label == 'HIGH'", severity: high }
+  - { when: "level == 'error'", severity: medium }
+  - { when: "level == 'warning' and confidence_label == 'HIGH'", severity: medium }
+  confidence: 0.6
   literature:
   - cwe
   - owasp
   explain:
     one_liner: Ein bekanntes unsicheres Muster (SAST) wurde gefunden.
+    why_important: Muster wie Shell-Aufrufe mit Nutzereingaben oder unsichere Deserialisierung sind typische Einfallstore.
+  fix:
+    pattern: secure_pattern
+    template: Ersetze das Muster durch die sichere Variante aus der Regelbeschreibung ({{ rule_key }}).
 - id: SEC-005
   module: be-18
-  status: draft
-  title_template: Unsichere Konfiguration
-  summary_template: Docker- bzw. IaC-Konfiguration enthält eine unsichere Einstellung.
+  status: stable
+  title_template: "Unsichere Konfiguration in {{ path }}: {{ title }}"
+  summary_template: "Check {{ check }} schlägt {{ n }}-mal fehl (trivy). {{ resolution }}"
   dimension: security
   category: security
-  default_severity: medium
-  confidence: 1.0
+  default_severity: low
+  severity_rules:
+  - { when: "severity == 'critical'", severity: critical }
+  - { when: "severity == 'high'", severity: high }
+  - { when: "severity == 'medium'", severity: medium }
+  confidence: 0.9
   literature: []
   explain:
     one_liner: Docker- bzw. IaC-Konfiguration enthält eine unsichere Einstellung.
+    why_important: Fehlkonfigurationen wie Container als root oder offene Netzwerkregeln vergrößern den Schaden eines Einbruchs.
+  fix:
+    pattern: harden_config
+    template: "Behebe {{ check }}: {{ resolution }}"

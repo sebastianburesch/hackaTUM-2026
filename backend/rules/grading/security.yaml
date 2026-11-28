@@ -1,5 +1,43 @@
 # Thresholds and rating support points of BE-18 (Abschnitt 13.6, BE-21). Every value needs a source:
 # a literature id, benchmark:<calibration_id> or heuristic:<adr-id>.
+# The security dimension is rated by BE-21 (grading.vuln_exposure, rules/grading/model.yaml); BE-18 adds no
+# sub-ratings of its own. These thresholds document the constants used in app/steps/security/.
 module: be-18
-thresholds: {}
+thresholds:
+  cvss_critical:
+    value: 9.0
+    source: cvss
+    description: CVSS-Band critical ab 9,0 (FIRST CVSS v3.1 qualitative rating).
+  cvss_high:
+    value: 7.0
+    source: cvss
+    description: CVSS-Band high ab 7,0.
+  cvss_medium:
+    value: 4.0
+    source: cvss
+    description: CVSS-Band medium ab 4,0.
+  reach_factor_declared:
+    value: 0.3
+    source: heuristic:be-18
+    description: Prioritätsfaktor für nur deklarierte Abhängigkeiten (Steckbrief BE-18).
+  reach_factor_imported:
+    value: 0.8
+    source: heuristic:be-18
+    description: Prioritätsfaktor für importierte Abhängigkeiten.
+  reach_factor_symbol_reached:
+    value: 1.0
+    source: heuristic:be-18
+    description: Prioritätsfaktor, wenn ein betroffenes Symbol importiert bzw. referenziert wird.
+  kev_multiplier:
+    value: 1.5
+    source: kev
+    description: Faktor für CVEs im CISA-KEV-Katalog.
+  sast_min_confidence:
+    value: MEDIUM
+    source: heuristic:be-18
+    description: "[MVP] SAST-Treffer mit Konfidenz LOW werden nie zu Findings."
+  config_min_severity:
+    value: MEDIUM
+    source: heuristic:be-18
+    description: trivy-Checks unter MEDIUM bleiben Kennzahl (misconfig_count), kein Finding.
 sub_ratings: []
