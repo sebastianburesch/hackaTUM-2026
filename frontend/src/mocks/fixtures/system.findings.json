@@ -51,9 +51,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
-     "toGrade": "C",
-     "toScore": 57.333333
+     "fromScore": 56.6,
+     "toGrade": "B",
+     "toScore": 60.6
     }
    ],
    "isCandidate": false,
@@ -152,9 +152,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
-     "toGrade": "C",
-     "toScore": 57.333333
+     "fromScore": 56.6,
+     "toGrade": "B",
+     "toScore": 60.6
     }
    ],
    "isCandidate": false,
@@ -260,9 +260,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
+     "fromScore": 56.6,
      "toGrade": "C",
-     "toScore": 55.333333
+     "toScore": 58.6
     }
    ],
    "isCandidate": false,
@@ -376,9 +376,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
+     "fromScore": 56.6,
      "toGrade": "C",
-     "toScore": 54.333333
+     "toScore": 57.6
     }
    ],
    "isCandidate": false,

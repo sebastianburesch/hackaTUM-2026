@@ -30,9 +30,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
+     "fromScore": 56.6,
      "toGrade": "C",
-     "toScore": 55.333333
+     "toScore": 58.6
     }
    ],
    "findingFingerprints": [
@@ -54,9 +54,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 53.333333,
+     "fromScore": 56.6,
      "toGrade": "C",
-     "toScore": 55.333333
+     "toScore": 58.6
     }
    ],
    "measureId": "m-8484235601badb5f",

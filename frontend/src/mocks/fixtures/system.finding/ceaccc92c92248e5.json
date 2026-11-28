@@ -51,9 +51,9 @@
    {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
-    "toGrade": "C",
-    "toScore": 57.333333
+    "fromScore": 56.6,
+    "toGrade": "B",
+    "toScore": 60.6
    }
   ],
   "isCandidate": false,

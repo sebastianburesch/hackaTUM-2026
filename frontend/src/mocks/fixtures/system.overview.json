@@ -167,8 +167,8 @@
    "capped": false,
    "confidence": 1.0,
    "grade": "C",
-   "rating": 3.166667,
-   "score": 53.333333,
+   "rating": 3.33,
+   "score": 56.6,
    "trend": {
     "deltaScore": null,
     "direction": null,
@@ -203,9 +203,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
-    "toGrade": "C",
-    "toScore": 57.333333
+    "fromScore": 56.6,
+    "toGrade": "B",
+    "toScore": 60.6
    },
    "isCandidate": false,
    "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
@@ -231,9 +231,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
-    "toGrade": "C",
-    "toScore": 57.333333
+    "fromScore": 56.6,
+    "toGrade": "B",
+    "toScore": 60.6
    },
    "isCandidate": false,
    "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
@@ -259,9 +259,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
+    "fromScore": 56.6,
     "toGrade": "C",
-    "toScore": 55.333333
+    "toScore": 58.6
    },
    "isCandidate": false,
    "primaryEntity": "dep:npm:@petshop/shared-model",
@@ -287,9 +287,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
+    "fromScore": 56.6,
     "toGrade": "C",
-    "toScore": 54.333333
+    "toScore": 57.6
    },
    "isCandidate": false,
    "primaryEntity": "endpoint:POST:/api/owners",

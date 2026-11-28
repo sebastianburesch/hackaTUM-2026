@@ -658,6 +658,371 @@
    "whyImportant": null
   },
   {
+   "definition": "Adjusted Mutual Information zwischen Ordner-Modulen und Abhängigkeits-Clustern (D3, structure.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.ami",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "vinh2010"
+   ],
+   "module": "be-21",
+   "name": "Ordner ↔ Cluster (AMI)",
+   "oneLiner": "Passt die Ordnerstruktur zu den tatsächlichen Abhängigkeiten?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.broken_contract_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Kaputte Verträge",
+   "oneLiner": "Wie viele HTTP-Aufrufe treffen keinen Endpunkt?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Modulabhängigkeiten in erlaubter Richtung (structure.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.conformance",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "martin2002"
+   ],
+   "module": "be-21",
+   "name": "Architektur-Konformität",
+   "oneLiner": "Hält sich der Code an die erkannte Architektur?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Proxy der sozio-technischen Kongruenz nach Cataldo et al. 2008 (knowledge.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.congruence",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cataldo2008"
+   ],
+   "module": "be-21",
+   "name": "Sozio-technische Kongruenz",
+   "oneLiner": "Arbeiten die richtigen Personen zusammen?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Normalisierte Entropie der Konventionen (quality.style).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.convention_entropy",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "shannon1948"
+   ],
+   "module": "be-21",
+   "name": "Konventions-Entropie",
+   "oneLiner": "Wie uneinheitlich sind Benennungen und Stil?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Dateiabhängigkeiten zwischen verschiedenen Modulen (structure.summary).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.cross_module_edge_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "parnas1972"
+   ],
+   "module": "be-21",
+   "name": "Modulkopplung",
+   "oneLiner": "Wie viele Abhängigkeiten gehen über Modulgrenzen?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Codezeilen in Modulen, die Teil eines Modulzyklus sind (structure.summary).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.cycle_code_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "maccormack2006"
+   ],
+   "module": "be-21",
+   "name": "Code in Modulzyklen",
+   "oneLiner": "Wie viel Code steckt in Modulzyklen?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil duplizierter Codezeilen (duplication.clones). Stützstellen nach Heitlager et al. 2007.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.duplicated_line_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "heitlager2007"
+   ],
+   "module": "be-21",
+   "name": "Duplikation",
+   "oneLiner": "Wie viel Code ist kopiert?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Line Rate aus einer importierten Coverage-Quelle mit Commit-Bezug (tests.summary.imported_coverage).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.imported_line_rate",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Importierte Coverage",
+   "oneLiner": "Welche Zeilenabdeckung meldet die externe Quelle?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Dateien, deren Hauptautoren seit über 180 Tagen inaktiv sind (knowledge.summary).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.knowledge_loss_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "fritz2014"
+   ],
+   "module": "be-21",
+   "name": "Wissensverlust",
+   "oneLiner": "Wie viel Code gehört inaktiven Autoren?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Summe der Lint-Befunde je 1000 Codezeilen über alle Schweregrade (quality.lint, Baseline-Modus).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.lint_density",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Lint-Dichte",
+   "oneLiner": "Wie viele Lint-Befunde gibt es je 1000 Zeilen?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "per_kloc",
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Produktivdateien (ersatzweise aller Dateien) aus structure.summary.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.propagation_cost",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "maccormack2006"
+   ],
+   "module": "be-21",
+   "name": "Propagation Cost (Bewertung)",
+   "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Statisch geschätzter Anteil der Produktivdateien, die ein Test referenziert – keine Coverage (tests.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.static_reference_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Statische Testreferenzierung",
+   "oneLiner": "Wie viele Produktivdateien werden von einem Test erwähnt?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Nach Codezeilen gewichteter Anteil der Dateien im dominanten Stil (quality.style).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.style_consistency",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Stil-Konsistenz",
+   "oneLiner": "Ist der Code einheitlich formatiert?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Produktiv-Commits, die auch Tests ändern (tests.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.test_coevolution",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Test-Koevolution",
+   "oneLiner": "Werden Tests zusammen mit dem Code geändert?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Testcodezeilen geteilt durch Produktivcodezeilen (tests.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.test_ratio",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-21",
+   "name": "Test-Ratio",
+   "oneLiner": "Wie viel Testcode gibt es je Produktivcode?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Truck Factor nach Avelino et al. 2016 (knowledge.summary).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.truck_factor",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "avelino2016"
+   ],
+   "module": "be-21",
+   "name": "Truck Factor",
+   "oneLiner": "Wie viele Personen dürften ausfallen, bis Wissen verloren geht?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "authors",
+   "whyImportant": null
+  },
+  {
+   "definition": "Σ Schweregrad-Gewicht (kritisch 10, hoch 5, mittel 2, niedrig 1) × Erreichbarkeit (deklariert 0,3, importiert 0,7, Symbol erreicht 1,0) × 2 bei KEV (security.vulns); null ohne Datenstand.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "grading.vuln_exposure",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cvss",
+    "kev"
+   ],
+   "module": "be-21",
+   "name": "Schwachstellen-Exposition",
+   "oneLiner": "Wie stark ist das Repo bekannten Schwachstellen ausgesetzt?",
+   "source": "heuristic:be-21",
+   "status": "stable",
+   "tool": null,
+   "unit": "index",
+   "whyImportant": null
+  },
+  {
    "definition": "Anzahl der gekoppelten Co-Change-Paare ohne Abhängigkeitspfad der Länge ≤ 2.",
    "direction": "lower_is_better",
    "factTemplate": null,

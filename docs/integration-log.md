@@ -37,3 +37,16 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
 - CCR-0001 (fixture builder passes template variables) – EVO-001 uses `default` guards until accepted.
 - CCR-0002 (frozenset serialization depends on `PYTHONHASHSEED`): `syntax.files.json` churn from `make fixtures`
   was reverted by hand and is not part of this integration.
+
+## 2026-11-28 – BE-21 Bewertung (agent 2)
+
+- Merged `mod/be-21` (real `analyze.scores`, real `domain.grading.score`) and `mod/be-14` (modifiability
+  sub-ratings in `rules/grading/evolution.yaml`).
+- Behaviour change in the fixture builder (consumer of `score`): the overall rating is now the
+  **profile-weighted** mean (Abschnitt 26) instead of the placeholder's equal mean. Ratings shift slightly
+  (layered-java 3.05 → 3.04, fullstack-backend 3.43 → 3.67, now capped), **all fixture grades unchanged**
+  (C, C, D, C). Classified as intended (placeholder → spec), not a producer bug.
+- Real `analyze.scores` on the layered-java fixture inputs gives **D** (testability E: 2.8 % test ratio caps the
+  overall grade). The skeleton test's grade C still holds because `report` is a stub; it will surface when BE-24
+  delivers – see the BE-24 entry.
+- CCR-0003: grading/ranking config and sub-rating specs reachable from steps (BE-21 mirrors the defaults).

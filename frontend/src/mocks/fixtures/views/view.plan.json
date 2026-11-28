@@ -62,9 +62,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 55.0
+     "toScore": 54.8
     }
    ],
    "findingFingerprints": [
@@ -94,9 +94,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 53.0
+     "toScore": 52.8
     }
    ],
    "findingFingerprints": [
@@ -126,9 +126,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 53.0
+     "toScore": 52.8
     }
    ],
    "findingFingerprints": [
@@ -178,9 +178,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 53.0
+     "toScore": 52.8
     }
    ],
    "findingFingerprints": [
@@ -202,9 +202,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 55.0
+     "toScore": 54.8
     }
    ],
    "measureId": "m-c9514daed081a9bc",
@@ -215,9 +215,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 57.0
+     "toScore": 56.8
     }
    ],
    "measureId": "m-911189547338edda",
@@ -228,9 +228,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "C",
-     "toScore": 59.0
+     "toScore": 58.8
     }
    ],
    "measureId": "m-9dbc222775ecb59e",
@@ -241,9 +241,9 @@
     {
      "dimension": "overall",
      "fromGrade": "C",
-     "fromScore": 51.0,
+     "fromScore": 50.8,
      "toGrade": "B",
-     "toScore": 61.0
+     "toScore": 60.8
     }
    ],
    "measureId": "m-c255b3a86ade8df8",

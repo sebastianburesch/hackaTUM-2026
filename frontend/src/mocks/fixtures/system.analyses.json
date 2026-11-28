@@ -2,10 +2,10 @@
  {
   "commitDate": null,
   "commitSha": null,
-  "createdAt": "2026-11-28T15:24:48.319900Z",
+  "createdAt": "2026-11-28T16:00:34.093460Z",
   "deduplicatedTo": null,
   "error": null,
-  "finishedAt": "2026-11-28T15:24:52.529104Z",
+  "finishedAt": "2026-11-28T16:00:37.821589Z",
   "id": "demo-system-analysis",
   "jobId": "demo-job-4",
   "kind": "system",
@@ -13,7 +13,7 @@
   "ref": null,
   "repoKey": null,
   "repositoryId": null,
-  "startedAt": "2026-11-28T15:24:52.457706Z",
+  "startedAt": "2026-11-28T16:00:37.746224Z",
   "status": "succeeded",
   "summary": {
    "capped": false,
@@ -28,7 +28,7 @@
    "findings": 4,
    "grade": "C",
    "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-   "score": 53.333333,
+   "score": 56.6,
    "stubbed": true,
    "top_findings": [
     "7d674d79a120540b",
@@ -47,10 +47,10 @@
  {
   "commitDate": "2024-09-11T09:30:00Z",
   "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-  "createdAt": "2026-11-28T15:24:48.319883Z",
+  "createdAt": "2026-11-28T16:00:34.093443Z",
   "deduplicatedTo": null,
   "error": null,
-  "finishedAt": "2026-11-28T15:24:52.431023Z",
+  "finishedAt": "2026-11-28T16:00:37.722226Z",
   "id": "demo-system-part-2",
   "jobId": "demo-job-3",
   "kind": "repo",
@@ -58,7 +58,7 @@
   "ref": null,
   "repoKey": "frontend",
   "repositoryId": "demo-id-13",
-  "startedAt": "2026-11-28T15:24:51.190168Z",
+  "startedAt": "2026-11-28T16:00:36.618713Z",
   "status": "succeeded",
   "summary": {
    "capped": false,
@@ -73,7 +73,7 @@
    "findings": 11,
    "grade": "C",
    "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-   "score": 51.0,
+   "score": 50.8,
    "stubbed": true,
    "top_findings": [
     "c9514daed081a9bc",
@@ -93,10 +93,10 @@
  {
   "commitDate": "2024-09-10T11:00:00Z",
   "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-  "createdAt": "2026-11-28T15:24:48.319862Z",
+  "createdAt": "2026-11-28T16:00:34.093423Z",
   "deduplicatedTo": null,
   "error": null,
-  "finishedAt": "2026-11-28T15:24:51.163390Z",
+  "finishedAt": "2026-11-28T16:00:36.591883Z",
   "id": "demo-system-part-1",
   "jobId": "demo-job-2",
   "kind": "repo",
@@ -104,7 +104,7 @@
   "ref": null,
   "repoKey": "backend",
   "repositoryId": "demo-id-12",
-  "startedAt": "2026-11-28T15:24:49.862071Z",
+  "startedAt": "2026-11-28T16:00:35.466263Z",
   "status": "succeeded",
   "summary": {
    "capped": false,
@@ -119,7 +119,7 @@
    "findings": 11,
    "grade": "C",
    "head_snapshot": "660f9972e9082a2694a3c4937ac73397183e9af5",
-   "score": 51.0,
+   "score": 50.8,
    "stubbed": true,
    "top_findings": [
     "c9514daed081a9bc",

@@ -165,8 +165,8 @@
    "capped": false,
    "confidence": 1.0,
    "grade": "C",
-   "rating": 3.05,
-   "score": 51.0,
+   "rating": 3.04,
+   "score": 50.8,
    "trend": {
     "deltaScore": null,
     "direction": null,
@@ -219,9 +219,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 51.0,
+    "fromScore": 50.8,
     "toGrade": "C",
-    "toScore": 55.0
+    "toScore": 54.8
    },
    "isCandidate": false,
    "primaryEntity": "module:order",
@@ -247,9 +247,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 51.0,
+    "fromScore": 50.8,
     "toGrade": "C",
-    "toScore": 53.0
+    "toScore": 52.8
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
@@ -275,9 +275,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 51.0,
+    "fromScore": 50.8,
     "toGrade": "C",
-    "toScore": 53.0
+    "toScore": 52.8
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
@@ -303,9 +303,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 51.0,
+    "fromScore": 50.8,
     "toGrade": "C",
-    "toScore": 53.0
+    "toScore": 52.8
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/order/OrderController.java",
@@ -331,9 +331,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 51.0,
+    "fromScore": 50.8,
     "toGrade": "C",
-    "toScore": 53.0
+    "toScore": 52.8
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/customer/CustomerController.java",

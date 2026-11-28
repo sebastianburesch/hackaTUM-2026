@@ -1,7 +1,7 @@
 {
  "commitDate": null,
  "commitSha": null,
- "configHash": "20f550b26fbf1fe5a9c9004662576cfe129b654d0b1da985397887550efba83b",
+ "configHash": "7c9c661c9579d3d387fdae24e18d06802a4e32983b619c4f64799946e9f16296",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -196,7 +196,6 @@
    "report.narrative",
    "report.plan",
    "report.top_findings",
-   "scores",
    "security.vulns",
    "simulator.payload",
    "structure.summary",
@@ -231,11 +230,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T15:24:48.319900Z",
+ "createdAt": "2026-11-28T16:00:34.093460Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T15:24:52.529104Z",
+ "finishedAt": "2026-11-28T16:00:37.821589Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -268,8 +267,8 @@
   {
    "counts": {
     "skipped": 8,
-    "stubbed": 43,
-    "succeeded": 3
+    "stubbed": 42,
+    "succeeded": 4
    },
    "stage": 5
   },
@@ -288,7 +287,7 @@
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T15:24:52.457706Z",
+ "startedAt": "2026-11-28T16:00:37.746224Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -303,7 +302,7 @@
   "findings": 4,
   "grade": "C",
   "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-  "score": 53.333333,
+  "score": 56.6,
   "stubbed": true,
   "top_findings": [
    "7d674d79a120540b",

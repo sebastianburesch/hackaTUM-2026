@@ -1,7 +1,7 @@
 {
  "commitDate": "2025-05-05T16:45:00Z",
  "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
- "configHash": "20f550b26fbf1fe5a9c9004662576cfe129b654d0b1da985397887550efba83b",
+ "configHash": "7c9c661c9579d3d387fdae24e18d06802a4e32983b619c4f64799946e9f16296",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -121,7 +121,6 @@
    "report.narrative",
    "report.plan",
    "report.top_findings",
-   "scores",
    "security.vulns",
    "simulator.payload",
    "structure.summary",
@@ -157,11 +156,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T15:24:48.319770Z",
+ "createdAt": "2026-11-28T16:00:34.093333Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T15:24:49.829930Z",
+ "finishedAt": "2026-11-28T16:00:35.437728Z",
  "id": "demo-analysis",
  "jobId": "demo-job-1",
  "kind": "repo",
@@ -201,8 +200,8 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 46,
-    "succeeded": 9
+    "stubbed": 45,
+    "succeeded": 10
    },
    "stage": 5
   },
@@ -220,7 +219,7 @@
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T15:24:48.319999Z",
+ "startedAt": "2026-11-28T16:00:34.093555Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -235,7 +234,7 @@
   "findings": 11,
   "grade": "C",
   "head_snapshot": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-  "score": 51.0,
+  "score": 50.8,
   "stubbed": true,
   "top_findings": [
    "c9514daed081a9bc",

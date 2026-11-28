@@ -17,9 +17,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
-    "toGrade": "C",
-    "toScore": 57.333333
+    "fromScore": 56.6,
+    "toGrade": "B",
+    "toScore": 60.6
    },
    "isCandidate": false,
    "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
@@ -45,9 +45,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
-    "toGrade": "C",
-    "toScore": 57.333333
+    "fromScore": 56.6,
+    "toGrade": "B",
+    "toScore": 60.6
    },
    "isCandidate": false,
    "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
@@ -73,9 +73,9 @@
    "impact": {
     "dimension": "overall",
     "fromGrade": "C",
-    "fromScore": 53.333333,
+    "fromScore": 56.6,
     "toGrade": "C",
-    "toScore": 55.333333
+    "toScore": 58.6
    },
    "isCandidate": false,
    "primaryEntity": "dep:npm:@petshop/shared-model",

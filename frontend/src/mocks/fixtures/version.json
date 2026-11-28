@@ -1,5 +1,5 @@
 {
- "configHash": "20f550b26fbf1fe5a9c9004662576cfe129b654d0b1da985397887550efba83b",
+ "configHash": "7c9c661c9579d3d387fdae24e18d06802a4e32983b619c4f64799946e9f16296",
  "pipelineVersion": "2.0.0",
  "productName": "RepoScope",
  "realSteps": [
@@ -11,6 +11,7 @@
   "analyze.hotspots",
   "analyze.process",
   "analyze.rework",
+  "analyze.scores",
   "analyze.survival",
   "analyze.szz",
   "explain.metrics_export",
@@ -19,7 +20,7 @@
   "parse.imports",
   "parse.syntax"
  ],
- "rulesVersion": "29546322f6d6291d918fd99d61a8594b5f46f80333d1b26bf69813918fe5131f",
+ "rulesVersion": "36ed1d2c9329677710b4f46a0219d221b9f21b586cf9a8a26b2ae77499b50da0",
  "stubFixture": "layered-java",
  "toolVersions": {
   "git": "git version 2.45.1"
