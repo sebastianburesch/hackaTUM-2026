@@ -1,2 +1,193 @@
 # Metric catalog of BE-16 (Abschnitt 13.6). Owned by BE-16.
-[]
+- id: lint_violations
+  module: be-16
+  name: Lint-Verstöße
+  one_liner: "Wie viele Verstöße meldet der Linter mit unserer festen Konfiguration?"
+  definition: "Anzahl der Befunde im Baseline-Modus (rules/lint/<tool>/), je Repo und Modul; generierter und vendorter Code zählt nicht."
+  unit: violations
+  direction: lower_is_better
+  levels: [module, repo]
+  literature: [sarif]
+- id: lint_density
+  module: be-16
+  name: Lint-Dichte
+  one_liner: "Wie viele Lint-Verstöße kommen auf 1000 Codezeilen?"
+  definition: "Verstöße im Baseline-Modus geteilt durch die Codezeilen der geprüften Dateien in Tausend; ohne metrics.loc nicht bestimmbar (null)."
+  formula: "\\frac{\\text{violations}}{\\text{LOC}/1000}"
+  unit: per_kloc
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-16
+- id: lint_conformance
+  module: be-16
+  name: Lint-Konformität
+  one_liner: "Welcher Anteil der geprüften Dateien ist ohne Befund?"
+  definition: "Dateien ohne Verstoß geteilt durch alle geprüften Dateien (Baseline-Modus); *_repo_config analog mit der Konfiguration des Repos."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:be-16
+- id: lint_files_checked
+  module: be-16
+  name: Geprüfte Dateien
+  one_liner: "Wie viele Dateien hat der Linter geprüft?"
+  definition: "Zieldateien des Linters im Baseline-Modus (nach Sprache bzw. Dateiname, ohne generierten und vendorten Code)."
+  unit: files
+  direction: neutral
+  levels: [repo]
+- id: lint_rule_violations
+  module: be-16
+  name: Verstöße je Regel
+  one_liner: "Welche Linter-Regeln schlagen am häufigsten an?"
+  definition: "Anzahl der Befunde je Regel im Baseline-Modus; Entität sym:lint:<tool>/<regel>. lint_rule_severity enthält den höchsten Schweregrad als Rang (0 = info … 4 = critical)."
+  unit: violations
+  direction: lower_is_better
+  levels: [repo]
+- id: lint_rule_severity
+  module: be-16
+  name: Schweregrad je Regel
+  one_liner: "Wie schwer wiegt die Regel?"
+  definition: "Höchster Schweregrad der Befunde einer Regel als Rang (0 = info, 1 = low, 2 = medium, 3 = high, 4 = critical) laut rules/lint/severity.yaml."
+  unit: rank
+  direction: neutral
+  levels: [repo]
+  source: heuristic:be-16
+- id: lint_violations_repo_config
+  module: be-16
+  name: Lint-Verstöße (Repo-Konfiguration)
+  one_liner: "Wie viele Verstöße meldet der Linter mit der eigenen Konfiguration des Repos?"
+  definition: "Befunde im Modus repo_config – nur wenn das Tool die Konfiguration ohne Plugins oder Installation lesen kann; nicht für die Timeline."
+  unit: violations
+  direction: lower_is_better
+  levels: [repo]
+- id: curated_hits
+  module: be-16
+  name: Kuratierte Muster
+  one_liner: "Wie oft kommen bekannte, fehleranfällige Muster vor?"
+  definition: "Fundstellen der kuratierten Regeln aus rules/curated/ (z. B. Feldinjektion, leerer catch), je Repo und Modul; curated_rule_hits je Regel (sym:curated:<id>)."
+  unit: occurrences
+  direction: lower_is_better
+  levels: [module, repo]
+  source: heuristic:be-16
+- id: style_consistency
+  module: be-16
+  name: Stil-Konsistenz
+  one_liner: "Folgt der Code einem einheitlichen Stil?"
+  definition: "Nach Codezeilen gewichteter Anteil der Dateien, die in allen Stil-Dimensionen (Einrückung, Breite, Zeilenenden, Anführungszeichen, Semikolons, Klammern) dem dominanten Stil ihrer Sprache folgen."
+  unit: ratio
+  direction: higher_is_better
+  levels: [module, repo]
+  source: heuristic:be-16
+- id: style_deviation_share
+  module: be-16
+  name: Stil-Abweichung
+  one_liner: "In wie vielen Stil-Dimensionen weicht die Datei ab?"
+  definition: "Anteil der bestimmbaren Stil-Dimensionen einer Datei, die vom dominanten Stil abweichen (mixed zählt immer als Abweichung)."
+  unit: ratio
+  direction: lower_is_better
+  levels: [file]
+  source: heuristic:be-16
+- id: style_deviating_files
+  module: be-16
+  name: Abweichende Dateien
+  one_liner: "Wie viele Dateien weichen vom dominanten Stil ab?"
+  definition: "Dateien mit mindestens einer abweichenden Stil-Dimension."
+  unit: files
+  direction: lower_is_better
+  levels: [repo]
+- id: convention_entropy
+  module: be-16
+  name: Konventions-Entropie
+  one_liner: "Wie uneinheitlich sind die Namenskonventionen?"
+  definition: "Normalisierte Shannon-Entropie der Bezeichner-Stile (camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE) je Sprache und Art, gewichtet nach Anzahl; einwortige Kleinbuchstaben-Bezeichner sind mehrdeutig und zählen nicht."
+  formula: "H = -\\frac{\\sum p_i \\log p_i}{\\log 4}"
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo]
+  literature: [shannon1948]
+- id: naming_conformance
+  module: be-16
+  name: Namens-Konformität
+  one_liner: "Welcher Anteil der Bezeichner folgt dem dominanten Stil seiner Art?"
+  definition: "Bezeichner im dominanten Stil je (Sprache, Art) geteilt durch alle klassifizierbaren Bezeichner."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:be-16
+- id: declared_standards
+  module: be-16
+  name: Deklarierte Standards
+  one_liner: "Welche Style- und Lint-Konfigurationen liegen im Repo?"
+  definition: "Anzahl der Konfigurationsdateien aus repo.profile (editorconfig, checkstyle, ruff, eslint, prettier, …); Skript-Konfigurationen werden nur als vorhanden gezählt (declared_standards_unreadable)."
+  unit: files
+  direction: neutral
+  levels: [repo]
+- id: standard_age_days
+  module: be-16
+  name: Alter des Standards
+  one_liner: "Seit wann gibt es die Konfiguration?"
+  definition: "Tage zwischen dem ersten Commit, der die Konfigurationsdatei berührt (first_commit_with), und HEAD."
+  unit: days
+  direction: neutral
+  levels: [file]
+- id: standard_conformance
+  module: be-16
+  name: Konformität zum deklarierten Standard
+  one_liner: "Hält sich der Code an die eigene Linter-Konfiguration?"
+  definition: "Mittel der Lint-Konformität im Modus repo_config über alle Linter, die die Repo-Konfiguration lesen konnten."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:be-16
+- id: indent_spaces_share
+  module: be-16
+  name: Anteil Leerzeichen-Einrückung
+  one_liner: "Wird mit Leerzeichen oder Tabs eingerückt?"
+  definition: "Dateien mit Leerzeichen-Einrückung geteilt durch Dateien mit eindeutiger Einrückung (universal.files)."
+  unit: ratio
+  direction: neutral
+  levels: [repo]
+- id: indent_width_entropy
+  module: be-16
+  name: Entropie der Einrückungsbreite
+  one_liner: "Wie einheitlich ist die Einrückungsbreite?"
+  definition: "Normalisierte Shannon-Entropie der Einrückungsbreiten (2, 4, 8, andere) über alle Dateien."
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo]
+  literature: [shannon1948]
+- id: line_length_p95
+  module: be-16
+  name: Zeilenlänge (p95)
+  one_liner: "Wie lang sind die längsten üblichen Zeilen?"
+  definition: "95. Perzentil (nearest rank) der Länge nicht-leerer Zeilen (Tab = 4 Zeichen) über die geparsten Quelldateien."
+  unit: characters
+  direction: neutral
+  levels: [repo]
+- id: conventional_commit_share
+  module: be-16
+  name: Anteil Conventional Commits
+  one_liner: "Folgen die Commit-Nachrichten Conventional Commits?"
+  definition: "Anteil der Commits (ohne Merges und Bots) im Fenster, deren Betreff Conventional Commits 1.0.0 folgt; *_last_month für den letzten Monat mit Commits."
+  unit: ratio
+  direction: neutral
+  levels: [repo]
+  literature: [convcommits]
+- id: dead_code_candidates
+  module: be-16
+  name: Kandidaten für toten Code
+  one_liner: "Wie viele Dateien werden scheinbar nicht verwendet?"
+  definition: "Präzise geparste Produktivdateien ohne eingehende Kante, ohne Änderung im Fenster, ohne Endpunkte/Messaging, ohne Einstiegspunkt-Namen und ohne Framework-Verdrahtung (Kandidat)."
+  unit: files
+  direction: lower_is_better
+  levels: [module, repo]
+  source: heuristic:be-16
+- id: dead_code_share
+  module: be-16
+  name: Anteil toter Code (Kandidaten)
+  one_liner: "Welcher Anteil der betrachteten Produktivdateien ist Kandidat für toten Code?"
+  definition: "Kandidaten geteilt durch alle präzise geparsten Produktivdateien; dead_code_lines = Zeilen der Kandidaten."
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-16

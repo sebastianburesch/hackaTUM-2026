@@ -1,0 +1,2 @@
+# BE-16 baseline for `hadolint -c` (owned by BE-16): all default rules, no trusted registries, never fail.
+failure-threshold: none

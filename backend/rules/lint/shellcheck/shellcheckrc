@@ -1,0 +1,2 @@
+# BE-16 baseline for `shellcheck --rcfile` (owned by BE-16): default checks, no optional checks.
+external-sources=false
