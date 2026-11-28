@@ -14,4 +14,38 @@ thresholds:
     value: 0.3
     source: heuristic:be-14
     description: "[POC] Kopplungsgrad ≥ 0,3 (bzw. ≥ 0,5 relativ zur selteneren Datei) ohne Abhängigkeitspfad ≤ 2."
-sub_ratings: []
+sub_ratings:
+  # heuristic:be-14 – start values until OPS-01 calibrates them (same convention as rules/grading/model.yaml)
+  - id: change_amplification
+    metric_id: change_amplification_median
+    dimension: modifiability
+    kind: piecewise_linear
+    points:
+      - { x: 1, rating: 5.5, source: heuristic:be-14 }
+      - { x: 1.5, rating: 4.5, source: heuristic:be-14 }
+      - { x: 2, rating: 3.5, source: heuristic:be-14 }
+      - { x: 3, rating: 2.5, source: heuristic:be-14 }
+      - { x: 4, rating: 1.5, source: heuristic:be-14 }
+      - { x: 6, rating: 0.5, source: heuristic:be-14 }
+  - id: hidden_coupling
+    metric_id: hidden_coupling_share
+    dimension: modifiability
+    kind: piecewise_linear
+    points:
+      - { x: 0, rating: 5.5, source: heuristic:be-14 }
+      - { x: 0.05, rating: 4.5, source: heuristic:be-14 }
+      - { x: 0.1, rating: 3.5, source: heuristic:be-14 }
+      - { x: 0.2, rating: 2.5, source: heuristic:be-14 }
+      - { x: 0.35, rating: 1.5, source: heuristic:be-14 }
+      - { x: 0.6, rating: 0.5, source: heuristic:be-14 }
+  - id: rework
+    metric_id: rework_rate
+    dimension: modifiability
+    kind: piecewise_linear
+    points:
+      - { x: 0.05, rating: 5.5, source: heuristic:be-14 }
+      - { x: 0.1, rating: 4.5, source: heuristic:be-14 }
+      - { x: 0.15, rating: 3.5, source: heuristic:be-14 }
+      - { x: 0.25, rating: 2.5, source: heuristic:be-14 }
+      - { x: 0.35, rating: 1.5, source: heuristic:be-14 }
+      - { x: 0.5, rating: 0.5, source: heuristic:be-14 }
