@@ -1,21 +1,24 @@
 # Finding rules of BE-14 (Abschnitt 13.6, 25). Owned by BE-14.
 - id: EVO-001
   module: be-14
-  title_template: 'Hotspot: {{ name }} wird oft geändert und ist komplex'
-  summary_template: '{{ path }} wurde im Fenster {{ revisions }}-mal geändert (Hotspot-Rang {{ rank }}). Komplexer Code,
-    der oft geändert wird, verursacht überproportional viele Fehler.'
+  # The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder, which
+  # emits EVO-001 without template variables (CCR-0001); the real step always passes all of them.
+  title_template: 'Hotspot: {{ name | default("Datei") }} wird oft geändert und ist komplex'
+  summary_template: '{% if path is defined %}{{ path }} wurde im Fenster {{ revisions }}-mal geändert (Hotspot-Rang
+    {{ rank }}). {% endif %}Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.'
   dimension: modifiability
   category: evolution
   default_severity: medium
   severity_rules:
-    - { when: "rank <= 2", severity: high }
+    - { when: "rank is defined and rank <= 2", severity: high }
   confidence: 1.0
   literature:
     - tornhill2015
     - nagappan2005
   fix:
     pattern: extract_class
-    template: 'Zerlege {{ name }} entlang seiner Verantwortlichkeiten und sichere die häufig geänderten Teile mit Tests ab.'
+    template: 'Zerlege {{ name | default("die Datei") }} entlang ihrer Verantwortlichkeiten und sichere die häufig
+      geänderten Teile mit Tests ab.'
   effort_model: hotspot_refactor
   explain:
     one_liner: Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.
