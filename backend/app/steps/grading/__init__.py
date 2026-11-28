@@ -1,8 +1,6 @@
-"""BE-21 · Bewertung (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-21 · Bewertung (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.grading.scores import ScoresStep
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (ScoresStep,)
