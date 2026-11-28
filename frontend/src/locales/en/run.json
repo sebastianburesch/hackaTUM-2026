@@ -1,6 +1,22 @@
 {
   "title": "Analysis running",
+  "subtitle": "Live pipeline progress",
+  "subtitleSystem": "{{count}} repositories, then the system analysis",
   "open": "Open result",
-  "steps": "Steps",
-  "events": "Events"
+  "system": "System",
+  "stages": "Stages",
+  "steps_one": "{{count}} step",
+  "steps_other": "{{count}} steps",
+  "stage": {
+    "pending": "pending",
+    "running": "running",
+    "done": "done",
+    "failed": "failed"
+  },
+  "snapshot": "Snapshot {{index}}/{{total}}",
+  "cacheHit": "Cache hit rate {{rate}}",
+  "noSteps": "No steps in stage {{stage}} yet.",
+  "preview": "Overview preview",
+  "details": "Technical details",
+  "failedGeneric": "The analysis failed."
 }
