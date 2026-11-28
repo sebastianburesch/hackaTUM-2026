@@ -1,16 +1,16 @@
 [
  {
   "archived": false,
-  "createdAt": "2026-11-28T16:12:31.915788Z",
+  "createdAt": "2026-11-28T16:21:46.671867Z",
   "id": "demo-project",
   "latestAnalyses": [
    {
     "commitDate": "2025-05-05T16:45:00Z",
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "createdAt": "2026-11-28T16:12:31.915834Z",
+    "createdAt": "2026-11-28T16:21:46.671932Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:12:33.269106Z",
+    "finishedAt": "2026-11-28T16:21:48.049784Z",
     "id": "demo-analysis",
     "jobId": "demo-job-1",
     "kind": "repo",
@@ -18,7 +18,7 @@
     "ref": null,
     "repoKey": "layered-java",
     "repositoryId": "demo-id-11",
-    "startedAt": "2026-11-28T16:12:31.916054Z",
+    "startedAt": "2026-11-28T16:21:46.672250Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -65,20 +65,20 @@
    }
   ],
   "settings": {},
-  "updatedAt": "2026-11-28T16:12:31.915788Z"
+  "updatedAt": "2026-11-28T16:21:46.671867Z"
  },
  {
   "archived": false,
-  "createdAt": "2026-11-28T16:12:31.915902Z",
+  "createdAt": "2026-11-28T16:21:46.672040Z",
   "id": "demo-system-project",
   "latestAnalyses": [
    {
     "commitDate": "2024-09-10T11:00:00Z",
     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "createdAt": "2026-11-28T16:12:31.915928Z",
+    "createdAt": "2026-11-28T16:21:46.672068Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:12:34.423171Z",
+    "finishedAt": "2026-11-28T16:21:49.268371Z",
     "id": "demo-system-part-1",
     "jobId": "demo-job-2",
     "kind": "repo",
@@ -86,7 +86,7 @@
     "ref": null,
     "repoKey": "backend",
     "repositoryId": "demo-id-12",
-    "startedAt": "2026-11-28T16:12:33.298390Z",
+    "startedAt": "2026-11-28T16:21:48.078539Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -121,10 +121,10 @@
    {
     "commitDate": "2024-09-11T09:30:00Z",
     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "createdAt": "2026-11-28T16:12:31.915949Z",
+    "createdAt": "2026-11-28T16:21:46.672091Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:12:35.539440Z",
+    "finishedAt": "2026-11-28T16:21:50.420505Z",
     "id": "demo-system-part-2",
     "jobId": "demo-job-3",
     "kind": "repo",
@@ -132,7 +132,7 @@
     "ref": null,
     "repoKey": "frontend",
     "repositoryId": "demo-id-13",
-    "startedAt": "2026-11-28T16:12:34.446344Z",
+    "startedAt": "2026-11-28T16:21:49.293312Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -167,10 +167,10 @@
    {
     "commitDate": null,
     "commitSha": null,
-    "createdAt": "2026-11-28T16:12:31.915966Z",
+    "createdAt": "2026-11-28T16:21:46.672110Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:12:35.637902Z",
+    "finishedAt": "2026-11-28T16:21:50.517458Z",
     "id": "demo-system-analysis",
     "jobId": "demo-job-4",
     "kind": "system",
@@ -178,7 +178,7 @@
     "ref": null,
     "repoKey": null,
     "repositoryId": null,
-    "startedAt": "2026-11-28T16:12:35.562638Z",
+    "startedAt": "2026-11-28T16:21:50.444569Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -234,6 +234,6 @@
    }
   ],
   "settings": {},
-  "updatedAt": "2026-11-28T16:12:31.915902Z"
+  "updatedAt": "2026-11-28T16:21:46.672040Z"
  }
 ]

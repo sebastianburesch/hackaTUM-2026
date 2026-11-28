@@ -309,6 +309,18 @@
      "reason": "missing input: model.modules",
      "status": "skipped",
      "stepId": "analyze.change_amplification"
+    },
+    {
+     "moduleId": "be-20",
+     "reason": "tool 'dot' not installed",
+     "status": "not_applicable",
+     "stepId": "visualize.images"
+    },
+    {
+     "moduleId": "be-20",
+     "reason": "dot not installed: built-in layered layout",
+     "status": "reduced",
+     "stepId": "visualize.layout"
     }
    ],
    "importResolutionRate": null,
@@ -440,11 +452,6 @@
     "view.care",
     "view.dataflow",
     "view.dependencies",
-    "view.dsm.module",
-    "view.filegraph",
-    "view.graph.*",
-    "view.images",
-    "view.images.*",
     "view.llm_usage",
     "view.plan",
     "view.quality.complexity",
@@ -453,8 +460,7 @@
     "view.security",
     "view.system",
     "view.team",
-    "view.timeline",
-    "view.treemap"
+    "view.timeline"
    ]
   },
   "gradeLabel": "Ausreichend",

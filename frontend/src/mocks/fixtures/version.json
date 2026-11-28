@@ -25,7 +25,12 @@
   "explain.view.overview",
   "model.cochange",
   "parse.imports",
-  "parse.syntax"
+  "parse.syntax",
+  "visualize.dsm",
+  "visualize.filegraph",
+  "visualize.images",
+  "visualize.layout",
+  "visualize.treemap"
  ],
  "rulesVersion": "36ed1d2c9329677710b4f46a0219d221b9f21b586cf9a8a26b2ae77499b50da0",
  "stubFixture": "layered-java",

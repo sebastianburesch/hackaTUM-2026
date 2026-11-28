@@ -1,0 +1,25 @@
+{
+ "breadcrumb": [
+  "repo:frontend"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "dir",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:frontend/src/app/owners",
+   "label": "owners",
+   "layer": "application",
+   "role": null,
+   "size": 30,
+   "width": 80.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "module:frontend:owners",
+ "width": 80.0
+}

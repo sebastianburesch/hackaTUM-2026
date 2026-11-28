@@ -1,0 +1,26 @@
+{
+ "breadcrumb": [
+  "repo:",
+  "module:inventory"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:src/main/java/de/example/shop/inventory/api/InventoryApi.java",
+   "label": "InventoryApi.java",
+   "layer": null,
+   "role": null,
+   "size": 5,
+   "width": 143.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:src/main/java/de/example/shop/inventory/api",
+ "width": 143.0
+}

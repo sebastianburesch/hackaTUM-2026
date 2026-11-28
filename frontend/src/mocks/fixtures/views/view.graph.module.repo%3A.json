@@ -4,7 +4,16 @@
   {
    "cssClass": "normal",
    "id": "a93483e06f8c",
-   "points": [],
+   "points": [
+    [
+     40.0,
+     40.0
+    ],
+    [
+     163.5,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:customer",
    "target": "module:inventory",
@@ -13,7 +22,16 @@
   {
    "cssClass": "normal",
    "id": "cd21baf5db0b",
-   "points": [],
+   "points": [
+    [
+     287.0,
+     40.0
+    ],
+    [
+     163.5,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:order",
    "target": "module:inventory",
@@ -22,7 +40,16 @@
   {
    "cssClass": "cycle",
    "id": "1ebb78ef8e9f",
-   "points": [],
+   "points": [
+    [
+     287.0,
+     40.0
+    ],
+    [
+     407.0,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:order",
    "target": "module:payment",
@@ -31,7 +58,16 @@
   {
    "cssClass": "normal",
    "id": "807290e7cba6",
-   "points": [],
+   "points": [
+    [
+     407.0,
+     40.0
+    ],
+    [
+     163.5,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:payment",
    "target": "module:inventory",
@@ -40,7 +76,16 @@
   {
    "cssClass": "cycle",
    "id": "48855e803a11",
-   "points": [],
+   "points": [
+    [
+     407.0,
+     40.0
+    ],
+    [
+     287.0,
+     0.0
+    ]
+   ],
    "productWeight": 2.0,
    "source": "module:payment",
    "target": "module:order",
@@ -49,7 +94,16 @@
   {
    "cssClass": "normal",
    "id": "c327d1384a6b",
-   "points": [],
+   "points": [
+    [
+     530.5,
+     40.0
+    ],
+    [
+     163.5,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:reporting",
    "target": "module:inventory",
@@ -58,14 +112,23 @@
   {
    "cssClass": "normal",
    "id": "b90733454fb8",
-   "points": [],
+   "points": [
+    [
+     654.0,
+     40.0
+    ],
+    [
+     163.5,
+     0.0
+    ]
+   ],
    "productWeight": 1.0,
    "source": "module:shipping",
    "target": "module:inventory",
    "weight": 1.0
   }
  ],
- "height": 200.0,
+ "height": 160.0,
  "level": "module",
  "nodes": [
   {
@@ -75,11 +138,11 @@
    "id": "module:app",
    "label": "app",
    "layer": null,
-   "role": null,
+   "role": "feature",
    "size": 9,
-   "width": 100.0,
-   "x": 0.0,
-   "y": 0.0
+   "width": 80.0,
+   "x": 307.0,
+   "y": 120.0
   },
   {
    "aggregatedCount": 1,
@@ -87,11 +150,11 @@
    "height": 40.0,
    "id": "module:customer",
    "label": "customer",
-   "layer": null,
-   "role": null,
+   "layer": "application",
+   "role": "feature",
    "size": 42,
-   "width": 100.0,
-   "x": 120.0,
+   "width": 80.0,
+   "x": 0.0,
    "y": 0.0
   },
   {
@@ -100,11 +163,11 @@
    "height": 40.0,
    "id": "module:inventory",
    "label": "inventory",
-   "layer": null,
-   "role": null,
+   "layer": "application",
+   "role": "feature",
    "size": 27,
-   "width": 100.0,
-   "x": 240.0,
+   "width": 87.0,
+   "x": 120.0,
    "y": 0.0
   },
   {
@@ -113,11 +176,11 @@
    "height": 40.0,
    "id": "module:order",
    "label": "order",
-   "layer": "domain",
-   "role": null,
+   "layer": "application",
+   "role": "feature",
    "size": 88,
-   "width": 100.0,
-   "x": 360.0,
+   "width": 80.0,
+   "x": 247.0,
    "y": 0.0
   },
   {
@@ -126,12 +189,12 @@
    "height": 40.0,
    "id": "module:payment",
    "label": "payment",
-   "layer": "domain",
-   "role": null,
+   "layer": "application",
+   "role": "feature",
    "size": 101,
-   "width": 100.0,
-   "x": 0.0,
-   "y": 100.0
+   "width": 80.0,
+   "x": 367.0,
+   "y": 0.0
   },
   {
    "aggregatedCount": 1,
@@ -140,11 +203,11 @@
    "id": "module:reporting",
    "label": "reporting",
    "layer": "application",
-   "role": null,
+   "role": "feature",
    "size": 10,
-   "width": 100.0,
-   "x": 120.0,
-   "y": 100.0
+   "width": 87.0,
+   "x": 487.0,
+   "y": 0.0
   },
   {
    "aggregatedCount": 1,
@@ -153,13 +216,13 @@
    "id": "module:shipping",
    "label": "shipping",
    "layer": "application",
-   "role": null,
+   "role": "feature",
    "size": 13,
-   "width": 100.0,
-   "x": 240.0,
-   "y": 100.0
+   "width": 80.0,
+   "x": 614.0,
+   "y": 0.0
   }
  ],
  "scopeId": "repo:",
- "width": 480.0
+ "width": 694.0
 }

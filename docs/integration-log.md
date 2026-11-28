@@ -62,3 +62,13 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
 - ARCH-001 stays the top finding (skeleton and API tests).
 - `make fixtures` (unchanged apart from the CCR-0002 churn, reverted) and `make fixtures-frontend` re-recorded:
   overview, methodology and dimension views now come from the real BE-24 steps.
+
+## 2026-11-28 – BE-20 Visualisierung (agent 2)
+
+- Merged `mod/be-20`: real `view.graph.*` (module/dir/file levels), `view.dsm.module`, `view.treemap`,
+  `view.filegraph`, `view.images` (+ PNGs). `make dockerfile` regenerated (Graphviz 2.42.2-7+deb12u1 from Debian
+  bookworm); canary green.
+- Without `dot` (dev machines, tests) `visualize.layout` falls back to a built-in layered layout and records a
+  `reduced` coverage note; `visualize.images` is then `not_applicable` (optional step).
+- `make fixtures`: no change. `make fixtures-frontend`: graph/DSM/treemap/filegraph responses now come from the
+  real producers (built-in layout); the frontend tests stay green. Re-record once the stack runs with `dot`.

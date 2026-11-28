@@ -1,0 +1,25 @@
+{
+ "breadcrumb": [
+  "repo:backend"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "dir",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:backend/shared-model",
+   "label": "shared-model",
+   "layer": null,
+   "role": null,
+   "size": 4,
+   "width": 108.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "module:backend:shared-model",
+ "width": 108.0
+}

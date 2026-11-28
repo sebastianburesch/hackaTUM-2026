@@ -1,0 +1,57 @@
+{
+ "breadcrumb": [
+  "repo:"
+ ],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "ccd85dcde694",
+   "points": [
+    [
+     40.0,
+     40.0
+    ],
+    [
+     40.0,
+     120.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "dir:src/main/java/de/example/shop/inventory/internal",
+   "target": "dir:src/main/java/de/example/shop/inventory/api",
+   "weight": 1.0
+  }
+ ],
+ "height": 160.0,
+ "level": "dir",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:src/main/java/de/example/shop/inventory/api",
+   "label": "api",
+   "layer": null,
+   "role": null,
+   "size": 5,
+   "width": 80.0,
+   "x": 0.0,
+   "y": 120.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:src/main/java/de/example/shop/inventory/internal",
+   "label": "internal",
+   "layer": "application",
+   "role": null,
+   "size": 22,
+   "width": 80.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "module:inventory",
+ "width": 80.0
+}

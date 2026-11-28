@@ -1,0 +1,58 @@
+{
+ "breadcrumb": [
+  "repo:frontend",
+  "module:frontend:owners"
+ ],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "beba63e3de59",
+   "points": [
+    [
+     92.5,
+     40.0
+    ],
+    [
+     92.5,
+     120.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "file:frontend/src/app/owners/owner-list.component.ts",
+   "target": "file:frontend/src/app/owners/owner-api.service.ts",
+   "weight": 1.0
+  }
+ ],
+ "height": 160.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:frontend/src/app/owners/owner-api.service.ts",
+   "label": "owner-api.service.ts",
+   "layer": "application",
+   "role": null,
+   "size": 21,
+   "width": 164.0,
+   "x": 10.5,
+   "y": 120.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:frontend/src/app/owners/owner-list.component.ts",
+   "label": "owner-list.component.ts",
+   "layer": "presentation",
+   "role": null,
+   "size": 9,
+   "width": 185.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:frontend/src/app/owners",
+ "width": 185.0
+}

@@ -1,0 +1,26 @@
+{
+ "breadcrumb": [
+  "repo:backend",
+  "module:backend:shared-model"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/shared-model/index.ts",
+   "label": "index.ts",
+   "layer": null,
+   "role": null,
+   "size": 4,
+   "width": 80.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:backend/shared-model",
+ "width": 80.0
+}

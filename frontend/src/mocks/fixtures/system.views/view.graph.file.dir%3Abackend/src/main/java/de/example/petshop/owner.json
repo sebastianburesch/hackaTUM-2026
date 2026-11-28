@@ -1,0 +1,120 @@
+{
+ "breadcrumb": [
+  "repo:backend",
+  "module:backend:owner"
+ ],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "335d24a47868",
+   "points": [
+    [
+     82.0,
+     40.0
+    ],
+    [
+     177.0,
+     240.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+   "target": "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "3a8be947ed31",
+   "points": [
+    [
+     82.0,
+     40.0
+    ],
+    [
+     177.0,
+     120.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+   "target": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "e9a5a16af3d2",
+   "points": [
+    [
+     177.0,
+     160.0
+    ],
+    [
+     177.0,
+     240.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "target": "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+   "weight": 1.0
+  }
+ ],
+ "height": 280.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+   "label": "OwnerController.java",
+   "layer": "presentation",
+   "role": null,
+   "size": 26,
+   "width": 164.0,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+   "label": "OwnerDto.java",
+   "layer": null,
+   "role": null,
+   "size": 3,
+   "width": 115.0,
+   "x": 119.5,
+   "y": 240.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+   "label": "OwnerListener.java",
+   "layer": "presentation",
+   "role": null,
+   "size": 10,
+   "width": 150.0,
+   "x": 204.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "label": "OwnerService.java",
+   "layer": "application",
+   "role": null,
+   "size": 20,
+   "width": 143.0,
+   "x": 105.5,
+   "y": 120.0
+  }
+ ],
+ "scopeId": "dir:backend/src/main/java/de/example/petshop/owner",
+ "width": 354.0
+}

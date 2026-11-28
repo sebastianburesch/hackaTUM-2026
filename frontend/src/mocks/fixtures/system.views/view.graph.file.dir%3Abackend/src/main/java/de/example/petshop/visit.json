@@ -1,0 +1,26 @@
+{
+ "breadcrumb": [
+  "repo:backend",
+  "module:backend:visit"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+   "label": "VisitService.java",
+   "layer": "application",
+   "role": null,
+   "size": 13,
+   "width": 143.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:backend/src/main/java/de/example/petshop/visit",
+ "width": 143.0
+}

@@ -1,0 +1,25 @@
+{
+ "breadcrumb": [
+  "repo:"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "dir",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:src/main/java/de/example/shop/reporting",
+   "label": "reporting",
+   "layer": "application",
+   "role": null,
+   "size": 10,
+   "width": 87.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "module:reporting",
+ "width": 87.0
+}

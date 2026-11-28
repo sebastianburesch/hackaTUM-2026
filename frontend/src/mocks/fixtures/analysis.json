@@ -11,6 +11,20 @@
     "reason": "missing input: model.modules",
     "status": "skipped",
     "step_id": "analyze.change_amplification"
+   },
+   {
+    "details": {},
+    "module_id": "be-20",
+    "reason": "tool 'dot' not installed",
+    "status": "not_applicable",
+    "step_id": "visualize.images"
+   },
+   {
+    "details": {},
+    "module_id": "be-20",
+    "reason": "dot not installed: built-in layered layout",
+    "status": "reduced",
+    "step_id": "visualize.layout"
    }
   ],
   "stubbed_keys": [
@@ -132,11 +146,6 @@
    "view.care",
    "view.dataflow",
    "view.dependencies",
-   "view.dsm.module",
-   "view.filegraph",
-   "view.graph.*",
-   "view.images",
-   "view.images.*",
    "view.llm_usage",
    "view.plan",
    "view.quality.complexity",
@@ -145,15 +154,14 @@
    "view.security",
    "view.system",
    "view.team",
-   "view.timeline",
-   "view.treemap"
+   "view.timeline"
   ]
  },
- "createdAt": "2026-11-28T16:12:31.915834Z",
+ "createdAt": "2026-11-28T16:21:46.671932Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T16:12:33.269106Z",
+ "finishedAt": "2026-11-28T16:21:48.049784Z",
  "id": "demo-analysis",
  "jobId": "demo-job-1",
  "kind": "repo",
@@ -186,7 +194,8 @@
   },
   {
    "counts": {
-    "stubbed": 5
+    "not_applicable": 1,
+    "succeeded": 4
    },
    "stage": 4
   },
@@ -212,7 +221,7 @@
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T16:12:31.916054Z",
+ "startedAt": "2026-11-28T16:21:46.672250Z",
  "status": "succeeded",
  "summary": {
   "capped": true,
@@ -261,10 +270,24 @@
   "view.dsm.module",
   "view.filegraph",
   "view.findings_index",
+  "view.graph.dir.module:app",
+  "view.graph.dir.module:customer",
+  "view.graph.dir.module:inventory",
+  "view.graph.dir.module:order",
+  "view.graph.dir.module:payment",
+  "view.graph.dir.module:reporting",
+  "view.graph.dir.module:shipping",
+  "view.graph.file.dir:src/main/java/de/example/shop",
+  "view.graph.file.dir:src/main/java/de/example/shop/customer",
+  "view.graph.file.dir:src/main/java/de/example/shop/inventory/api",
+  "view.graph.file.dir:src/main/java/de/example/shop/inventory/internal",
+  "view.graph.file.dir:src/main/java/de/example/shop/order",
+  "view.graph.file.dir:src/main/java/de/example/shop/payment",
+  "view.graph.file.dir:src/main/java/de/example/shop/reporting",
+  "view.graph.file.dir:src/main/java/de/example/shop/shipping",
+  "view.graph.file.dir:src/test/java/de/example/shop/order",
   "view.graph.module.repo:",
   "view.hotspots",
-  "view.images",
-  "view.images.module_graph",
   "view.llm_usage",
   "view.methodology",
   "view.overview",

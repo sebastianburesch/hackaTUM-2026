@@ -359,6 +359,18 @@
      "reason": "missing input: history.commits",
      "status": "skipped",
      "stepId": "model.ownership"
+    },
+    {
+     "moduleId": "be-20",
+     "reason": "tool 'dot' not installed",
+     "status": "not_applicable",
+     "stepId": "visualize.images"
+    },
+    {
+     "moduleId": "be-20",
+     "reason": "dot not installed: built-in layered layout",
+     "status": "reduced",
+     "stepId": "visualize.layout"
     }
    ],
    "importResolutionRate": 1.0,
@@ -501,11 +513,6 @@
     "view.care",
     "view.dataflow",
     "view.dependencies",
-    "view.dsm.module",
-    "view.filegraph",
-    "view.graph.*",
-    "view.images",
-    "view.images.*",
     "view.llm_usage",
     "view.plan",
     "view.quality.complexity",
@@ -513,8 +520,7 @@
     "view.quality.tests",
     "view.security",
     "view.system",
-    "view.team",
-    "view.treemap"
+    "view.team"
    ]
   },
   "gradeLabel": "Ausreichend",
@@ -558,7 +564,7 @@
        "kind": "view"
       }
      ],
-     "text": "Grundlage: 4 gruppierte Findings; Bewertungskonfidenz 43 %, 137 Eingaben aus Platzhaltern."
+     "text": "Grundlage: 4 gruppierte Findings; Bewertungskonfidenz 43 %, 131 Eingaben aus Platzhaltern."
     }
    ]
   },
@@ -578,7 +584,7 @@
    "verdict": "Gesamtnote D (Ausreichend), gedeckelt durch Testbarkeit: am schwächsten ist Testbarkeit, zuerst angehen: Kaputter Vertrag über Repo-Grenzen."
   }
  },
- "miniMapViewKey": "view.graph.module.repo:",
+ "miniMapViewKey": "view.graph.module.repo:backend",
  "planTeaser": {
   "fromGrade": "D",
   "matrix": [

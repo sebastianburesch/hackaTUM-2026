@@ -1,0 +1,26 @@
+{
+ "breadcrumb": [
+  "repo:frontend",
+  "module:frontend:environments"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:frontend/src/environments/environment.ts",
+   "label": "environment.ts",
+   "layer": null,
+   "role": null,
+   "size": 3,
+   "width": 122.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:frontend/src/environments",
+ "width": 122.0
+}

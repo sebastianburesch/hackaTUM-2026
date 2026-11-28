@@ -1,0 +1,58 @@
+{
+ "breadcrumb": [
+  "repo:",
+  "module:inventory"
+ ],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "3e1757142e25",
+   "points": [
+    [
+     99.5,
+     40.0
+    ],
+    [
+     99.5,
+     120.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+   "target": "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+   "weight": 1.0
+  }
+ ],
+ "height": 160.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+   "label": "InventoryServiceImpl.java",
+   "layer": "application",
+   "role": null,
+   "size": 15,
+   "width": 199.0,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+   "label": "StockRepository.java",
+   "layer": "persistence",
+   "role": null,
+   "size": 7,
+   "width": 164.0,
+   "x": 17.5,
+   "y": 120.0
+  }
+ ],
+ "scopeId": "dir:src/main/java/de/example/shop/inventory/internal",
+ "width": 199.0
+}

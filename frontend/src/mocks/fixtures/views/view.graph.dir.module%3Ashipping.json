@@ -1,0 +1,25 @@
+{
+ "breadcrumb": [
+  "repo:"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "dir",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "dir:src/main/java/de/example/shop/shipping",
+   "label": "shipping",
+   "layer": "application",
+   "role": null,
+   "size": 13,
+   "width": 80.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "module:shipping",
+ "width": 80.0
+}

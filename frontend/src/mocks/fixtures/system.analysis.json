@@ -81,6 +81,20 @@
     "reason": "missing input: history.commits",
     "status": "skipped",
     "step_id": "model.ownership"
+   },
+   {
+    "details": {},
+    "module_id": "be-20",
+    "reason": "tool 'dot' not installed",
+    "status": "not_applicable",
+    "step_id": "visualize.images"
+   },
+   {
+    "details": {},
+    "module_id": "be-20",
+    "reason": "dot not installed: built-in layered layout",
+    "status": "reduced",
+    "step_id": "visualize.layout"
    }
   ],
   "stubbed_keys": [
@@ -207,11 +221,6 @@
    "view.care",
    "view.dataflow",
    "view.dependencies",
-   "view.dsm.module",
-   "view.filegraph",
-   "view.graph.*",
-   "view.images",
-   "view.images.*",
    "view.llm_usage",
    "view.plan",
    "view.quality.complexity",
@@ -219,15 +228,14 @@
    "view.quality.tests",
    "view.security",
    "view.system",
-   "view.team",
-   "view.treemap"
+   "view.team"
   ]
  },
- "createdAt": "2026-11-28T16:12:31.915966Z",
+ "createdAt": "2026-11-28T16:21:46.672110Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T16:12:35.637902Z",
+ "finishedAt": "2026-11-28T16:21:50.517458Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -253,7 +261,8 @@
   },
   {
    "counts": {
-    "stubbed": 5
+    "not_applicable": 1,
+    "succeeded": 4
    },
    "stage": 4
   },
@@ -280,7 +289,7 @@
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T16:12:35.562638Z",
+ "startedAt": "2026-11-28T16:21:50.444569Z",
  "status": "succeeded",
  "summary": {
   "capped": true,
@@ -339,10 +348,19 @@
   "view.dsm.module",
   "view.filegraph",
   "view.findings_index",
-  "view.graph.module.repo:",
+  "view.graph.dir.module:backend:owner",
+  "view.graph.dir.module:backend:shared-model",
+  "view.graph.dir.module:backend:visit",
+  "view.graph.dir.module:frontend:environments",
+  "view.graph.dir.module:frontend:owners",
+  "view.graph.file.dir:backend/shared-model",
+  "view.graph.file.dir:backend/src/main/java/de/example/petshop/owner",
+  "view.graph.file.dir:backend/src/main/java/de/example/petshop/visit",
+  "view.graph.file.dir:frontend/src/app/owners",
+  "view.graph.file.dir:frontend/src/environments",
+  "view.graph.module.repo:backend",
+  "view.graph.module.repo:frontend",
   "view.hotspots",
-  "view.images",
-  "view.images.module_graph",
   "view.llm_usage",
   "view.methodology",
   "view.overview",

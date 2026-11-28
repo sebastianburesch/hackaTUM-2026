@@ -1,0 +1,26 @@
+{
+ "breadcrumb": [
+  "repo:",
+  "module:order"
+ ],
+ "edges": [],
+ "height": 40.0,
+ "level": "file",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": false,
+   "height": 40.0,
+   "id": "file:src/test/java/de/example/shop/order/OrderServiceTest.java",
+   "label": "OrderServiceTest.java",
+   "layer": null,
+   "role": null,
+   "size": 8,
+   "width": 171.0,
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "dir:src/test/java/de/example/shop/order",
+ "width": 171.0
+}

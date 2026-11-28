@@ -1,0 +1,55 @@
+{
+ "breadcrumb": [],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "7b703f21ec4d",
+   "points": [
+    [
+     54.0,
+     40.0
+    ],
+    [
+     54.0,
+     120.0
+    ]
+   ],
+   "productWeight": 1.0,
+   "source": "module:frontend:owners",
+   "target": "module:frontend:environments",
+   "weight": 1.0
+  }
+ ],
+ "height": 160.0,
+ "level": "module",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:frontend:environments",
+   "label": "environments",
+   "layer": null,
+   "role": "feature",
+   "size": 3,
+   "width": 108.0,
+   "x": 0.0,
+   "y": 120.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:frontend:owners",
+   "label": "owners",
+   "layer": "application",
+   "role": "feature",
+   "size": 30,
+   "width": 80.0,
+   "x": 14.0,
+   "y": 0.0
+  }
+ ],
+ "scopeId": "repo:frontend",
+ "width": 108.0
+}
