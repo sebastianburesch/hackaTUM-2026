@@ -1,3 +1,27 @@
 {
-  "title": "SQL console"
+  "title": "SQL console",
+  "subtitle": "Your own queries on the metrics of this analysis – right in the browser with DuckDB",
+  "editor": "SQL query",
+  "data": {
+    "title": "Data",
+    "current": "this analysis",
+    "compare": "comparison analysis (optional)",
+    "none": "none",
+    "load": "Load data",
+    "loading": "loading …",
+    "loaded": "{{rows}} rows loaded"
+  },
+  "examples": {
+    "title": "Examples",
+    "complexityChurn": "Top 20 files by complexity × churn",
+    "modules": "Metrics on module level",
+    "overview": "Which metrics are there?",
+    "testRatioTrend": "Modules with falling test ratio"
+  },
+  "schema": "Table metrics(node, level, metric, value, pct, step) – one row per element and metric.",
+  "run": "Run",
+  "running": "running …",
+  "shortcut": "Ctrl+Enter",
+  "result": "{{rows}} rows in {{ms}} ms",
+  "resultCaption": "Result"
 }
