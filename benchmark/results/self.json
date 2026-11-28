@@ -1,0 +1,881 @@
+{
+ "analysis_id": "4118ccd5-ff32-4c60-bee4-7d04afc65ad2",
+ "arch_findings": [
+  {
+   "path": "backend/app/api/routers/operations.py",
+   "rule": "ARCH-009",
+   "title": "Datenmodell sickert in die API"
+  },
+  {
+   "path": "backend/tests/support.py",
+   "rule": "ARCH-005",
+   "title": "Knotenpunkt mit sehr vielen Ein- und Ausgängen"
+  },
+  {
+   "path": "backend/app/api/routers/projects.py",
+   "rule": "ARCH-009",
+   "title": "Datenmodell sickert in die API"
+  },
+  {
+   "path": "backend/app/contracts/artifacts.py",
+   "rule": "ARCH-005",
+   "title": "Knotenpunkt mit sehr vielen Ein- und Ausgängen"
+  },
+  {
+   "path": "backend/app/api/routers/analyses.py",
+   "rule": "ARCH-009",
+   "title": "Datenmodell sickert in die API"
+  },
+  {
+   "path": "backend/app/adapters/datasources/codecov.py",
+   "rule": "ARCH-006",
+   "title": "Starres, schwer änderbares Modul (Zone of Pain)"
+  },
+  {
+   "path": "backend/app/adapters/datasources/snapshots.py",
+   "rule": "ARCH-006",
+   "title": "Starres, schwer änderbares Modul (Zone of Pain)"
+  },
+  {
+   "path": "backend/app/contracts/stages.py",
+   "rule": "ARCH-008",
+   "title": "Datei liegt vermutlich im falschen Modul"
+  },
+  {
+   "path": "backend/app/adapters/datasources/snapshots.py",
+   "rule": "ARCH-006",
+   "title": "Starres, schwer änderbares Modul (Zone of Pain)"
+  },
+  {
+   "path": "vscode-extension/test/core.test.ts",
+   "rule": "ARCH-008",
+   "title": "Datei liegt vermutlich im falschen Modul"
+  }
+ ],
+ "comparisons": {},
+ "exports": {
+  "sarif": "202"
+ },
+ "finding_rules": [
+  "ARCH-005",
+  "ARCH-006",
+  "ARCH-008",
+  "ARCH-009",
+  "CON-001",
+  "CON-002",
+  "CPX-001",
+  "CPX-002",
+  "CPX-003",
+  "DEP-001",
+  "DES-001",
+  "DES-002",
+  "KNO-002",
+  "PAT-001",
+  "STD-003",
+  "TST-001"
+ ],
+ "findings": 263,
+ "history_years": 0.0,
+ "loc": 63807,
+ "name": "self",
+ "project_id": "27427f30-b7a8-4be7-9f92-c3a53c7f7ac4",
+ "rerun_wall_s": 42.8,
+ "robustness": {
+  "checked_at": "2026-11-28T18:00:11.941113+00:00",
+  "head_snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+  "reference_analysis_id": "4118ccd5-ff32-4c60-bee4-7d04afc65ad2",
+  "report_hash_equal": true,
+  "top10_jaccard": 1.0
+ },
+ "sha": "3148734b56cf77b710d41078d616c90e79116129",
+ "size_problems": [],
+ "status": "succeeded",
+ "steps": [
+  {
+   "duration_ms": 63,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.fetch"
+  },
+  {
+   "duration_ms": 398,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.history"
+  },
+  {
+   "duration_ms": 23,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.identities"
+  },
+  {
+   "duration_ms": 104,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.snapshots"
+  },
+  {
+   "duration_ms": 20,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.cochange"
+  },
+  {
+   "duration_ms": 122,
+   "module": "be-15",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.ownership"
+  },
+  {
+   "duration_ms": 8250,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.inventory"
+  },
+  {
+   "duration_ms": 6779,
+   "module": "be-01",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "repository.profile"
+  },
+  {
+   "duration_ms": 11478,
+   "module": "be-02",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.complexity"
+  },
+  {
+   "duration_ms": 96,
+   "module": "be-08",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.dependencies"
+  },
+  {
+   "duration_ms": 806,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.infra"
+  },
+  {
+   "duration_ms": 6547,
+   "module": "be-02",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.loc"
+  },
+  {
+   "duration_ms": 85,
+   "module": "be-08",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.manifests"
+  },
+  {
+   "duration_ms": 830,
+   "module": "backbone",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.syntax"
+  },
+  {
+   "duration_ms": 476,
+   "module": "backbone",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.imports"
+  },
+  {
+   "duration_ms": 978,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.openapi"
+  },
+  {
+   "duration_ms": 28,
+   "module": "be-17",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.tests"
+  },
+  {
+   "duration_ms": 21646,
+   "module": "be-02",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "parse.universal"
+  },
+  {
+   "duration_ms": 1186,
+   "module": "be-09",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.graph"
+  },
+  {
+   "duration_ms": 116,
+   "module": "be-09",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.modules"
+  },
+  {
+   "duration_ms": 52,
+   "module": "be-10",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.architecture"
+  },
+  {
+   "duration_ms": 37,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "model.contracts"
+  },
+  {
+   "duration_ms": 46,
+   "module": "be-20",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "visualize.dsm"
+  },
+  {
+   "duration_ms": 65,
+   "module": "be-20",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "visualize.filegraph"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-20",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "visualize.images"
+  },
+  {
+   "duration_ms": 1509,
+   "module": "be-20",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "visualize.layout"
+  },
+  {
+   "duration_ms": 28,
+   "module": "be-20",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "visualize.treemap"
+  },
+  {
+   "duration_ms": 472,
+   "module": "be-10",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.architecture_conformance"
+  },
+  {
+   "duration_ms": 36,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.blast_radius"
+  },
+  {
+   "duration_ms": 56,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.calibration"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "skipped",
+   "step_id": "analyze.change_amplification"
+  },
+  {
+   "duration_ms": 16,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.change_coupling"
+  },
+  {
+   "duration_ms": 9,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.change_entropy"
+  },
+  {
+   "duration_ms": 328,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.cohesion"
+  },
+  {
+   "duration_ms": 162,
+   "module": "be-13",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.complexity_findings"
+  },
+  {
+   "duration_ms": 241,
+   "module": "be-13",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.complexity_profile"
+  },
+  {
+   "duration_ms": 516,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.concerns"
+  },
+  {
+   "duration_ms": 28,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.contracts"
+  },
+  {
+   "duration_ms": 27,
+   "module": "be-15",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.conway"
+  },
+  {
+   "duration_ms": 237,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.coupling"
+  },
+  {
+   "duration_ms": 304,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.curated_rules"
+  },
+  {
+   "duration_ms": 54,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.cycles"
+  },
+  {
+   "duration_ms": 299,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.dataflow"
+  },
+  {
+   "duration_ms": 22,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.dead_code"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-13",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.duplication"
+  },
+  {
+   "duration_ms": 32,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.entity_leak"
+  },
+  {
+   "duration_ms": 18,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.erosion"
+  },
+  {
+   "duration_ms": 71,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.god_class"
+  },
+  {
+   "duration_ms": 45,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.hotspots"
+  },
+  {
+   "duration_ms": 1,
+   "module": "be-08",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.licenses"
+  },
+  {
+   "duration_ms": 1,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.lint.biome"
+  },
+  {
+   "duration_ms": 27,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.lint.checkstyle"
+  },
+  {
+   "duration_ms": 1,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.lint.editorconfig"
+  },
+  {
+   "duration_ms": 2,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.lint.hadolint"
+  },
+  {
+   "duration_ms": 17,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.lint.pmd"
+  },
+  {
+   "duration_ms": 1,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.lint.ruff"
+  },
+  {
+   "duration_ms": 27,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.lint.shellcheck"
+  },
+  {
+   "duration_ms": 114,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.coding_standard"
+  },
+  {
+   "duration_ms": 9,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.lint_summary"
+  },
+  {
+   "duration_ms": 28,
+   "module": "be-15",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.many_cooks"
+  },
+  {
+   "duration_ms": 4,
+   "module": "be-10",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.module_api"
+  },
+  {
+   "duration_ms": 314,
+   "module": "be-13",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.near_duplicates"
+  },
+  {
+   "duration_ms": 2506,
+   "module": "be-08",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.outdated"
+  },
+  {
+   "duration_ms": 96,
+   "module": "be-15",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.ownership"
+  },
+  {
+   "duration_ms": 58,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.propagation_cost"
+  },
+  {
+   "duration_ms": 19,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.responsibilities"
+  },
+  {
+   "duration_ms": 476,
+   "module": "be-12",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.design_classes"
+  },
+  {
+   "duration_ms": 14,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.rework"
+  },
+  {
+   "duration_ms": 20,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.process"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-18",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.security.config"
+  },
+  {
+   "duration_ms": 525,
+   "module": "be-18",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.security.deps"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-18",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.security.sast"
+  },
+  {
+   "duration_ms": 0,
+   "module": "be-18",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "not_applicable",
+   "step_id": "analyze.security.secrets"
+  },
+  {
+   "duration_ms": 28,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.structure_summary"
+  },
+  {
+   "duration_ms": 66,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.style_consistency"
+  },
+  {
+   "duration_ms": 23,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.survival"
+  },
+  {
+   "duration_ms": 357,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.szz"
+  },
+  {
+   "duration_ms": 52,
+   "module": "be-17",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.tests"
+  },
+  {
+   "duration_ms": 162,
+   "module": "backbone",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.findings"
+  },
+  {
+   "duration_ms": 12,
+   "module": "be-21",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.scores"
+  },
+  {
+   "duration_ms": 318,
+   "module": "be-22",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.impact"
+  },
+  {
+   "duration_ms": 38,
+   "module": "be-25",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.timeline"
+  },
+  {
+   "duration_ms": 19,
+   "module": "be-25",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "analyze.drift"
+  },
+  {
+   "duration_ms": 9,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "judge.module_labels"
+  },
+  {
+   "duration_ms": 10,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "judge.select"
+  },
+  {
+   "duration_ms": 93,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "judge.packets"
+  },
+  {
+   "duration_ms": 23,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "judge.llm"
+  },
+  {
+   "duration_ms": 11,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "judge.validate"
+  },
+  {
+   "duration_ms": 620,
+   "module": "backbone",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.metrics_export"
+  },
+  {
+   "duration_ms": 1358,
+   "module": "be-22",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.plan"
+  },
+  {
+   "duration_ms": 10,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.rank"
+  },
+  {
+   "duration_ms": 26,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.narrative"
+  },
+  {
+   "duration_ms": 23,
+   "module": "be-10",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.architecture"
+  },
+  {
+   "duration_ms": 24,
+   "module": "be-11",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.architecture_insights"
+  },
+  {
+   "duration_ms": 15,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.care"
+  },
+  {
+   "duration_ms": 30,
+   "module": "be-19",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.dataflow"
+  },
+  {
+   "duration_ms": 10,
+   "module": "be-08",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.dependencies"
+  },
+  {
+   "duration_ms": 10,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.findings_index"
+  },
+  {
+   "duration_ms": 7,
+   "module": "be-14",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.hotspots"
+  },
+  {
+   "duration_ms": 20,
+   "module": "be-23",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.llm_usage"
+  },
+  {
+   "duration_ms": 31,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.report"
+  },
+  {
+   "duration_ms": 90,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.dimensions"
+  },
+  {
+   "duration_ms": 27,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.methodology"
+  },
+  {
+   "duration_ms": 11,
+   "module": "be-24",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.overview"
+  },
+  {
+   "duration_ms": 17,
+   "module": "be-22",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.plan"
+  },
+  {
+   "duration_ms": 26,
+   "module": "be-13",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.quality_complexity"
+  },
+  {
+   "duration_ms": 8,
+   "module": "be-16",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.quality_lint"
+  },
+  {
+   "duration_ms": 10,
+   "module": "be-17",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.quality_tests"
+  },
+  {
+   "duration_ms": 6,
+   "module": "be-18",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.security"
+  },
+  {
+   "duration_ms": 21,
+   "module": "be-27",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.system"
+  },
+  {
+   "duration_ms": 7,
+   "module": "be-15",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.team"
+  },
+  {
+   "duration_ms": 18,
+   "module": "be-25",
+   "snapshot": "3148734b56cf77b710d41078d616c90e79116129",
+   "status": "succeeded",
+   "step_id": "explain.view.timeline"
+  }
+ ],
+ "url": "https://github.com/sebastianburesch/hackaTUM-2026",
+ "wall_s": 94.8
+}

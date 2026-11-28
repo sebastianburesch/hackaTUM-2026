@@ -1,0 +1,54 @@
+# Calibration corpus (OPS-01, Abschnitt 31): public repositories per main language and size class, ≥ 20 per language.
+# `make benchmark` analyses each one with the profile `benchmark` (no LLM, no timeline, HEAD only) and writes
+# backend/rules/grading/calibration.json. No `sha` = remote HEAD at run time; the resolved SHA is recorded in the
+# calibration corpus, so a run is reproducible by copying those SHAs here.
+# size_class (LOC without assets): S < 20k · M 20k–150k · L > 150k – a rough guide, the real LOC is recorded.
+repos:
+  # --- Java -----------------------------------------------------------------------------------------------------
+  - { url: https://github.com/spring-projects/spring-petclinic, language: java, size_class: S }
+  - { url: https://github.com/google/gson, language: java, size_class: M }
+  - { url: https://github.com/jhy/jsoup, language: java, size_class: M }
+  - { url: https://github.com/apache/commons-lang, language: java, size_class: M }
+  - { url: https://github.com/apache/commons-io, language: java, size_class: M }
+  - { url: https://github.com/apache/shiro, language: java, size_class: M }
+  - { url: https://github.com/mockito/mockito, language: java, size_class: M }
+  - { url: https://github.com/zxing/zxing, language: java, size_class: M }
+  - { url: https://github.com/dropwizard/dropwizard, language: java, size_class: M }
+  - { url: https://github.com/hibernate/hibernate-validator, language: java, size_class: M }
+  - { url: https://github.com/iluwatar/java-design-patterns, language: java, size_class: M }
+  - { url: https://github.com/FasterXML/jackson-databind, language: java, size_class: L }
+  - { url: https://github.com/google/guava, language: java, size_class: L }
+  - { url: https://github.com/junit-team/junit5, language: java, size_class: L }
+  - { url: https://github.com/ReactiveX/RxJava, language: java, size_class: L }
+  - { url: https://github.com/netty/netty, language: java, size_class: L }
+  - { url: https://github.com/apache/maven, language: java, size_class: L }
+  - { url: https://github.com/apache/pdfbox, language: java, size_class: L }
+  - { url: https://github.com/apache/dubbo, language: java, size_class: L }
+  - { url: https://github.com/apache/rocketmq, language: java, size_class: L }
+  - { url: https://github.com/alibaba/nacos, language: java, size_class: L }
+  - { url: https://github.com/jenkinsci/jenkins, language: java, size_class: L }
+  - { url: https://github.com/checkstyle/checkstyle, language: java, size_class: L }
+  - { url: https://github.com/eclipse-vertx/vert.x, language: java, size_class: L }
+  # --- TypeScript -----------------------------------------------------------------------------------------------
+  - { url: https://github.com/colinhacks/zod, language: typescript, size_class: S }
+  - { url: https://github.com/immerjs/immer, language: typescript, size_class: S }
+  - { url: https://github.com/reduxjs/redux-toolkit, language: typescript, size_class: M }
+  - { url: https://github.com/trpc/trpc, language: typescript, size_class: M }
+  - { url: https://github.com/date-fns/date-fns, language: typescript, size_class: M }
+  - { url: https://github.com/mobxjs/mobx, language: typescript, size_class: M }
+  - { url: https://github.com/ReactiveX/rxjs, language: typescript, size_class: M }
+  - { url: https://github.com/vuejs/core, language: typescript, size_class: M }
+  - { url: https://github.com/vitejs/vite, language: typescript, size_class: M }
+  - { url: https://github.com/nestjs/nest, language: typescript, size_class: M }
+  - { url: https://github.com/apollographql/apollo-client, language: typescript, size_class: M }
+  - { url: https://github.com/typeorm/typeorm, language: typescript, size_class: L }
+  - { url: https://github.com/prisma/prisma, language: typescript, size_class: L }
+  - { url: https://github.com/angular/angular-cli, language: typescript, size_class: L }
+  - { url: https://github.com/excalidraw/excalidraw, language: typescript, size_class: L }
+  - { url: https://github.com/tldraw/tldraw, language: typescript, size_class: L }
+  - { url: https://github.com/outline/outline, language: typescript, size_class: L }
+  - { url: https://github.com/hoppscotch/hoppscotch, language: typescript, size_class: L }
+  - { url: https://github.com/ionic-team/ionic-framework, language: typescript, size_class: L }
+  - { url: https://github.com/mui/material-ui, language: typescript, size_class: L }
+  - { url: https://github.com/storybookjs/storybook, language: typescript, size_class: L }
+  - { url: https://github.com/n8n-io/n8n, language: typescript, size_class: L }
