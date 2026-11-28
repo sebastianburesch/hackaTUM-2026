@@ -1,8 +1,6 @@
-"""BE-20 · Visualisierung (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-20 · Visualisierung (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.visualize.steps import DsmStep, FileGraphStep, ImagesStep, LayoutStep, TreemapStep
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (LayoutStep, DsmStep, TreemapStep, FileGraphStep, ImagesStep)
