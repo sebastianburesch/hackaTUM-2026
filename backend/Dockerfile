@@ -257,15 +257,129 @@ RUN case "${TARGETARCH}" in \
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-16.dockerfile-fragment ---
-# BE-16 · Qualität & Pflege – tool installation for the worker image (Abschnitt 19.2). Owned by BE-16.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# BE-16 · Qualität & Pflege – linters for the worker image (Abschnitt 19.2). Owned by BE-16.
+# Every artefact is pinned with SHA256 (digests checked against the GitHub release API, 2026-11-28).
+# ESLint is deliberately not installed (it would need the repository's node_modules). ast-grep is not needed:
+# analyze.curated_rules matches in pure Python.
+ARG TARGETARCH
+
+# ruff – https://github.com/astral-sh/ruff/releases/tag/0.17.4
+ARG RUFF_VERSION=0.17.4
+ARG RUFF_AMD64_SHA256=d1d6ec9ce1ce0c01e23532a157a677077ba1f82f7cd2cde6f0bd75e65f85df93
+ARG RUFF_ARM64_SHA256=71491cf93242d1bde15dcc628fd105f27c54738bef6b94050b9363ba6795f97e
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${RUFF_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${RUFF_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/ruff.tar.gz "https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/ruff-${arch}-unknown-linux-musl.tar.gz" \
+ && echo "${sha}  /tmp/ruff.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/ruff \
+ && tar -xzf /tmp/ruff.tar.gz -C /opt/tools/ruff --strip-components=1 "ruff-${arch}-unknown-linux-musl/ruff" \
+ && rm /tmp/ruff.tar.gz \
+ && register-tool ruff /opt/tools/ruff/ruff "${RUFF_VERSION}"
+
+# Biome – https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.6
+ARG BIOME_VERSION=2.6.6
+ARG BIOME_AMD64_SHA256=1991e0812aa489da7577fa51a96ef8d52eebd3be21a958cb9fecacfeed16e51d
+ARG BIOME_ARM64_SHA256=53378861c96a525c86571f9cbe66489c3561e861c6becf5ea21ad114c70a80e7
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x64; sha=${BIOME_AMD64_SHA256} ;; \
+      arm64) arch=arm64; sha=${BIOME_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && mkdir -p /opt/tools/biome \
+ && curl -fsSL -o /opt/tools/biome/biome "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%40${BIOME_VERSION}/biome-linux-${arch}-musl" \
+ && echo "${sha}  /opt/tools/biome/biome" | sha256sum -c - \
+ && chmod 0755 /opt/tools/biome/biome \
+ && register-tool biome /opt/tools/biome/biome "${BIOME_VERSION}"
+
+# ShellCheck – https://github.com/koalaman/shellcheck/releases/tag/v0.11.0
+ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_AMD64_SHA256=b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
+ARG SHELLCHECK_ARM64_SHA256=68a8133197a50beb8803f8d42f9908d1af1c5540d4bb05fdfca8c1fa47decefc
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${SHELLCHECK_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${SHELLCHECK_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/shellcheck.tar.gz "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${arch}.tar.gz" \
+ && echo "${sha}  /tmp/shellcheck.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/shellcheck \
+ && tar -xzf /tmp/shellcheck.tar.gz -C /opt/tools/shellcheck --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck" \
+ && rm /tmp/shellcheck.tar.gz \
+ && register-tool shellcheck /opt/tools/shellcheck/shellcheck "${SHELLCHECK_VERSION}"
+
+# hadolint – https://github.com/hadolint/hadolint/releases/tag/v2.15.1
+ARG HADOLINT_VERSION=2.15.1
+ARG HADOLINT_AMD64_SHA256=c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
+ARG HADOLINT_ARM64_SHA256=f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x86_64; sha=${HADOLINT_AMD64_SHA256} ;; \
+      arm64) arch=arm64; sha=${HADOLINT_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && mkdir -p /opt/tools/hadolint \
+ && curl -fsSL -o /opt/tools/hadolint/hadolint "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-${arch}" \
+ && echo "${sha}  /opt/tools/hadolint/hadolint" | sha256sum -c - \
+ && chmod 0755 /opt/tools/hadolint/hadolint \
+ && register-tool hadolint /opt/tools/hadolint/hadolint "${HADOLINT_VERSION}"
+
+# editorconfig-checker – https://github.com/editorconfig-checker/editorconfig-checker/releases/tag/v4.0.2
+ARG EC_VERSION=4.0.2
+ARG EC_AMD64_SHA256=44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003
+ARG EC_ARM64_SHA256=abad76da8c9950fdc2a314bcd66969172aa823e9c595fa7e3a389a91e34d025e
+RUN case "${TARGETARCH}" in \
+      amd64) sha=${EC_AMD64_SHA256} ;; \
+      arm64) sha=${EC_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/ec.tar.gz "https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v${EC_VERSION}/editorconfig-checker-linux-${TARGETARCH}.tar.gz" \
+ && echo "${sha}  /tmp/ec.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/editorconfig-checker \
+ && tar -xzf /tmp/ec.tar.gz -C /opt/tools/editorconfig-checker editorconfig-checker \
+ && rm /tmp/ec.tar.gz \
+ && register-tool editorconfig-checker /opt/tools/editorconfig-checker/editorconfig-checker "${EC_VERSION}" --version-args -version
+
+# Java runtime for PMD and Checkstyle – Eclipse Temurin 21 JRE,
+# https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.9%2B10
+ARG TEMURIN_VERSION=21.0.9_10
+ARG TEMURIN_TAG=jdk-21.0.9%2B10
+ARG TEMURIN_AMD64_SHA256=aeab55d064a1a27a3744b0880b9b414077b4ed2b1790817eea3df60aec946431
+ARG TEMURIN_ARM64_SHA256=1d041073c65e834bdb4da732485a54ff829859dcd1549e7992f15bd73341be29
+RUN case "${TARGETARCH}" in \
+      amd64) arch=x64; sha=${TEMURIN_AMD64_SHA256} ;; \
+      arm64) arch=aarch64; sha=${TEMURIN_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/jre.tar.gz "https://github.com/adoptium/temurin21-binaries/releases/download/${TEMURIN_TAG}/OpenJDK21U-jre_${arch}_linux_hotspot_${TEMURIN_VERSION}.tar.gz" \
+ && echo "${sha}  /tmp/jre.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/jre \
+ && tar -xzf /tmp/jre.tar.gz -C /opt/tools/jre --strip-components=1 \
+ && rm /tmp/jre.tar.gz
+
+# PMD – https://github.com/pmd/pmd/releases/tag/pmd_releases%2F7.29.0 (started via the JRE, no shell wrapper)
+ARG PMD_VERSION=7.29.0
+ARG PMD_SHA256=d27177c185b837fa57f097e482d1253468aa035379c5eb2671fa0a279109b179
+RUN curl -fsSL -o /tmp/pmd.zip "https://github.com/pmd/pmd/releases/download/pmd_releases%2F${PMD_VERSION}/pmd-dist-${PMD_VERSION}-bin.zip" \
+ && echo "${PMD_SHA256}  /tmp/pmd.zip" | sha256sum -c - \
+ && python -m zipfile -e /tmp/pmd.zip /tmp/pmd \
+ && mkdir -p /opt/tools/pmd \
+ && mv "/tmp/pmd/pmd-bin-${PMD_VERSION}/lib" /opt/tools/pmd/lib \
+ && rm -rf /tmp/pmd /tmp/pmd.zip \
+ && register-tool pmd /opt/tools/jre/bin/java "${PMD_VERSION}" \
+      --prefix-args -XX:-UsePerfData -Xmx1g -cp "/opt/tools/pmd/lib/*" net.sourceforge.pmd.cli.PmdCli \
+      --version-args --version
+
+# Checkstyle – https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.4.0
+ARG CHECKSTYLE_VERSION=14.4.0
+ARG CHECKSTYLE_SHA256=c0a521e54eabd1ece4ff7bd84cf231b012615745ed3aa4fb27ab0ca73097250c
+RUN mkdir -p /opt/tools/checkstyle \
+ && curl -fsSL -o /opt/tools/checkstyle/checkstyle-all.jar "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${CHECKSTYLE_VERSION}/checkstyle-${CHECKSTYLE_VERSION}-all.jar" \
+ && echo "${CHECKSTYLE_SHA256}  /opt/tools/checkstyle/checkstyle-all.jar" | sha256sum -c - \
+ && register-tool checkstyle /opt/tools/jre/bin/java "${CHECKSTYLE_VERSION}" \
+      --prefix-args -XX:-UsePerfData -Xmx1g -jar /opt/tools/checkstyle/checkstyle-all.jar \
+      --version-args --version
 
 # --- be-17.dockerfile-fragment ---
 # BE-17 · Tests – tool installation for the worker image (Abschnitt 19.2). Owned by BE-17.
@@ -279,15 +393,58 @@ RUN case "${TARGETARCH}" in \
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-18.dockerfile-fragment ---
-# BE-18 · Security – tool installation for the worker image (Abschnitt 19.2). Owned by BE-18.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# BE-18 · Security – gitleaks, opengrep (+ pinned opengrep-rules pack), trivy. Owned by BE-18.
+# Release assets and hashes (GitHub release asset digests, checked 2026-11-28):
+#   https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
+#   https://github.com/opengrep/opengrep/releases/tag/v1.33.1
+#   https://github.com/aquasecurity/trivy/releases/tag/v0.76.2
+#   https://github.com/opengrep/opengrep-rules/tree/f1d2b562b414783763fd02a6ed2736eaed622efa
+# osv-scanner is intentionally not installed: OSV data is fetched through the DataSnapshotPort (see docs/modules/be-18.md).
+# The opengrep-rules pack is LGPL-2.1 with the "Commons Clause" (no selling) [VERIFIZIEREN: Lizenz vor kommerzieller
+# Nutzung]; only the language rule folders used by analyze.security.sast are extracted (YAML rule files only).
+ARG TARGETARCH
+ARG GITLEAKS_VERSION=8.30.1
+ARG GITLEAKS_AMD64_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+ARG GITLEAKS_ARM64_SHA256=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+ARG OPENGREP_VERSION=1.33.1
+ARG OPENGREP_AMD64_SHA256=46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808
+ARG OPENGREP_ARM64_SHA256=d1433f63a90b8bc0b6ad4b498a13b372b856ce9a754a43484ba4920fe2d76dcf
+ARG OPENGREP_RULES_COMMIT=f1d2b562b414783763fd02a6ed2736eaed622efa
+ARG OPENGREP_RULES_SHA256=9a5f1cd5c625418cc1c776120123e2d4371df9bb66e099426b17c3488e13619d
+ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_AMD64_SHA256=bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+ARG TRIVY_ARM64_SHA256=ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3
+RUN case "${TARGETARCH}" in \
+      amd64) gl_arch=x64; gl_sha=${GITLEAKS_AMD64_SHA256}; og_arch=x86; og_sha=${OPENGREP_AMD64_SHA256}; tv_arch=64bit; tv_sha=${TRIVY_AMD64_SHA256} ;; \
+      arm64) gl_arch=arm64; gl_sha=${GITLEAKS_ARM64_SHA256}; og_arch=aarch64; og_sha=${OPENGREP_ARM64_SHA256}; tv_arch=ARM64; tv_sha=${TRIVY_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${gl_arch}.tar.gz" \
+ && echo "${gl_sha}  /tmp/gitleaks.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/gitleaks \
+ && tar -xzf /tmp/gitleaks.tar.gz -C /opt/tools/gitleaks gitleaks \
+ && rm /tmp/gitleaks.tar.gz \
+ && register-tool gitleaks /opt/tools/gitleaks/gitleaks "${GITLEAKS_VERSION}" --version-args version \
+ && mkdir -p /opt/tools/opengrep \
+ && curl -fsSL -o /opt/tools/opengrep/opengrep "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_manylinux_${og_arch}" \
+ && echo "${og_sha}  /opt/tools/opengrep/opengrep" | sha256sum -c - \
+ && chmod 0755 /opt/tools/opengrep/opengrep \
+ && register-tool opengrep /opt/tools/opengrep/opengrep "${OPENGREP_VERSION}" --version-args --version \
+ && curl -fsSL -o /tmp/opengrep-rules.tar.gz "https://codeload.github.com/opengrep/opengrep-rules/tar.gz/${OPENGREP_RULES_COMMIT}" \
+ && echo "${OPENGREP_RULES_SHA256}  /tmp/opengrep-rules.tar.gz" | sha256sum -c - \
+ && mkdir -p /app/rules/security/opengrep-rules \
+ && tar -xzf /tmp/opengrep-rules.tar.gz -C /app/rules/security/opengrep-rules --strip-components=1 --wildcards \
+      --exclude='*.test.yaml' --exclude='*.fixed.*' \
+      '*/LICENSE' '*/python/*.yaml' '*/java/*.yaml' '*/javascript/*.yaml' '*/typescript/*.yaml' '*/go/*.yaml' \
+      '*/kotlin/*.yaml' '*/csharp/*.yaml' '*/php/*.yaml' '*/ruby/*.yaml' '*/scala/*.yaml' '*/rust/*.yaml' \
+      '*/c/*.yaml' '*/swift/*.yaml' \
+ && rm /tmp/opengrep-rules.tar.gz \
+ && curl -fsSL -o /tmp/trivy.tar.gz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-${tv_arch}.tar.gz" \
+ && echo "${tv_sha}  /tmp/trivy.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/trivy \
+ && tar -xzf /tmp/trivy.tar.gz -C /opt/tools/trivy trivy \
+ && rm /tmp/trivy.tar.gz \
+ && register-tool trivy /opt/tools/trivy/trivy "${TRIVY_VERSION}" --version-args --version
 
 # --- be-19.dockerfile-fragment ---
 # BE-19 · Verträge & Datenfluss – tool installation for the worker image (Abschnitt 19.2). Owned by BE-19.
@@ -412,15 +569,21 @@ RUN apt-get update \
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- ex-03.dockerfile-fragment ---
-# EX-03 · Qualitätsbericht – tool installation for the worker image (Abschnitt 19.2). Owned by EX-03.
+# EX-03 · Qualitätsbericht – PDF runtime for the worker image (Abschnitt 19.2). Owned by EX-03.
 #
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# WeasyPrint is the declared, hash-locked `pdf` extra of backend/pyproject.toml (uv.lock: weasyprint 70.0). It is a
+# Python library (no ToolRunner binary, hence no register-tool); it needs Pango/HarfBuzz from Debian bookworm, pinned
+# to the bookworm versions (verified against sources.debian.org, 2026-11-28). DejaVu provides the fallback fonts.
+# The sync keeps the `analysis` extra of be-03 (uv sync is exact: listing only `pdf` would remove it).
+ARG PANGO_VERSION=1.50.12+ds-1
+ARG FONTS_DEJAVU_VERSION=2.37-6
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      "libpango-1.0-0=${PANGO_VERSION}" "libpangoft2-1.0-0=${PANGO_VERSION}" \
+      "fonts-dejavu-core=${FONTS_DEJAVU_VERSION}" \
+ && rm -rf /var/lib/apt/lists/* \
+ && uv sync --frozen --no-dev --extra analysis --extra pdf \
+ && python -c "import weasyprint; print('weasyprint', weasyprint.__version__)"
 
 RUN chmod -R a+rX /opt/tools && python -c "from pathlib import Path; from app.adapters.tools.registry import ToolRegistry; ToolRegistry.from_file(Path('/opt/tools/registry.json'))"
 USER 10001:10001
