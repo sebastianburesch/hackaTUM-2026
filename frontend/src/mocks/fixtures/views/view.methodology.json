@@ -512,6 +512,25 @@
    "whyImportant": null
   },
   {
+   "definition": "Copyleft-Lizenzkennzeichnung aus den statisch erkannten Paket-Metadaten.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "copyleft_license",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Copyleft-Lizenz",
+   "oneLiner": "Copyleft-Lizenz im Komponentenverzeichnis.",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Gewicht des minimalen Feedback Arc Sets der Komponente (Kosten nach Stabilität).",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -1184,6 +1203,44 @@
    "whyImportant": null
   },
   {
+   "definition": "Differenz zur aktuellen Hauptversion der öffentlichen Registry.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "major_version_lag",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Major-Rückstand",
+   "oneLiner": "Abstand zur aktuellen Hauptversion.",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "versions",
+   "whyImportant": null
+  },
+  {
+   "definition": "Arithmetisches Mittel der Hauptversionsdifferenzen der messbaren direkten Abhängigkeiten.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "mean_major_lag",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Mittlerer Major-Rückstand",
+   "oneLiner": "Wie viele Hauptversionen fehlen im Mittel?",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "versions",
+   "whyImportant": null
+  },
+  {
    "definition": "Dateien mit anderem Zielmodul im statischen Abhängigkeitsgraphen.",
    "direction": "neutral",
    "factTemplate": null,
@@ -1371,6 +1428,25 @@
    "status": "stable",
    "tool": null,
    "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der direkt deklarierten und messbaren Abhängigkeiten mit mindestens einer Hauptversion Rückstand.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "outdated_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Anteil mit Major-Rückstand",
+   "oneLiner": "Wie viele der überprüfbaren direkten Abhängigkeiten liegen zurück?",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
    "whyImportant": null
   },
   {

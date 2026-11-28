@@ -155,15 +155,22 @@ RUN uv sync --frozen --no-dev --extra analysis
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-08.dockerfile-fragment ---
-# BE-08 · Abhängigkeiten – tool installation for the worker image (Abschnitt 19.2). Owned by BE-08.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# Release assets and hashes: https://github.com/anchore/syft/releases/tag/v1.46.0
+ARG TARGETARCH
+ARG SYFT_VERSION=1.46.0
+ARG SYFT_AMD64_SHA256=d654f678b709eb53c393d38519d5ed7d2e57205529404018614cfefa0fb2b5ca
+ARG SYFT_ARM64_SHA256=9fafef4db4f032ce81008d3a1529985d41ceb6ccdf2b388c9ce2f1ed7d32082e
+RUN case "${TARGETARCH}" in \
+      amd64) syft_sha=${SYFT_AMD64_SHA256} ;; \
+      arm64) syft_sha=${SYFT_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/syft.tar.gz "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_${TARGETARCH}.tar.gz" \
+ && echo "${syft_sha}  /tmp/syft.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/syft \
+ && tar -xzf /tmp/syft.tar.gz -C /opt/tools/syft syft \
+ && rm /tmp/syft.tar.gz \
+ && register-tool syft /opt/tools/syft/syft "${SYFT_VERSION}" --version-args version
 
 # --- be-09.dockerfile-fragment ---
 # BE-09 · Modell & Module – tool installation for the worker image (Abschnitt 19.2). Owned by BE-09.

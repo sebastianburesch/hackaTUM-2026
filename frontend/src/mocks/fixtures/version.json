@@ -1,5 +1,5 @@
 {
- "configHash": "a00d0078f908482e4d40916b8941a599eac3951384bff8a5e1e639f2be708548",
+ "configHash": "fd41089c3a72d59eb44d7c20711f62dea4dffc7024aa5c9018c4fce6d9c1f8f5",
  "pipelineVersion": "2.0.0",
  "productName": "RepoScope",
  "realSteps": [
@@ -17,21 +17,26 @@
   "analyze.erosion",
   "analyze.findings",
   "analyze.god_class",
+  "analyze.licenses",
   "analyze.module_api",
   "analyze.near_duplicates",
+  "analyze.outdated",
   "analyze.propagation_cost",
   "analyze.responsibilities",
   "analyze.structure_summary",
   "explain.metrics_export",
   "explain.view.architecture",
   "explain.view.architecture_insights",
+  "explain.view.dependencies",
   "explain.view.quality_complexity",
   "model.architecture",
   "model.graph",
   "model.modules",
   "parse.complexity",
+  "parse.dependencies",
   "parse.imports",
   "parse.loc",
+  "parse.manifests",
   "parse.syntax",
   "parse.universal",
   "repository.fetch",
@@ -41,7 +46,7 @@
   "repository.profile",
   "repository.snapshots"
  ],
- "rulesVersion": "cf59104ab60e3ac4ecd920009cfe4c636990585994b839971fdb2fe49d545490",
+ "rulesVersion": "19c290a68822d77d26b63d4ef65c73e046ec795dc756de7c76cb5ace98126e36",
  "stubFixture": "layered-java",
  "toolVersions": {
   "git": "git version 2.54.0 (Apple Git-157)"

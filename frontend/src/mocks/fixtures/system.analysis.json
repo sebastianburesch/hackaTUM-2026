@@ -1,7 +1,7 @@
 {
  "commitDate": null,
  "commitSha": null,
- "configHash": "a00d0078f908482e4d40916b8941a599eac3951384bff8a5e1e639f2be708548",
+ "configHash": "fd41089c3a72d59eb44d7c20711f62dea4dffc7024aa5c9018c4fce6d9c1f8f5",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -39,6 +39,15 @@
     "reason": "missing input: history.commits",
     "status": "skipped",
     "step_id": "analyze.many_cooks"
+   },
+   {
+    "details": {
+     "dependencies_with_unknown_freshness": 3
+    },
+    "module_id": "be-08",
+    "reason": "Registry data was unavailable or the package was outside the public lookup policy",
+    "status": "reduced",
+    "step_id": "analyze.outdated"
    },
    {
     "details": {},
@@ -113,7 +122,6 @@
    "findings/analyze.curated_rules",
    "findings/analyze.dead_code",
    "findings/analyze.hotspots",
-   "findings/analyze.licenses",
    "findings/analyze.lint.biome",
    "findings/analyze.lint.checkstyle",
    "findings/analyze.lint.editorconfig",
@@ -122,7 +130,6 @@
    "findings/analyze.lint.ruff",
    "findings/analyze.lint.shellcheck",
    "findings/analyze.many_cooks",
-   "findings/analyze.outdated",
    "findings/analyze.ownership",
    "findings/analyze.rework",
    "findings/analyze.security.config",
@@ -166,7 +173,6 @@
    "metrics/analyze.lint.ruff",
    "metrics/analyze.lint.shellcheck",
    "metrics/analyze.many_cooks",
-   "metrics/analyze.outdated",
    "metrics/analyze.ownership",
    "metrics/analyze.rework",
    "metrics/analyze.security.config",
@@ -195,7 +201,6 @@
    "universal.files",
    "view.care",
    "view.dataflow",
-   "view.dependencies",
    "view.dimension.*",
    "view.dsm.module",
    "view.filegraph",
@@ -216,11 +221,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T15:46:34.308871Z",
+ "createdAt": "2026-11-28T15:58:16.350470Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T15:46:43.486506Z",
+ "finishedAt": "2026-11-28T15:58:28.397070Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -255,8 +260,8 @@
    "counts": {
     "not_applicable": 1,
     "skipped": 8,
-    "stubbed": 27,
-    "succeeded": 18
+    "stubbed": 25,
+    "succeeded": 20
    },
    "stage": 5
   },
@@ -269,13 +274,13 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 18,
-    "succeeded": 4
+    "stubbed": 17,
+    "succeeded": 5
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T15:46:43.411167Z",
+ "startedAt": "2026-11-28T15:58:28.313254Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -350,6 +355,7 @@
   "plugin:broad-zig": "1.0.0",
   "plugin:go": "1.0.0+tree-sitter-language-pack/0.13.0",
   "plugin:java": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:kotlin": "1.0.0+tree-sitter-language-pack/0.13.0",
   "plugin:python": "1.0.0+cpython-3.12-ast",
   "plugin:typescript": "1.0.0+tree-sitter-language-pack/0.13.0"
  },
