@@ -1,15 +1,24 @@
-# Owned by BE-17. Test file patterns (Abschnitt 24, BE-17 parse.tests).
+# Owned by BE-17. Test file patterns (Abschnitt 24, BE-17 parse.tests); also used by BE-01 for file_class "test".
+# "dir/" matches any path segment, other entries are globs on the path or the file name.
 patterns:
   - test/
   - tests/
   - __tests__/
+  - e2e/
   - "*Test.java"
   - "*Tests.java"
   - "*IT.java"
+  - "*Test.kt"
+  - "*Tests.kt"
   - "*.spec.ts"
   - "*.test.ts"
+  - "*.spec.tsx"
+  - "*.test.tsx"
   - "*.spec.js"
   - "*.test.js"
+  - "*.spec.jsx"
+  - "*.test.jsx"
   - "test_*.py"
   - "*_test.py"
+  - "conftest.py"
   - "*_test.go"

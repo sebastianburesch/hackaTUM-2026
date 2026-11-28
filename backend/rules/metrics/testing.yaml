@@ -1,2 +1,61 @@
-# Metric catalog of BE-17 (Abschnitt 13.6). Owned by BE-17.
-[]
+# Metric catalog of BE-17 (Abschnitt 13.6). Owned by BE-17. "Coverage" only for imported data (Abschnitt 2.5).
+- id: test_ratio
+  module: be-17
+  name: Test-/Produktivcode-Verhältnis
+  one_liner: "Wie viel Testcode gibt es im Verhältnis zum Produktivcode?"
+  definition: "Codezeilen der Testdateien geteilt durch Codezeilen der Produktivdateien (metrics.loc), je Repo und Modul."
+  formula: "\\frac{\\text{LOC}_{test}}{\\text{LOC}_{prod}}"
+  unit: ratio
+  direction: higher_is_better
+  levels: [module, repo]
+- id: test_file_share
+  module: be-17
+  name: Anteil Testdateien
+  one_liner: "Welcher Anteil der Quelldateien sind Tests?"
+  definition: "Testdateien geteilt durch Test- plus Produktivdateien."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+- id: test_files
+  module: be-17
+  name: Testdateien
+  one_liner: "Wie viele Testdateien wurden erkannt?"
+  definition: "Dateien nach den Mustern aus rules/filters/tests.yaml bzw. mit Dateiklasse test."
+  unit: files
+  direction: neutral
+  levels: [repo]
+- id: test_coevolution
+  module: be-17
+  name: Test-Koevolution
+  one_liner: "Ändern Commits am Produktivcode auch die Tests?"
+  definition: "Anteil der Commits im Fenster (ohne Merges, Bots, Massen-Commits), die Produktivcode und zugleich Tests ändern."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  literature: [zaidman2011]
+- id: static_reference_share
+  module: be-17
+  name: Statisch geschätzte Testreferenzierung
+  one_liner: "Welcher Anteil der Produktivdateien wird von einem Test direkt referenziert?"
+  definition: "Produktivdateien, die ein Test importiert oder per Namenskonvention (FooTest ↔ Foo) zugeordnet bekommt, geteilt durch alle Produktivdateien. Statische Schätzung ohne Testausführung – keine gemessene Ausführung."
+  unit: ratio
+  direction: higher_is_better
+  levels: [module, repo]
+  source: heuristic:be-17
+- id: static_reference_2hop_share
+  module: be-17
+  name: Testreferenzierung (2 Hops)
+  one_liner: "Welcher Anteil wird von Tests direkt oder über einen Zwischenschritt referenziert?"
+  definition: "Wie static_reference_share, zusätzlich Dateien, die eine direkt referenzierte Produktivdatei importiert (deps.internal)."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:be-17
+- id: imported_line_rate
+  module: be-17
+  name: Importierte Line Coverage
+  one_liner: "Welche Line Coverage meldet die externe Quelle für diesen Commit?"
+  definition: "Coverage laut Codecov für den analysierten Commit oder höchstens N Commits davor (imported_commits_behind); Quelle und Commit werden angezeigt."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
