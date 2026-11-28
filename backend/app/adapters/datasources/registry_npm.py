@@ -1,8 +1,23 @@
-"""Data source shell for npm registry – owned by BE-08 (Abschnitt 13.4, 6).
+"""Public npm latest-release metadata."""
 
-Implement ``DataSource`` objects here (read-only, timeout, only public package names / CVE IDs) and list them in
-``SOURCES``; ``app/bootstrap.py`` registers every entry. Never call the network outside ``fetch``."""
+import json
+from urllib.parse import quote
 
+from app.adapters.datasources.registry_http import PackageRegistry
 from app.contracts.plugins import DataSource
 
-SOURCES: tuple[DataSource, ...] = ()
+
+def parse(content: bytes) -> dict[str, object]:
+    info = json.loads(content)
+    return {"latest": info.get("version"), "deprecated": bool(info.get("deprecated"))}
+
+
+SOURCES: tuple[DataSource, ...] = (
+    PackageRegistry(
+        "registry-npm",
+        "https://registry.npmjs.org",
+        r"(?:@[a-z0-9._-]+/)?[a-z0-9._-]+",
+        lambda package: "/" + quote(package, safe="") + "/latest",
+        parse,
+    ),
+)

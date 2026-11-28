@@ -3,7 +3,7 @@
 # thresholds_ref and the explanation card, then set status: stable.
 - id: DEP-001
   module: be-08
-  status: draft
+  status: stable
   title_template: Stark veraltete Abhängigkeit
   summary_template: Mehrere Major-Versionen Rückstand erschweren Sicherheitsupdates.
   dimension: security
@@ -15,7 +15,7 @@
     one_liner: Mehrere Major-Versionen Rückstand erschweren Sicherheitsupdates.
 - id: LIC-001
   module: be-08
-  status: draft
+  status: stable
   title_template: Copyleft-Abhängigkeit in einer Library
   summary_template: Copyleft-Lizenzen können Auflagen für Nutzer der Library bedeuten.
   dimension: security
