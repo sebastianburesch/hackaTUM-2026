@@ -1,0 +1,47 @@
+# BE-22 effort heuristic (Abschnitt 26). Every value needs a source (heuristic:be-22 = project heuristic).
+# effort_points = base(type) + LOC / loc_per_point + files · w_files + fan_in · w_fan_in + refs · w_refs
+# S below effort_s_max, M below effort_m_max, otherwise L. Start values chosen so that a single-file change with a
+# few import sites is S, a cross-module refactoring of 2–5 files is M and anything touching many files is L.
+module: be-22
+thresholds:
+  effort_loc_per_point:
+    value: 150
+    source: heuristic:be-22
+    description: 150 betroffene Codezeilen ergeben einen Aufwandspunkt.
+  effort_w_files:
+    value: 0.5
+    source: heuristic:be-22
+    description: Aufwandspunkte je betroffener Datei.
+  effort_w_fan_in:
+    value: 0.2
+    source: heuristic:be-22
+    description: Aufwandspunkte je eingehender Abhängigkeit der betroffenen Dateien (Abstimmungsaufwand).
+  effort_w_refs:
+    value: 0.5
+    source: heuristic:be-22
+    description: Aufwandspunkte je zu ändernder Referenzstelle (Import-Stellen, Klon-Instanzen).
+  effort_s_max:
+    value: 2
+    source: heuristic:be-22
+    description: Unter 2 Punkten Aufwand S.
+  effort_m_max:
+    value: 6
+    source: heuristic:be-22
+    description: Unter 6 Punkten Aufwand M, sonst L.
+  effort_base_upgrade_dependency:
+    value: 1
+    source: heuristic:be-22
+    description: Grundaufwand eines Upgrades (Changelog prüfen, Regressionsrisiko).
+  effort_base_remove_secret:
+    value: 2
+    source: heuristic:be-22
+    description: Grundaufwand für Rotation des Secrets und Bereinigung der Historie.
+  effort_base_share_knowledge:
+    value: 2
+    source: heuristic:be-22
+    description: Grundaufwand für Pairing bzw. Reviews durch eine zweite Person.
+  effort_base_split_class:
+    value: 1
+    source: heuristic:be-22
+    description: Grundaufwand für Extract Class (neue Klasse, Aufrufer anpassen).
+sub_ratings: []
