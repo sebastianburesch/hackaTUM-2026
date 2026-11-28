@@ -1,8 +1,43 @@
 {
   "title": "Element",
   "metrics": "Metrics",
+  "noMetrics": "No metrics for this element.",
   "findings_one": "{{count}} finding",
   "findings_other": "{{count}} findings",
-  "neighbours_one": "{{count}} graph neighbour",
-  "neighbours_other": "{{count}} graph neighbours"
+  "neighbours_one": "{{count}} neighbour in the graph",
+  "neighbours_other": "{{count}} neighbours in the graph",
+  "outgoing": "Depends on ({{count}})",
+  "incoming": "Used by ({{count}})",
+  "cochange": "Often changes together with",
+  "children_one": "{{count}} part",
+  "children_other": "{{count}} parts",
+  "raw": "Raw data",
+  "none": "none",
+  "parent": "↑ {{name}}",
+  "repo": "Repository",
+  "showInGraph": "Show in graph",
+  "kind": {
+    "repo": "Repository",
+    "module": "Module",
+    "dir": "Directory",
+    "file": "File",
+    "class": "Class",
+    "function": "Function",
+    "endpoint": "Endpoint",
+    "package": "Package"
+  },
+  "layer": {
+    "presentation": "Presentation",
+    "application": "Application",
+    "domain": "Domain",
+    "persistence": "Persistence",
+    "infrastructure": "Infrastructure",
+    "shared": "Shared"
+  },
+  "metric": {
+    "loc_code": "Lines of code",
+    "fan_in": "Fan-in",
+    "fan_out": "Fan-out",
+    "cycle_member_count": "Cycle members"
+  }
 }

@@ -4,5 +4,83 @@
   "code": "Code",
   "judgement": "Assessment",
   "total_one": "{{count}} finding",
-  "total_other": "{{count}} findings"
+  "total_other": "{{count}} findings",
+  "rank": "Rank {{rank}}",
+  "noCode": "No code excerpt available.",
+  "moreOccurrences_one": "{{count}} more occurrence",
+  "moreOccurrences_other": "{{count}} more occurrences",
+  "noJudgement": "No AI assessment yet – the text comes from a reviewed template.",
+  "verdict": {
+    "confirmed": "confirmed",
+    "downgraded": "downgraded",
+    "unclear": "unclear"
+  },
+  "confidence": {
+    "low": "low confidence",
+    "medium": "medium confidence",
+    "high": "high confidence"
+  },
+  "graph": {
+    "title": "Graph",
+    "none": "No graph available.",
+    "isolated": "This element has no dependencies.",
+    "summary": "{{entity}} with {{count}} neighbours; highlighted: {{highlighted}}"
+  },
+  "fix": {
+    "title": "Fix",
+    "pattern": "Pattern",
+    "impact": "Expected impact (simulation):",
+    "overall": "Overall"
+  },
+  "pattern": {
+    "dependency_inversion": "Dependency inversion",
+    "extract_class": "Split class",
+    "extract_module": "Extract module",
+    "move": "Move",
+    "upgrade": "Upgrade",
+    "remove": "Remove"
+  },
+  "action": {
+    "cut_edge": "Cut edge",
+    "split_class": "Class split",
+    "move_file": "Move file",
+    "upgrade": "Upgrade",
+    "extract": "Extract"
+  },
+  "why": {
+    "title": "Why?",
+    "rule": "Rule",
+    "important": "Why it matters",
+    "module": "Module",
+    "tools": "Tool and version",
+    "literature": "Source",
+    "confidence": "Confidence"
+  },
+  "ide": {
+    "vscode": "VS Code",
+    "cursor": "Cursor",
+    "idea": "IntelliJ",
+    "setup": "Set up IDE",
+    "setupHint": "Enter the local clone path in the settings to open files directly in your IDE"
+  },
+  "actions": {
+    "showInGraph": "Show in graph",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "permalink": "Permalink",
+    "judge": "Request AI assessment",
+    "judgeQueued": "AI assessment requested",
+    "judgeCost": "Estimated {{tokens}} tokens"
+  },
+  "filter": {
+    "search": "Search findings …",
+    "dimension": "Dimension",
+    "severity": "Severity",
+    "allDimensions": "All dimensions",
+    "allSeverities": "All severities",
+    "noCandidates": "Without candidates",
+    "reset": "Reset filters"
+  },
+  "keyboard": "Keyboard: j/k to move, Enter opens, Esc closes.",
+  "empty": "No findings for these filters."
 }
