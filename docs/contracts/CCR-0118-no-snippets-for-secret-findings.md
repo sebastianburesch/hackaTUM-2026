@@ -1,6 +1,6 @@
 # CCR-0118 – No evidence snippets for secret findings (SEC-003)
 
-**Requested by:** be-18 · **Status:** proposed · **Date:** 2026-11-28 · **Priority:** high (Abschnitt 2.6, BE-18 "Secrets nie im Klartext speichern")
+**Requested by:** be-18 · **Status:** accepted (integrator, 2026-11-28) · **Date:** 2026-11-28 · **Priority:** high (Abschnitt 2.6, BE-18 "Secrets nie im Klartext speichern")
 
 ## Motivation
 `analyze.findings` (backbone, `app/steps/core/analyze_findings.py::_snippets`) stores ±3 lines of HEAD source around

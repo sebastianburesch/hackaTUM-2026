@@ -163,6 +163,8 @@ class AnalyzeFindingsStep(PipelineStep):
         languages = {f.path: f.language for f in inventory.files} if inventory is not None else {}
         ranges: dict[tuple[str, str, str], list[tuple[int, int]]] = defaultdict(list)
         for finding in findings:
+            if finding.rule_id == "SEC-003" or "secret" in finding.tags:
+                continue  # never copy secret lines into snippets (Abschnitt 2.6, CCR-0118)
             for span in finding.all_spans:
                 ranges[(span.repo, span.path, span.commit_sha)].append((span.start_line, span.end_line))
         snippets: list[Snippet] = []
