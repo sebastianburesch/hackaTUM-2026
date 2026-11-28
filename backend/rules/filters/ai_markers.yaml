@@ -1,6 +1,14 @@
 # Owned by BE-26. Signatures of AI tools in commit trailers/messages – shown as "Indiz", never as proof (2.5).
+# source: heuristic:be-26 – public default trailers/footers of the tools (Copilot, Claude Code, Cursor, Codex,
+# Devin, Aider, Gemini/Jules, Windsurf/Codeium, Amazon Q). Absence of a marker says nothing about AI usage.
 trailers:
   - key: Co-authored-by
-    value_patterns: ["(?i)copilot", "(?i)claude", "(?i)cursor", "(?i)chatgpt", "(?i)codex", "(?i)devin", "(?i)aider"]
+    value_patterns: ["(?i)copilot", "(?i)claude", "(?i)anthropic", "(?i)cursor", "(?i)chatgpt", "(?i)openai", "(?i)codex", "(?i)devin", "(?i)aider", "(?i)gemini", "(?i)jules", "(?i)windsurf", "(?i)codeium", "(?i)amazon ?q"]
+  - key: Assisted-by
+    value_patterns: [".+"]
+  - key: Generated-by
+    value_patterns: [".+"]
 message_patterns:
-  - "(?i)generated (with|by) (claude|copilot|chatgpt|cursor|codex)"
+  - "(?i)generated (with|by) (claude|copilot|chatgpt|cursor|codex|gemini|devin|aider)"
+  - "(?i)co-authored with (claude|copilot|chatgpt|cursor|codex)"
+  - "^aider: "

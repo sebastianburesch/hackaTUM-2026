@@ -4,6 +4,7 @@
 from app.comparison import ComparisonContext, compare
 from app.domain.determinism import step_seed
 from app.pipeline.artifacts import StoredAnalysisReader
+from app.ports.artifacts import MissingArtifact
 from app.ports.metadata import JobRecord
 from app.services.reads import head_snapshot_of
 from app.worker.context import HandlerEnv, HandlerResult, PermanentJobError
@@ -36,7 +37,13 @@ def handle(job: JobRecord, env: HandlerEnv) -> HandlerResult:
     except NotImplementedError as exc:
         meta.comparisons.set_result(comparison.id, "failed", None, {"error": "not_implemented"})
         raise PermanentJobError(str(exc), "not_implemented") from exc
+    except MissingArtifact as exc:
+        # e.g. no ``scores`` on one side: permanent, the comparison must not stay "running"
+        meta.comparisons.set_result(
+            comparison.id, "failed", None, {"error": "missing_artifact", "detail": str(exc)}
+        )
+        raise PermanentJobError(str(exc), "missing_artifact") from exc
     meta.comparisons.set_result(
-        comparison.id, "succeeded", result.verdict.kind, result.model_dump(mode="json")
+        comparison.id, "succeeded", result.verdict.kind, result.model_dump(mode="json", by_alias=True)
     )
     return HandlerResult("succeeded", {"comparison_id": comparison.id})

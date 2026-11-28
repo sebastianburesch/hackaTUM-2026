@@ -1,0 +1,45 @@
+# BE-26 comparison thresholds (Abschnitt 26). Read by app/comparison/config.py; the relative noise band itself
+# comes from rules/grading/noise.yaml (relative_noise) when present.
+module: be-26
+thresholds:
+  growth_min_head_sites:
+    value: 8
+    source: heuristic:be-26
+    description: "[CA: qualifiesForGrowth] Eine Modulkante gilt als deutlich gewachsen ab 8 Import-Stellen im Head …"
+  growth_min_added_sites:
+    value: 5
+    source: heuristic:be-26
+    description: "… mit mindestens 5 neuen Stellen gegenüber Base …"
+  growth_min_relative:
+    value: 0.25
+    source: heuristic:be-26
+    description: "… und mindestens 25 % Zuwachs; beide Module müssen in Base existieren (sonst null)."
+  structural_change_distance:
+    value: 0.1
+    source: heuristic:be-26
+    description: Strukturänderung gilt als signifikant ab einer Jaccard-Distanz der Modulkantenmengen von 0,1 (oder bei wachsenden Kanten bzw. neuen/entfallenen Modulen).
+  significance_alpha:
+    value: 0.05
+    source: mannwhitney1947
+    description: Signifikanzniveau für Mann-Whitney-U der Verteilungen (CC und Größe pro Funktion).
+  bootstrap_resamples:
+    value: 2000
+    source: efron1979
+    description: Bootstrap-Resamples für das KI der Medianverschiebung (seeded).
+  window_days:
+    value: 365
+    source: heuristic:be-26
+    description: Default-Länge der Vergleichsfenster A (vor base) und B (base bis head).
+  hotspot_top_share:
+    value: 0.1
+    source: heuristic:be-26
+    description: Neu entstehende Hotspots = Dateien, die in die Top 10 % (P90) aufsteigen.
+  hotspot_rank_jump:
+    value: 0.25
+    source: heuristic:be-26
+    description: … oder deren Rang-Perzentil um mehr als 25 Prozentpunkte steigt.
+  ai_cutoff:
+    value: "2025-03-01"
+    source: heuristic:be-26
+    description: Stichtag des Presets „Vor/nach KI (März 2025)“.
+sub_ratings: []
