@@ -4,6 +4,8 @@ hash), system analysis of the ``fullstack-*`` pair."""
 
 from pathlib import Path
 
+import pytest
+
 from app.contracts.artifacts import Key
 from app.domain.models.findings import FindingList
 from app.domain.models.report import Report
@@ -67,6 +69,7 @@ def test_skeleton_run_produces_typed_report(
     assert analysis.coverage["stubbed_keys"]
 
 
+@pytest.mark.slow  # nightly / on main and via `make determinism` (Abschnitt 0.5)
 def test_determinism_two_runs_identical_report(
     backend_factory: BackendFactory, fixture_repos: dict[str, Path]
 ) -> None:

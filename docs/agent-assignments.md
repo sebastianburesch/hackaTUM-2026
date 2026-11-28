@@ -14,8 +14,11 @@ Der Backbone (Teil I, B0–B5) ist fertig und eingefroren. Ihr implementiert jet
    Dateibesitz. Kleine Conventional Commits.
 4. **Gegen Fixtures entwickeln**, nicht gegen andere Module: `backend/tests/fixtures/artifacts/`,
    `frontend/src/mocks/fixtures/`. Euer Schritt ersetzt seinen Stub automatisch.
-5. **Fertig heißt:** Steckbrief-Abnahme erfüllt, `make lint typecheck test contracts canary determinism` grün,
-   `docs/modules/<id>.md` geschrieben, Heuristiken als Modul-ADR (`docs/decisions/1NNN-<id>-<titel>.md`).
+5. **Fertig heißt (schlanker Modus, Guide 0.5):** Funktion der Steckbrief-Abnahme steht, pro Schritt **ein** gezielter
+   Test gegen ein Fixture, `make check` grün (Canary nur zusätzlich, wenn ihr einen Tool-Adapter hinzufügt:
+   `make canary`). Keine Coverage-Ziele, Golden-Dateien optional, keine E2E-Tests pro Modul.
+   `docs/modules/<id>.md` als kurze Stichpunktliste; ADR nur für modulübergreifende Entscheidungen,
+   Heuristiken sonst als Code-Kommentar bzw. `source: heuristic:<id>`.
 6. **Reihenfolge** nach Guide 31.1: Priorität 1 vor 2 vor 3 …; erst die Module, die andere als Input brauchen.
 
 ## Agent 1 – Analyse-Fundament (Backend)

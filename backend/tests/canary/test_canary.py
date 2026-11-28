@@ -7,10 +7,14 @@ Every module that adds a tool adapter must keep this test green."""
 import tempfile
 from pathlib import Path
 
+import pytest
+
 from app.contracts.artifacts import Key
 from app.domain.models.findings import FindingList
 from app.services.analyses import RepoInput
 from tests.conftest import BackendFactory, drain
+
+pytestmark = pytest.mark.slow  # runs nightly / on main and via `make canary` (Abschnitt 0.5)
 
 
 def _markers(*roots: Path) -> set[Path]:

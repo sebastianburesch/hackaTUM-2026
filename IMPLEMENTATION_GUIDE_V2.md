@@ -25,7 +25,7 @@ Dieses Dokument wird von **mehreren KI-Agenten gleichzeitig** umgesetzt. Es ist 
 
 1. **Alle Agenten:** Abschnitt 0–6 vollständig. Sie enthalten Kontext, nicht verhandelbare Regeln und die Modulkarte.
 2. **Backbone-Agent:** Teil I vollständig, danach die Steckbriefe in Teil II quer lesen (damit die Verträge alles abdecken, was die Module brauchen).
-3. **Modul-Agent:** Abschnitt 11 (Domänenmodell), 12–14 (Pipeline-Kern, Erweiterungspunkte, Artefakt-Katalog), 18 (Fixtures), 20 (Code-Qualität), dann den eigenen Steckbrief. Frontend-Module zusätzlich Abschnitt 17 und 28–30 (UX).
+3. **Modul-Agent:** Abschnitt 11 (Domänenmodell), 12–14 (Pipeline-Kern, Erweiterungspunkte, Artefakt-Katalog), 18 (Fixtures), 20 (Code-Qualität), dann den eigenen Steckbrief. **Abschnitt 0.5 (Schlanker Modus) lesen alle.** Frontend-Module zusätzlich Abschnitt 17 und 28–30 (UX).
 
 ### 0.3 Markierungen
 
@@ -42,8 +42,30 @@ Dieses Dokument wird von **mehreren KI-Agenten gleichzeitig** umgesetzt. Es ist 
 3. **Keine Querimporte:** `app.steps.<modul_a>` importiert nie `app.steps.<modul_b>`; Frontend-Feature `a` importiert nie aus Feature `b`. Geteilte Logik liegt in `app.domain` (inkl. `domain/algorithms`) bzw. `frontend/src/ui` und `frontend/src/lib`. Das prüft import-linter bzw. eine ESLint-Regel in der CI.
 4. **Fixture-getrieben:** Jedes Modul entwickelt gegen die Fixture-Artefakte aus Abschnitt 18, nicht gegen die echten Outputs anderer Module. Sobald ein Producer fertig ist, ersetzt der Integrator die handgebauten Fixtures durch echte (`make fixtures`); Consumer-Tests müssen dann weiterhin grün sein.
 5. **Branches:** `backbone/<thema>` für den Backbone, `mod/<modul-id>` (z. B. `mod/be-14-evolution`) für Module. Kleine, kohärente Commits im Format Conventional Commits mit Scope = Modul-ID (`feat(be-14): add hotspot calibration`).
-6. **Definition of Done pro Modul:** alle Abnahmekriterien des Steckbriefs erfüllt, eigene Tests grün, Vertragstests grün, import-linter grün, `mypy --strict`/`tsc --noEmit` grün, Regeln und Metriken des Moduls im Katalog mit `source:` und Literatur-IDs, i18n-Texte vorhanden, ein kurzer Abschnitt in `docs/modules/<modul-id>.md` (was, wie, Grenzen, offene Punkte).
-7. **Bei Unklarheiten** wählst du die einfachste Lösung, die Abschnitt 2 einhält, und dokumentierst die Entscheidung als ADR in `docs/decisions/NNNN-titel.md`. Nummernkreise: Backbone 0001–0099, Modul-ADRs `NNNN` = 1000 + laufende Nummer, Präfix mit Modul-ID im Titel (`1003-be-14-szz-window.md`), damit es keine Kollisionen gibt.
+6. **Definition of Done pro Modul:** Funktion der Steckbrief-Abnahme erfüllt und durch die gezielten Tests aus 0.5 belegt, Vertragstests grün, import-linter grün, `mypy`/`tsc --noEmit` grün, Regeln und Metriken des Moduls im Katalog mit `source:`, i18n-Texte vorhanden, eine kurze Stichpunktliste in `docs/modules/<modul-id>.md` (siehe 0.5).
+7. **Bei Unklarheiten** wählst du die einfachste Lösung, die Abschnitt 2 einhält, und dokumentierst die Entscheidung als ADR in `docs/decisions/NNNN-titel.md`, **wenn sie andere Module betrifft**; sonst genügt ein Code-Kommentar (0.5). Nummernkreise: Backbone 0001–0099, Modul-ADRs `NNNN` = 1000 + laufende Nummer, Präfix mit Modul-ID im Titel (`1003-be-14-szz-window.md`), damit es keine Kollisionen gibt.
+
+### 0.5 Schlanker Modus (gilt ab Teil II, hat Vorrang) [MUSS]
+
+Ziel: **Features schnell liefern.** Der Funktionsumfang der Steckbriefe bleibt unverändert, nur der Test- und Prozessaufwand sinkt. Wo dieser Abschnitt einer anderen Stelle (0.4, 18, 20, 22, 32, Anhang B, Steckbrief-Abnahmen) widerspricht, gilt **dieser Abschnitt**.
+
+**Bleibt Pflicht** (schützt Funktion und Sicherheit, kostet wenig):
+- Abschnitt 2 komplett (kein fremder Code wird ausgeführt, Determinismus, Traceability, Ehrlichkeit). Der bestehende **Canary-Test** muss grün bleiben; ein Modul mit neuem Tool-Adapter läuft ihn einmal vor dem Merge.
+- Dateibesitz, keine Querimporte (import-linter/ESLint-Boundaries), Verträge nur per CCR.
+- `ruff`, `mypy`, `tsc`, ESLint grün; die **bestehenden** Vertragstests (Registry, Artefakt-Typen, Fixture-Validität, Regelkatalog-Lint, OpenAPI-Snapshot) grün.
+- Regeln/Metriken im Katalog mit `source:` (Literatur-ID oder `heuristic:<modul-id>`).
+
+**Entfällt bzw. wird reduziert:**
+- **Tests pro Modul:** wenige, gezielte Tests statt Vollabdeckung – pro Schritt **ein** Test gegen ein Fixture-Repo bzw. Fixture-Artefakt, der die Kernaussage der Steckbrief-Abnahme prüft (z. B. „ARCH-001 für genau diesen Zyklus“). Randfälle nur, wenn sie schon einmal kaputt waren.
+- **Keine Coverage-Schwellen** (die Werte aus 20 und 21 gelten nicht mehr), `--cov` läuft nicht in der CI.
+- **Keine hypothesis-Pflicht**; Eigenschaftstests nur, wo sie einfacher sind als Beispiele.
+- **Golden-Dateien** (`tests/fixtures/expected/<modul>/<repo>.json`) sind **optional**. Pflicht ist nur der Golden-/Determinismus-Lauf des Integrators über `layered-java` und das System `fullstack-*` (I1/I3).
+- **Tool-Adapter:** eine aufgezeichnete Ausgabe pro Tool genügt (nicht pro Version/Variante).
+- **Frontend:** Vitest nur für nicht-triviale Logik (Formatierung, Berechnungen, URL-State); Komponenten-Tests optional. **E2E (Playwright)** läuft nur nightly und auf `main`; neue E2E-Szenarien aus 32 schreibt der Integrator am Ende, nicht jedes FE-Modul.
+- **Paritätstests** Python ↔ TypeScript nur für Simulator und Rundung (bestehen bereits bzw. BE-22/FE-09), sonst keine.
+- **Doku:** `docs/modules/<id>.md` als kurze Stichpunktliste (was, Grenzen, offene Punkte; ≤ 20 Zeilen). **ADRs nur für Entscheidungen, die andere Module betreffen**; modulinterne Heuristiken stehen als Kommentar am Code bzw. als `source: heuristic:<modul-id>` mit einer Zeile Begründung in der Regel-Datei.
+- **[VERIFIZIEREN]:** einmal kurz gegen `--help`/Primärquelle prüfen und die Quelle als Kommentar notieren; keine separate Dokumentation.
+- **Lokal vor dem Push:** `make check` (Lint, Typecheck, schnelle Tests). Den vollständigen Lauf (`make ci`) macht die CI.
 
 ---
 
@@ -1679,7 +1701,7 @@ Komponenten, die von **mehreren** Features genutzt werden, gehören dem Backbone
 
 ### 18.3 Golden- und Determinismus-Tests
 
-- Für jedes Fixture-Repo gibt es **erwartete Ergebnisse** je Modul (`tests/fixtures/expected/<modul>/<repo>.json`), exakt verglichen.
+- Erwartete Ergebnisse je Modul (`tests/fixtures/expected/<modul>/<repo>.json`) sind **optional** (0.5); Pflicht ist der Integrator-Lauf über `layered-java` und `fullstack-*`.
 - **Determinismus-Test:** Die komplette Pipeline läuft zweimal mit leerem Cache in frischen Containern. Der sha256 des kanonischen Report-JSON muss identisch sein. Ebenso für die System-Analyse des Paars `fullstack-*`.
 - **Vertragstests** (`tests/contract/`): Registry-Validierung, Artefakt-Typen, Producer-Eindeutigkeit, Regelkatalog-Lint, OpenAPI-Snapshot, Import-Grenzen.
 
@@ -1811,7 +1833,7 @@ Worker als Non-Root, `read_only` Root-Filesystem, `tmpfs` für `/tmp`, `cap_drop
 
 ## 20. Code-Qualität und CI
 
-- **Python:** ruff (Lint und Format), `mypy --strict`, pytest. Coverage ≥ 80 % für `domain/`, `pipeline/`, `domain/algorithms/` und `domain/simulation/`; ≥ 70 % je Modul-Paket.
+- **Python:** ruff (Lint und Format), `mypy --strict`, pytest. Keine Coverage-Schwellen (0.5).
 - **import-linter-Verträge** (Dogfooding, hexagonal):
   - `app.domain` importiert nichts aus `app.*` außerhalb von `app.domain`.
   - `app.contracts` importiert nur `app.domain`.
@@ -1822,7 +1844,7 @@ Worker als Non-Root, `read_only` Root-Filesystem, `tmpfs` für `/tmp`, `cap_drop
   - `app.comparison` und `app.renderers` importieren nur `app.domain`, `app.contracts` und `app.ports`.
   - `app.api` und `app.worker` importieren über `app.bootstrap`. Nur `app.bootstrap` kennt die konkreten Adapter.
 - **TypeScript:** strict, kein `any` (Lint-Regel), ESLint mit typescript-eslint und Prettier, `eslint-plugin-boundaries`: `features/<a>` importiert nie `features/<b>`. Keine hart kodierten Farben und keine hart kodierten UI-Texte (i18n-Keys).
-- **CI-Pipeline** (pro PR): Lint, Typecheck, Unit-Tests aller Module, Vertragstests, Fixture-Validierung, Canary, Determinismus (nightly und vor Merge auf `main`), OpenAPI-Snapshot, Token-Kontrastcheck, Dockerfile-Aktualität, „Dateibesitz“-Check (ein Skript vergleicht die geänderten Dateien eines `mod/<id>`-Branches mit der Besitzliste aus `docs/ownership.yaml`, die der Backbone aus Abschnitt 6 und den Steckbriefen erzeugt).
+- **CI-Pipeline** (pro PR): Lint, Typecheck, schnelle Tests (`-m "not slow"`), Vertragstests, Fixture-Validierung; Canary, Determinismus, E2E und Image-Build nightly und auf `main`; OpenAPI-Snapshot, Token-Kontrastcheck, Dockerfile-Aktualität, „Dateibesitz“-Check (ein Skript vergleicht die geänderten Dateien eines `mod/<id>`-Branches mit der Besitzliste aus `docs/ownership.yaml`, die der Backbone aus Abschnitt 6 und den Steckbriefen erzeugt).
 - **Allgemein:** Conventional Commits, kleine kohärente Commits, ADRs für Entscheidungen, keine toten Code-Pfade, keine TODOs ohne Issue bzw. ADR-Verweis.
 - **Logging:** structlog im JSON-Format. **Nie** Secrets, API-Keys, Tokens, E-Mail-Adressen oder Inhalte von Secret-Findings loggen.
 - **Self-Analyse:** `make self-analyze` lässt RepoScope auf das eigene Repo laufen. Erwartung: keine `ARCH-*`-Findings.
@@ -1873,7 +1895,7 @@ Jedes Modul ist so beschrieben, dass ein Agent es **ohne Rückfragen** und **ohn
 | **Schritte** | registrierte Pipeline-Schritte bzw. Plugins mit Stufe und Scope |
 | **Liefert** | Artefakt-Keys, Findings-Regeln, View-Models (müssen exakt den Katalog-Typen aus Abschnitt 14 entsprechen) |
 | **Benötigt** | Artefakt-Keys anderer Module (alle als Fixture vorhanden) |
-| **Tools** | externe Binaries über den ToolRunner (mit Tool-Adapter-Tests auf aufgezeichneten Outputs) |
+| **Tools** | externe Binaries über den ToolRunner (ein Adapter-Test auf einer aufgezeichneten Ausgabe genügt, 0.5) |
 | **Abnahme** | prüfbare Kriterien; zusätzlich gilt immer die Definition of Done aus 0.4 |
 
 Format pro Schritt im Detail: **`id`** (Scope): Zweck, Tool bzw. Algorithmus, Outputs, Hinweise. Alle CLI-Flags sind **[VERIFIZIEREN]** gegen die gepinnte Version.
@@ -2898,6 +2920,8 @@ Jeder Schritt wird in `docs/integration-log.md` dokumentiert (welche Fixtures er
 
 ## 32. Teststrategie (gesamt)
 
+> **Hinweis:** Die Tabelle beschreibt das Zielbild. Verbindlich ist der reduzierte Umfang aus **0.5** (gezielte Tests pro Schritt, Golden optional, E2E nur nightly/`main` und durch den Integrator).
+
 | Ebene | Was | Besitzer |
 |---|---|---|
 | Unit | jeder Schritt mit kleinen Eingaben; Kernalgorithmen mit hypothesis | Modul bzw. Backbone (Algorithmen) |
@@ -3050,9 +3074,10 @@ Du setzt das Modul <MODUL-ID> · <Name> aus IMPLEMENTATION_GUIDE_V2.md um.
    Importiere nie aus anderen Modulen; nutze domain/, domain/algorithms/, ui/, lib/.
 4. Fehlt dir etwas im Vertrag, lege docs/contracts/CCR-NNNN-<titel>.md an und arbeite mit
    einem lokalen Adapter weiter. Entscheidungen dokumentierst du als ADR 1000+ mit deiner Modul-ID.
-5. Fertig bist du, wenn die Abnahme deines Steckbriefs und die Definition of Done (0.4) erfüllt sind:
-   Tests, Vertragstests, Canary (falls Tool-Adapter), import-linter/Boundaries, Typecheck grün,
-   Regeln/Metriken mit source: und Literatur-ID, i18n vollständig, docs/modules/<modul-id>.md geschrieben.
+5. Fertig bist du, wenn die Funktion deines Steckbriefs steht und `make check` grün ist.
+   Schlanker Modus (Abschnitt 0.5): pro Schritt ein gezielter Test gegen ein Fixture, keine Coverage-Ziele,
+   Golden-Dateien optional, ADR nur bei modulübergreifenden Entscheidungen, docs/modules/<modul-id>.md
+   als kurze Stichpunktliste. Canary nur, wenn du einen Tool-Adapter hinzufügst.
 6. Schreibe am Ende eine kurze Übergabe: was geliefert ist, welche Fixtures der Integrator ersetzen kann,
    bekannte Grenzen, offene [VERIFIZIEREN]-Punkte.
 ```

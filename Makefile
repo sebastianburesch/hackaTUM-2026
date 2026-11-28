@@ -8,7 +8,7 @@ COMPOSE := docker compose
 N       ?= 2
 M       ?=
 
-.PHONY: help up down scale logs migrate test test-backend test-frontend test-module e2e lint typecheck contracts \
+.PHONY: help up down scale logs migrate check test-fast test test-backend test-frontend test-module e2e lint typecheck contracts \
         api-client tokens dockerfile ownership pptx-template fixtures fixtures-frontend canary determinism \
         benchmark precompute self-analyze install ci
 
@@ -45,6 +45,12 @@ lint: ## ruff, import-linter, ESLint
 typecheck: ## mypy --strict and tsc
 	$(UV) mypy app scripts
 	$(NPM) run typecheck
+
+check: lint typecheck test-fast ## Fast local gate before every push (Abschnitt 0.5)
+
+test-fast: ## Backend tests without slow ones (canary, determinism) + frontend unit tests
+	$(UV) pytest -q -m "not slow"
+	$(NPM) run test
 
 test: test-backend test-frontend ## All unit/integration tests
 
