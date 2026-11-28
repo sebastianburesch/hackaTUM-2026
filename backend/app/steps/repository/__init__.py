@@ -1,8 +1,8 @@
-"""BE-01 · Repository & Historie (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 23).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-01 repository metadata, history, inventory and profile."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.repository.history import Fetch, History, Identities, Snapshots
+from app.steps.repository.inventory import Inventory
+from app.steps.repository.profile import Profile
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (Fetch, Snapshots, History, Identities, Inventory, Profile)
