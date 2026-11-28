@@ -1,8 +1,16 @@
-"""BE-19 · Verträge & Datenfluss (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-19 · Verträge & Datenfluss (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 24)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.contracts_flow.analyze import AnalyzeContractsStep
+from app.steps.contracts_flow.dataflow import DataflowStep, DataflowViewStep
+from app.steps.contracts_flow.matching import ModelContractsStep
+from app.steps.contracts_flow.specs import ParseInfraStep, ParseOpenApiStep
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (
+    ParseOpenApiStep,
+    ParseInfraStep,
+    ModelContractsStep,
+    AnalyzeContractsStep,
+    DataflowStep,
+    DataflowViewStep,
+)
