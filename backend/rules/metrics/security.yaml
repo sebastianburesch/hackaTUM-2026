@@ -1,2 +1,230 @@
 # Metric catalog of BE-18 (Abschnitt 13.6). Owned by BE-18.
-[]
+- id: vuln_count
+  module: be-18
+  name: Bekannte Schwachstellen
+  one_liner: Wie viele bekannte Schwachstellen stecken in den Abhängigkeiten?
+  definition: Anzahl der OSV-Advisories (Alias-Gruppen) für exakt aufgelöste Paketversionen; null, wenn OSV nicht abgefragt
+    werden konnte.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  source: cvss
+  tool: osv
+- id: vuln_reachable_count
+  module: be-18
+  name: Erreichbare Schwachstellen
+  one_liner: Wie viele davon betreffen tatsächlich importierte Pakete?
+  definition: Schwachstellen mit Erreichbarkeit imported oder symbol_reached.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  source: cvss
+  tool: osv
+- id: vuln_kev_count
+  module: be-18
+  name: Aktiv ausgenutzte Schwachstellen
+  one_liner: Wie viele stehen im CISA-KEV-Katalog?
+  definition: Schwachstellen, deren CVE im Known-Exploited-Vulnerabilities-Katalog steht (Datenstand siehe Report).
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - kev
+  source: kev
+- id: vuln_priority_max
+  module: be-18
+  name: Höchste Schwachstellen-Priorität
+  one_liner: Wie dringend ist die dringendste Schwachstelle?
+  definition: 'Maximum der Projektformel cvss_norm × (0,5 + 0,5·EPSS) × (KEV ? 1,5 : 1) × Erreichbarkeitsfaktor (0,3/0,8/1,0).'
+  unit: score
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  - epss
+  - kev
+  source: heuristic:be-18
+  formula: '\frac{cvss}{10} \cdot (0.5 + 0.5\,epss) \cdot (kev\,?\,1.5 : 1) \cdot r'
+- id: vuln_priority
+  module: be-18
+  name: Schwachstellen-Priorität
+  one_liner: Wie dringend ist das Update dieses Pakets?
+  definition: Maximum der Projektformel über alle Advisories des Pakets.
+  unit: score
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  - epss
+  - kev
+  source: heuristic:be-18
+  formula: '\frac{cvss}{10} \cdot (0.5 + 0.5\,epss) \cdot (kev\,?\,1.5 : 1) \cdot r'
+- id: advisory_count
+  module: be-18
+  name: Advisories je Paket
+  one_liner: Wie viele Advisories betreffen das Paket?
+  definition: Anzahl der OSV-Alias-Gruppen für die installierte Version.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  source: cvss
+- id: cvss_max
+  module: be-18
+  name: Höchster CVSS-Wert
+  one_liner: Wie schwer wiegt die schwerste Schwachstelle?
+  definition: Höchster CVSS-v3-Basiswert (aus dem Vektor berechnet) der Advisories des Pakets.
+  unit: points
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  source: cvss
+- id: epss_max
+  module: be-18
+  name: Höchste EPSS-Wahrscheinlichkeit
+  one_liner: Wie wahrscheinlich ist eine Ausnutzung in den nächsten 30 Tagen?
+  definition: Höchster EPSS-Wert (FIRST) der CVEs des Pakets.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - epss
+  source: epss
+- id: sast_match_count
+  module: be-18
+  name: SAST-Treffer
+  one_liner: Wie viele unsichere Code-Muster wurden gefunden?
+  definition: Treffer sicherheitsrelevanter opengrep-Regeln mit Konfidenz MEDIUM oder HIGH.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cwe
+  - owasp
+  source: cwe
+  tool: opengrep
+- id: sast_low_confidence_count
+  module: be-18
+  name: SAST-Treffer niedriger Konfidenz
+  one_liner: Wie viele Treffer wurden wegen niedriger Konfidenz verworfen?
+  definition: Treffer sicherheitsrelevanter Regeln mit Konfidenz LOW (werden nie zu Findings).
+  unit: count
+  direction: neutral
+  levels:
+  - repo
+  literature:
+  - cwe
+  source: cwe
+  tool: opengrep
+- id: sast_matches
+  module: be-18
+  name: SAST-Treffer je Datei
+  one_liner: Wie oft greift die Regel in dieser Datei?
+  definition: Treffer einer opengrep-Regel in einer Datei.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cwe
+  source: cwe
+  tool: opengrep
+- id: secret_count
+  module: be-18
+  name: Secrets in der Historie
+  one_liner: Wie viele Secrets liegen in der Git-Historie?
+  definition: Gitleaks-Funde, gruppiert nach Regel und Datei, über die gesamte von HEAD erreichbare Historie.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: heuristic:be-18
+  tool: gitleaks
+- id: key_file_count
+  module: be-18
+  name: Committete Schlüsseldateien
+  one_liner: Wie viele Schlüsseldateien wurden committet?
+  definition: Keystores (p12, pfx, jks, keystore, bks) und PEM-/Key-Dateien mit privatem Schlüssel, die gitleaks nicht bereits
+    meldet.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: heuristic:be-18
+- id: secret_in_head_count
+  module: be-18
+  name: Secrets noch im aktuellen Stand
+  one_liner: Wie viele betroffene Dateien existieren noch in HEAD?
+  definition: Secret-Funde, deren Datei im analysierten Commit noch existiert.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: heuristic:be-18
+- id: secret_commits
+  module: be-18
+  name: Commits mit dem Secret
+  one_liner: In wie vielen Commits taucht der Fund auf?
+  definition: Anzahl der Commits mit Funden derselben Regel in derselben Datei.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature: []
+  source: heuristic:be-18
+  tool: gitleaks
+- id: misconfig_count
+  module: be-18
+  name: Unsichere Konfigurationen
+  one_liner: Wie viele Konfigurationsprüfungen schlagen fehl?
+  definition: Fehlgeschlagene trivy-Checks (alle Schweregrade) für Dockerfiles, Kubernetes, Terraform, Helm, CloudFormation
+    und ARM.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: heuristic:be-18
+  tool: trivy
+- id: misconfig_high_count
+  module: be-18
+  name: Schwere unsichere Konfigurationen
+  one_liner: Wie viele davon sind HIGH oder CRITICAL?
+  definition: Fehlgeschlagene trivy-Checks mit Schweregrad HIGH oder CRITICAL.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: heuristic:be-18
+  tool: trivy
+- id: misconfig_checks
+  module: be-18
+  name: Fehlgeschlagene Checks je Datei
+  one_liner: Wie oft schlägt der Check in dieser Datei fehl?
+  definition: Fehlgeschlagene Vorkommen eines trivy-Checks in einer Datei.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature: []
+  source: heuristic:be-18
+  tool: trivy
