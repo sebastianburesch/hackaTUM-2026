@@ -75,7 +75,7 @@
      }
     ],
     "pattern": "dependency_inversion",
-    "text": "Kehre eine der Abhängigkeiten über ein Interface um (Dependency Inversion)."
+    "text": "Kehre Abhängigkeiten über Schnittstellen um."
    },
    "impact": [
     {
@@ -605,7 +605,11 @@
     }
    ],
    "fingerprint": "911189547338edda",
-   "fix": null,
+   "fix": {
+    "actions": [],
+    "pattern": "dependency_inversion",
+    "text": "Abhängigkeit auf eine erlaubte Schnittstelle verlagern."
+   },
    "impact": [
     {
      "dimension": "modularity",
@@ -724,7 +728,11 @@
     }
    ],
    "fingerprint": "9dbc222775ecb59e",
-   "fix": null,
+   "fix": {
+    "actions": [],
+    "pattern": "route_through_module_api",
+    "text": "Den Aufruf über die öffentliche Schnittstelle unter api führen."
+   },
    "impact": [
     {
      "dimension": "modularity",

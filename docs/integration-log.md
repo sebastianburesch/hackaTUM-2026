@@ -29,3 +29,10 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
 
 - Integrated six live repository steps. The fixture API runs completed with live repository artifacts, and the refreshed MSW fixtures reflect their step status.
 - The backend fixture generator still builds hand-authored artifacts. Its only changes were process-dependent ordering of syntax capability sets, so the committed backend fixtures were retained.
+
+## 2026-11-28 – Agent 1 architecture milestone
+
+- Integrated BE-02, BE-03, BE-04, BE-09, BE-10 and BE-11. Regenerated the worker Dockerfile and refreshed affected fixture artifacts and MSW responses.
+- The live layered Java run produced ARCH-001 for Order and Payment from real repository, syntax, import, graph and cycle steps. The finding points to `OrderService.java:4` and contains a concrete cut.
+- With owner authorization, isolated the stub-only backbone smoke test from registered module implementations and made the registry contract test validate the registered plugins. Both tests passed.
+- Fixture generation still has process-dependent ordering for syntax capability sets. Those ordering-only changes were excluded.

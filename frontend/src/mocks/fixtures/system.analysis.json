@@ -1,7 +1,7 @@
 {
  "commitDate": null,
  "commitSha": null,
- "configHash": "ac630e9791a7ee4eb65bd45eaeb26f8a5e98bbb4c16a38c4f3d0a5dbef4f3807",
+ "configHash": "76e1f1b8eb8c7d2840ded3544160ee630cddabe9a33515109737e3baac93441f",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -102,8 +102,6 @@
    "evolution.hotspots",
    "evolution.process",
    "findings.ranked_input",
-   "findings/analyze.architecture_conformance",
-   "findings/analyze.blast_radius",
    "findings/analyze.change_amplification",
    "findings/analyze.change_coupling",
    "findings/analyze.coding_standard",
@@ -112,13 +110,10 @@
    "findings/analyze.concerns",
    "findings/analyze.contracts",
    "findings/analyze.conway",
-   "findings/analyze.coupling",
    "findings/analyze.curated_rules",
-   "findings/analyze.cycles",
    "findings/analyze.dead_code",
    "findings/analyze.duplication",
    "findings/analyze.entity_leak",
-   "findings/analyze.erosion",
    "findings/analyze.god_class",
    "findings/analyze.hotspots",
    "findings/analyze.licenses",
@@ -130,7 +125,6 @@
    "findings/analyze.lint.ruff",
    "findings/analyze.lint.shellcheck",
    "findings/analyze.many_cooks",
-   "findings/analyze.module_api",
    "findings/analyze.outdated",
    "findings/analyze.ownership",
    "findings/analyze.rework",
@@ -157,8 +151,6 @@
    "knowledge.summary",
    "measures.candidates",
    "metrics.loc",
-   "metrics/analyze.architecture_conformance",
-   "metrics/analyze.blast_radius",
    "metrics/analyze.calibration",
    "metrics/analyze.change_amplification",
    "metrics/analyze.change_coupling",
@@ -169,13 +161,10 @@
    "metrics/analyze.concerns",
    "metrics/analyze.contracts",
    "metrics/analyze.conway",
-   "metrics/analyze.coupling",
    "metrics/analyze.curated_rules",
-   "metrics/analyze.cycles",
    "metrics/analyze.dead_code",
    "metrics/analyze.duplication",
    "metrics/analyze.entity_leak",
-   "metrics/analyze.erosion",
    "metrics/analyze.god_class",
    "metrics/analyze.hotspots",
    "metrics/analyze.lint.biome",
@@ -189,7 +178,6 @@
    "metrics/analyze.near_duplicates",
    "metrics/analyze.outdated",
    "metrics/analyze.ownership",
-   "metrics/analyze.propagation_cost",
    "metrics/analyze.responsibilities",
    "metrics/analyze.rework",
    "metrics/analyze.security.config",
@@ -200,10 +188,6 @@
    "metrics/analyze.system",
    "metrics/analyze.szz",
    "metrics/analyze.tests",
-   "metrics/model.modules",
-   "model.architecture",
-   "model.graph",
-   "model.modules",
    "quality.lint",
    "quality.style",
    "repo.head",
@@ -215,15 +199,11 @@
    "scores",
    "security.vulns",
    "simulator.payload",
-   "structure.summary",
    "syntax.files",
    "system.graph",
    "tests.inventory",
    "tests.summary",
    "universal.files",
-   "view.architecture.insights",
-   "view.architecture.layers",
-   "view.architecture.style",
    "view.care",
    "view.dataflow",
    "view.dependencies",
@@ -248,11 +228,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T14:56:48.933495Z",
+ "createdAt": "2026-11-28T15:34:36.113051Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T14:56:56.885022Z",
+ "finishedAt": "2026-11-28T15:34:45.462206Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -272,7 +252,8 @@
   {
    "counts": {
     "skipped": 2,
-    "stubbed": 5
+    "stubbed": 2,
+    "succeeded": 3
    },
    "stage": 3
   },
@@ -285,8 +266,8 @@
   {
    "counts": {
     "skipped": 8,
-    "stubbed": 45,
-    "succeeded": 1
+    "stubbed": 37,
+    "succeeded": 9
    },
    "stage": 5
   },
@@ -299,13 +280,13 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 21,
-    "succeeded": 1
+    "stubbed": 19,
+    "succeeded": 3
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T14:56:56.818251Z",
+ "startedAt": "2026-11-28T15:34:45.408044Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -347,7 +328,40 @@
    "repositoryKey": "frontend"
   }
  ],
- "toolVersions": {},
+ "toolVersions": {
+  "plugin:broad-c": "1.0.0",
+  "plugin:broad-cpp": "1.0.0",
+  "plugin:broad-csharp": "1.0.0",
+  "plugin:broad-dart": "1.0.0",
+  "plugin:broad-elixir": "1.0.0",
+  "plugin:broad-erlang": "1.0.0",
+  "plugin:broad-fortran": "1.0.0",
+  "plugin:broad-fsharp": "1.0.0",
+  "plugin:broad-go": "1.0.0",
+  "plugin:broad-groovy": "1.0.0",
+  "plugin:broad-haskell": "1.0.0",
+  "plugin:broad-java": "1.0.0",
+  "plugin:broad-javascript": "1.0.0",
+  "plugin:broad-julia": "1.0.0",
+  "plugin:broad-kotlin": "1.0.0",
+  "plugin:broad-lua": "1.0.0",
+  "plugin:broad-ocaml": "1.0.0",
+  "plugin:broad-perl": "1.0.0",
+  "plugin:broad-php": "1.0.0",
+  "plugin:broad-python": "1.0.0",
+  "plugin:broad-r": "1.0.0",
+  "plugin:broad-ruby": "1.0.0",
+  "plugin:broad-rust": "1.0.0",
+  "plugin:broad-scala": "1.0.0",
+  "plugin:broad-shell": "1.0.0",
+  "plugin:broad-solidity": "1.0.0",
+  "plugin:broad-swift": "1.0.0",
+  "plugin:broad-typescript": "1.0.0",
+  "plugin:broad-visual-basic": "1.0.0",
+  "plugin:broad-zig": "1.0.0",
+  "plugin:java": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:typescript": "1.0.0+tree-sitter-language-pack/0.13.0"
+ },
  "views": [
   "view.architecture.insights",
   "view.architecture.layers",

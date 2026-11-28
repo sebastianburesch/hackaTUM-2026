@@ -22,8 +22,8 @@
    "score": 1.0
   },
   {
-   "detail": "sym:typescript:OwnerApiService",
-   "id": "sym:typescript:OwnerApiService",
+   "detail": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService",
+   "id": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService",
    "kind": "symbol",
    "label": "OwnerApiService",
    "score": 1.0
@@ -36,11 +36,88 @@
    "score": 1.0
   },
   {
+   "detail": "sym:java:de.example.petshop.owner.OwnerService.public OwnerService(KafkaTemplate<String, String> kafka)",
+   "id": "sym:java:de.example.petshop.owner.OwnerService.public OwnerService(KafkaTemplate<String, String> kafka)",
+   "kind": "symbol",
+   "label": "OwnerService",
+   "score": 1.0
+  },
+  {
    "detail": "sym:java:de.example.petshop.visit.VisitService",
    "id": "sym:java:de.example.petshop.visit.VisitService",
    "kind": "symbol",
    "label": "VisitService",
    "score": 1.0
+  },
+  {
+   "detail": "sym:java:de.example.petshop.visit.VisitService.public VisitService(KafkaTemplate<String, String> kafka)",
+   "id": "sym:java:de.example.petshop.visit.VisitService.public VisitService(KafkaTemplate<String, String> kafka)",
+   "kind": "symbol",
+   "label": "VisitService",
+   "score": 1.0
+  },
+  {
+   "detail": "sym:java:de.example.petshop.owner.OwnerController.public OwnerController(OwnerService service)",
+   "id": "sym:java:de.example.petshop.owner.OwnerController.public OwnerController(OwnerService service)",
+   "kind": "symbol",
+   "label": "OwnerController",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:java:de.example.petshop.owner.OwnerService.public java.util.List<OwnerDto> all()",
+   "id": "sym:java:de.example.petshop.owner.OwnerService.public java.util.List<OwnerDto> all()",
+   "kind": "symbol",
+   "label": "all",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:java:de.example.petshop.visit.VisitService.public void book(Long ownerId)",
+   "id": "sym:java:de.example.petshop.visit.VisitService.public void book(Long ownerId)",
+   "kind": "symbol",
+   "label": "book",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:java:de.example.petshop.owner.OwnerService.public OwnerDto create(OwnerDto owner)",
+   "id": "sym:java:de.example.petshop.owner.OwnerService.public OwnerDto create(OwnerDto owner)",
+   "kind": "symbol",
+   "label": "create",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.list()",
+   "id": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.list()",
+   "kind": "symbol",
+   "label": "list",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:java:de.example.petshop.owner.OwnerService.public OwnerDto one(Long id)",
+   "id": "sym:java:de.example.petshop.owner.OwnerService.public OwnerDto one(Long id)",
+   "kind": "symbol",
+   "label": "one",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.one(id: number)",
+   "id": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.one(id: number)",
+   "kind": "symbol",
+   "label": "one",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.vets()",
+   "id": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.vets()",
+   "kind": "symbol",
+   "label": "vets",
+   "score": 0.9
+  },
+  {
+   "detail": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.visits(id: number)",
+   "id": "sym:typescript:frontend.src.app.owners.owner-api.service.OwnerApiService.visits(id: number)",
+   "kind": "symbol",
+   "label": "visits",
+   "score": 0.9
   }
  ],
  "query": "Service"

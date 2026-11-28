@@ -1,34 +1,22 @@
 {
  "layers": [
   {
-   "fileCount": 3,
-   "layer": "presentation",
+   "fileCount": 8,
+   "layer": "0",
    "modules": [
-    "module:backend:owner",
-    "module:frontend:owners"
+    "module:owner",
+    "module:typescript:backend:app",
+    "module:typescript:frontend:app",
+    "module:visit"
    ],
    "violationsOut": 0
   },
   {
-   "fileCount": 3,
-   "layer": "application",
+   "fileCount": 1,
+   "layer": "1",
    "modules": [
-    "module:backend:owner",
-    "module:backend:visit",
-    "module:frontend:owners"
+    "module:environments"
    ],
-   "violationsOut": 0
-  },
-  {
-   "fileCount": 0,
-   "layer": "persistence",
-   "modules": [],
-   "violationsOut": 0
-  },
-  {
-   "fileCount": 0,
-   "layer": "domain",
-   "modules": [],
    "violationsOut": 0
   }
  ],

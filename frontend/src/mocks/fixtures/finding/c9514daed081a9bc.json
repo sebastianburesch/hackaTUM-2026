@@ -75,7 +75,7 @@
     }
    ],
    "pattern": "dependency_inversion",
-   "text": "Kehre eine der Abhängigkeiten über ein Interface um (Dependency Inversion)."
+   "text": "Kehre Abhängigkeiten über Schnittstellen um."
   },
   "impact": [
    {
@@ -194,7 +194,7 @@
   ],
   "module": "be-11",
   "oneLiner": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-  "title": "Module hängen im Kreis voneinander ab"
+  "title": "{% if pair_title | default(\"\") %}{{ pair_title }} hängen voneinander ab{% else %}Module hängen im Kreis voneinander ab{% endif %}"
  },
  "snippets": [
   {

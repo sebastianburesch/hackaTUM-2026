@@ -8,7 +8,7 @@
    "layer": null,
    "name": "order",
    "parentId": "module:order",
-   "qualifiedName": null,
+   "qualifiedName": "src/main/java/de/example/shop/order",
    "span": null
   },
   {
@@ -19,7 +19,7 @@
    "layer": null,
    "name": "order",
    "parentId": "module:order",
-   "qualifiedName": null,
+   "qualifiedName": "src/test/java/de/example/shop/order",
    "span": null
   }
  ],
@@ -27,11 +27,12 @@
  "entity": {
   "attributes": {
    "code_lines": 88,
-   "files": 5
+   "files": 5,
+   "subsystem": "src/java"
   },
   "id": "module:order",
   "kind": "module",
-  "language": null,
+  "language": "java",
   "layer": null,
   "name": "order",
   "parentId": "repo:",
@@ -44,8 +45,28 @@
  "metrics": [
   {
    "entityId": "module:order",
+   "metricId": "abstractness",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "betweenness",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "cut_import_count",
+   "value": 1.0
+  },
+  {
+   "entityId": "module:order",
    "metricId": "cycle_member_count",
    "value": 2.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "distance_main_sequence",
+   "value": 0.333333
   },
   {
    "entityId": "module:order",
@@ -54,13 +75,38 @@
   },
   {
    "entityId": "module:order",
+   "metricId": "fan_in_weighted",
+   "value": 2.0
+  },
+  {
+   "entityId": "module:order",
    "metricId": "fan_out",
    "value": 2.0
   },
   {
    "entityId": "module:order",
+   "metricId": "fan_out_weighted",
+   "value": 2.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "instability",
+   "value": 0.666667
+  },
+  {
+   "entityId": "module:order",
    "metricId": "module_file_count",
    "value": 5.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "pagerank",
+   "value": 0.13338
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "propagation_cost",
+   "value": 0.375
   }
  ],
  "neighbours": [
@@ -78,7 +124,7 @@
     ],
     "id": "1ebb78ef8e9f",
     "kind": "imports",
-    "productWeight": 1.0,
+    "productWeight": 0.0,
     "source": "module:order",
     "target": "module:payment",
     "weight": 1.0
@@ -105,7 +151,7 @@
     ],
     "id": "48855e803a11",
     "kind": "imports",
-    "productWeight": 2.0,
+    "productWeight": 0.0,
     "source": "module:payment",
     "target": "module:order",
     "weight": 2.0
@@ -123,11 +169,11 @@
       "startLine": 3
      }
     ],
-    "id": "cd21baf5db0b",
+    "id": "4e9bc2cc43bf",
     "kind": "imports",
-    "productWeight": 1.0,
+    "productWeight": 0.0,
     "source": "module:order",
-    "target": "module:inventory",
+    "target": "module:inventory/api",
     "weight": 1.0
    }
   }

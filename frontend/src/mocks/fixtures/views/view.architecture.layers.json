@@ -11,11 +11,10 @@
    "violationsOut": 0
   },
   {
-   "fileCount": 6,
+   "fileCount": 5,
    "layer": "application",
    "modules": [
     "module:customer",
-    "module:inventory",
     "module:order",
     "module:payment",
     "module:reporting",
@@ -27,10 +26,10 @@
    "fileCount": 2,
    "layer": "persistence",
    "modules": [
-    "module:inventory",
+    "module:inventory/internal",
     "module:order"
    ],
-   "violationsOut": 1
+   "violationsOut": 0
   },
   {
    "fileCount": 2,
@@ -39,6 +38,12 @@
     "module:order",
     "module:payment"
    ],
+   "violationsOut": 0
+  },
+  {
+   "fileCount": 0,
+   "layer": "shared",
+   "modules": [],
    "violationsOut": 0
   }
  ],

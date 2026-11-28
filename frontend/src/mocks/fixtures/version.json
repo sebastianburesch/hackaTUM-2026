@@ -1,12 +1,28 @@
 {
- "configHash": "ac630e9791a7ee4eb65bd45eaeb26f8a5e98bbb4c16a38c4f3d0a5dbef4f3807",
+ "configHash": "76e1f1b8eb8c7d2840ded3544160ee630cddabe9a33515109737e3baac93441f",
  "pipelineVersion": "2.0.0",
  "productName": "RepoScope",
  "realSteps": [
+  "analyze.architecture_conformance",
+  "analyze.blast_radius",
+  "analyze.coupling",
+  "analyze.cycles",
+  "analyze.erosion",
   "analyze.findings",
+  "analyze.module_api",
+  "analyze.propagation_cost",
+  "analyze.structure_summary",
   "explain.metrics_export",
+  "explain.view.architecture",
+  "explain.view.architecture_insights",
+  "model.architecture",
+  "model.graph",
+  "model.modules",
+  "parse.complexity",
   "parse.imports",
+  "parse.loc",
   "parse.syntax",
+  "parse.universal",
   "repository.fetch",
   "repository.history",
   "repository.identities",
@@ -14,7 +30,7 @@
   "repository.profile",
   "repository.snapshots"
  ],
- "rulesVersion": "97de45f1cc64bc41b923c74a9cadd2730792e5c01f5fdce56efc1c76f9bd83e1",
+ "rulesVersion": "8bf214b12622e9a37a4f42fc8e10ae3c8cf046b1c477ced5049036c91712bb86",
  "stubFixture": "layered-java",
  "toolVersions": {
   "git": "git version 2.54.0 (Apple Git-157)"

@@ -47,7 +47,11 @@
    }
   ],
   "fingerprint": "911189547338edda",
-  "fix": null,
+  "fix": {
+   "actions": [],
+   "pattern": "dependency_inversion",
+   "text": "Abhängigkeit auf eine erlaubte Schnittstelle verlagern."
+  },
   "impact": [
    {
     "dimension": "modularity",
@@ -156,22 +160,6 @@
     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
     "repo": "",
     "startLine": 29
-   }
-  },
-  {
-   "content": "    }\n\n    public String linkFor(Long id) {\n        return OrderController.class.getSimpleName() + \"/\" + id;\n    }\n}",
-   "firstLine": 11,
-   "highlight": [
-    14,
-    14
-   ],
-   "language": "java",
-   "span": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 14,
-    "path": "src/main/java/de/example/shop/order/OrderRepository.java",
-    "repo": "",
-    "startLine": 14
    }
   }
  ]

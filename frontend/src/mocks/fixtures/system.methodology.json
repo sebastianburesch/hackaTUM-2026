@@ -263,6 +263,94 @@
  },
  "metrics": [
   {
+   "definition": "Abstraktheit im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "abstractness",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Abstraktheit",
+   "oneLiner": "Abstraktheit",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Adjustierte gegenseitige Information im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "ami",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Adjustierte gegenseitige Information",
+   "oneLiner": "Adjustierte gegenseitige Information",
+   "source": "vinh2010",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil kürzester Abhängigkeitspfade durch den Knoten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "betweenness",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Anteil kürzester Abhängigkeitspfade durch den Knoten",
+   "oneLiner": "Anteil kürzester Abhängigkeitspfade durch den Knoten",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Kopplung an andere Typen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cbo",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Kopplung an andere Typen",
+   "oneLiner": "Kopplung an andere Typen",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "McCabe-Komplexität pro Funktion (lizard).",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -281,6 +369,28 @@
    "status": "draft",
    "tool": "lizard",
    "unit": "paths",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Methoden im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "ck_wmc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Anzahl der Methoden",
+   "oneLiner": "Anzahl der Methoden",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -359,7 +469,7 @@
    "module": "be-11",
    "name": "Zu schneidende Importe",
    "oneLiner": "Wie viele Import-Stellen müssen weg, damit der Zyklus verschwindet?",
-   "source": null,
+   "source": "eades1993",
    "status": "draft",
    "tool": null,
    "unit": "imports",
@@ -380,10 +490,120 @@
    "module": "be-11",
    "name": "Module im Zyklus",
    "oneLiner": "Wie viele Module gehören zu diesem Zyklus?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "modules",
+   "whyImportant": null
+  },
+  {
+   "definition": "Belegpfad des Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cycle_path",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Belegpfad des Zyklus",
+   "oneLiner": "Belegpfad des Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Abstand von der Hauptsequenz im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "distance_main_sequence",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Abstand von der Hauptsequenz",
+   "oneLiner": "Abstand von der Hauptsequenz",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Vererbungstiefe im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "dit",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Vererbungstiefe",
+   "oneLiner": "Vererbungstiefe",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Erwartete Folgeänderungen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "expected_blast_radius",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Erwartete Folgeänderungen",
+   "oneLiner": "Erwartete Folgeänderungen",
+   "source": "zimmermann2005",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Erwartete Folgeänderungen im Produktgraphen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "expected_blast_radius_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Erwartete Folgeänderungen im Produktgraphen",
+   "oneLiner": "Erwartete Folgeänderungen im Produktgraphen",
+   "source": "zimmermann2005",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -402,10 +622,32 @@
    "module": "be-11",
    "name": "Eingehende Abhängigkeiten",
    "oneLiner": "Wie viele andere Teile hängen hiervon ab?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "dependencies",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete eingehende Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "fan_in_weighted",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete eingehende Abhängigkeiten",
+   "oneLiner": "Gewichtete eingehende Abhängigkeiten",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -424,10 +666,98 @@
    "module": "be-11",
    "name": "Ausgehende Abhängigkeiten",
    "oneLiner": "Von wie vielen anderen Teilen hängt dieser Teil ab?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "dependencies",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete ausgehende Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "fan_out_weighted",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete ausgehende Abhängigkeiten",
+   "oneLiner": "Gewichtete ausgehende Abhängigkeiten",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateizyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_count",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateizyklen",
+   "oneLiner": "Dateizyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Laufzeit-Dateizyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_count_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Dateizyklen",
+   "oneLiner": "Laufzeit-Dateizyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien im Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_members",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateien im Zyklus",
+   "oneLiner": "Dateien im Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -452,6 +782,72 @@
    "whyImportant": null
   },
   {
+   "definition": "Instabilität im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "instability",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Instabilität",
+   "oneLiner": "Instabilität",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Größter Dateizyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "largest_file_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Größter Dateizyklus",
+   "oneLiner": "Größter Dateizyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Größter Modulzyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "largest_module_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Größter Modulzyklus",
+   "oneLiner": "Größter Modulzyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anzahl der Import-Stellen zwischen zwei Schichten entgegen der erlaubten Richtung.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -467,7 +863,7 @@
    "module": "be-10",
    "name": "Importe gegen die Schichtrichtung",
    "oneLiner": "Wie viele Importe laufen gegen die erlaubte Richtung?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "imports",
@@ -516,6 +912,28 @@
    "whyImportant": null
   },
   {
+   "definition": "Dateien mit anderem Zielmodul im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "misplaced_file_count",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateien mit anderem Zielmodul",
+   "oneLiner": "Dateien mit anderem Zielmodul",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Modularität der strukturellen Partition auf dem ungerichteten, gewichteten Dateigraphen.",
    "direction": "higher_is_better",
    "factTemplate": null,
@@ -530,8 +948,27 @@
    "module": "be-09",
    "name": "Modularität Q",
    "oneLiner": "Wie gut trennt die Ordnerstruktur zusammengehörige Dateien?",
-   "source": null,
+   "source": "newman2004",
    "status": "draft",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil externer Modulzugriffe über die erkannte öffentliche Schnittstelle.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_api_share",
+   "levels": [
+    "module"
+   ],
+   "literature": [],
+   "module": "be-10",
+   "name": "Anteil über die Modul-API",
+   "oneLiner": "Wie häufig wird die öffentliche Schnittstelle verwendet?",
+   "source": "heuristic:be-10",
+   "status": "stable",
    "tool": null,
    "unit": "ratio",
    "whyImportant": null
@@ -551,10 +988,32 @@
    "module": "be-11",
    "name": "Modulzyklen",
    "oneLiner": "Wie viele Gruppen von Modulen hängen im Kreis voneinander ab?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "cycles",
+   "whyImportant": null
+  },
+  {
+   "definition": "Laufzeit-Modulzyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_cycle_count_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Modulzyklen",
+   "oneLiner": "Laufzeit-Modulzyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -570,10 +1029,98 @@
    "module": "be-09",
    "name": "Dateien im Modul",
    "oneLiner": "Wie viele Dateien gehören zu diesem Modul?",
-   "source": null,
+   "source": "heuristic:be-09",
    "status": "draft",
    "tool": null,
    "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Normalisierte gegenseitige Information im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "nmi",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Normalisierte gegenseitige Information",
+   "oneLiner": "Normalisierte gegenseitige Information",
+   "source": "vinh2010",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Direkte Unterklassen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "noc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Direkte Unterklassen",
+   "oneLiner": "Direkte Unterklassen",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete Bedeutung im Abhängigkeitsgraphen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "pagerank",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
+   "oneLiner": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "product_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Zyklus",
+   "oneLiner": "Laufzeit-Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -593,10 +1140,120 @@
    "module": "be-11",
    "name": "Propagation Cost",
    "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
-   "source": null,
+   "source": "maccormack2006",
    "status": "draft",
    "tool": "networkx",
    "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost auf Dateiebene im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_file",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost auf Dateiebene",
+   "oneLiner": "Propagation Cost auf Dateiebene",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost auf Modulebene im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_module",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost auf Modulebene",
+   "oneLiner": "Propagation Cost auf Modulebene",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Laufzeit-Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Laufzeit-Abhängigkeiten",
+   "oneLiner": "Propagation Cost der Laufzeit-Abhängigkeiten",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Produktionsdateien im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product_file",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Produktionsdateien",
+   "oneLiner": "Propagation Cost der Produktionsdateien",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Produktionsmodule im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product_module",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Produktionsmodule",
+   "oneLiner": "Propagation Cost der Produktionsmodule",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -619,6 +1276,50 @@
    "status": "draft",
    "tool": null,
    "unit": "commits",
+   "whyImportant": null
+  },
+  {
+   "definition": "Methoden und statisch aufgelöste Aufrufe im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "rfc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Methoden und statisch aufgelöste Aufrufe",
+   "oneLiner": "Methoden und statisch aufgelöste Aufrufe",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Module im Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "runtime_cycle_members",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Module im Laufzeit-Zyklus",
+   "oneLiner": "Module im Laufzeit-Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -654,7 +1355,7 @@
    ],
    "module": "be-11",
    "oneLiner": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "Module hängen im Kreis voneinander ab"
+   "title": "{% if pair_title | default(\"\") %}{{ pair_title }} hängen voneinander ab{% else %}Module hängen im Kreis voneinander ab{% endif %}"
   },
   {
    "dimension": "modularity",
