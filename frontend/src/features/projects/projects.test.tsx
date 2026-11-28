@@ -24,7 +24,8 @@ describe("FE-01 projects & run", () => {
   it("re-analyses a project and follows the run to the result", async () => {
     const router = renderAt("/");
     expect(await screen.findByText("Shop (layered-java)")).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("button", { name: /Neu analysieren/ })[0]!);
+    const [reanalyse] = screen.getAllByRole("button", { name: /Neu analysieren/ });
+    if (reanalyse) fireEvent.click(reanalyse);
     expect(await screen.findByRole("list", { name: "Stufen" })).toBeInTheDocument();
     expect(router.state.location.pathname).toMatch(/^\/runs\//);
     expect(await screen.findByRole("link", { name: /Ergebnis öffnen/ })).toHaveAttribute("href", "/projects/demo-project/a/demo-analysis");
@@ -34,7 +35,8 @@ describe("FE-01 projects & run", () => {
     renderAt("/projects/new?example=petclinic");
     expect(await screen.findByDisplayValue("Spring Petclinic")).toBeInTheDocument();
     expect(screen.getByText("spring-petclinic/spring-petclinic-angular")).toBeInTheDocument();
-    fireEvent.change(screen.getAllByLabelText("Repository-URL")[0]!, { target: { value: "http://github.com/a/b" } });
+    const [first] = screen.getAllByLabelText("Repository-URL");
+    if (first) fireEvent.change(first, { target: { value: "http://github.com/a/b" } });
     expect(screen.getByText("Nur https:// ist erlaubt.")).toBeInTheDocument();
   });
 });
