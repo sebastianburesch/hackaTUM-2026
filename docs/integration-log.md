@@ -72,3 +72,35 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
   `reduced` coverage note; `visualize.images` is then `not_applicable` (optional step).
 - `make fixtures`: no change. `make fixtures-frontend`: graph/DSM/treemap/filegraph responses now come from the
   real producers (built-in layout); the frontend tests stay green. Re-record once the stack runs with `dot`.
+
+## 2026-11-28 – Agent 2 remaining modules (BE-15–19, BE-22, BE-23, BE-25–27, EX-01–03)
+
+- Merged `mod/be-15`, `be-16`, `be-17`, `be-18`, `be-19`, `be-22`, `be-23`, `be-25`, `be-26`, `be-27`, `ex-01`,
+  `ex-02`, `ex-03`. Agent 2 is complete; every step of the manifest now has a real producer and the recorded
+  layered-java analysis is no longer `stubbed`.
+- Environment: a plain `uv sync --frozen` left out the `analysis` extra (tree-sitter, python-pptx), which made mypy
+  fail on `lang_java/syntax.py` and broke the parse tests. CI and `make install` now run `uv sync --frozen --all-extras`.
+- Merge regression fixed: `6712024` had dropped the skeleton-registry isolation of `test_skeleton_run.py`
+  (`1a41e6e`); restored, with the CCR-0004 grade assertion kept.
+- `make dockerfile` regenerated (BE-16 linters + Temurin JRE, BE-18 opengrep/gitleaks/trivy, EX-03 Pango/fonts).
+  `make canary` and `make determinism` green.
+- CCRs accepted by the integrator: CCR-0118 (no snippets for secret findings – `analyze.findings` skips SEC-003 /
+  `secret`), CCR-0123 (LLM settings and `llm_calls` wired in `bootstrap.py`), CCR-0130 (`make pptx-template`,
+  renderer test paths in ownership), CCR-0131 (`PUBLIC_BASE_URL`), CCR-0126 partially (preset resolution with git
+  when creating a comparison; system comparisons still 501).
+- Open CCRs: CCR-0117 (imported coverage in `tests.summary`), CCR-0119 (OpenAPI-only operations, behaviour only),
+  CCR-0122 (BE-21 should persist the scoring input; owner of `priority.py`/`effort.yaml`), CCR-0127
+  (`Manifest.published_version` for SYS-002). Ownership question: `rules/grading/noise.yaml` is be-21 in
+  `ownership.yaml`, the BE-25 Steckbrief claims it; BE-25 uses `rules/grading/timeline.yaml` meanwhile.
+- `make fixtures`: catalog texts/confidence/fixes of BE-16/17/19/27 changed the hand-built findings (consumer
+  unchanged); `syntax.files.json` churn (CCR-0002) reverted.
+- `make fixtures-frontend` now records with `OFFLINE_MODE` (it had queried OSV live, so every recording differed).
+  Consumer deviations, all classified as **fixture expectations** (placeholder values in FE tests), not producer
+  bugs: grade C → D, plan statement, Pareto statement, measure titles, data-flow endpoints, system finding titles,
+  security data status, no stub badge. The FE tests now read data-derived texts from the recorded fixtures.
+  Hotspots and overview tests were already red on `dev/full-implementation` before this integration.
+- Producer issue to decide (BE-14/BE-24): hotspot calibration reports lift 1.3 from a single bugfix commit (p = 0.09)
+  and the management summary calls the metric "an der Historie belegt"; the FE only shows "zu wenige Bugfix-Commits"
+  when `lift` is null. Needs a minimum bugfix count before a lift is reported (Abschnitt 2.5).
+- Not yet wired: LLM uses 2–4 (executive summary, comparison reasoning, measure suggestions) in BE-24/26/22;
+  `dot`, jscpd and the linters are not installed on dev machines, so frontend fixtures show the reduced variants.
