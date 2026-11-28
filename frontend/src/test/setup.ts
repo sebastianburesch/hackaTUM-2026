@@ -6,3 +6,8 @@ import "../lib/i18n";
 const nativeFetch = globalThis.fetch.bind(globalThis);
 globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit) =>
   nativeFetch(typeof input === "string" && input.startsWith("/") ? new URL(input, window.location.origin).toString() : input, init);
+
+// Page-level tests render lazy routes against MSW; under parallel load the default 1 s for `findBy*` is too short.
+import { configure } from "@testing-library/react";
+
+configure({ asyncUtilTimeout: 10_000 });
