@@ -14,6 +14,7 @@ import { useOverview } from "../../lib/queries";
 import { useUrlState } from "../../lib/url-state";
 import { Badge, Card, CardHeader, displayScore, ErrorState, LoadingState, PageHeader, ScoreBadge, scoreTone, TimeSeriesChart, ui, type TimeSeries } from "../../ui";
 import { ExportMenu } from "./ExportMenu";
+import { ManagementSummaryButton } from "./ManagementSummaryButton";
 
 type Overview = Schemas["OverviewView"];
 type Area = Schemas["DimensionSummary"];
@@ -34,7 +35,16 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Overview" subtitle={ctx.project?.name} actions={<ExportMenu analysisId={ctx.analysisId} />} />
+      <PageHeader
+        title="Overview"
+        subtitle={ctx.project?.name}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <ManagementSummaryButton />
+            <ExportMenu analysisId={ctx.analysisId} />
+          </div>
+        }
+      />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Hero data={data} />
         <LastCommit commit={data.lastCommit} />
