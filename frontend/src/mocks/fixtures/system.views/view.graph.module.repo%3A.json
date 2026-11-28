@@ -1,0 +1,85 @@
+{
+ "breadcrumb": [],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "7b703f21ec4d",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:frontend:owners",
+   "target": "module:frontend:environments",
+   "weight": 1.0
+  }
+ ],
+ "height": 200.0,
+ "level": "module",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:backend:owner",
+   "label": "owner",
+   "layer": "presentation",
+   "role": null,
+   "size": 59,
+   "width": 100.0,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:backend:shared-model",
+   "label": "shared-model",
+   "layer": null,
+   "role": null,
+   "size": 4,
+   "width": 100.0,
+   "x": 120.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:backend:visit",
+   "label": "visit",
+   "layer": "application",
+   "role": null,
+   "size": 13,
+   "width": 100.0,
+   "x": 240.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:frontend:environments",
+   "label": "environments",
+   "layer": null,
+   "role": null,
+   "size": 3,
+   "width": 100.0,
+   "x": 360.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:frontend:owners",
+   "label": "owners",
+   "layer": "application",
+   "role": null,
+   "size": 30,
+   "width": 100.0,
+   "x": 0.0,
+   "y": 100.0
+  }
+ ],
+ "scopeId": "repo:",
+ "width": 480.0
+}

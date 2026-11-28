@@ -1,0 +1,105 @@
+# Finding rules of BE-11 (Abschnitt 13.6, 25). Owned by BE-11.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-001
+  module: be-11
+  status: draft
+  title_template: Module hängen im Kreis voneinander ab
+  summary_template: Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.
+  dimension: modularity
+  category: architecture
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - martin2002
+  - maccormack2006
+  explain:
+    one_liner: Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.
+  severity_rules:
+  - when: n is defined and n >= 4
+    severity: critical
+  fix:
+    pattern: dependency_inversion
+    template: Kehre eine der Abhängigkeiten über ein Interface um (Dependency Inversion).
+- id: ARCH-002
+  module: be-11
+  status: draft
+  title_template: Abhängigkeitszyklus zwischen zentralen Dateien
+  summary_template: Zentrale Dateien, die sich im Kreis importieren, koppeln große Teile des Codes aneinander.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Zentrale Dateien, die sich im Kreis importieren, koppeln große Teile des Codes aneinander.
+- id: ARCH-004
+  module: be-11
+  status: draft
+  title_template: Stabiles Modul hängt von instabilem ab
+  summary_template: Wenn stabile Module von instabilen abhängen, ziehen häufige Änderungen weite Kreise (Stable
+    Dependencies Principle).
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Wenn stabile Module von instabilen abhängen, ziehen häufige Änderungen weite Kreise (Stable Dependencies
+      Principle).
+- id: ARCH-005
+  module: be-11
+  status: draft
+  title_template: Knotenpunkt mit sehr vielen Ein- und Ausgängen
+  summary_template: Dateien mit sehr vielen ein- und ausgehenden Abhängigkeiten sind Engpässe für jede Änderung.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - ck1994
+  explain:
+    one_liner: Dateien mit sehr vielen ein- und ausgehenden Abhängigkeiten sind Engpässe für jede Änderung.
+- id: ARCH-006
+  module: be-11
+  status: draft
+  title_template: Starres, schwer änderbares Modul (Zone of Pain)
+  summary_template: Konkrete Module, von denen viele abhängen, sind schwer zu ändern.
+  dimension: modularity
+  category: architecture
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Konkrete Module, von denen viele abhängen, sind schwer zu ändern.
+- id: ARCH-008
+  module: be-11
+  status: draft
+  title_template: Datei liegt vermutlich im falschen Modul
+  summary_template: Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.
+  dimension: modularity
+  category: architecture
+  default_severity: low
+  confidence: 0.5
+  literature:
+  - vinh2010
+  explain:
+    one_liner: Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.
+  candidate: true
+- id: EVO-005
+  module: be-11
+  status: draft
+  title_template: Änderung zieht viele Dateien nach sich
+  summary_template: Eine Änderung an dieser Datei betrifft erfahrungsgemäß viele weitere Dateien.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - maccormack2006
+  - zimmermann2005
+  explain:
+    one_liner: Eine Änderung an dieser Datei betrifft erfahrungsgemäß viele weitere Dateien.

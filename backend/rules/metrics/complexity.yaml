@@ -1,0 +1,22 @@
+# Metric catalog of BE-13 (Abschnitt 13.6). Owned by BE-13. status: draft = pre-created by the backbone.
+- id: ccn
+  module: be-13
+  status: draft
+  name: Zyklomatische Komplexität
+  one_liner: "Wie viele unabhängige Pfade hat die Funktion?"
+  definition: "McCabe-Komplexität pro Funktion (lizard)."
+  unit: paths
+  direction: lower_is_better
+  levels: [function]
+  literature: [mccabe1976]
+  tool: lizard
+- id: cognitive_complexity
+  module: be-13
+  status: draft
+  name: Cognitive Complexity
+  one_liner: "Wie schwer ist die Funktion zu lesen?"
+  definition: "Cognitive Complexity nach Campbell (2018) pro Funktion."
+  unit: points
+  direction: lower_is_better
+  levels: [function]
+  literature: [campbell2018]

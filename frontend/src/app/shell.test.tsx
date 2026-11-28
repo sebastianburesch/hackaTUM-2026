@@ -1,0 +1,57 @@
+/** B5 smoke test: the shell renders the skeleton report from the recorded REAL API responses (MSW). */
+import { render, screen, within } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+
+import { server } from "../mocks/server";
+import { createQueryClient, Providers } from "./providers";
+import { buildRoutes } from "./router";
+
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(buildRoutes(), { initialEntries: [path] });
+  render(
+    <Providers client={createQueryClient()}>
+      <RouterProvider router={router} />
+    </Providers>,
+  );
+  return router;
+}
+
+describe("app shell", () => {
+  it("lists the demo projects", async () => {
+    renderAt("/");
+    expect(await screen.findByText("Shop (layered-java)")).toBeInTheDocument();
+    expect(screen.getByText("Petshop (System)")).toBeInTheDocument();
+  });
+
+  it("redirects a project to its newest analysis and shows the overview", async () => {
+    const router = renderAt("/projects/demo-project");
+    expect(await screen.findByText("Zuerst beheben")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/projects/demo-project/a/demo-analysis");
+    expect(await screen.findByText("Stub-Daten")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Analyse" });
+    expect(within(nav).getByRole("link", { name: /Architektur/ })).toHaveAttribute("href", "/projects/demo-project/a/demo-analysis/architecture");
+    // System view only for system analyses.
+    expect(within(nav).queryByRole("link", { name: /^System$/ })).toBeNull();
+  });
+
+  it("opens the finding drawer from the URL", async () => {
+    renderAt("/projects/demo-project/a/demo-analysis/findings?finding=c9514daed081a9bc");
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Fakten")).toBeInTheDocument();
+  });
+
+  it("shows placeholders for modules that are not built yet", async () => {
+    renderAt("/projects/demo-project/a/demo-analysis/hotspots");
+    expect(await screen.findByText("Wird gebaut")).toBeInTheDocument();
+  });
+
+  it("shows the system navigation for system analyses", async () => {
+    renderAt("/projects/demo-system-project/a/demo-system-analysis");
+    const nav = await screen.findByRole("navigation", { name: "Analyse" });
+    expect(await within(nav).findByRole("link", { name: /^System$/ })).toBeInTheDocument();
+  });
+});

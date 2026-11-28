@@ -1,0 +1,7 @@
+{
+  "title": "Projects",
+  "subtitle": "Analysed codebases and their latest assessment",
+  "new": "New project",
+  "empty": "No projects yet",
+  "emptyBody": "Create a project with one or more Git repositories to start the first analysis."
+}

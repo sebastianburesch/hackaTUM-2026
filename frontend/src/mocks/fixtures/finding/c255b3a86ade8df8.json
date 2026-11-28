@@ -1,0 +1,153 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "design",
+  "confidence": 1.0,
+  "dimension": "analysability",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "sym:java:de.example.shop.customer.CustomerService"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "sym:java:de.example.shop.customer.CustomerService",
+    "id": "88ec72f82114",
+    "label": "LCOM4 = 2 (zwei unabhängige Methodengruppen)",
+    "metricId": "lcom4",
+    "source": {
+     "moduleId": "be-12",
+     "stepId": "analyze.cohesion",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 31,
+      "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+      "repo": "",
+      "startLine": 7
+     }
+    ],
+    "unit": null,
+    "value": 2
+   }
+  ],
+  "fingerprint": "c255b3a86ade8df8",
+  "fix": {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "sym:java:de.example.shop.customer.CustomerService"
+     ],
+     "groups": [
+      [
+       "addPoints",
+       "points"
+      ],
+      [
+       "endpoint",
+       "subscribe"
+      ]
+     ],
+     "kind": "split_class",
+     "label": "Kunden-Punkte / Newsletter",
+     "params": {}
+    }
+   ],
+   "pattern": "extract_class",
+   "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+  },
+  "impact": [
+   {
+    "dimension": "analysability",
+    "fromGrade": "C",
+    "fromScore": 52.0,
+    "toGrade": "C",
+    "toScore": 56.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L7-L31",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 31,
+      "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+      "repo": "",
+      "startLine": 7
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L7-L31"
+    }
+   ]
+  },
+  "literature": [
+   "hitz1995",
+   "bieman1995"
+  ],
+  "moduleId": "be-12",
+  "occurrences": [],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 31,
+   "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+   "repo": "",
+   "startLine": 7
+  },
+  "priority": 0.14,
+  "productionWeight": 0.5,
+  "ruleId": "DES-002",
+  "scope": "repo",
+  "severity": "medium",
+  "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+  "tags": [],
+  "title": "Klasse zerfällt in unabhängige Teile"
+ },
+ "preview": null,
+ "rank": 10,
+ "related": [],
+ "rule": {
+  "dimension": "analysability",
+  "id": "DES-002",
+  "literature": [
+   "hitz1995",
+   "bieman1995"
+  ],
+  "module": "be-12",
+  "oneLiner": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+  "title": "Klasse zerfällt in unabhängige Teile"
+ },
+ "snippets": [
+  {
+   "content": "import org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
+   "firstLine": 4,
+   "highlight": [
+    7,
+    31
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 31,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 7
+   }
+  }
+ ]
+}

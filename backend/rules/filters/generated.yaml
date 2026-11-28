@@ -1,0 +1,19 @@
+# Owned by BE-01. Generated code: path patterns plus content markers (Abschnitt 23, [POC: DEFAULT_EXCLUDE]).
+patterns:
+  - dist/
+  - build/
+  - target/
+  - out/
+  - __snapshots__/
+  - "*.d.ts"
+  - "*.pb.go"
+  - "*_pb2.py"
+  - "*.generated.*"
+markers:
+  - "@generated"
+  - "DO NOT EDIT"
+  - "auto-generated"
+  - "^// Code generated .* DO NOT EDIT\.$"
+minified:
+  average_line_length: 300
+  max_line_length: 2000

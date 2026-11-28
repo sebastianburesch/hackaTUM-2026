@@ -1,0 +1,37 @@
+[
+ {
+  "measure": {
+   "actions": [],
+   "assumptions": [
+    "Die Funktion bleibt erhalten."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "modifiability",
+     "fromGrade": "B",
+     "fromScore": 62.0,
+     "toGrade": "B",
+     "toScore": 66.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 53.333333,
+     "toGrade": "C",
+     "toScore": 55.333333
+    }
+   ],
+   "findingFingerprints": [
+    "8484235601badb5f"
+   ],
+   "id": "m-8484235601badb5f",
+   "literature": [],
+   "priority": 0.28,
+   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
+   "title": "Maßnahme: Abweichende Versionen einer gemeinsamen Library",
+   "type": "upgrade_dependency"
+  },
+  "rank": 1
+ }
+]

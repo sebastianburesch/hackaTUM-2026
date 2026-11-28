@@ -1,0 +1,1 @@
+{"curves":[{"cohort":"before_2025-03-01","median_days":null,"points":[{"at_risk":100,"days":0,"survival":1.0},{"at_risk":97,"days":90,"survival":0.97}]}],"logrank_p":null,"sample_files":6,"short_lived_share_14d":null,"short_lived_share_28d":null}

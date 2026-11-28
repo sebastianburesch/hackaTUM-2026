@@ -1,0 +1,65 @@
+{
+ "cells": [
+  {
+   "col": 2,
+   "kind": "forward",
+   "row": 1,
+   "weight": 1.0
+  },
+  {
+   "col": 2,
+   "kind": "backward",
+   "row": 3,
+   "weight": 1.0
+  },
+  {
+   "col": 4,
+   "kind": "cycle",
+   "row": 3,
+   "weight": 1.0
+  },
+  {
+   "col": 2,
+   "kind": "backward",
+   "row": 4,
+   "weight": 1.0
+  },
+  {
+   "col": 3,
+   "kind": "cycle",
+   "row": 4,
+   "weight": 2.0
+  },
+  {
+   "col": 2,
+   "kind": "backward",
+   "row": 5,
+   "weight": 1.0
+  },
+  {
+   "col": 2,
+   "kind": "backward",
+   "row": 6,
+   "weight": 1.0
+  }
+ ],
+ "entities": [
+  "module:app",
+  "module:customer",
+  "module:inventory",
+  "module:order",
+  "module:payment",
+  "module:reporting",
+  "module:shipping"
+ ],
+ "labels": [
+  "app",
+  "customer",
+  "inventory",
+  "order",
+  "payment",
+  "reporting",
+  "shipping"
+ ],
+ "ordering": "layer_then_name"
+}

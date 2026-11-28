@@ -1,0 +1,75 @@
+# Finding rules of BE-18 (Abschnitt 13.6, 25). Owned by BE-18.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: SEC-001
+  module: be-18
+  status: draft
+  title_template: Erreichbare bekannte Schwachstelle
+  summary_template: Eine Abhängigkeit mit bekannter Schwachstelle wird im Code verwendet.
+  dimension: security
+  category: security
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - cvss
+  - epss
+  - kev
+  explain:
+    one_liner: Eine Abhängigkeit mit bekannter Schwachstelle wird im Code verwendet.
+  fix:
+    pattern: upgrade_dependency
+    template: Aktualisiere auf die kleinste Version, die die Schwachstelle behebt.
+- id: SEC-002
+  module: be-18
+  status: draft
+  title_template: Bekannte Schwachstelle in nicht importierter Abhängigkeit
+  summary_template: Eine deklarierte, aber nicht importierte Abhängigkeit hat eine bekannte Schwachstelle.
+  dimension: security
+  category: security
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - cvss
+  explain:
+    one_liner: Eine deklarierte, aber nicht importierte Abhängigkeit hat eine bekannte Schwachstelle.
+  fix:
+    pattern: upgrade_dependency
+    template: Aktualisiere auf die kleinste Version, die die Schwachstelle behebt.
+- id: SEC-003
+  module: be-18
+  status: draft
+  title_template: Secret bzw. Schlüsseldatei in der Git-Historie
+  summary_template: Ein Geheimnis in der Historie bleibt auch nach dem Löschen abrufbar und muss rotiert werden.
+  dimension: security
+  category: security
+  default_severity: critical
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Ein Geheimnis in der Historie bleibt auch nach dem Löschen abrufbar und muss rotiert werden.
+- id: SEC-004
+  module: be-18
+  status: draft
+  title_template: Unsicheres Code-Muster
+  summary_template: Ein bekanntes unsicheres Muster (SAST) wurde gefunden.
+  dimension: security
+  category: security
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - cwe
+  - owasp
+  explain:
+    one_liner: Ein bekanntes unsicheres Muster (SAST) wurde gefunden.
+- id: SEC-005
+  module: be-18
+  status: draft
+  title_template: Unsichere Konfiguration
+  summary_template: Docker- bzw. IaC-Konfiguration enthält eine unsichere Einstellung.
+  dimension: security
+  category: security
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Docker- bzw. IaC-Konfiguration enthält eine unsichere Einstellung.

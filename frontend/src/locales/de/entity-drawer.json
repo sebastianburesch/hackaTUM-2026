@@ -1,0 +1,8 @@
+{
+  "title": "Element",
+  "metrics": "Metriken",
+  "findings_one": "{{count}} Finding",
+  "findings_other": "{{count}} Findings",
+  "neighbours_one": "{{count}} Nachbar im Graph",
+  "neighbours_other": "{{count}} Nachbarn im Graph"
+}

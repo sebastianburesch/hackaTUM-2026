@@ -1,0 +1,178 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "architecture",
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/order/OrderController.java",
+   "sym:java:de.example.shop.order.Order"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "file:src/main/java/de/example/shop/order/OrderController.java",
+    "id": "437cbaa19e88",
+    "label": "1 Endpunkt gibt die Entity Order zurück",
+    "metricId": "fan_in",
+    "source": {
+     "moduleId": "be-12",
+     "stepId": "analyze.entity_leak",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 18,
+      "path": "src/main/java/de/example/shop/order/OrderController.java",
+      "repo": "",
+      "startLine": 18
+     }
+    ],
+    "unit": null,
+    "value": 1
+   }
+  ],
+  "fingerprint": "7001492c1805684f",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "modularity",
+    "fromGrade": "D",
+    "fromScore": 34.0,
+    "toGrade": "D",
+    "toScore": 38.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L18",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 18,
+      "path": "src/main/java/de/example/shop/order/OrderController.java",
+      "repo": "",
+      "startLine": 18
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L18"
+    }
+   ]
+  },
+  "literature": [
+   "parnas1972"
+  ],
+  "moduleId": "be-12",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 18,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 18
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 18,
+   "path": "src/main/java/de/example/shop/order/OrderController.java",
+   "repo": "",
+   "startLine": 18
+  },
+  "priority": 0.18,
+  "productionWeight": 0.5,
+  "ruleId": "ARCH-009",
+  "scope": "repo",
+  "severity": "medium",
+  "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+  "tags": [],
+  "title": "Datenmodell sickert in die API"
+ },
+ "preview": {
+  "estimatedCostEur": 0.0,
+  "estimatedInputTokens": 148,
+  "estimatedOutputTokens": 350,
+  "fingerprint": "7001492c1805684f",
+  "model": null,
+  "purpose": "finding_judgement",
+  "request": {
+   "packet": {
+    "concerns": [],
+    "entities": [
+     "file:src/main/java/de/example/shop/order/OrderController.java",
+     "sym:java:de.example.shop.order.Order"
+    ],
+    "facts": [
+     {
+      "context": {},
+      "fact_id": "437cbaa19e88",
+      "label": "1 Endpunkt gibt die Entity Order zurück",
+      "ref": "F1",
+      "value": 1
+     }
+    ],
+    "fingerprint": "7001492c1805684f",
+    "lcom4_components": [],
+    "neighbours": [],
+    "responsibilities": [],
+    "rule_id": "ARCH-009",
+    "snippets": [
+     {
+      "code": "18:     public Order getOrder(@PathVariable Long id) {",
+      "end_line": 18,
+      "path": "src/main/java/de/example/shop/order/OrderController.java",
+      "ref": "S1",
+      "start_line": 18
+     }
+    ],
+    "title": "Datenmodell sickert in die API"
+   }
+  },
+  "templateId": "finding_judgement",
+  "templateVersion": "3"
+ },
+ "rank": 5,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "ARCH-009",
+  "literature": [
+   "parnas1972"
+  ],
+  "module": "be-12",
+  "oneLiner": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+  "title": "Datenmodell sickert in die API"
+ },
+ "snippets": [
+  {
+   "content": "    }\n\n    @GetMapping(\"/{id}\")\n    public Order getOrder(@PathVariable Long id) {\n        return orderService.find(id);\n    }\n}",
+   "firstLine": 15,
+   "highlight": [
+    18,
+    18
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 18,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 18
+   }
+  }
+ ]
+}

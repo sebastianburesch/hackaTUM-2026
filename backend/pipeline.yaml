@@ -1,0 +1,174 @@
+# Pipeline configuration (IMPLEMENTATION_GUIDE_V2.md, Abschnitt 12.4). Backbone-owned file; every step has a
+# pre-created block that belongs to the step's module: a module edits ONLY the blocks of its own steps.
+# Default parameters live in the step's Params model; keys here override them. enabled: false disables a step.
+# Part of the config_hash (Abschnitt 9.8): any change invalidates dedupe and caches.
+version: 1
+pipeline_version: "2.0.0"
+snapshots:
+  strategy: adaptive_first_parent    # whole history, adaptive grid, at most max_snapshots points [POC]
+  max_snapshots: 28
+  baseline_months: 12                # baseline = quarterly points in the year before the cutoff [POC]
+  baseline_step_months: 3
+  include_tags: true
+  pinned_dates: ["2025-03-01"]       # the last commit BEFORE this date is always included (bonus)
+history:
+  window_days: 365                   # default window for hotspots etc., relative to the HEAD date
+  max_changeset_size: 30             # larger commits do not count for co-change [VERIFIZIEREN: code-maat default]
+  exclude_bots: true
+parse:
+  max_file_bytes: 2097152
+  blob_fanout_threshold: 2000        # from this many uncached blobs on → parse_blobs fan-out jobs
+  blob_batch_size: 200
+steps:
+  # --- BACKBONE · Backbone
+  parse.imports: { enabled: true }
+  parse.syntax: { enabled: true }
+  analyze.findings: { enabled: true }
+  explain.metrics_export: { enabled: true }
+  # --- BE-01 · Repository & Historie
+  repository.fetch: { enabled: true }
+  repository.history: { enabled: true }
+  repository.identities: { enabled: true }
+  repository.inventory: { enabled: true }
+  repository.profile: { enabled: true }
+  repository.snapshots: { enabled: true }
+  # --- BE-02 · Universelle & breite Analyse
+  parse.complexity: { enabled: true }
+  parse.loc: { enabled: true }
+  parse.universal: { enabled: true }
+  # --- BE-08 · Abhängigkeiten
+  parse.dependencies: { enabled: true }
+  parse.manifests: { enabled: true }
+  analyze.licenses: { enabled: true }
+  analyze.outdated: { enabled: true }
+  explain.view.dependencies: { enabled: true }
+  # --- BE-09 · Modell & Module
+  model.graph: { enabled: true }
+  model.modules: { enabled: true }
+  # --- BE-10 · Architektur
+  model.architecture: { enabled: true }
+  analyze.architecture_conformance: { enabled: true }
+  analyze.module_api: { enabled: true }
+  explain.view.architecture: { enabled: true }
+  # --- BE-11 · Struktur
+  analyze.blast_radius: { enabled: true }
+  analyze.coupling: { enabled: true }
+  analyze.cycles: { enabled: true }
+  analyze.erosion: { enabled: true }
+  analyze.propagation_cost: { enabled: true }
+  analyze.structure_summary: { enabled: true }
+  explain.view.architecture_insights: { enabled: true }
+  # --- BE-12 · Design
+  analyze.cohesion: { enabled: true }
+  analyze.concerns: { enabled: true }
+  analyze.design_classes: { enabled: true }
+  analyze.entity_leak: { enabled: true }
+  analyze.god_class: { enabled: true }
+  analyze.responsibilities: { enabled: true }
+  # --- BE-13 · Komplexität & Duplikation
+  analyze.complexity_findings: { enabled: true }
+  analyze.complexity_profile: { enabled: true }
+  analyze.duplication: { enabled: true }
+  analyze.near_duplicates: { enabled: true }
+  explain.view.quality_complexity: { enabled: true }
+  # --- BE-14 · Evolution
+  model.cochange: { enabled: true, min_shared_revisions: 5 }
+  analyze.calibration: { enabled: true }
+  analyze.change_amplification: { enabled: true }
+  analyze.change_coupling: { enabled: true }
+  analyze.change_entropy: { enabled: true }
+  analyze.hotspots: { enabled: true }
+  analyze.process: { enabled: true }
+  analyze.rework: { enabled: true }
+  analyze.survival: { enabled: true, sample_files: 400 }
+  analyze.szz: { enabled: true }
+  explain.view.hotspots: { enabled: true }
+  # --- BE-15 · Wissen & Team
+  model.ownership: { enabled: true }
+  analyze.conway: { enabled: true }
+  analyze.many_cooks: { enabled: true }
+  analyze.ownership: { enabled: true }
+  explain.view.team: { enabled: true }
+  # --- BE-16 · Qualität & Pflege
+  analyze.coding_standard: { enabled: true }
+  analyze.curated_rules: { enabled: true }
+  analyze.dead_code: { enabled: true }
+  analyze.lint.biome: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.checkstyle: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.editorconfig: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.hadolint: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.pmd: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.ruff: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint.shellcheck: { enabled: true, modes: ["baseline", "repo_config"] }
+  analyze.lint_summary: { enabled: true }
+  analyze.style_consistency: { enabled: true }
+  explain.view.care: { enabled: true }
+  explain.view.quality_lint: { enabled: true }
+  # --- BE-17 · Tests
+  parse.tests: { enabled: true }
+  analyze.coverage_import: { enabled: false }
+  analyze.tests: { enabled: true }
+  explain.view.quality_tests: { enabled: true }
+  # --- BE-18 · Security
+  analyze.security.config: { enabled: true }
+  analyze.security.deps: { enabled: true }
+  analyze.security.sast: { enabled: true }
+  analyze.security.secrets: { enabled: true }
+  explain.view.security: { enabled: true }
+  # --- BE-19 · Verträge & Datenfluss
+  parse.infra: { enabled: true }
+  parse.openapi: { enabled: true }
+  model.contracts: { enabled: true }
+  analyze.contracts: { enabled: true }
+  analyze.dataflow: { enabled: true }
+  explain.view.dataflow: { enabled: true }
+  # --- BE-20 · Visualisierung
+  visualize.dsm: { enabled: true }
+  visualize.filegraph: { enabled: true }
+  visualize.images: { enabled: true }
+  visualize.layout: { enabled: true }
+  visualize.treemap: { enabled: true }
+  # --- BE-21 · Bewertung
+  analyze.scores: { enabled: true }
+  # --- BE-22 · Simulation & Maßnahmen
+  analyze.impact: { enabled: true }
+  explain.plan: { enabled: true }
+  explain.view.plan: { enabled: true }
+  # --- BE-23 · LLM-Schicht
+  judge.llm: { enabled: true, top_k: 10, max_input_tokens_per_call: 1500, max_output_tokens: 350, analysis_token_budget: 25000 }
+  judge.module_labels: { enabled: true }
+  judge.packets: { enabled: true }
+  judge.select: { enabled: true, top_k: 10 }
+  judge.validate: { enabled: true }
+  explain.view.llm_usage: { enabled: true }
+  # --- BE-24 · Explain & Report
+  explain.narrative: { enabled: true }
+  explain.rank: { enabled: true, top_n: 5, fix_first_n: 10 }
+  explain.report: { enabled: true }
+  explain.view.dimensions: { enabled: true }
+  explain.view.findings_index: { enabled: true }
+  explain.view.methodology: { enabled: true }
+  explain.view.overview: { enabled: true }
+  # --- BE-25 · Timeline & Drift
+  analyze.drift: { enabled: true }
+  analyze.timeline: { enabled: true }
+  explain.view.timeline: { enabled: true }
+  # --- BE-27 · System (Multi-Repo)
+  system.merge: { enabled: true }
+  system.link: { enabled: true }
+  analyze.system: { enabled: true }
+  explain.view.system: { enabled: true }
+stubs: []                            # artifact keys forced to the fixture stub (isolated module tests)
+grading:
+  scale: [A, B, C, D, E]
+  cap_by_weakest_dimension: true     # [POC] overall grade at most one step better than the weakest dimension
+  weights:
+    app:     { modularity: 0.25, analysability: 0.2, modifiability: 0.2, testability: 0.1, security: 0.15, knowledge: 0.1 }
+    library: { modularity: 0.25, analysability: 0.2, modifiability: 0.15, testability: 0.15, security: 0.15, knowledge: 0.1 }
+ranking:
+  top_n: 5
+  fix_first_n: 10
+  max_same_rule_in_top: 2            # diversity in the top findings
+  max_same_module_in_top: 2          # [POC]
+system:
+  cochange_window_hours: 48

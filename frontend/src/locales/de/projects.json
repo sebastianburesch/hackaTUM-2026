@@ -1,0 +1,7 @@
+{
+  "title": "Projekte",
+  "subtitle": "Analysierte Codebasen und ihre letzte Bewertung",
+  "new": "Neues Projekt",
+  "empty": "Noch keine Projekte",
+  "emptyBody": "Lege ein Projekt mit einem oder mehreren Git-Repositories an, um die erste Analyse zu starten."
+}

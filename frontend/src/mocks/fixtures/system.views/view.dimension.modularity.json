@@ -1,0 +1,106 @@
+{
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "7d674d79a120540b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 25,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 25
+   },
+   "rank": null,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "9219f4407fddba60",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 54.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "endpoint:POST:/api/owners",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 28,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo": "backend",
+    "startLine": 28
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
+   "title": "Endpunkte, die niemand aufruft",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "ceaccc92c92248e5",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 21,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 21
+   },
+   "rank": null,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  }
+ ],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "grade": "C",
+  "rating": 2.9,
+  "reason": "",
+  "score": 48.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

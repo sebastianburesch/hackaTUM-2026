@@ -1,0 +1,47 @@
+{
+ "hits": [
+  {
+   "detail": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "kind": "file",
+   "label": "OwnerService.java",
+   "score": 1.0
+  },
+  {
+   "detail": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+   "id": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+   "kind": "file",
+   "label": "VisitService.java",
+   "score": 1.0
+  },
+  {
+   "detail": "file:frontend/src/app/owners/owner-api.service.ts",
+   "id": "file:frontend/src/app/owners/owner-api.service.ts",
+   "kind": "file",
+   "label": "owner-api.service.ts",
+   "score": 1.0
+  },
+  {
+   "detail": "sym:typescript:OwnerApiService",
+   "id": "sym:typescript:OwnerApiService",
+   "kind": "symbol",
+   "label": "OwnerApiService",
+   "score": 1.0
+  },
+  {
+   "detail": "sym:java:de.example.petshop.owner.OwnerService",
+   "id": "sym:java:de.example.petshop.owner.OwnerService",
+   "kind": "symbol",
+   "label": "OwnerService",
+   "score": 1.0
+  },
+  {
+   "detail": "sym:java:de.example.petshop.visit.VisitService",
+   "id": "sym:java:de.example.petshop.visit.VisitService",
+   "kind": "symbol",
+   "label": "VisitService",
+   "score": 1.0
+  }
+ ],
+ "query": "Service"
+}

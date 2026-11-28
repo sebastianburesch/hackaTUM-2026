@@ -1,0 +1,217 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "architecture",
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "edgeIds": [
+   "1ebb78ef8e9f",
+   "48855e803a11"
+  ],
+  "effort": "M",
+  "entityIds": [
+   "module:order",
+   "module:payment"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "module:order",
+    "id": "0185fab021af",
+    "label": "1 Import(e) lösen den Zyklus",
+    "metricId": "cut_import_count",
+    "source": {
+     "moduleId": "be-11",
+     "stepId": "analyze.cycles",
+     "stepVersion": "fixture-1",
+     "tool": "networkx",
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 4,
+      "path": "src/main/java/de/example/shop/order/OrderService.java",
+      "repo": "",
+      "startLine": 4
+     }
+    ],
+    "unit": "imports",
+    "value": 1.0
+   },
+   {
+    "context": null,
+    "entityId": "module:order",
+    "id": "28ad48d04a52",
+    "label": "2 Module im Zyklus",
+    "metricId": "cycle_member_count",
+    "source": {
+     "moduleId": "be-11",
+     "stepId": "analyze.cycles",
+     "stepVersion": "fixture-1",
+     "tool": "networkx",
+     "toolVersion": null
+    },
+    "spans": [],
+    "unit": "modules",
+    "value": 2
+   }
+  ],
+  "fingerprint": "c9514daed081a9bc",
+  "fix": {
+   "actions": [
+    {
+     "edgeIds": [
+      "1ebb78ef8e9f"
+     ],
+     "entityIds": [
+      "module:order",
+      "module:payment"
+     ],
+     "groups": [],
+     "kind": "cut_edge",
+     "label": "module:order → module:payment",
+     "params": {}
+    }
+   ],
+   "pattern": "dependency_inversion",
+   "text": "Kehre eine der Abhängigkeiten über ein Interface um (Dependency Inversion)."
+  },
+  "impact": [
+   {
+    "dimension": "modularity",
+    "fromGrade": "D",
+    "fromScore": 34.0,
+    "toGrade": "C",
+    "toScore": 42.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L4",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 4,
+      "path": "src/main/java/de/example/shop/order/OrderService.java",
+      "repo": "",
+      "startLine": 4
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L4"
+    }
+   ]
+  },
+  "literature": [
+   "martin2002",
+   "maccormack2006"
+  ],
+  "moduleId": "be-11",
+  "occurrences": [],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 4,
+   "path": "src/main/java/de/example/shop/order/OrderService.java",
+   "repo": "",
+   "startLine": 4
+  },
+  "priority": 0.36,
+  "productionWeight": 0.5,
+  "ruleId": "ARCH-001",
+  "scope": "repo",
+  "severity": "high",
+  "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+  "tags": [],
+  "title": "Module hängen im Kreis voneinander ab"
+ },
+ "preview": {
+  "estimatedCostEur": 0.0,
+  "estimatedInputTokens": 150,
+  "estimatedOutputTokens": 350,
+  "fingerprint": "c9514daed081a9bc",
+  "model": null,
+  "purpose": "finding_judgement",
+  "request": {
+   "packet": {
+    "concerns": [],
+    "entities": [
+     "module:order",
+     "module:payment"
+    ],
+    "facts": [
+     {
+      "context": {},
+      "fact_id": "0185fab021af",
+      "label": "1 Import(e) lösen den Zyklus",
+      "ref": "F1",
+      "value": 1.0
+     },
+     {
+      "context": {},
+      "fact_id": "28ad48d04a52",
+      "label": "2 Module im Zyklus",
+      "ref": "F2",
+      "value": 2
+     }
+    ],
+    "fingerprint": "c9514daed081a9bc",
+    "lcom4_components": [],
+    "neighbours": [],
+    "responsibilities": [],
+    "rule_id": "ARCH-001",
+    "snippets": [
+     {
+      "code": "4: import de.example.shop.payment.PaymentService;",
+      "end_line": 4,
+      "path": "src/main/java/de/example/shop/order/OrderService.java",
+      "ref": "S1",
+      "start_line": 4
+     }
+    ],
+    "title": "Module hängen im Kreis voneinander ab"
+   }
+  },
+  "templateId": "finding_judgement",
+  "templateVersion": "3"
+ },
+ "rank": 1,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "ARCH-001",
+  "literature": [
+   "martin2002",
+   "maccormack2006"
+  ],
+  "module": "be-11",
+  "oneLiner": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+  "title": "Module hängen im Kreis voneinander ab"
+ },
+ "snippets": [
+  {
+   "content": "package de.example.shop.order;\n\nimport de.example.shop.inventory.api.InventoryApi;\nimport de.example.shop.payment.PaymentService;\nimport jakarta.persistence.EntityManager;\nimport org.springframework.kafka.core.KafkaTemplate;\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\npublic class OrderService {",
+   "firstLine": 1,
+   "highlight": [
+    4,
+    4
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 4,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "children": [
+  {
+   "attributes": {},
+   "id": "dir:src/main/java/de/example/shop/order",
+   "kind": "dir",
+   "language": null,
+   "layer": null,
+   "name": "order",
+   "parentId": "module:order",
+   "qualifiedName": null,
+   "span": null
+  },
+  {
+   "attributes": {},
+   "id": "dir:src/test/java/de/example/shop/order",
+   "kind": "dir",
+   "language": null,
+   "layer": null,
+   "name": "order",
+   "parentId": "module:order",
+   "qualifiedName": null,
+   "span": null
+  }
+ ],
+ "cochangePartners": [],
+ "entity": {
+  "attributes": {
+   "code_lines": 88,
+   "files": 5
+  },
+  "id": "module:order",
+  "kind": "module",
+  "language": null,
+  "layer": null,
+  "name": "order",
+  "parentId": "repo:",
+  "qualifiedName": null,
+  "span": null
+ },
+ "findingFingerprints": [
+  "c9514daed081a9bc"
+ ],
+ "metrics": [
+  {
+   "entityId": "module:order",
+   "metricId": "cycle_member_count",
+   "value": 2.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "fan_in",
+   "value": 1.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "fan_out",
+   "value": 2.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "module_file_count",
+   "value": 5.0
+  }
+ ],
+ "neighbours": [
+  {
+   "direction": "out",
+   "edge": {
+    "evidence": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 4,
+      "path": "src/main/java/de/example/shop/order/OrderService.java",
+      "repo": "",
+      "startLine": 4
+     }
+    ],
+    "id": "1ebb78ef8e9f",
+    "kind": "imports",
+    "productWeight": 1.0,
+    "source": "module:order",
+    "target": "module:payment",
+    "weight": 1.0
+   }
+  },
+  {
+   "direction": "in",
+   "edge": {
+    "evidence": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 3,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 3
+     },
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 4,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 4
+     }
+    ],
+    "id": "48855e803a11",
+    "kind": "imports",
+    "productWeight": 2.0,
+    "source": "module:payment",
+    "target": "module:order",
+    "weight": 2.0
+   }
+  },
+  {
+   "direction": "out",
+   "edge": {
+    "evidence": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 3,
+      "path": "src/main/java/de/example/shop/order/OrderService.java",
+      "repo": "",
+      "startLine": 3
+     }
+    ],
+    "id": "cd21baf5db0b",
+    "kind": "imports",
+    "productWeight": 1.0,
+    "source": "module:order",
+    "target": "module:inventory",
+    "weight": 1.0
+   }
+  }
+ ]
+}

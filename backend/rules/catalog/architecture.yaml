@@ -1,0 +1,29 @@
+# Finding rules of BE-10 (Abschnitt 13.6, 25). Owned by BE-10.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-003
+  module: be-10
+  status: draft
+  title_template: Verstoß gegen die erkannte Architektur bzw. Schichtrichtung
+  summary_template: Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.
+- id: ARCH-007
+  module: be-10
+  status: draft
+  title_template: Modul-API wird umgangen
+  summary_template: Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - parnas1972
+  explain:
+    one_liner: Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.

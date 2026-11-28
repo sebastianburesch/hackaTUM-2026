@@ -1,0 +1,1 @@
+{"cochange":{},"edges":[[0,2,1.0],[1,0,1.0]],"endpoints":{},"module_of":[1,1,0],"modules":["module:environments","module:owners"],"paths":["src/app/owners/owner-api.service.ts","src/app/owners/owner-list.component.ts","src/environments/environment.ts"],"product_edges":[[0,2,1.0],[1,0,1.0]],"summarized":false,"tests":[]}

@@ -1,0 +1,21 @@
+{
+ "findings": [],
+ "notIsoNote": "zusätzlich, nicht Teil von ISO/IEC 25010",
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "knowledge",
+  "grade": "C",
+  "rating": 2.5,
+  "reason": "",
+  "score": 40.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

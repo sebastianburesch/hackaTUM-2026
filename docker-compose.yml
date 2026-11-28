@@ -1,0 +1,70 @@
+# RepoScope stack (Abschnitt 19.1). `make up` · scale workers with `make scale N=4`.
+# The database is not exposed; the only published port is the frontend (nginx → /api → api).
+name: reposcope
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: reposcope
+      POSTGRES_USER: reposcope
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reposcope -d reposcope"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile, target: api }
+    command: ["alembic", "upgrade", "head"]
+    env_file: .env
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, target: api }
+    command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    env_file: .env
+    volumes:
+      - artifacts:/data/artifacts:ro
+      - repo-cache:/data/repo-cache:ro
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile, target: worker }
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    volumes:
+      - artifacts:/data/artifacts
+      - repo-cache:/data/repo-cache
+      - workspaces:/data/workspaces
+    tmpfs: ["/tmp:size=2g"]
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 60s
+    deploy:
+      replicas: 2
+      resources:
+        limits: { cpus: "2.0", memory: 6g }
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+    # No container_name and no ports → scalable with `docker compose up -d --scale worker=N`.
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["${FRONTEND_PORT:-8080}:80"]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+volumes: { pgdata: {}, artifacts: {}, repo-cache: {}, workspaces: {} }

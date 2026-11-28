@@ -1,0 +1,142 @@
+{
+ "apiStability": {
+  "added": [],
+  "removed": []
+ },
+ "cutoffLabel": "01.03.2025",
+ "drift": [
+  {
+   "band": {
+    "lower": 118.75,
+    "median": 125.0,
+    "metricId": "loc_code",
+    "points": 1,
+    "upper": 131.25
+   },
+   "confidence": "normal",
+   "deltaVsBaseline": 227.0,
+   "metricId": "loc_code",
+   "status": "neutral",
+   "sustained": false
+  }
+ ],
+ "moduleDrift": [
+  {
+   "after": 9.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:app"
+  },
+  {
+   "after": 42.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:customer"
+  },
+  {
+   "after": 27.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:inventory"
+  },
+  {
+   "after": 88.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:order"
+  },
+  {
+   "after": 101.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:payment"
+  },
+  {
+   "after": 10.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:reporting"
+  },
+  {
+   "after": 13.0,
+   "before": null,
+   "delta": null,
+   "metricId": "loc_code",
+   "moduleId": "module:shipping"
+  }
+ ],
+ "scoreSeries": {
+  "entityId": "repo:",
+  "metricId": "score:overall",
+  "normalization": null,
+  "points": [
+   {
+    "date": "2024-01-15T09:00:00Z",
+    "snapshotSha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+    "value": 47.0
+   },
+   {
+    "date": "2025-02-10T08:00:00Z",
+    "snapshotSha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+    "value": 49.0
+   },
+   {
+    "date": "2025-05-05T16:45:00Z",
+    "snapshotSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "value": 51.0
+   }
+  ]
+ },
+ "series": [
+  {
+   "entityId": "repo:",
+   "metricId": "loc_code",
+   "normalization": null,
+   "points": [
+    {
+     "date": "2024-01-15T09:00:00Z",
+     "snapshotSha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": 125.0
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "snapshotSha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": 341.0
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "snapshotSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 352.0
+    }
+   ]
+  },
+  {
+   "entityId": "repo:",
+   "metricId": "score:overall",
+   "normalization": null,
+   "points": [
+    {
+     "date": "2024-01-15T09:00:00Z",
+     "snapshotSha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+     "value": 47.0
+    },
+    {
+     "date": "2025-02-10T08:00:00Z",
+     "snapshotSha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+     "value": 49.0
+    },
+    {
+     "date": "2025-05-05T16:45:00Z",
+     "snapshotSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "value": 51.0
+    }
+   ]
+  }
+ ]
+}

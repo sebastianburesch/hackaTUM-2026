@@ -1,39 +1,16 @@
 {
-  "name": "codeatlas",
+  "name": "reposcope",
   "private": true,
-  "type": "module",
+  "description": "RepoScope monorepo (frontend, shared packages). The backend lives in backend/ (Python, uv).",
+  "workspaces": ["packages/design-tokens", "packages/api-client", "frontend"],
+  "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "bun --hot src/server/index.ts",
-    "start": "NODE_ENV=production bun src/server/index.ts",
-    "build": "bun scripts/build.ts",
-    "check": "tsc --noEmit",
-    "analyze": "bun scripts/analyze.ts",
-    "refresh": "bun scripts/refresh.ts",
-    "ranking:input": "bun scripts/ranking-input.ts"
-  },
-  "engines": {
-    "bun": ">=1.3.14"
-  },
-  "dependencies": {
-    "@ast-grep/lang-java": "^0.0.7",
-    "@ast-grep/lang-kotlin": "^0.0.7",
-    "@ast-grep/lang-python": "^0.0.6",
-    "@ast-grep/napi": "^0.51.3",
-    "@fontsource-variable/inter": "5.3.0",
-    "@radix-ui/react-slot": "^1.5.0",
-    "bun-plugin-tailwind": "^0.1.2",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.82.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.1",
-    "tailwindcss": "^4.3.5"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2"
+    "tokens": "npm run build -w @reposcope/design-tokens && npm run check -w @reposcope/design-tokens",
+    "api-client": "npm run generate -w @reposcope/api-client",
+    "dev": "npm run dev -w @reposcope/frontend",
+    "build": "npm run tokens && npm run build -w @reposcope/frontend",
+    "test": "npm run test -w @reposcope/frontend",
+    "lint": "npm run lint -w @reposcope/frontend",
+    "typecheck": "npm run typecheck -w @reposcope/frontend"
   }
 }

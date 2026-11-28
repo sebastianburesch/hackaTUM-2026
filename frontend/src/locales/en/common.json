@@ -1,0 +1,100 @@
+{
+  "product": "RepoScope",
+  "tagline": "Understand & judge codebases",
+  "nav": {
+    "section": "Analysis",
+    "projects": "Projects",
+    "overview": "Overview",
+    "system": "System",
+    "architecture": "Architecture",
+    "dataflow": "Data flow",
+    "hotspots": "Hotspots",
+    "quality": "Quality",
+    "security": "Security",
+    "team": "Team & care",
+    "timeline": "History",
+    "plan": "Action plan",
+    "findings": "Findings",
+    "compare": "Compare",
+    "methodology": "Methodology",
+    "sql": "SQL console",
+    "settings": "Settings",
+    "admin": "AI costs"
+  },
+  "topbar": {
+    "search": "Search …",
+    "searchShortcut": "Ctrl K",
+    "theme": { "light": "Light", "dark": "Dark", "label": "Appearance" },
+    "compare": "Compare",
+    "export": "Export",
+    "stubbed": "Stub data",
+    "stubbedHint": "This analysis was produced by fixture stubs (development mode) and is not a real assessment.",
+    "commit": "Commit",
+    "language": "Language"
+  },
+  "grade": {
+    "label": "Grade {{grade}}",
+    "A": "Very good",
+    "B": "Good",
+    "C": "Satisfactory",
+    "D": "Sufficient",
+    "E": "Poor",
+    "none": "No grade",
+    "capped": "Capped by the weakest dimension"
+  },
+  "trend": { "up": "better", "down": "worse", "flat": "unchanged", "none": "no comparison" },
+  "dimension": {
+    "modularity": "Modularity",
+    "analysability": "Analysability",
+    "modifiability": "Modifiability",
+    "testability": "Testability",
+    "security": "Security",
+    "knowledge": "Knowledge",
+    "notIso": "additional, not ISO 25010",
+    "overall": "Overall"
+  },
+  "severity": { "info": "Info", "low": "Low", "medium": "Medium", "high": "High", "critical": "Critical" },
+  "effort": { "label": "Effort {{effort}}", "S": "small", "M": "medium", "L": "large" },
+  "impact": { "label": "Expected impact (simulation)", "chip": "{{dimension}} {{from}} → {{to}}" },
+  "provenance": { "template": "Text block", "llm": "AI-phrased based on {{facts}}" },
+  "candidate": "Candidate",
+  "candidateHint": "Heuristic finding with reduced confidence – please verify.",
+  "coverage": { "label": "Coverage", "imports": "Import resolution {{rate}}", "gaps": "{{count}} coverage gaps", "none": "complete" },
+  "why": { "title": "Why?", "formula": "Formula", "source": "Source", "threshold": "Threshold", "important": "Why it matters" },
+  "code": {
+    "lines": "L. {{start}}–{{end}}",
+    "line": "L. {{start}}",
+    "permalink": "Open on {{host}}",
+    "noPermalink": "No permalink available",
+    "loading": "Loading code …"
+  },
+  "drawer": { "close": "Close", "finding": "Finding", "entity": "Element" },
+  "state": {
+    "loading": "Loading …",
+    "empty": "No entries",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "notReady": "The analysis is not finished yet ({{status}}).",
+    "notFound": "Not found"
+  },
+  "placeholder": {
+    "title": "Under construction",
+    "body": "This area is built by module {{module}}. The data is already available through the API."
+  },
+  "table": { "rows": "{{count}} entries", "sort": "Sort by {{column}}" },
+  "chart": { "summary": "Text summary", "whatDoISee": "What am I looking at?" },
+  "repoFilter": { "label": "Repository", "all": "Whole system" },
+  "format": { "top": "Top {{value}} %" },
+  "status": {
+    "queued": "Queued",
+    "running": "Running",
+    "succeeded": "Done",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "cached": "Cached",
+    "stubbed": "Stub",
+    "skipped": "Skipped",
+    "not_applicable": "Not applicable"
+  },
+  "stage": { "1": "Repository", "2": "Parse", "3": "Model", "4": "Visualize", "5": "Analyze", "6": "LLM Judge", "7": "Explain" }
+}

@@ -1,0 +1,1 @@
+{"rows":[{"entity_id":"module:order","metric_id":"cycle_member_count","value":2.0},{"entity_id":"repo:","metric_id":"module_cycle_count","value":1.0}],"step_id":"analyze.cycles"}

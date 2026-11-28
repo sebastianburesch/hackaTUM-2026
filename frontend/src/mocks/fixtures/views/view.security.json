@@ -1,0 +1,10 @@
+{
+ "config": [],
+ "coverageNotes": [
+  "OSV im Fixture nicht abgefragt"
+ ],
+ "dataSnapshots": [],
+ "sast": [],
+ "secrets": [],
+ "vulnerabilities": []
+}

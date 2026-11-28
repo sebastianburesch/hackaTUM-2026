@@ -1,0 +1,51 @@
+{
+ "dataSnapshots": [],
+ "meanMajorLag": null,
+ "outdatedShare": null,
+ "packages": [
+  {
+   "direct": true,
+   "ecosystem": "maven",
+   "licenses": [],
+   "manifestLine": 9,
+   "manifestPath": "backend/pom.xml",
+   "name": "org.springframework.kafka:spring-kafka",
+   "purl": null,
+   "scope": null,
+   "version": "3.1.0"
+  },
+  {
+   "direct": true,
+   "ecosystem": "npm",
+   "licenses": [],
+   "manifestLine": 6,
+   "manifestPath": "frontend/package.json",
+   "name": "@angular/common",
+   "purl": null,
+   "scope": null,
+   "version": "17.0.0"
+  },
+  {
+   "direct": true,
+   "ecosystem": "npm",
+   "licenses": [],
+   "manifestLine": 7,
+   "manifestPath": "frontend/package.json",
+   "name": "@petshop/shared-model",
+   "purl": null,
+   "scope": null,
+   "version": "1.4.0"
+  },
+  {
+   "direct": true,
+   "ecosystem": "npm",
+   "licenses": [],
+   "manifestLine": 8,
+   "manifestPath": "frontend/package.json",
+   "name": "rxjs",
+   "purl": null,
+   "scope": null,
+   "version": "7.8.1"
+  }
+ ]
+}

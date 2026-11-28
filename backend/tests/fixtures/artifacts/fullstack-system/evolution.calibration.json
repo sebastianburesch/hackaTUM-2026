@@ -1,0 +1,1 @@
+{"base_rate":null,"bugfix_commits_in_test_window":0,"files_considered":9,"lift":null,"precision_at_10":null,"spearman_p":null,"spearman_rho":null,"test_window":["2024-03-12T09:30:00Z","2024-09-11T09:30:00Z"],"train_window":["2023-03-13T09:30:00Z","2024-03-12T09:30:00Z"]}

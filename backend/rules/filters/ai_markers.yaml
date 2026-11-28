@@ -1,0 +1,6 @@
+# Owned by BE-26. Signatures of AI tools in commit trailers/messages – shown as "Indiz", never as proof (2.5).
+trailers:
+  - key: Co-authored-by
+    value_patterns: ["(?i)copilot", "(?i)claude", "(?i)cursor", "(?i)chatgpt", "(?i)codex", "(?i)devin", "(?i)aider"]
+message_patterns:
+  - "(?i)generated (with|by) (claude|copilot|chatgpt|cursor|codex)"

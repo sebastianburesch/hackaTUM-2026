@@ -1,0 +1,134 @@
+{
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "analysability",
+   "effort": "M",
+   "fingerprint": "652b08518c0b5ef8",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "sym:java:de.example.shop.order.OrderService",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 5,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 5
+   },
+   "rank": null,
+   "ruleId": "DES-003",
+   "severity": "medium",
+   "summary": "Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.",
+   "title": "Klasse vermischt Verantwortlichkeiten",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "analysability",
+   "effort": "M",
+   "fingerprint": "c255b3a86ade8df8",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "sym:java:de.example.shop.customer.CustomerService",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 31,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 7
+   },
+   "rank": null,
+   "ruleId": "DES-002",
+   "severity": "medium",
+   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+   "title": "Klasse zerfällt in unabhängige Teile",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "analysability",
+   "effort": "S",
+   "fingerprint": "d0fa19357873cba6",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 40,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 39
+   },
+   "rank": null,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Fehleranfälliges Code-Muster",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "analysability",
+   "effort": "L",
+   "fingerprint": "eb34e81d08867a98",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "sym:java:de.example.shop.payment.PaymentService",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 10
+   },
+   "rank": null,
+   "ruleId": "DES-001",
+   "severity": "high",
+   "summary": "Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu ändern.",
+   "title": "God Class",
+   "verdict": null
+  }
+ ],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "analysability",
+  "grade": "C",
+  "rating": 3.1,
+  "reason": "",
+  "score": 52.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

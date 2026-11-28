@@ -1,0 +1,191 @@
+{
+ "areaMatrix": [
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:customer",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:order",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "inCycle": true,
+   "isViolation": false,
+   "source": "module:order",
+   "target": "module:payment",
+   "weight": 1.0
+  },
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:payment",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "inCycle": true,
+   "isViolation": false,
+   "source": "module:payment",
+   "target": "module:order",
+   "weight": 2.0
+  },
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:reporting",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:shipping",
+   "target": "module:inventory",
+   "weight": 1.0
+  }
+ ],
+ "attention": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "c9514daed081a9bc",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:order",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 4,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 4
+   },
+   "rank": 1,
+   "ruleId": "ARCH-001",
+   "severity": "high",
+   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+   "title": "Module hängen im Kreis voneinander ab",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "499603eeacf044de",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": 2,
+   "ruleId": "EVO-001",
+   "severity": "high",
+   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "title": "Hotspot: oft geändert und komplex",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "S",
+   "fingerprint": "810aef7b0bdd7d0b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 11
+   },
+   "rank": 3,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Fehleranfälliges Code-Muster",
+   "verdict": null
+  }
+ ],
+ "cycles": [
+  {
+   "findingFingerprint": "c9514daed081a9bc",
+   "isRuntime": true,
+   "members": [
+    "module:order",
+    "module:payment"
+   ]
+  }
+ ],
+ "heaviestModules": [
+  {
+   "entityId": "module:payment",
+   "findingFingerprints": [],
+   "label": "payment",
+   "values": {
+    "loc_code": 101.0
+   }
+  },
+  {
+   "entityId": "module:order",
+   "findingFingerprints": [],
+   "label": "order",
+   "values": {
+    "loc_code": 88.0
+   }
+  },
+  {
+   "entityId": "module:customer",
+   "findingFingerprints": [],
+   "label": "customer",
+   "values": {
+    "loc_code": 42.0
+   }
+  },
+  {
+   "entityId": "module:inventory",
+   "findingFingerprints": [],
+   "label": "inventory",
+   "values": {
+    "loc_code": 27.0
+   }
+  },
+  {
+   "entityId": "module:shipping",
+   "findingFingerprints": [],
+   "label": "shipping",
+   "values": {
+    "loc_code": 13.0
+   }
+  }
+ ]
+}

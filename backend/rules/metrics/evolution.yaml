@@ -1,0 +1,22 @@
+# Metric catalog of BE-14 (Abschnitt 13.6). Owned by BE-14. status: draft = pre-created by the backbone.
+- id: revisions_12m
+  module: be-14
+  status: draft
+  name: Änderungen (12 Monate)
+  one_liner: "Wie oft wurde die Datei im letzten Jahr geändert?"
+  definition: "Anzahl der Commits (ohne Merges, Bots, Massen-Commits) im Fenster vor dem HEAD-Datum."
+  unit: commits
+  direction: neutral
+  levels: [file, module]
+  literature: [tornhill2015]
+- id: hotspot_score
+  module: be-14
+  status: draft
+  name: Hotspot-Score
+  one_liner: "Wird hier komplexer Code oft geändert?"
+  definition: "Perzentilrang der Änderungen × Perzentilrang der Komplexität."
+  unit: ratio
+  direction: lower_is_better
+  levels: [file]
+  literature: [tornhill2015]
+  source: heuristic:ADR-0014

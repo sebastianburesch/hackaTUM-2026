@@ -1,0 +1,1 @@
+{"rows":[{"entity_id":"repo:","metric_id":"modularity_q","value":0.0},{"entity_id":"module:owner","metric_id":"module_file_count","value":4.0},{"entity_id":"module:shared-model","metric_id":"module_file_count","value":1.0},{"entity_id":"module:visit","metric_id":"module_file_count","value":1.0}],"step_id":"model.modules"}

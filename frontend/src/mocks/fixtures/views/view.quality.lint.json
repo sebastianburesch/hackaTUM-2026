@@ -1,0 +1,14 @@
+{
+ "conventionEntropy": null,
+ "curatedRuleFingerprints": [
+  "810aef7b0bdd7d0b",
+  "d0fa19357873cba6"
+ ],
+ "declaredStandards": [],
+ "densityPerKloc": {},
+ "mode": "baseline",
+ "toolsNotApplicable": {
+  "ruff": "keine Python-Dateien"
+ },
+ "topRules": []
+}

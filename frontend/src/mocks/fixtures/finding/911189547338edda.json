@@ -1,0 +1,178 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "architecture",
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/customer/CustomerController.java",
+   "file:src/main/java/de/example/shop/customer/CustomerService.java",
+   "file:src/main/java/de/example/shop/order/OrderController.java",
+   "file:src/main/java/de/example/shop/order/OrderRepository.java"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "repo:",
+    "id": "44c268321c28",
+    "label": "2 Importe gegen die Schichtrichtung",
+    "metricId": "layer_violation_imports",
+    "source": {
+     "moduleId": "be-10",
+     "stepId": "analyze.architecture_conformance",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 29,
+      "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+      "repo": "",
+      "startLine": 29
+     },
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 14,
+      "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+      "repo": "",
+      "startLine": 14
+     }
+    ],
+    "unit": "imports",
+    "value": 2
+   }
+  ],
+  "fingerprint": "911189547338edda",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "modularity",
+    "fromGrade": "D",
+    "fromScore": 34.0,
+    "toGrade": "D",
+    "toScore": 38.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L29",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 29,
+      "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+      "repo": "",
+      "startLine": 29
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L29"
+    },
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 14,
+      "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+      "repo": "",
+      "startLine": 14
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderRepository.java#L14"
+    }
+   ]
+  },
+  "literature": [
+   "martin2002"
+  ],
+  "moduleId": "be-10",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 29,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 29
+   },
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 14,
+    "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+    "repo": "",
+    "startLine": 14
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 29,
+   "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+   "repo": "",
+   "startLine": 29
+  },
+  "priority": 0.18,
+  "productionWeight": 0.5,
+  "ruleId": "ARCH-003",
+  "scope": "repo",
+  "severity": "medium",
+  "summary": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
+  "tags": [],
+  "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung"
+ },
+ "preview": null,
+ "rank": 6,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "ARCH-003",
+  "literature": [
+   "martin2002"
+  ],
+  "module": "be-10",
+  "oneLiner": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
+  "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung"
+ },
+ "snippets": [
+  {
+   "content": "import org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
+   "firstLine": 4,
+   "highlight": [
+    29,
+    29
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 29,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 29
+   }
+  },
+  {
+   "content": "    }\n\n    public String linkFor(Long id) {\n        return OrderController.class.getSimpleName() + \"/\" + id;\n    }\n}",
+   "firstLine": 11,
+   "highlight": [
+    14,
+    14
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 14,
+    "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+    "repo": "",
+    "startLine": 14
+   }
+  }
+ ]
+}

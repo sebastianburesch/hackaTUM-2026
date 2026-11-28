@@ -1,65 +1,69 @@
-# CodeAtlas
+# RepoScope
 
-CodeAtlas measures repository dependencies with ast-grep and prepares source-backed candidates for LLM ranking. The Bun and React dashboard reads the same versioned JSON packets that the CLI exports.
+RepoScope analyses Git repositories – single repositories or whole systems of several repositories – and explains
+how maintainable, modular, testable and secure they are: a grade per dimension, the findings to fix first, each with
+facts, code excerpts and permalinks. Analyses are deterministic, never execute repository code and work fully
+without an LLM.
 
-## Run locally
+The specification is [`IMPLEMENTATION_GUIDE_V2.md`](IMPLEMENTATION_GUIDE_V2.md). This repository currently contains
+the **backbone (Teil I, milestones B0–B5)**: all contracts, the pipeline with a stub for every step, worker and queue,
+the complete API, the algorithms library, fixtures, the frontend shell with UI kit and a placeholder per feature,
+Docker and CI. The analysis modules (Teil II) plug into it.
 
-```sh
-bun install --frozen-lockfile
-bun run dev
+## Quick start
+
+```bash
+cp .env.example .env            # set POSTGRES_PASSWORD (and DATABASE_URL accordingly)
+make up                         # db, migrate, api, 2 workers, frontend → http://localhost:8080
+make scale N=4                  # more workers
 ```
 
-Open http://127.0.0.1:3000. The three included packets cover four pinned revisions each and work offline after dependencies are installed.
+Until the modules exist, set `PIPELINE_STUB_FIXTURE=layered-java` and `PIPELINE_STUB_FIXTURE_SYSTEM=fullstack-system`
+in `.env`: every unimplemented step then emits its fixture artefact, and the UI marks the analysis as "Stub-Daten".
 
-Choose a repository, then filter candidates by type or search module names and cited paths. Open a candidate to compare measurements over time and inspect its exact import lines. **Export ranking JSON** downloads the full packet with candidate IDs, measurements, source links, and model-ranking guidance.
+## Development
 
-## Included analyses
-
-| Repository | Current source lines | Current commit | Pre-March-2025 commit |
-| --- | ---: | --- | --- |
-| [Artemis](https://github.com/ls1intum/Artemis) | 1,368,093 | `d8fc451` | `93eba08` |
-| [Spring Framework](https://github.com/spring-projects/spring-framework) | 891,615 | `c6383ca` | `788b66f` |
-| [Angular](https://github.com/angular/angular) | 974,717 | `63fa515` | `51b8ff2` |
-
-The current revisions are pinned to November 2026. Each repository also includes the last commits returned by GitHub before March 1, 2025, September 1, 2025, and May 1, 2026 UTC. Full SHAs and dates are in [scripts/repos.json](scripts/repos.json). Source excerpts retain their upstream licensing. [Artemis license](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/LICENSE), [Spring Framework license](https://github.com/spring-projects/spring-framework/blob/c6383ca4d9109d72cc38e0cba61375e6647f666e/LICENSE), [Angular license](https://github.com/angular/angular/blob/63fa515ec74cb3690c2c48587d627c0c3120d0f0/LICENSE)
-
-## Generate ranking inputs
-
-```sh
-bun run refresh
-bun run refresh artemis
-bun run analyze ./checkout owner/repository <40-character-sha> my-repo
-bun run analyze ./checkout owner/repository <current-sha> my-repo ./older-checkout <baseline-sha>
+```bash
+make install                    # uv sync (backend) + npm ci (workspaces)
+cd backend && uv run uvicorn app.api.main:app --reload     # API on :8000 (in-memory metadata without DATABASE_URL)
+cd backend && uv run python -m app.worker                  # worker
+npm run dev                     # frontend on :5173, proxies /api to :8000
+npm run dev:mock -w @reposcope/frontend                    # frontend against recorded API fixtures (no backend)
 ```
 
-Refresh caches pinned source archives in `.data/repos/` and atomically writes each analysis to `ranking-inputs/<report-id>.json`. Supply the commit SHA that matches each local checkout so source links resolve to the analyzed lines. Set `RANKING_INPUT_DIR` to use a different input directory in the analysis commands, ranking CLI, or server.
+| Command | Purpose |
+|---|---|
+| `make lint` / `make typecheck` | ruff, import-linter, ESLint / mypy --strict, tsc |
+| `make test` | backend (pytest) and frontend (vitest) tests; Postgres tests run with `DATABASE_URL` |
+| `make contracts` · `make canary` · `make determinism` | contract tests, malicious-repo canary, two-run determinism |
+| `make e2e` | Playwright smoke test (MSW fixtures; `BASE_URL=…` for a running stack) |
+| `make api-client` | export OpenAPI and regenerate `packages/api-client` |
+| `make tokens` | build design tokens and run the contrast check |
+| `make fixtures` · `make fixtures-frontend` | fixture artefacts · recorded API responses for MSW |
+| `make dockerfile` · `make ownership` | regenerate `backend/Dockerfile` · `docs/ownership.yaml` |
+| `make ci` | everything the PR pipeline runs except image builds and e2e |
 
-## Export a model-sized view
+## Layout
 
-```sh
-bun run ranking:input artemis > screen.json
-bun run ranking:input artemis --select module:account module:assessment > shortlist.json
-bun run ranking:input artemis --batch 1 48000 > batch-1.json
+```
+backend/            Python 3.12 · FastAPI · Pydantic v2 · SQLAlchemy/Alembic · Postgres queue
+  app/domain/         models and pure logic (algorithms, grading/simulation placeholders)
+  app/contracts/      artefact catalogue, step manifest, module registry, plugin protocols
+  app/ports/ pipeline/ steps/ adapters/ services/ api/ worker/ bootstrap.py
+  rules/              rule, metric and grading catalogues, filters, templates, literature
+  tools/              per-module tool fragments for the worker image
+  tests/              unit, integration, contract, canary; fixture repos and artefacts
+frontend/           React 19 · Vite · Tailwind 4 · TanStack Query · React Router · i18next · MSW
+  src/app/            shell: router, layout, feature registry
+  src/features/       one folder per feature module
+  src/ui/ src/lib/    UI kit and shared helpers
+packages/           design-tokens (single source of colours), api-client (generated)
+docs/               ADRs, CCRs, ownership, module docs, methodology, integration log
 ```
 
-The screening view helps an LLM shortlist candidate IDs. The selection view expands those IDs with their full measurements and citations. The batch view walks the full inventory in candidate-ID order, keeps each candidate with its evidence, and defaults to 48,000 UTF-8 bytes per batch. Each batch reports the total batch count.
+## Working on a module
 
-## What the analyzer measures
-
-- **Cycles** include component size and density, external reach, source-backed return paths, reciprocal boundary examples, and the graph effect of removing one of the six thinnest tested boundaries.
-- **Module coupling** includes direct and transitive fan-in and fan-out, shares by file and import site, and the most widely imported files. Modules qualify with at least two incoming or three outgoing boundaries.
-- **Growing boundaries** include import counts, distinct source and target files, ratios normalized by importer size, and historical observations. A boundary qualifies at eight current sites and growth of at least five sites and 25% against an earlier snapshot where both modules appeared.
-- **Evidence and coverage** include commit-pinned line links, bounded excerpts, import forms, resolution methods, and counts of parser errors, skipped source files, and unresolved references. ast-grep measures Java, Kotlin, TypeScript, JavaScript, and Python.
-
-The product-source projection keeps source-to-source imports and filters type-only forms. The broad graph also captures tooling, examples, and type-only imports under conventional test exclusions. Module and source-role boundaries follow file paths. Use commit history or build configuration to validate interpretations about execution, rename continuity, or AI involvement.
-
-## Verify and run in production
-
-```sh
-bun run check
-bun test
-bun run build
-(cd dist && RANKING_INPUT_DIR=../ranking-inputs NODE_ENV=production bun index.js)
-```
-
-Use `bun run start` for production mode from the repository root. Set `PORT` to use a different port.
+Read your profile in Teil II of the guide, then [`docs/modules/README.md`](docs/modules/README.md). You own exactly
+the files listed for your module in [`docs/ownership.yaml`](docs/ownership.yaml) (CI checks this on `mod/<id>`
+branches); contract changes go through a CCR ([`docs/contracts/`](docs/contracts/)). Decisions are recorded as ADRs
+([`docs/decisions/`](docs/decisions/)).

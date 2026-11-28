@@ -1,0 +1,88 @@
+# Finding rules of BE-14 (Abschnitt 13.6, 25). Owned by BE-14.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: EVO-001
+  module: be-14
+  status: draft
+  title_template: 'Hotspot: oft geändert und komplex'
+  summary_template: Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.
+  dimension: modifiability
+  category: evolution
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - tornhill2015
+  - nagappan2005
+  explain:
+    one_liner: Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.
+- id: EVO-002
+  module: be-14
+  status: draft
+  title_template: 'Versteckte Kopplung: ändert sich gemeinsam ohne Code-Abhängigkeit'
+  summary_template: Dateien, die sich immer gemeinsam ändern, ohne voneinander abzuhängen, verbergen eine Abhängigkeit.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - gall1998
+  - zimmermann2005
+  - wong2011
+  explain:
+    one_liner: Dateien, die sich immer gemeinsam ändern, ohne voneinander abzuhängen, verbergen eine Abhängigkeit.
+- id: EVO-003
+  module: be-14
+  status: draft
+  title_template: Änderungen werden immer breiter
+  summary_template: Wenn einzelne Änderungen immer mehr Module berühren, erodiert die Modularität.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - hassan2009
+  - mann1945
+  explain:
+    one_liner: Wenn einzelne Änderungen immer mehr Module berühren, erodiert die Modularität.
+- id: EVO-004
+  module: be-14
+  status: draft
+  title_template: Fehlerherd
+  summary_template: Hier wurden überdurchschnittlich viele Fehler eingeführt.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - sliwerski2005
+  - kim2006
+  explain:
+    one_liner: Hier wurden überdurchschnittlich viele Fehler eingeführt.
+- id: EVO-006
+  module: be-14
+  status: draft
+  title_template: 'Hohe Rework-Rate: neuer Code wird schnell wieder umgeschrieben'
+  summary_template: Code, der kurz nach dem Schreiben wieder umgeschrieben wird, deutet auf unklare Anforderungen
+    oder Qualität.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - tornhill2015
+  explain:
+    one_liner: Code, der kurz nach dem Schreiben wieder umgeschrieben wird, deutet auf unklare Anforderungen oder
+      Qualität.
+- id: TST-003
+  module: be-14
+  status: draft
+  title_template: Hotspot ohne Tests
+  summary_template: Ein oft geänderter, komplexer Bereich ohne Testreferenz ist besonders riskant.
+  dimension: testability
+  category: testing
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - tornhill2015
+  explain:
+    one_liner: Ein oft geänderter, komplexer Bereich ohne Testreferenz ist besonders riskant.

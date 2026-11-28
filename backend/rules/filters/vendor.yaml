@@ -1,0 +1,10 @@
+# Owned by BE-01. Vendored code (inspired by GitHub Linguist vendor.yml, MIT) [VERIFIZIEREN against Linguist].
+patterns:
+  - node_modules/
+  - bower_components/
+  - vendor/
+  - third_party/
+  - third-party/
+  - external/
+  - "*.min.js"
+  - "*.min.css"

@@ -1,0 +1,28 @@
+# Finding rules of BE-17 (Abschnitt 13.6, 25). Owned by BE-17.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: TST-001
+  module: be-17
+  status: draft
+  title_template: Modul ohne Testreferenzen
+  summary_template: Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).
+  dimension: testability
+  category: testing
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).
+- id: TST-002
+  module: be-17
+  status: draft
+  title_template: Tests wachsen nicht mehr mit
+  summary_template: Produktivcode ändert sich zunehmend ohne begleitende Teständerungen.
+  dimension: testability
+  category: testing
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - mann1945
+  explain:
+    one_liner: Produktivcode ändert sich zunehmend ohne begleitende Teständerungen.

@@ -1,0 +1,176 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "patterns",
+  "confidence": 1.0,
+  "dimension": "modifiability",
+  "edgeIds": [],
+  "effort": "S",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "module:payment"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java#field-injection",
+    "id": "368ebb23f83c",
+    "label": "1× Feldinjektion",
+    "metricId": "fan_out",
+    "source": {
+     "moduleId": "be-16",
+     "stepId": "analyze.curated_rules",
+     "stepVersion": "fixture-1",
+     "tool": "ast-grep",
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 12,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 11
+     }
+    ],
+    "unit": null,
+    "value": 1
+   }
+  ],
+  "fingerprint": "810aef7b0bdd7d0b",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "modifiability",
+    "fromGrade": "C",
+    "fromScore": 58.0,
+    "toGrade": "B",
+    "toScore": 62.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L11-L12",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 12,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 11
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L11-L12"
+    }
+   ]
+  },
+  "literature": [],
+  "moduleId": "be-16",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 11
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 12,
+   "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+   "repo": "",
+   "startLine": 11
+  },
+  "priority": 0.28,
+  "productionWeight": 0.5,
+  "ruleId": "PAT-001",
+  "scope": "repo",
+  "severity": "medium",
+  "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+  "tags": [
+   "field-injection"
+  ],
+  "title": "Fehleranfälliges Code-Muster"
+ },
+ "preview": {
+  "estimatedCostEur": 0.0,
+  "estimatedInputTokens": 140,
+  "estimatedOutputTokens": 350,
+  "fingerprint": "810aef7b0bdd7d0b",
+  "model": null,
+  "purpose": "finding_judgement",
+  "request": {
+   "packet": {
+    "concerns": [],
+    "entities": [
+     "file:src/main/java/de/example/shop/payment/PaymentService.java",
+     "module:payment"
+    ],
+    "facts": [
+     {
+      "context": {},
+      "fact_id": "368ebb23f83c",
+      "label": "1× Feldinjektion",
+      "ref": "F1",
+      "value": 1
+     }
+    ],
+    "fingerprint": "810aef7b0bdd7d0b",
+    "lcom4_components": [],
+    "neighbours": [],
+    "responsibilities": [],
+    "rule_id": "PAT-001",
+    "snippets": [
+     {
+      "code": "11:     @Autowired\n12:     private OrderRepository orderRepository;",
+      "end_line": 12,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "ref": "S1",
+      "start_line": 11
+     }
+    ],
+    "title": "Fehleranfälliges Code-Muster"
+   }
+  },
+  "templateId": "finding_judgement",
+  "templateVersion": "3"
+ },
+ "rank": 3,
+ "related": [],
+ "rule": {
+  "dimension": "per_rule",
+  "id": "PAT-001",
+  "literature": [],
+  "module": "be-16",
+  "oneLiner": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+  "title": "Fehleranfälliges Code-Muster"
+ },
+ "snippets": [
+  {
+   "content": "package de.example.shop.payment;\n\nimport de.example.shop.order.Order;\nimport de.example.shop.order.OrderRepository;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class PaymentService {\n    @Autowired\n    private OrderRepository orderRepository;\n\n    private long totalCharged;\n    private int failures;\n    private int retries;\n    private String lastError;\n\n    public void charge(Order order) {\n        Order stored = orderRepository.findById(order.getId());\n        if (stored == null) {\n            failures++;\n            lastError = \"missing order\";\n            return;\n        }\n        long amount = stored.getAmountCents();\n        if (amount <= 0) {\n            failures++;\n            lastError = \"invalid amount\";\n        } else if (amount > 1_000_000) {\n            retries++;\n            book(amount / 2);\n            book(amount - amount / 2);\n        } else {\n            book(amount);\n        }\n    }\n\n    @Transactional\n    private void book(long amount) {\n        for (int attempt = 0; attempt < 3; attempt++) {\n            if (attempt > 0 && failures > 10) {\n                break;\n            }\n            totalCharged += amount;\n            return;\n        }\n        retries++;\n    }\n\n    public long refund(long amount, boolean partial, boolean notify) {\n        if (partial && amount > totalCharged) {\n            lastError = \"refund too large\";\n            return 0;\n        }\n        if (notify || amount > 100) {\n            retries++;\n        }\n        totalCharged -= amount;\n        return amount;\n    }\n\n    public String report() {\n        StringBuilder text = new StringBuilder();\n        text.append(\"charged=\").append(totalCharged);\n        text.append(\", failures=\").append(failures);\n        text.append(\", retries=\").append(retries);\n        if (lastError != null) {\n            text.append(\", lastError=\").append(lastError);\n        }\n        return text.toString();\n    }\n\n    public int score() {\n        int value = 0;\n        if (failures > 0) {\n            value += failures;\n        }\n        if (retries > 0 && failures > 0) {\n            value *= 2;",
+   "firstLine": 1,
+   "highlight": [
+    11,
+    12
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 11
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Metric catalog of BE-12 (Abschnitt 13.6). Owned by BE-12. status: draft = pre-created by the backbone.
+- id: lcom4
+  module: be-12
+  status: draft
+  name: LCOM4
+  one_liner: "In wie viele unabhängige Teile zerfällt die Klasse?"
+  definition: "Zusammenhangskomponenten des Graphen aus Methoden (verbunden über gemeinsame Felder oder Aufrufe)."
+  unit: components
+  direction: lower_is_better
+  levels: [class]
+  literature: [hitz1995]
+- id: wmc
+  module: be-12
+  status: draft
+  name: Weighted Methods per Class
+  one_liner: "Wie viel Logik steckt in der Klasse?"
+  definition: "Summe der zyklomatischen Komplexität aller Methoden der Klasse."
+  unit: complexity
+  direction: lower_is_better
+  levels: [class]
+  literature: [ck1994]
+- id: concern_count
+  module: be-12
+  status: draft
+  name: Verantwortungsbereiche
+  one_liner: "Wie viele technische Bereiche berührt die Klasse?"
+  definition: "Anzahl der Concern-Tags (Persistenz, HTTP, Messaging, …) der Klasse."
+  unit: concerns
+  direction: lower_is_better
+  levels: [class]
+  literature: [lanza2006]

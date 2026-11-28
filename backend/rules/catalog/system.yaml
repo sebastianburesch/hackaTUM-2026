@@ -1,0 +1,69 @@
+# Finding rules of BE-27 (Abschnitt 13.6, 25). Owned by BE-27.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: SYS-001
+  module: be-27
+  status: draft
+  title_template: Kaputter Vertrag über Repo-Grenzen
+  summary_template: Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.
+  dimension: modularity
+  category: system
+  default_severity: high
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.
+  scope: system
+- id: SYS-002
+  module: be-27
+  status: draft
+  title_template: Abweichende Versionen einer gemeinsamen Library
+  summary_template: Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.
+  dimension: modifiability
+  category: system
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.
+  scope: system
+- id: SYS-003
+  module: be-27
+  status: draft
+  title_template: Versteckte Kopplung über Repo-Grenzen
+  summary_template: Beide Seiten eines Vertrags werden regelmäßig innerhalb von 48 Stunden gemeinsam geändert.
+  dimension: modifiability
+  category: system
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - zimmermann2005
+  explain:
+    one_liner: Beide Seiten eines Vertrags werden regelmäßig innerhalb von 48 Stunden gemeinsam geändert.
+  scope: system
+- id: SYS-004
+  module: be-27
+  status: draft
+  title_template: Abweichende Kopien derselben .proto-Datei
+  summary_template: Mehrere Repos haben unterschiedliche Kopien desselben Protobuf-Vertrags.
+  dimension: modularity
+  category: system
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Mehrere Repos haben unterschiedliche Kopien desselben Protobuf-Vertrags.
+  scope: system
+- id: SYS-005
+  module: be-27
+  status: draft
+  title_template: Dienst, den kein anderer Dienst aufruft
+  summary_template: Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.
+  dimension: modularity
+  category: system
+  default_severity: info
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.
+  scope: system

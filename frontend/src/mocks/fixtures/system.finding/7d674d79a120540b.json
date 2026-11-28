@@ -1,0 +1,159 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "system",
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "file:frontend/src/app/owners/owner-api.service.ts",
+   "repo:backend",
+   "repo:frontend"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "file:frontend/src/app/owners/owner-api.service.ts#/api/vets",
+    "id": "3bcd8355f675",
+    "label": "GET /api/vets hat keinen Endpunkt im Backend",
+    "metricId": "fan_out",
+    "source": {
+     "moduleId": "be-27",
+     "stepId": "analyze.system",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 25,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 25
+     }
+    ],
+    "unit": null,
+    "value": 1
+   }
+  ],
+  "fingerprint": "7d674d79a120540b",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "modularity",
+    "fromGrade": "C",
+    "fromScore": 48.0,
+    "toGrade": "C",
+    "toScore": 56.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/fullstack-frontend/commit/0176639030cdda526e8f3a667710e4b3e405cba6",
+   "primary": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L25",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 25,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 25
+     },
+     "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L25"
+    }
+   ]
+  },
+  "literature": [],
+  "moduleId": "be-27",
+  "occurrences": [
+   {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 25,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 25
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+   "endLine": 25,
+   "path": "frontend/src/app/owners/owner-api.service.ts",
+   "repo": "frontend",
+   "startLine": 25
+  },
+  "priority": 0.56,
+  "productionWeight": 1.0,
+  "ruleId": "SYS-001",
+  "scope": "system",
+  "severity": "high",
+  "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+  "tags": [],
+  "title": "Kaputter Vertrag über Repo-Grenzen"
+ },
+ "preview": {
+  "estimatedCostEur": 0.0,
+  "estimatedInputTokens": 139,
+  "estimatedOutputTokens": 350,
+  "fingerprint": "7d674d79a120540b",
+  "model": null,
+  "purpose": "finding_judgement",
+  "request": {
+   "packet": {
+    "concerns": [],
+    "entities": [
+     "file:frontend/src/app/owners/owner-api.service.ts",
+     "repo:backend",
+     "repo:frontend"
+    ],
+    "facts": [
+     {
+      "context": {},
+      "fact_id": "3bcd8355f675",
+      "label": "GET /api/vets hat keinen Endpunkt im Backend",
+      "ref": "F1",
+      "value": 1
+     }
+    ],
+    "fingerprint": "7d674d79a120540b",
+    "lcom4_components": [],
+    "neighbours": [],
+    "responsibilities": [],
+    "rule_id": "SYS-001",
+    "snippets": [
+     {
+      "code": "25:     return this.http.get('/api/vets');",
+      "end_line": 25,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "ref": "S1",
+      "start_line": 25
+     }
+    ],
+    "title": "Kaputter Vertrag über Repo-Grenzen"
+   }
+  },
+  "templateId": "finding_judgement",
+  "templateVersion": "3"
+ },
+ "rank": 1,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "SYS-001",
+  "literature": [],
+  "module": "be-27",
+  "oneLiner": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+  "title": "Kaputter Vertrag über Repo-Grenzen"
+ },
+ "snippets": []
+}

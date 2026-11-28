@@ -1,0 +1,39 @@
+# Finding rules of BE-19 (Abschnitt 13.6, 25). Owned by BE-19.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: CON-001
+  module: be-19
+  status: draft
+  title_template: Aufruf ohne passenden Endpunkt
+  summary_template: Der Client ruft einen Endpunkt auf, den es im Server nicht gibt.
+  dimension: modularity
+  category: contracts
+  default_severity: high
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Der Client ruft einen Endpunkt auf, den es im Server nicht gibt.
+- id: CON-002
+  module: be-19
+  status: draft
+  title_template: Endpunkte, die niemand aufruft
+  summary_template: Diese Endpunkte werden von keinem bekannten Client aufgerufen.
+  dimension: modularity
+  category: contracts
+  default_severity: low
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Diese Endpunkte werden von keinem bekannten Client aufgerufen.
+- id: CON-003
+  module: be-19
+  status: draft
+  title_template: Topic ohne Consumer bzw. ohne Producer
+  summary_template: Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.
+  dimension: modularity
+  category: contracts
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.

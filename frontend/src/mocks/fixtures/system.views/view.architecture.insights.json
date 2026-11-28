@@ -1,0 +1,140 @@
+{
+ "areaMatrix": [
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:frontend:owners",
+   "target": "module:frontend:environments",
+   "weight": 1.0
+  }
+ ],
+ "attention": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "7d674d79a120540b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 25,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 25
+   },
+   "rank": 1,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "ceaccc92c92248e5",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 21,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 21
+   },
+   "rank": 2,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "8484235601badb5f",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 55.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "dep:npm:@petshop/shared-model",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 3,
+    "path": "backend/shared-model/package.json",
+    "repo": "backend",
+    "startLine": 3
+   },
+   "rank": 3,
+   "ruleId": "SYS-002",
+   "severity": "medium",
+   "summary": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
+   "title": "Abweichende Versionen einer gemeinsamen Library",
+   "verdict": null
+  }
+ ],
+ "cycles": [],
+ "heaviestModules": [
+  {
+   "entityId": "module:backend:owner",
+   "findingFingerprints": [],
+   "label": "owner",
+   "values": {
+    "loc_code": 59.0
+   }
+  },
+  {
+   "entityId": "module:frontend:owners",
+   "findingFingerprints": [],
+   "label": "owners",
+   "values": {
+    "loc_code": 30.0
+   }
+  },
+  {
+   "entityId": "module:backend:visit",
+   "findingFingerprints": [],
+   "label": "visit",
+   "values": {
+    "loc_code": 13.0
+   }
+  },
+  {
+   "entityId": "module:backend:shared-model",
+   "findingFingerprints": [],
+   "label": "shared-model",
+   "values": {
+    "loc_code": 4.0
+   }
+  },
+  {
+   "entityId": "module:frontend:environments",
+   "findingFingerprints": [],
+   "label": "environments",
+   "values": {
+    "loc_code": 3.0
+   }
+  }
+ ]
+}

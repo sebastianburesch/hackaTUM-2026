@@ -1,0 +1,1 @@
+{"languages_without_resolver":[],"resolution_rate":1.0,"rows":[{"language":"typescript","method_counts":{"relative":1,"tsconfig_paths":1},"omitted_imports":0,"root":"src","status_counts":{"external":4,"resolved":2},"syntax_error_files":0,"type_only":0}]}

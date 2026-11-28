@@ -1,0 +1,10 @@
+{
+  "title": "Overview",
+  "dimensions": "Dimensions",
+  "fixFirst": "Fix first",
+  "allFindings": "All findings",
+  "plan": "Action plan",
+  "noPlan": "No action plan yet.",
+  "measures_one": "{{count}} measure",
+  "measures_other": "{{count}} measures"
+}

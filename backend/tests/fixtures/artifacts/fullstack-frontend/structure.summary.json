@@ -1,0 +1,1 @@
+{"ami":0.0,"code_share_in_module_cycles":0.0,"conformance":1.0,"cross_module_edge_share":0.5,"cycles":[],"file_cycle_count":0,"largest_file_cycle":0,"largest_module_cycle":0,"modularity_q":-0.125,"module_cycle_count":0,"module_cycle_count_product":0,"propagation_cost_file":0.666667,"propagation_cost_file_product":0.666667,"propagation_cost_module":0.75,"violation_count":0}

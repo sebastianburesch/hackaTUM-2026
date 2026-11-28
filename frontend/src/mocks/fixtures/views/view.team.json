@@ -1,0 +1,60 @@
+{
+ "congruence": null,
+ "conwayGaps": [],
+ "knowledgeIslands": [],
+ "manyCooks": [],
+ "modules": [
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:app",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:customer",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:inventory",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 2,
+   "knowledgeLossShare": null,
+   "moduleId": "module:order",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:payment",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:reporting",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": null,
+   "moduleId": "module:shipping",
+   "topAuthorShare": null,
+   "truckFactor": 1
+  }
+ ],
+ "orphanedHotspots": [],
+ "proxyNote": "Sozio-technische Kongruenz ist ein Proxy aus gemeinsamen Änderungen.",
+ "truckFactor": 1
+}

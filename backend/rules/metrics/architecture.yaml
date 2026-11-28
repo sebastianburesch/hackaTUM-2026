@@ -1,0 +1,21 @@
+# Metric catalog of BE-10 (Abschnitt 13.6). Owned by BE-10. status: draft = pre-created by the backbone.
+- id: conformance
+  module: be-10
+  status: draft
+  name: Architektur-Konformität
+  one_liner: "Welcher Anteil der Abhängigkeiten folgt der erkannten Architektur?"
+  definition: "Gewicht der erlaubten Kanten / Gewicht aller Kanten zwischen zugeordneten Rollen."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:ADR-0013
+- id: layer_violation_imports
+  module: be-10
+  status: draft
+  name: Importe gegen die Schichtrichtung
+  one_liner: "Wie viele Importe laufen gegen die erlaubte Richtung?"
+  definition: "Anzahl der Import-Stellen zwischen zwei Schichten entgegen der erlaubten Richtung."
+  unit: imports
+  direction: lower_is_better
+  levels: [module, repo]
+  literature: [martin2002]

@@ -1,0 +1,18 @@
+{
+ "dataSnapshots": [],
+ "meanMajorLag": null,
+ "outdatedShare": null,
+ "packages": [
+  {
+   "direct": true,
+   "ecosystem": "maven",
+   "licenses": [],
+   "manifestLine": 9,
+   "manifestPath": "pom.xml",
+   "name": "org.springframework.boot:spring-boot-starter-web",
+   "purl": null,
+   "scope": null,
+   "version": "3.2.0"
+  }
+ ]
+}

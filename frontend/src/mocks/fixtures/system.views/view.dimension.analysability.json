@@ -1,0 +1,21 @@
+{
+ "findings": [],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "analysability",
+  "grade": "B",
+  "rating": 4.2,
+  "reason": "",
+  "score": 74.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

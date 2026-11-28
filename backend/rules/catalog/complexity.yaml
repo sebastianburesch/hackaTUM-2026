@@ -1,0 +1,68 @@
+# Finding rules of BE-13 (Abschnitt 13.6, 25). Owned by BE-13.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: CPX-001
+  module: be-13
+  status: draft
+  title_template: Sehr hohe zyklomatische Komplexität
+  summary_template: Viele Ausführungspfade machen eine Funktion schwer zu testen und fehleranfällig.
+  dimension: analysability
+  category: complexity
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - mccabe1976
+  explain:
+    one_liner: Viele Ausführungspfade machen eine Funktion schwer zu testen und fehleranfällig.
+  fix:
+    pattern: extract_method
+    template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
+- id: CPX-002
+  module: be-13
+  status: draft
+  title_template: Schwer verständliche Funktion
+  summary_template: Tief verschachtelte Kontrollflüsse sind schwer zu lesen.
+  dimension: analysability
+  category: complexity
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - campbell2018
+  - munozbaron2020
+  explain:
+    one_liner: Tief verschachtelte Kontrollflüsse sind schwer zu lesen.
+  fix:
+    pattern: extract_method
+    template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
+- id: CPX-003
+  module: be-13
+  status: draft
+  title_template: Sehr lange Funktion
+  summary_template: Lange Funktionen erledigen meist mehrere Aufgaben auf einmal.
+  dimension: analysability
+  category: complexity
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - heitlager2007
+  explain:
+    one_liner: Lange Funktionen erledigen meist mehrere Aufgaben auf einmal.
+  fix:
+    pattern: extract_method
+    template: Zerlege die Funktion in kleinere Einheiten (Extract Method).
+- id: DUP-001
+  module: be-13
+  status: draft
+  title_template: Duplizierter Codeblock
+  summary_template: Kopierter Code muss bei jeder Änderung an mehreren Stellen angepasst werden.
+  dimension: modifiability
+  category: duplication
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - fowler1999
+  explain:
+    one_liner: Kopierter Code muss bei jeder Änderung an mehreren Stellen angepasst werden.
+  fix:
+    pattern: extract_function
+    template: Führe die Kopien in einer gemeinsamen Funktion zusammen (Extract Function).

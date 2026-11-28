@@ -1,0 +1,78 @@
+{
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "499603eeacf044de",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "EVO-001",
+   "severity": "high",
+   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "title": "Hotspot: oft geändert und komplex",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "S",
+   "fingerprint": "810aef7b0bdd7d0b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 11
+   },
+   "rank": null,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Fehleranfälliges Code-Muster",
+   "verdict": null
+  }
+ ],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "modifiability",
+  "grade": "C",
+  "rating": 3.4,
+  "reason": "",
+  "score": 58.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

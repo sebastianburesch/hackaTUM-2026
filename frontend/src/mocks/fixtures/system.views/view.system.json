@@ -1,0 +1,233 @@
+{
+ "connections": [
+  {
+   "count": 4,
+   "items": [
+    {
+     "label": "GET /api/owners",
+     "source": {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 13,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 13
+     },
+     "status": "ok",
+     "target": {
+      "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+      "endLine": 18,
+      "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+      "repo": "backend",
+      "startLine": 18
+     }
+    },
+    {
+     "label": "GET /api/owners/{}",
+     "source": {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 17,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 17
+     },
+     "status": "ok",
+     "target": {
+      "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+      "endLine": 18,
+      "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+      "repo": "backend",
+      "startLine": 18
+     }
+    },
+    {
+     "label": "GET {*}/api/owners/{}/visits",
+     "source": {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 21,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 21
+     },
+     "status": "broken",
+     "target": null
+    },
+    {
+     "label": "GET /api/vets",
+     "source": {
+      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+      "endLine": 25,
+      "path": "frontend/src/app/owners/owner-api.service.ts",
+      "repo": "frontend",
+      "startLine": 25
+     },
+     "status": "broken",
+     "target": null
+    }
+   ],
+   "kind": "http",
+   "sourceRepo": "frontend",
+   "targetRepo": "backend"
+  },
+  {
+   "count": 1,
+   "items": [
+    {
+     "label": "@petshop/shared-model",
+     "source": null,
+     "status": "version_drift",
+     "target": null
+    }
+   ],
+   "kind": "library",
+   "sourceRepo": "frontend",
+   "targetRepo": "backend"
+  },
+  {
+   "count": 1,
+   "items": [
+    {
+     "label": "http://backend:8080/api",
+     "source": null,
+     "status": "ok",
+     "target": null
+    }
+   ],
+   "kind": "infra",
+   "sourceRepo": "frontend",
+   "targetRepo": "backend"
+  }
+ ],
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "7d674d79a120540b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 25,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 25
+   },
+   "rank": null,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "8484235601badb5f",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 55.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "dep:npm:@petshop/shared-model",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 3,
+    "path": "backend/shared-model/package.json",
+    "repo": "backend",
+    "startLine": 3
+   },
+   "rank": null,
+   "ruleId": "SYS-002",
+   "severity": "medium",
+   "summary": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
+   "title": "Abweichende Versionen einer gemeinsamen Library",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "9219f4407fddba60",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 54.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "endpoint:POST:/api/owners",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 28,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo": "backend",
+    "startLine": 28
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
+   "title": "Endpunkte, die niemand aufruft",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "ceaccc92c92248e5",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 53.333333,
+    "toGrade": "C",
+    "toScore": 57.333333
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 21,
+    "path": "frontend/src/app/owners/owner-api.service.ts",
+    "repo": "frontend",
+    "startLine": 21
+   },
+   "rank": null,
+   "ruleId": "SYS-001",
+   "severity": "high",
+   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "verdict": null
+  }
+ ],
+ "isMonorepo": false,
+ "repos": [
+  {
+   "codeLines": 76,
+   "entityId": "repo:backend",
+   "grade": null,
+   "isSubsystem": false,
+   "key": "backend",
+   "role": "backend"
+  },
+  {
+   "codeLines": 33,
+   "entityId": "repo:frontend",
+   "grade": null,
+   "isSubsystem": false,
+   "key": "frontend",
+   "role": "frontend"
+  }
+ ]
+}

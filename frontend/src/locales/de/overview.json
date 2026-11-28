@@ -1,0 +1,10 @@
+{
+  "title": "Übersicht",
+  "dimensions": "Dimensionen",
+  "fixFirst": "Zuerst beheben",
+  "allFindings": "Alle Findings",
+  "plan": "Maßnahmenplan",
+  "noPlan": "Noch kein Maßnahmenplan vorhanden.",
+  "measures_one": "{{count}} Maßnahme",
+  "measures_other": "{{count}} Maßnahmen"
+}

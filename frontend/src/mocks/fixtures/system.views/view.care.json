@@ -1,0 +1,9 @@
+{
+ "crossModuleCommitShare": null,
+ "deadCodeFingerprints": [],
+ "deviations": [],
+ "lintDensityPerKloc": 0.0,
+ "outdatedDependencyShare": null,
+ "reworkRate": null,
+ "styleConsistency": 1.0
+}

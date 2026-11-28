@@ -1,0 +1,57 @@
+# Finding rules of BE-15 (Abschnitt 13.6, 25). Owned by BE-15.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: KNO-001
+  module: be-15
+  status: draft
+  title_template: 'Verwaister Hotspot: das Wissen ist gegangen'
+  summary_template: Für einen viel geänderten, komplexen Bereich ist niemand mehr aktiv, der ihn kennt.
+  dimension: knowledge
+  category: knowledge
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - fritz2014
+  - avelino2016
+  explain:
+    one_liner: Für einen viel geänderten, komplexen Bereich ist niemand mehr aktiv, der ihn kennt.
+- id: KNO-002
+  module: be-15
+  status: draft
+  title_template: Modul hängt an einer Person
+  summary_template: Fällt eine Person aus, kennt niemand mehr dieses Modul.
+  dimension: knowledge
+  category: knowledge
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - avelino2016
+  explain:
+    one_liner: Fällt eine Person aus, kennt niemand mehr dieses Modul.
+- id: KNO-003
+  module: be-15
+  status: draft
+  title_template: 'Conway-Lücke: gekoppelte Module, getrennte Teams'
+  summary_template: Gekoppelte Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.
+  dimension: knowledge
+  category: knowledge
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - cataldo2008
+  - conway1968
+  explain:
+    one_liner: Gekoppelte Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.
+- id: KNO-004
+  module: be-15
+  status: draft
+  title_template: 'Viele Köche: viele Gelegenheits-Autoren an einer häufig geänderten Datei'
+  summary_template: Viele Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.
+  dimension: knowledge
+  category: knowledge
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - bird2011
+  explain:
+    one_liner: Viele Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.

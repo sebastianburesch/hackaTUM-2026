@@ -1,0 +1,4 @@
+# BE-21 rating model (sub-rating aggregation). Weights, scale and the cap rule are in pipeline.yaml grading.
+module: be-21
+thresholds: {}
+sub_ratings: []

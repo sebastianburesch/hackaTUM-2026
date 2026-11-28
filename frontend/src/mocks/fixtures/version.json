@@ -1,0 +1,16 @@
+{
+ "configHash": "9be36d66bbb844641e39fcbb3b536cb252b6fb0b10b7dbb297bfbeb139a4bc3b",
+ "pipelineVersion": "2.0.0",
+ "productName": "RepoScope",
+ "realSteps": [
+  "analyze.findings",
+  "explain.metrics_export",
+  "parse.imports",
+  "parse.syntax"
+ ],
+ "rulesVersion": "35a9e759b97c13ede84708a2a75af4e24c8e27212bc4b520d0d4939145bc39e3",
+ "stubFixture": "layered-java",
+ "toolVersions": {
+  "git": "git version 2.56.0.windows.2"
+ }
+}

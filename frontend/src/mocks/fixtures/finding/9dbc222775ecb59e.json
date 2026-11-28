@@ -1,0 +1,136 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "architecture",
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "module:inventory",
+   "module:reporting"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "module:inventory",
+    "id": "a2834a8b4429",
+    "label": "80 % der Zugriffe gehen über die API, 1 Datei umgeht sie",
+    "metricId": "fan_in",
+    "source": {
+     "moduleId": "be-10",
+     "stepId": "analyze.module_api",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 3,
+      "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+      "repo": "",
+      "startLine": 3
+     }
+    ],
+    "unit": null,
+    "value": 0.8
+   }
+  ],
+  "fingerprint": "9dbc222775ecb59e",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "modularity",
+    "fromGrade": "D",
+    "fromScore": 34.0,
+    "toGrade": "D",
+    "toScore": 38.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L3",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 3,
+      "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+      "repo": "",
+      "startLine": 3
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L3"
+    }
+   ]
+  },
+  "literature": [
+   "parnas1972"
+  ],
+  "moduleId": "be-10",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 3,
+    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+    "repo": "",
+    "startLine": 3
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 3,
+   "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+   "repo": "",
+   "startLine": 3
+  },
+  "priority": 0.18,
+  "productionWeight": 0.5,
+  "ruleId": "ARCH-007",
+  "scope": "repo",
+  "severity": "medium",
+  "summary": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
+  "tags": [],
+  "title": "Modul-API wird umgangen"
+ },
+ "preview": null,
+ "rank": 7,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "ARCH-007",
+  "literature": [
+   "parnas1972"
+  ],
+  "module": "be-10",
+  "oneLiner": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
+  "title": "Modul-API wird umgangen"
+ },
+ "snippets": [
+  {
+   "content": "package de.example.shop.reporting;\n\nimport de.example.shop.inventory.internal.StockRepository;\nimport org.springframework.stereotype.Service;\n\n@Service",
+   "firstLine": 1,
+   "highlight": [
+    3,
+    3
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 3,
+    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+    "repo": "",
+    "startLine": 3
+   }
+  }
+ ]
+}

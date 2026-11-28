@@ -1,0 +1,48 @@
+{
+ "layers": [
+  {
+   "fileCount": 3,
+   "layer": "presentation",
+   "modules": [
+    "module:customer",
+    "module:order",
+    "module:payment"
+   ],
+   "violationsOut": 0
+  },
+  {
+   "fileCount": 6,
+   "layer": "application",
+   "modules": [
+    "module:customer",
+    "module:inventory",
+    "module:order",
+    "module:payment",
+    "module:reporting",
+    "module:shipping"
+   ],
+   "violationsOut": 1
+  },
+  {
+   "fileCount": 2,
+   "layer": "persistence",
+   "modules": [
+    "module:inventory",
+    "module:order"
+   ],
+   "violationsOut": 1
+  },
+  {
+   "fileCount": 2,
+   "layer": "domain",
+   "modules": [
+    "module:order",
+    "module:payment"
+   ],
+   "violationsOut": 0
+  }
+ ],
+ "violationFindingFingerprints": [
+  "911189547338edda"
+ ]
+}

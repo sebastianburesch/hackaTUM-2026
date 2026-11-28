@@ -1,0 +1,165 @@
+{
+ "breadcrumb": [],
+ "edges": [
+  {
+   "cssClass": "normal",
+   "id": "a93483e06f8c",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:customer",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "cd21baf5db0b",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:order",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "cycle",
+   "id": "1ebb78ef8e9f",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:order",
+   "target": "module:payment",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "807290e7cba6",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:payment",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "cycle",
+   "id": "48855e803a11",
+   "points": [],
+   "productWeight": 2.0,
+   "source": "module:payment",
+   "target": "module:order",
+   "weight": 2.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "c327d1384a6b",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:reporting",
+   "target": "module:inventory",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "b90733454fb8",
+   "points": [],
+   "productWeight": 1.0,
+   "source": "module:shipping",
+   "target": "module:inventory",
+   "weight": 1.0
+  }
+ ],
+ "height": 200.0,
+ "level": "module",
+ "nodes": [
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:app",
+   "label": "app",
+   "layer": null,
+   "role": null,
+   "size": 9,
+   "width": 100.0,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:customer",
+   "label": "customer",
+   "layer": null,
+   "role": null,
+   "size": 42,
+   "width": 100.0,
+   "x": 120.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:inventory",
+   "label": "inventory",
+   "layer": null,
+   "role": null,
+   "size": 27,
+   "width": 100.0,
+   "x": 240.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:order",
+   "label": "order",
+   "layer": "domain",
+   "role": null,
+   "size": 88,
+   "width": 100.0,
+   "x": 360.0,
+   "y": 0.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:payment",
+   "label": "payment",
+   "layer": "domain",
+   "role": null,
+   "size": 101,
+   "width": 100.0,
+   "x": 0.0,
+   "y": 100.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:reporting",
+   "label": "reporting",
+   "layer": "application",
+   "role": null,
+   "size": 10,
+   "width": 100.0,
+   "x": 120.0,
+   "y": 100.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:shipping",
+   "label": "shipping",
+   "layer": "application",
+   "role": null,
+   "size": 13,
+   "width": 100.0,
+   "x": 240.0,
+   "y": 100.0
+  }
+ ],
+ "scopeId": "repo:",
+ "width": 480.0
+}

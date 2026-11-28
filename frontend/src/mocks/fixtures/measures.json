@@ -1,0 +1,176 @@
+[
+ {
+  "measure": {
+   "actions": [
+    {
+     "edgeIds": [
+      "1ebb78ef8e9f"
+     ],
+     "entityIds": [
+      "module:order",
+      "module:payment"
+     ],
+     "groups": [],
+     "kind": "cut_edge",
+     "label": "module:order → module:payment",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Die Funktion bleibt erhalten."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 34.0,
+     "toGrade": "C",
+     "toScore": 42.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 51.0,
+     "toGrade": "C",
+     "toScore": 55.0
+    }
+   ],
+   "findingFingerprints": [
+    "c9514daed081a9bc"
+   ],
+   "id": "m-c9514daed081a9bc",
+   "literature": [],
+   "priority": 0.36,
+   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
+   "title": "Maßnahme: Module hängen im Kreis voneinander ab",
+   "type": "break_cycle"
+  },
+  "rank": 1
+ },
+ {
+  "measure": {
+   "actions": [],
+   "assumptions": [
+    "Die Funktion bleibt erhalten."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 34.0,
+     "toGrade": "D",
+     "toScore": 38.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 51.0,
+     "toGrade": "C",
+     "toScore": 53.0
+    }
+   ],
+   "findingFingerprints": [
+    "911189547338edda"
+   ],
+   "id": "m-911189547338edda",
+   "literature": [],
+   "priority": 0.18,
+   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
+   "title": "Maßnahme: Verstoß gegen die erkannte Architektur bzw. Schichtrichtung",
+   "type": "fix_violation"
+  },
+  "rank": 2
+ },
+ {
+  "measure": {
+   "actions": [],
+   "assumptions": [
+    "Die Funktion bleibt erhalten."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 34.0,
+     "toGrade": "D",
+     "toScore": 38.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 51.0,
+     "toGrade": "C",
+     "toScore": 53.0
+    }
+   ],
+   "findingFingerprints": [
+    "9dbc222775ecb59e"
+   ],
+   "id": "m-9dbc222775ecb59e",
+   "literature": [],
+   "priority": 0.18,
+   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
+   "title": "Maßnahme: Modul-API wird umgangen",
+   "type": "route_via_api"
+  },
+  "rank": 3
+ },
+ {
+  "measure": {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "sym:java:de.example.shop.customer.CustomerService"
+     ],
+     "groups": [
+      [
+       "addPoints",
+       "points"
+      ],
+      [
+       "endpoint",
+       "subscribe"
+      ]
+     ],
+     "kind": "split_class",
+     "label": "Kunden-Punkte / Newsletter",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Die Funktion bleibt erhalten."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "analysability",
+     "fromGrade": "C",
+     "fromScore": 52.0,
+     "toGrade": "C",
+     "toScore": 56.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 51.0,
+     "toGrade": "C",
+     "toScore": 53.0
+    }
+   ],
+   "findingFingerprints": [
+    "c255b3a86ade8df8"
+   ],
+   "id": "m-c255b3a86ade8df8",
+   "literature": [],
+   "priority": 0.14,
+   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
+   "title": "Maßnahme: Klasse zerfällt in unabhängige Teile",
+   "type": "split_class"
+  },
+  "rank": 4
+ }
+]

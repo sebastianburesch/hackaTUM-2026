@@ -1,0 +1,12 @@
+# Metric catalog of BE-02 (Abschnitt 13.6). Owned by BE-02. status: draft = pre-created by the backbone.
+- id: loc_code
+  module: be-02
+  status: draft
+  name: Codezeilen
+  one_liner: "Wie groß ist dieser Teil des Codes?"
+  definition: "Anzahl der Codezeilen ohne Kommentare und Leerzeilen (scc)."
+  unit: lines
+  direction: neutral
+  levels: [file, module, repo]
+  tool: scc
+  fact_template: "{{ value | num }} Codezeilen"

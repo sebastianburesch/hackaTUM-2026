@@ -1,0 +1,36 @@
+{
+ "layers": [
+  {
+   "fileCount": 3,
+   "layer": "presentation",
+   "modules": [
+    "module:backend:owner",
+    "module:frontend:owners"
+   ],
+   "violationsOut": 0
+  },
+  {
+   "fileCount": 3,
+   "layer": "application",
+   "modules": [
+    "module:backend:owner",
+    "module:backend:visit",
+    "module:frontend:owners"
+   ],
+   "violationsOut": 0
+  },
+  {
+   "fileCount": 0,
+   "layer": "persistence",
+   "modules": [],
+   "violationsOut": 0
+  },
+  {
+   "fileCount": 0,
+   "layer": "domain",
+   "modules": [],
+   "violationsOut": 0
+  }
+ ],
+ "violationFindingFingerprints": []
+}

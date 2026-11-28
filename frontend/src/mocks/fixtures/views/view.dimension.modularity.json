@@ -1,0 +1,134 @@
+{
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "7001492c1805684f",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderController.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 18,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 18
+   },
+   "rank": null,
+   "ruleId": "ARCH-009",
+   "severity": "medium",
+   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+   "title": "Datenmodell sickert in die API",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "911189547338edda",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 29,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 29
+   },
+   "rank": null,
+   "ruleId": "ARCH-003",
+   "severity": "medium",
+   "summary": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
+   "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "9dbc222775ecb59e",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:inventory",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 3,
+    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+    "repo": "",
+    "startLine": 3
+   },
+   "rank": null,
+   "ruleId": "ARCH-007",
+   "severity": "medium",
+   "summary": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
+   "title": "Modul-API wird umgangen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "c9514daed081a9bc",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:order",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 4,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 4
+   },
+   "rank": null,
+   "ruleId": "ARCH-001",
+   "severity": "high",
+   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+   "title": "Module hängen im Kreis voneinander ab",
+   "verdict": null
+  }
+ ],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "modularity",
+  "grade": "D",
+  "rating": 2.2,
+  "reason": "",
+  "score": 34.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

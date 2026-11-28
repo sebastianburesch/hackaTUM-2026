@@ -1,5 +1,34 @@
+# Dependencies and build output
 node_modules/
 dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Frontend test output
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# Local data and secrets
 .data/
+.cache/
 .env
 .env.*
+!.env.example
+
+# Leftover of the previous prototype (locked native modules, see docs/integration-log.md)
+web/
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

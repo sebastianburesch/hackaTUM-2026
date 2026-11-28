@@ -1,0 +1,64 @@
+# Metric catalog of BE-11 (Abschnitt 13.6). Owned by BE-11. status: draft = pre-created by the backbone.
+- id: propagation_cost
+  module: be-11
+  status: draft
+  name: Propagation Cost
+  one_liner: "Wie weit breitet sich eine Änderung im Mittel aus?"
+  definition: "Anteil der Dateipaare (inkl. Selbstbezug), die transitiv voneinander abhängen."
+  formula: 'PC = \frac{\sum V}{N^2}'
+  unit: ratio
+  direction: lower_is_better
+  levels: [file, module, repo]
+  literature: [maccormack2006]
+  tool: networkx
+  fact_template: "Propagation Cost {{ value | pct }}"
+- id: module_cycle_count
+  module: be-11
+  status: draft
+  name: Modulzyklen
+  one_liner: "Wie viele Gruppen von Modulen hängen im Kreis voneinander ab?"
+  definition: "Anzahl der stark zusammenhängenden Komponenten mit mehr als einem Modul."
+  unit: cycles
+  direction: lower_is_better
+  levels: [repo]
+  literature: [martin2002]
+- id: cycle_member_count
+  module: be-11
+  status: draft
+  name: Module im Zyklus
+  one_liner: "Wie viele Module gehören zu diesem Zyklus?"
+  definition: "Anzahl der Module der stark zusammenhängenden Komponente."
+  unit: modules
+  direction: lower_is_better
+  levels: [module]
+  literature: [martin2002]
+- id: cut_import_count
+  module: be-11
+  status: draft
+  name: Zu schneidende Importe
+  one_liner: "Wie viele Import-Stellen müssen weg, damit der Zyklus verschwindet?"
+  definition: "Gewicht des minimalen Feedback Arc Sets der Komponente (Kosten nach Stabilität)."
+  unit: imports
+  direction: lower_is_better
+  levels: [module]
+  literature: [eades1993]
+- id: fan_in
+  module: be-11
+  status: draft
+  name: Eingehende Abhängigkeiten
+  one_liner: "Wie viele andere Teile hängen hiervon ab?"
+  definition: "Anzahl verschiedener Dateien bzw. Module mit einer Kante auf diesen Knoten."
+  unit: dependencies
+  direction: neutral
+  levels: [file, module]
+  literature: [ck1994]
+- id: fan_out
+  module: be-11
+  status: draft
+  name: Ausgehende Abhängigkeiten
+  one_liner: "Von wie vielen anderen Teilen hängt dieser Teil ab?"
+  definition: "Anzahl verschiedener Dateien bzw. Module, auf die dieser Knoten eine Kante hat."
+  unit: dependencies
+  direction: lower_is_better
+  levels: [file, module]
+  literature: [ck1994]

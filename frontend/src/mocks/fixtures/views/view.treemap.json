@@ -1,0 +1,164 @@
+{
+ "colorMetrics": [
+  "hotspot_score",
+  "revisions_12m"
+ ],
+ "root": {
+  "children": [
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/ShopApplication.java",
+      "name": "ShopApplication.java",
+      "value": 9
+     }
+    ],
+    "id": "module:app",
+    "name": "app",
+    "value": 9
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/customer/Customer.java",
+      "name": "Customer.java",
+      "value": 8
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+      "name": "CustomerController.java",
+      "value": 10
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/customer/CustomerService.java",
+      "name": "CustomerService.java",
+      "value": 24
+     }
+    ],
+    "id": "module:customer",
+    "name": "customer",
+    "value": 42
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/inventory/api/InventoryApi.java",
+      "name": "InventoryApi.java",
+      "value": 5
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+      "name": "InventoryServiceImpl.java",
+      "value": 15
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+      "name": "StockRepository.java",
+      "value": 7
+     }
+    ],
+    "id": "module:inventory",
+    "name": "inventory",
+    "value": 27
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/order/Order.java",
+      "name": "Order.java",
+      "value": 16
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/order/OrderController.java",
+      "name": "OrderController.java",
+      "value": 17
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/order/OrderRepository.java",
+      "name": "OrderRepository.java",
+      "value": 12
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/order/OrderService.java",
+      "name": "OrderService.java",
+      "value": 35
+     },
+     {
+      "children": [],
+      "id": "file:src/test/java/de/example/shop/order/OrderServiceTest.java",
+      "name": "OrderServiceTest.java",
+      "value": 8
+     }
+    ],
+    "id": "module:order",
+    "name": "order",
+    "value": 88
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/payment/Payment.java",
+      "name": "Payment.java",
+      "value": 10
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/payment/PaymentController.java",
+      "name": "PaymentController.java",
+      "value": 15
+     },
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+      "name": "PaymentService.java",
+      "value": 76
+     }
+    ],
+    "id": "module:payment",
+    "name": "payment",
+    "value": 101
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/reporting/ReportService.java",
+      "name": "ReportService.java",
+      "value": 10
+     }
+    ],
+    "id": "module:reporting",
+    "name": "reporting",
+    "value": 10
+   },
+   {
+    "children": [
+     {
+      "children": [],
+      "id": "file:src/main/java/de/example/shop/shipping/ShippingService.java",
+      "name": "ShippingService.java",
+      "value": 13
+     }
+    ],
+    "id": "module:shipping",
+    "name": "shipping",
+    "value": 13
+   }
+  ],
+  "id": "repo:",
+  "name": "layered-java",
+  "value": 290
+ }
+}

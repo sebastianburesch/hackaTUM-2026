@@ -1,0 +1,65 @@
+# Finding rules of BE-16 (Abschnitt 13.6, 25). Owned by BE-16.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: MNT-001
+  module: be-16
+  status: draft
+  title_template: Kandidat für toten Code
+  summary_template: Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).
+  dimension: analysability
+  category: maintenance
+  default_severity: low
+  confidence: 0.5
+  literature: []
+  explain:
+    one_liner: Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).
+  candidate: true
+- id: PAT-001
+  module: be-16
+  status: draft
+  title_template: Fehleranfälliges Code-Muster
+  summary_template: Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.
+  dimension: per_rule
+  category: patterns
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.
+- id: STD-001
+  module: be-16
+  status: draft
+  title_template: Verstöße gegen den Coding Standard
+  summary_template: Gehäufte Verstöße gegen den Coding Standard erschweren Lesen und Review.
+  dimension: analysability
+  category: standards
+  default_severity: low
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Gehäufte Verstöße gegen den Coding Standard erschweren Lesen und Review.
+- id: STD-002
+  module: be-16
+  status: draft
+  title_template: Uneinheitliche Namenskonventionen
+  summary_template: Uneinheitliche Benennung erhöht den Leseaufwand.
+  dimension: analysability
+  category: standards
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - shannon1948
+  explain:
+    one_liner: Uneinheitliche Benennung erhöht den Leseaufwand.
+- id: STD-003
+  module: be-16
+  status: draft
+  title_template: Modul weicht vom Stil des Repos ab
+  summary_template: Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.
+  dimension: analysability
+  category: standards
+  default_severity: low
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.

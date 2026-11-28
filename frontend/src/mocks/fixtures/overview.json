@@ -1,0 +1,355 @@
+{
+ "dimensions": [
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "modularity",
+   "grade": "D",
+   "rating": 2.2,
+   "reason": "",
+   "score": 34.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  },
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "analysability",
+   "grade": "C",
+   "rating": 3.1,
+   "reason": "",
+   "score": 52.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  },
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "modifiability",
+   "grade": "C",
+   "rating": 3.4,
+   "reason": "",
+   "score": 58.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  },
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "testability",
+   "grade": "D",
+   "rating": 2.0,
+   "reason": "",
+   "score": 30.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  },
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "security",
+   "grade": "A",
+   "rating": 4.6,
+   "reason": "",
+   "score": 82.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  },
+  {
+   "benchmarkPercentile": null,
+   "confidence": 1.0,
+   "dimension": "knowledge",
+   "grade": "C",
+   "rating": 3.0,
+   "reason": "",
+   "score": 50.0,
+   "subRatings": [],
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   }
+  }
+ ],
+ "driftTeaser": {
+  "bad": 1,
+  "good": 0,
+  "sinceLabel": "03/2025"
+ },
+ "hero": {
+  "commitDate": "2025-05-05T16:45:00Z",
+  "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+  "coverage": {
+   "gaps": [],
+   "importResolutionRate": 1.0,
+   "languages": [
+    {
+     "codeLines": 290,
+     "files": 17,
+     "language": "java",
+     "tier": "precise"
+    }
+   ],
+   "missingRepos": [],
+   "stubbedKeys": []
+  },
+  "gradeLabel": "Befriedigend",
+  "managementSummary": {
+   "provenance": "template",
+   "sentences": [
+    {
+     "refs": [
+      {
+       "id": "testability",
+       "kind": "dimension"
+      }
+     ],
+     "text": "Kritischste Dimension ist testability mit Note D."
+    },
+    {
+     "refs": [
+      {
+       "id": "c9514daed081a9bc",
+       "kind": "finding"
+      },
+      {
+       "id": "499603eeacf044de",
+       "kind": "finding"
+      },
+      {
+       "id": "810aef7b0bdd7d0b",
+       "kind": "finding"
+      }
+     ],
+     "text": "Zuerst angehen: Module hängen im Kreis voneinander ab; Hotspot: oft geändert und komplex; Fehleranfälliges Code-Muster."
+    },
+    {
+     "refs": [
+      {
+       "id": "view.methodology",
+       "kind": "view"
+      }
+     ],
+     "text": "Analysiert wurden 17 Dateien in 7 Modulen."
+    }
+   ]
+  },
+  "overall": {
+   "capReason": null,
+   "capped": false,
+   "confidence": 1.0,
+   "grade": "C",
+   "rating": 3.05,
+   "score": 51.0,
+   "trend": {
+    "deltaScore": null,
+    "direction": null,
+    "reference": null,
+    "withinNoise": true
+   },
+   "verdict": "Gesamtnote C: 11 gruppierte Findings, am schwächsten ist testability."
+  }
+ },
+ "miniMapViewKey": "view.graph.module.repo:",
+ "planTeaser": {
+  "fromGrade": "C",
+  "matrix": [
+   {
+    "effortPoints": 3.0,
+    "impact": 4.0,
+    "measureId": "m-c9514daed081a9bc",
+    "quadrant": "big_project"
+   },
+   {
+    "effortPoints": 3.0,
+    "impact": 2.0,
+    "measureId": "m-911189547338edda",
+    "quadrant": "big_project"
+   },
+   {
+    "effortPoints": 3.0,
+    "impact": 2.0,
+    "measureId": "m-9dbc222775ecb59e",
+    "quadrant": "big_project"
+   },
+   {
+    "effortPoints": 3.0,
+    "impact": 2.0,
+    "measureId": "m-c255b3a86ade8df8",
+    "quadrant": "big_project"
+   }
+  ],
+  "measureCount": 4,
+  "statement": "Mit Maßnahmen 1–4: C → B",
+  "toGrade": "B"
+ },
+ "sinceLast": null,
+ "topFindings": [
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "c9514daed081a9bc",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:order",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 4,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 4
+   },
+   "rank": 1,
+   "ruleId": "ARCH-001",
+   "severity": "high",
+   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+   "title": "Module hängen im Kreis voneinander ab",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "499603eeacf044de",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": 2,
+   "ruleId": "EVO-001",
+   "severity": "high",
+   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "title": "Hotspot: oft geändert und komplex",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "S",
+   "fingerprint": "810aef7b0bdd7d0b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 11
+   },
+   "rank": 3,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Fehleranfälliges Code-Muster",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "analysability",
+   "effort": "S",
+   "fingerprint": "d0fa19357873cba6",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 40,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 39
+   },
+   "rank": 4,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Fehleranfälliges Code-Muster",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "7001492c1805684f",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderController.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 18,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 18
+   },
+   "rank": 5,
+   "ruleId": "ARCH-009",
+   "severity": "medium",
+   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+   "title": "Datenmodell sickert in die API",
+   "verdict": null
+  }
+ ]
+}

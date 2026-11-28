@@ -1,0 +1,1 @@
+{"build_systems":["npm"],"ci_files":[],"declared_standards":[{"path":"tsconfig.json","readable_without_execution":true,"tool":"typescript"}],"frameworks":["angular"],"has_lockfiles":false,"languages":[{"code_lines":33,"files":3,"language":"typescript","share":1.0}],"manifests":["package.json"],"repo_type":"app","subsystems":[],"test_frameworks":[]}

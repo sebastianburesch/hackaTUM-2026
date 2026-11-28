@@ -1,0 +1,79 @@
+/*
+ * Global stylesheet. Colours, fonts and sizes come exclusively from @reposcope/design-tokens (Abschnitt 17.5);
+ * base rules mirror the reference design (docs/design/reference). No hex colours in components.
+ */
+@import "tailwindcss";
+@import "@reposcope/design-tokens/tokens.css";
+@import "@reposcope/design-tokens/tailwind-theme.css";
+
+/* Dark mode follows `data-theme` on <html> (set before first paint in index.html). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: 2px solid transparent;
+  }
+
+  :where(input, select, textarea):focus-visible {
+    border-color: var(--cyan-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shiki output inside CodeExcerpt: token colours from Shiki, frame/background/highlight from tokens. */
+  .code-excerpt pre {
+    background: transparent !important;
+    font-family: var(--font-mono);
+    line-height: 1.625;
+  }
+
+  .code-excerpt .line {
+    display: inline-block;
+    min-width: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .code-excerpt .line::before {
+    content: attr(data-line);
+    display: inline-block;
+    width: 2.5rem;
+    margin-right: 0.75rem;
+    text-align: right;
+    color: var(--code-line);
+    user-select: none;
+  }
+
+  .code-excerpt .line.is-highlighted {
+    background: var(--code-highlight);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-xs);
+  }
+}

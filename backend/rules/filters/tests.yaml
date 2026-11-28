@@ -1,0 +1,15 @@
+# Owned by BE-17. Test file patterns (Abschnitt 24, BE-17 parse.tests).
+patterns:
+  - test/
+  - tests/
+  - __tests__/
+  - "*Test.java"
+  - "*Tests.java"
+  - "*IT.java"
+  - "*.spec.ts"
+  - "*.test.ts"
+  - "*.spec.js"
+  - "*.test.js"
+  - "test_*.py"
+  - "*_test.py"
+  - "*_test.go"

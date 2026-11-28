@@ -1,0 +1,18 @@
+{
+  "name": "@reposcope/api-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generated, typed API client (openapi-typescript + openapi-fetch). Do not edit by hand: `make api-client`.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o src/schema.d.ts"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.14.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.8.0"
+  }
+}

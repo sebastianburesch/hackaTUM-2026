@@ -1,0 +1,1 @@
+{"files":[{"framework":"junit5","kind":"unit","path":"src/test/java/de/example/shop/order/OrderServiceTest.java","referenced_files":["src/main/java/de/example/shop/order/OrderService.java"]}]}

@@ -1,0 +1,61 @@
+# Finding rules of BE-12 (Abschnitt 13.6, 25). Owned by BE-12.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-009
+  module: be-12
+  status: draft
+  title_template: Datenmodell sickert in die API
+  summary_template: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - parnas1972
+  explain:
+    one_liner: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
+- id: DES-001
+  module: be-12
+  status: draft
+  title_template: God Class
+  summary_template: Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und
+    zu ändern.
+  dimension: analysability
+  category: design
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - lanza2006
+  explain:
+    one_liner: Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu
+      ändern.
+- id: DES-002
+  module: be-12
+  status: draft
+  title_template: Klasse zerfällt in unabhängige Teile
+  summary_template: Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.
+  dimension: analysability
+  category: design
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - hitz1995
+  - bieman1995
+  explain:
+    one_liner: Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.
+  fix:
+    pattern: extract_class
+    template: Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class).
+- id: DES-003
+  module: be-12
+  status: draft
+  title_template: Klasse vermischt Verantwortlichkeiten
+  summary_template: Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.
+  dimension: analysability
+  category: design
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - lanza2006
+  explain:
+    one_liner: Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.

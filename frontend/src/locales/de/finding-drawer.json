@@ -1,0 +1,8 @@
+{
+  "title": "Findings",
+  "facts": "Fakten",
+  "code": "Code",
+  "judgement": "Einschätzung",
+  "total_one": "{{count}} Finding",
+  "total_other": "{{count}} Findings"
+}

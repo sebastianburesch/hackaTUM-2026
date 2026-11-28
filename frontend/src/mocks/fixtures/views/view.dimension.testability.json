@@ -1,0 +1,50 @@
+{
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "testability",
+   "effort": "M",
+   "fingerprint": "13054939e2f0022a",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:payment",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 1,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "TST-001",
+   "severity": "medium",
+   "summary": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).",
+   "title": "Modul ohne Testreferenzen",
+   "verdict": null
+  }
+ ],
+ "notIsoNote": null,
+ "score": {
+  "benchmarkPercentile": null,
+  "confidence": 1.0,
+  "dimension": "testability",
+  "grade": "D",
+  "rating": 2.0,
+  "reason": "",
+  "score": 30.0,
+  "subRatings": [],
+  "trend": {
+   "deltaScore": null,
+   "direction": null,
+   "reference": null,
+   "withinNoise": true
+  }
+ },
+ "subMetrics": []
+}

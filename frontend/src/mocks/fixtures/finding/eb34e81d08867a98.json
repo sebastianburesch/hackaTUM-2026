@@ -1,0 +1,110 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "design",
+  "confidence": 1.0,
+  "dimension": "analysability",
+  "edgeIds": [],
+  "effort": "L",
+  "entityIds": [
+   "sym:java:de.example.shop.payment.PaymentService"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "sym:java:de.example.shop.payment.PaymentService",
+    "id": "d5e9c6d85531",
+    "label": "WMC 19 (Summe der Methodenkomplexität)",
+    "metricId": "wmc",
+    "source": {
+     "moduleId": "be-12",
+     "stepId": "analyze.god_class",
+     "stepVersion": "fixture-1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 84,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 10
+     }
+    ],
+    "unit": null,
+    "value": 19
+   }
+  ],
+  "fingerprint": "eb34e81d08867a98",
+  "fix": null,
+  "impact": [
+   {
+    "dimension": "analysability",
+    "fromGrade": "C",
+    "fromScore": 52.0,
+    "toGrade": "B",
+    "toScore": 60.0
+   },
+   {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 55.0
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L10-L84",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 84,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 10
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L10-L84"
+    }
+   ]
+  },
+  "literature": [
+   "lanza2006"
+  ],
+  "moduleId": "be-12",
+  "occurrences": [],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 84,
+   "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+   "repo": "",
+   "startLine": 10
+  },
+  "priority": 0.14,
+  "productionWeight": 0.5,
+  "ruleId": "DES-001",
+  "scope": "repo",
+  "severity": "high",
+  "summary": "Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu ändern.",
+  "tags": [],
+  "title": "God Class"
+ },
+ "preview": null,
+ "rank": 11,
+ "related": [],
+ "rule": {
+  "dimension": "analysability",
+  "id": "DES-001",
+  "literature": [
+   "lanza2006"
+  ],
+  "module": "be-12",
+  "oneLiner": "Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu ändern.",
+  "title": "God Class"
+ },
+ "snippets": []
+}
