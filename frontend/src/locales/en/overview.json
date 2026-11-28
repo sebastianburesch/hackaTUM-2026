@@ -2,9 +2,63 @@
   "title": "Overview",
   "dimensions": "Dimensions",
   "fixFirst": "Fix first",
+  "fixFirstHint": "The five measures with the best impact-to-effort ratio",
   "allFindings": "All findings",
+  "noFindings": "No findings – nothing urgent to do.",
   "plan": "Action plan",
+  "toPlan": "Open action plan",
   "noPlan": "No action plan yet.",
   "measures_one": "{{count}} measure",
-  "measures_other": "{{count}} measures"
+  "measures_other": "{{count}} measures",
+  "score": "{{score}} of 100 points",
+  "summary": "Management summary",
+  "refLabel": "Open {{kind}} {{id}}",
+  "refKind": {
+    "finding": "finding",
+    "dimension": "dimension",
+    "entity": "element",
+    "view": "view"
+  },
+  "missingRepos": "Without: {{repos}}",
+  "more": "Details",
+  "less": "Less",
+  "contributors": "Contributing elements",
+  "toDimension": "Findings of this dimension",
+  "sub": {
+    "metric": "Sub-metric",
+    "value": "Value",
+    "weight": "Weight",
+    "none": "No sub-metrics available."
+  },
+  "since": {
+    "title": "Since the last analysis",
+    "counts": "{{added}} new, {{resolved}} resolved findings.",
+    "compare": "Compare",
+    "first": "This is the first analysis of this project."
+  },
+  "drift": {
+    "bad_one": "{{count}} metric with bad drift since {{since}}.",
+    "bad_other": "{{count}} metrics with bad drift since {{since}}.",
+    "none": "No bad drift since {{since}}.",
+    "open": "View timeline"
+  },
+  "map": {
+    "title": "Module map",
+    "subtitle": "{{modules}} modules, {{problems}} problem edges (red)",
+    "open": "Open architecture",
+    "empty": "No module map available.",
+    "summary": "{{modules}} modules, {{edges}} dependencies. Problem edges: {{problems}}"
+  },
+  "matrix": {
+    "title": "Impact and effort",
+    "subtitle": "Each point is a measure from the plan (number = order)",
+    "effort": "Effort →",
+    "impact": "Impact →",
+    "q": {
+      "quick_win": "Quick wins",
+      "big_project": "Big projects",
+      "fill_in": "Fill-ins",
+      "thankless": "Thankless"
+    }
+  }
 }

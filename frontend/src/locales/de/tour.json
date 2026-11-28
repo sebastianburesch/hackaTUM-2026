@@ -1,3 +1,35 @@
 {
-  "title": "Geführte Tour"
+  "title": "Geführte Tour",
+  "start": "Geführte Tour starten",
+  "progress": "Schritt {{step}} von {{total}}",
+  "close": "Tour schließen",
+  "skip": "Nicht mehr zeigen",
+  "back": "Zurück",
+  "next": "Weiter",
+  "done": "Fertig",
+  "steps": {
+    "grade": {
+      "title": "Die Gesamtnote",
+      "body": "Oben steht die Note mit Klartext-Urteil, Trend und einer Zusammenfassung in drei Sätzen. Jede Referenz in eckigen Klammern ist klickbar."
+    },
+    "fix-first": {
+      "title": "Was tun wir als Erstes?",
+      "body": "Die fünf wichtigsten Probleme mit erwarteter Wirkung und Aufwand. Ein Klick öffnet die Details mit Codezeilen und Lösung."
+    },
+    "map": {
+      "title": "Die Modulkarte",
+      "body": "Wie hängen die Teile zusammen? Rote Kanten sind Zyklen oder Schichtverletzungen.",
+      "link": "Architektur ansehen"
+    },
+    "dataflow": {
+      "title": "Folge den Daten",
+      "body": "Verfolge eine Entität vom Datenbankmodell bis in die Oberfläche.",
+      "link": "Datenfluss öffnen"
+    },
+    "compare": {
+      "title": "Vorher/nachher KI",
+      "body": "Vergleiche den Stand vor und nach März 2025: Ist die Codebasis seitdem besser oder schlechter geworden?",
+      "link": "Vergleich starten"
+    }
+  }
 }
