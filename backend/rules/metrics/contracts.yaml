@@ -1,2 +1,58 @@
 # Metric catalog of BE-19 (Abschnitt 13.6). Owned by BE-19.
-[]
+- id: contracts.endpoints
+  module: be-19
+  name: Endpunkte
+  one_liner: "Wie viele HTTP-Endpunkte bietet der Code an?"
+  definition: "Anzahl der erkannten Endpunkte (Code und OpenAPI, je Methode und normalisierter Route einmal)."
+  unit: count
+  direction: neutral
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.calls
+  module: be-19
+  name: HTTP-Aufrufe
+  one_liner: "Wie viele ausgehende HTTP-Aufrufe enthält der Code?"
+  definition: "Anzahl der erkannten Client-Aufrufe (Datei, Zeile, Methode, Route)."
+  unit: count
+  direction: neutral
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.match_rate
+  module: be-19
+  name: Match-Rate der Verträge
+  one_liner: "Welcher Anteil der beurteilbaren Aufrufe trifft einen Endpunkt?"
+  definition: "Zugeordnete Aufrufe geteilt durch zugeordnete plus kaputte Aufrufe; null, wenn kein Aufruf beurteilbar
+    ist (keine Endpunkte oder nur Platzhalter-Routen)."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.broken_calls
+  module: be-19
+  name: Kaputte Verträge
+  one_liner: "Wie viele Aufrufe treffen keinen Endpunkt?"
+  definition: "Aufrufe ohne passenden Endpunkt; null, wenn im Umfang keine Endpunkte erkannt wurden."
+  unit: count
+  direction: lower_is_better
+  levels: [file, repo, system]
+  source: heuristic:be-19
+- id: contracts.orphan_endpoints
+  module: be-19
+  name: Verwaiste Endpunkte
+  one_liner: "Wie viele Endpunkte ruft kein bekannter Client auf?"
+  definition: "Endpunkte ohne zugeordneten Aufruf; null, wenn im Umfang keine Client-Aufrufe erkannt wurden.
+    Nicht zugeordnete OpenAPI-Operationen zählen nicht."
+  unit: count
+  direction: lower_is_better
+  levels: [file, repo, system]
+  source: heuristic:be-19
+- id: contracts.unmatched_topics
+  module: be-19
+  name: Topics ohne Gegenseite
+  one_liner: "Wie viele Topics haben nur Producer oder nur Consumer?"
+  definition: "Topics, die nur gesendet oder nur empfangen werden; null, wenn nicht auf beiden Seiten Topics erkannt
+    wurden."
+  unit: count
+  direction: lower_is_better
+  levels: [repo, system]
+  source: heuristic:be-19
