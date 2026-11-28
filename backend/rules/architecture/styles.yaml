@@ -1,0 +1,27 @@
+layered:
+  presentation: [application, persistence, domain, shared]
+  application: [persistence, domain, shared]
+  persistence: [domain, shared]
+  domain: [shared]
+  shared: []
+hexagonal:
+  infrastructure: [application, domain, shared]
+  application: [domain, shared]
+  domain: [shared]
+  shared: []
+clean:
+  presentation: [application, domain, shared]
+  infrastructure: [application, domain, shared]
+  application: [domain, shared]
+  domain: [shared]
+  shared: []
+feature_sliced:
+  feature: [shared]
+  shared: []
+mvc:
+  presentation: [application, domain]
+  application: [domain]
+  domain: []
+modular_monorepo:
+  package: [public_api]
+  public_api: []
