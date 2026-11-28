@@ -1,57 +1,98 @@
 # Finding rules of BE-15 (Abschnitt 13.6, 25). Owned by BE-15.
-# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
-# thresholds_ref and the explanation card, then set status: stable.
+# The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder; the real
+# steps always pass all variables.
 - id: KNO-001
   module: be-15
-  status: draft
-  title_template: 'Verwaister Hotspot: das Wissen ist gegangen'
-  summary_template: Für einen viel geänderten, komplexen Bereich ist niemand mehr aktiv, der ihn kennt.
+  title_template: 'Verwaister Hotspot: {{ name | default("Datei") }} kennt niemand Aktives mehr'
+  summary_template: '{% if path is defined %}{{ path }} ist ein Hotspot (Rang {{ rank }}, {{ revisions }} Änderungen im
+    Fenster), aber alle {{ authors }} Wissensträger sind seit über {{ inactive_days }} Tagen inaktiv{% if days is not none %}
+    (zuletzt vor {{ days }} Tagen){% endif %}. {% endif %}Für einen viel geänderten, komplexen Bereich ist niemand mehr
+    aktiv, der ihn kennt.'
   dimension: knowledge
   category: knowledge
   default_severity: high
   confidence: 1.0
+  thresholds_ref: grading/knowledge.yaml#inactive_days
   literature:
   - fritz2014
   - avelino2016
+  fix:
+    pattern: knowledge_transfer
+    template: 'Benenne eine verantwortliche Person für {{ name | default("die Datei") }}, lass sie die Datei mit Tests
+      absichern und dokumentiere die zentralen Entscheidungen, bevor weitere Änderungen anstehen.'
   explain:
     one_liner: Für einen viel geänderten, komplexen Bereich ist niemand mehr aktiv, der ihn kennt.
+    why_important: Wissensträger nach Degree of Authorship (Fritz et al. 2014); inaktiv heißt mehr als 180 Tage ohne
+      Commit vor dem HEAD-Datum.
 - id: KNO-002
   module: be-15
-  status: draft
-  title_template: Modul hängt an einer Person
-  summary_template: Fällt eine Person aus, kennt niemand mehr dieses Modul.
+  title_template: 'Modul {{ name | default("") }} hängt an einer Person'
+  summary_template: '{% if files is defined %}Truck Factor 1: Ohne die wichtigste Person wären {{ orphaned | pct(0) }} der
+    {{ files }} Dateien ohne Wissensträger.{% if inactive %} Diese Person ist seit über {{ inactive_days }} Tagen nicht
+    mehr aktiv.{% endif %}{% if islands %} {{ islands }} Hotspot(s) sind Wissensinseln (über 80 % der Änderungen von
+    einer Person).{% endif %} {% endif %}Fällt eine Person aus, kennt niemand mehr dieses Modul.'
   dimension: knowledge
   category: knowledge
   default_severity: medium
+  severity_rules:
+  - { when: "inactive is defined and inactive", severity: high }
   confidence: 1.0
+  thresholds_ref: grading/knowledge.yaml#truck_factor_coverage
   literature:
   - avelino2016
+  fix:
+    pattern: knowledge_transfer
+    template: 'Verteile das Wissen über {{ name | default("das Modul") }}: Pair-Programming, Reviews durch eine zweite
+      Person und kleine Änderungen von weiteren Teammitgliedern.'
   explain:
     one_liner: Fällt eine Person aus, kennt niemand mehr dieses Modul.
+    why_important: Truck Factor nach Avelino et al. 2016 (gierig, bis mehr als 50 % der Dateien verwaist sind).
 - id: KNO-003
   module: be-15
-  status: draft
-  title_template: 'Conway-Lücke: gekoppelte Module, getrennte Teams'
-  summary_template: Gekoppelte Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.
+  title_template: 'Conway-Lücke: {{ a_name | default("Modul") }} und {{ b_name | default("Modul") }} sind gekoppelt,
+    die Teams getrennt'
+  summary_template: '{% if a_authors is defined %}{% if dependencies is not none %}{{ dependencies }} Code-Abhängigkeiten
+    verbinden die Module{% else %}Die Module werden oft gemeinsam geändert{% endif %}, aber an ihnen arbeiten getrennte
+    Personengruppen ({{ a_authors }} bzw. {{ b_authors }} Autoren). Nur {{ coverage | pct(0) }} der nötigen
+    Abstimmungspaare haben innerhalb von {{ days }} Tagen am selben Modul gearbeitet (Proxy). {% endif %}Gekoppelte
+    Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.'
   dimension: knowledge
   category: knowledge
   default_severity: low
-  confidence: 1.0
+  severity_rules:
+  - { when: "coverage is defined and coverage == 0 and dependencies is not none and dependencies >= 10", severity: medium }
+  confidence: 0.7
+  thresholds_ref: grading/knowledge.yaml#conway_gap_coverage
   literature:
   - cataldo2008
   - conway1968
+  fix:
+    pattern: align_teams
+    template: 'Bringe die Teams von {{ a_name | default("beiden Modulen") }} und {{ b_name | default("") }} zusammen
+      (gemeinsame Reviews, klarer Schnittstellen-Vertrag) oder reduziere die Kopplung zwischen den Modulen.'
   explain:
     one_liner: Gekoppelte Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.
+    why_important: Sozio-technische Kongruenz nach Cataldo et al. 2008; tatsächliche Abstimmung ist hier nur ein Proxy
+      aus zeitnahen Änderungen am selben Modul.
 - id: KNO-004
   module: be-15
-  status: draft
-  title_template: 'Viele Köche: viele Gelegenheits-Autoren an einer häufig geänderten Datei'
-  summary_template: Viele Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.
+  title_template: 'Viele Köche: {{ name | default("Datei") }} hat viele Gelegenheits-Autoren'
+  summary_template: '{% if minor is defined %}{{ path }}: {{ minor }} von {{ contributors }} Autoren haben jeweils weniger
+    als 5 % der Änderungen beigetragen, bei {{ revisions }} Änderungen in den letzten {{ days }} Tagen. {% endif %}Viele
+    Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.'
   dimension: knowledge
   category: knowledge
   default_severity: low
-  confidence: 1.0
+  severity_rules:
+  - { when: "minor is defined and minor >= 8", severity: medium }
+  confidence: 0.8
+  thresholds_ref: grading/knowledge.yaml#many_cooks_min_minor_authors
   literature:
   - bird2011
+  fix:
+    pattern: assign_owner
+    template: 'Lege eine verantwortliche Person (CODEOWNERS) für {{ name | default("die Datei") }} fest, die Änderungen
+      reviewt.'
   explain:
     one_liner: Viele Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.
+    why_important: Bird et al. 2011 fanden mehr Fehler in Komponenten mit vielen Neben-Autoren (unter 5 % Anteil).

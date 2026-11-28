@@ -1,2 +1,132 @@
 # Metric catalog of BE-15 (Abschnitt 13.6). Owned by BE-15.
-[]
+- id: truck_factor
+  module: be-15
+  name: Truck Factor
+  one_liner: "Wie viele Personen dürften ausfallen, bis das Wissen über den Code verloren ist?"
+  definition: "Gierig: Die Person, die Autor (DOA) der meisten Dateien ist, wird entfernt, bis mehr als 50 % der Dateien
+    keinen Autor mehr haben. Gezählt werden die entfernten Personen (repo- und modulweise)."
+  unit: authors
+  direction: higher_is_better
+  levels: [repo, module]
+  literature: [avelino2016]
+- id: knowledge_loss_share
+  module: be-15
+  name: Wissensverlust
+  one_liner: "Welcher Anteil der Dateien hat keinen aktiven Wissensträger mehr?"
+  definition: "Anteil der Dateien, deren DOA-Autoren alle seit über 180 Tagen vor dem HEAD-Datum keinen Commit mehr
+    gemacht haben."
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo, module, file]
+  literature: [fritz2014, avelino2016]
+- id: module_authors
+  module: be-15
+  name: Wissensträger im Modul
+  one_liner: "Wie viele Personen sind Autor (DOA) mindestens einer Datei des Moduls?"
+  definition: "Anzahl verschiedener Personen mit normalisiertem DOA > 0,75 und absolutem DOA ≥ 3,293 in mindestens
+    einer Datei des Moduls. Personen nur gezählt, nie genannt."
+  unit: authors
+  direction: higher_is_better
+  levels: [module]
+  literature: [fritz2014]
+- id: top_author_share
+  module: be-15
+  name: Wissenskonzentration
+  one_liner: "Wie viel des Moduls kennt die wichtigste Person allein?"
+  definition: "Anteil der Dateien des Moduls, deren DOA-Autor die Person mit den meisten Autorschaften im Modul ist."
+  unit: ratio
+  direction: lower_is_better
+  levels: [module]
+  literature: [avelino2016]
+  source: heuristic:be-15
+- id: minor_contributors
+  module: be-15
+  name: Neben-Autoren
+  one_liner: "Wie viele Personen haben nur gelegentlich an der Datei gearbeitet?"
+  definition: "Anzahl der Personen mit weniger als 5 % der Änderungen an der Datei (gesamte Historie ohne Merges,
+    Bots und Massen-Commits)."
+  unit: authors
+  direction: lower_is_better
+  levels: [file]
+  literature: [bird2011]
+- id: knowledge_island_share
+  module: be-15
+  name: Wissensinsel
+  one_liner: "Hat bei einem Hotspot fast nur eine Person geändert?"
+  definition: "Änderungsanteil der Hauptperson an einem Hotspot-Kandidaten; gesetzt nur, wenn er über 80 % liegt."
+  unit: ratio
+  direction: lower_is_better
+  levels: [file]
+  literature: [bird2011]
+  source: heuristic:be-15
+- id: knowledge_islands
+  module: be-15
+  name: Wissensinseln
+  one_liner: "Wie viele Hotspots kennt im Wesentlichen nur eine Person?"
+  definition: "Anzahl der Hotspot-Kandidaten, an denen eine Person über 80 % der Änderungen gemacht hat."
+  unit: files
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-15
+- id: orphaned_hotspots
+  module: be-15
+  name: Verwaiste Hotspots
+  one_liner: "Wie viele Hotspots haben keinen aktiven Wissensträger mehr?"
+  definition: "Anzahl der Hotspot-Kandidaten (evolution.hotspots), deren DOA-Autoren alle seit über 180 Tagen inaktiv
+    sind."
+  unit: files
+  direction: lower_is_better
+  levels: [repo]
+  literature: [fritz2014]
+  source: heuristic:be-15
+- id: socio_technical_congruence
+  module: be-15
+  name: Sozio-technische Kongruenz (Proxy)
+  one_liner: "Stimmen sich die Personen ab, deren Code voneinander abhängt?"
+  definition: "Anteil der nötigen Abstimmungspaare (CR = TA·TD·TAᵀ auf Modulebene, Fenster 365 Tage), die innerhalb von
+    30 Tagen am selben Modul gearbeitet haben (Proxy für tatsächliche Abstimmung)."
+  formula: "\\frac{|CR \\wedge CA|}{|CR|}"
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  literature: [cataldo2008]
+- id: module_congruence
+  module: be-15
+  name: Kongruenz je Modul (Proxy)
+  one_liner: "Wie gut stimmen sich die Personen ab, die an diesem Modul oder abhängigen Modulen arbeiten?"
+  definition: "Sozio-technische Kongruenz eingeschränkt auf die Abstimmungspaare, die das Modul betreffen."
+  unit: ratio
+  direction: higher_is_better
+  levels: [module]
+  literature: [cataldo2008]
+- id: conway_gaps
+  module: be-15
+  name: Conway-Lücken
+  one_liner: "Wie viele gekoppelte Modulpaare werden von getrennten Personengruppen bearbeitet?"
+  definition: "Abhängige Modulpaare mit disjunkten Autorengruppen, von deren nötigen Abstimmungspaaren weniger als 50 %
+    zeitnah am selben Modul gearbeitet haben."
+  unit: pairs
+  direction: lower_is_better
+  levels: [repo]
+  literature: [cataldo2008, conway1968]
+  source: heuristic:be-15
+- id: changes_window
+  module: be-15
+  name: Änderungen (Fenster)
+  one_liner: "Wie oft wurde die Datei in den letzten 365 Tagen geändert?"
+  definition: "Anzahl der Commits (ohne Merges, Bots, Massen-Commits) im Fenster vor dem HEAD-Datum."
+  unit: commits
+  direction: neutral
+  levels: [file]
+  literature: [bird2011]
+- id: many_cooks_files
+  module: be-15
+  name: Dateien mit vielen Köchen
+  one_liner: "Wie viele häufig geänderte Dateien haben viele Gelegenheits-Autoren?"
+  definition: "Dateien mit mindestens drei Neben-Autoren (unter 5 % Anteil) und mindestens zehn Änderungen in den
+    letzten 365 Tagen."
+  unit: files
+  direction: lower_is_better
+  levels: [repo]
+  literature: [bird2011]
+  source: heuristic:be-15

@@ -1,5 +1,39 @@
 # Thresholds and rating support points of BE-15 (Abschnitt 13.6, BE-21). Every value needs a source:
 # a literature id, benchmark:<calibration_id> or heuristic:<adr-id>.
+# The knowledge sub-ratings (truck factor, knowledge loss, congruence) live in rules/grading/model.yaml (BE-21).
 module: be-15
-thresholds: {}
+thresholds:
+  doa_author_normalized:
+    value: 0.75
+    source: avelino2016
+    description: DOA-Autor einer Datei ab normalisiertem DOA > 0,75 …
+  doa_author_absolute:
+    value: 3.293
+    source: avelino2016
+    description: … und absolutem DOA ≥ 3,293.
+  truck_factor_coverage:
+    value: 0.5
+    source: avelino2016
+    description: Truck Factor = Personen, nach deren Wegfall mehr als 50 % der Dateien verwaist sind.
+  inactive_days:
+    value: 180
+    source: heuristic:be-15
+    description: Wissensverlust, wenn alle DOA-Autoren einer Datei seit über 180 Tagen (vor HEAD) inaktiv sind.
+  minor_contributor_share:
+    value: 0.05
+    source: bird2011
+    description: Neben-Autor mit weniger als 5 % der Änderungen einer Datei.
+  knowledge_island_share:
+    value: 0.8
+    source: heuristic:be-15
+    description: "[POC] Wissensinsel: Hotspot, an dem eine Person mehr als 80 % der Änderungen gemacht hat."
+  conway_gap_coverage:
+    value: 0.5
+    source: heuristic:be-15
+    description: KNO-003, wenn die Autorengruppen gekoppelter Module disjunkt sind und weniger als 50 % der nötigen
+      Abstimmungspaare innerhalb von 30 Tagen am selben Modul gearbeitet haben.
+  many_cooks_min_minor_authors:
+    value: 3
+    source: heuristic:be-15
+    description: KNO-004 ab drei Neben-Autoren und mindestens zehn Änderungen in den letzten 365 Tagen.
 sub_ratings: []
