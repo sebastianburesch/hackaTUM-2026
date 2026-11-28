@@ -1,8 +1,8 @@
-"""BE-25 · Timeline & Drift (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-25 · Timeline & Drift (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 26)."""
 
 from app.pipeline.step import PipelineStep
+from app.steps.timeline.drift import DriftStep
+from app.steps.timeline.series import TimelineStep
+from app.steps.timeline.view import TimelineViewStep
 
-STEPS: tuple[type[PipelineStep], ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (TimelineStep, DriftStep, TimelineViewStep)

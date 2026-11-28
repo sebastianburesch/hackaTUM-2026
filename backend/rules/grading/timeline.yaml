@@ -1,0 +1,27 @@
+# Thresholds of BE-25 (Abschnitt 13.6). Every value needs a source: a literature id, benchmark:<id> or
+# heuristic:<id>. The step parameters (analyze.drift) carry the same defaults; this file documents them for the
+# methodology view. No sub-ratings: timeline values do not enter the grade.
+module: be-25
+thresholds:
+  baseline_days:
+    value: 365
+    source: heuristic:be-25
+    description: Baseline-Band aus den Snapshots im Jahr vor dem Stichtag (Default 01.03.2025).
+  band_k:
+    value: 2.0
+    source: rousseeuw1993
+    description: Band = Median ± max(2 · 1,4826 · MAD, 5 % des Medians) (robuste Streuung, MAD-Skalierung 1,4826).
+  band_min_relative:
+    value: 0.05
+    source: heuristic:be-25
+    description: Mindestbreite des Bands 5 % des Medians, damit konstante Reihen nicht bei jeder Kleinigkeit driften.
+  min_baseline_points:
+    value: 2
+    source: heuristic:be-25
+    description: Ein Band braucht mindestens zwei Baseline-Punkte, sonst „zu wenige Daten“.
+  import_coverage_jump:
+    value: 0.15
+    source: heuristic:be-25
+    description: Springt die Import-Auflösungsrate zwischen zwei Snapshots um mehr als 15 Prozentpunkte, wird der
+      spätere Snapshot markiert und Drift auf ihm hat reduzierte Konfidenz.
+sub_ratings: []
