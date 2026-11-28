@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{ p.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ p.product }}">
+<title>{{ p.title }} – {{ p.subject }}</title>
+<style>
+{{ theme_css }}
+{{ css }}
+</style>
+</head>
+<body>
+<div class="page">
+<main class="summary">
+  <header class="head">
+    <span class="grade {{ p.grade_class }}" title="{{ t('grade') }}">{{ p.grade }}</span>
+    <div class="who">
+      <h1>{{ p.title }}: {{ p.subject }}</h1>
+      <div class="muted">
+        {{ t('commit') }}
+        {% for c in p.commits %}{% if p.commit_link and loop.length == 1 %}<a href="{{ p.commit_link }}"><code>{{ c.short }}</code></a>{% else %}<code title="{{ c.sha }}">{{ c.key ~ ' ' if c.key and loop.length > 1 }}{{ c.short }}</code>{% endif %}{{ ', ' if not loop.last }}{% endfor %}
+        · {{ t('date') }} {{ p.date }} · Score {{ p.score }} / 100
+      </div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="col">
+      <p class="verdict">{{ p.verdict }}</p>
+      {% if p.cap_reason %}<p class="small warning">{{ p.cap_reason }}</p>{% endif %}
+      <h2>{{ t('summary') }}</h2>
+      <ul class="summary-list">{% for s in p.summary %}<li>{{ s }}</li>{% endfor %}</ul>
+      <h2>{{ t('dimensions') }}</h2>
+      {% for d in p.dimensions %}
+      <div class="dim">
+        <span>{{ d.label }}{% if d.not_iso %} <span class="badge">{{ t('not_iso') }}</span>{% endif %}</span>
+        <span class="grade small-grade {{ d.grade_class }}">{{ d.grade }}</span>
+        <span class="bar"><span style="width: {{ d.width }}%"></span></span>
+        <span class="num">{{ d.score }}</span>
+        {% if d.trend != '–' %}<span class="trend">{{ d.trend }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    <section class="col">
+      <h2>{{ t('top') }}</h2>
+      {% if p.top %}
+      <table>
+        <thead><tr><th>{{ t('rank') }}</th><th>{{ t('finding') }}</th><th>{{ t('impact') }}</th><th>{{ t('effort') }}</th></tr></thead>
+        <tbody>
+        {% for f in p.top %}
+          <tr>
+            <td class="num">{{ f.rank }}</td>
+            <td>{% if f.link %}<a href="{{ f.link }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}
+              {% if f.candidate %}<span class="badge">{{ t('candidate') }}</span>{% endif %}
+              <div class="small muted">{{ f.rule }} · {{ f.dimension }} · {{ f.location }}</div></td>
+            <td class="num">{{ f.impact }}</td>
+            <td class="num">{{ f.effort }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<p class="muted">{{ t('no_findings') }}</p>{% endif %}
+      <h2 style="margin-top: 3mm">{{ t('drift') }}</h2>
+      <div class="box">
+        {% if p.drift %}<p>{{ p.drift }}</p>{% else %}<p class="muted">{{ t('drift_missing') }}</p>{% endif %}
+        {% for d in p.drift_rows %}<div class="small drift-{{ d.status }}">{{ d.metric }}: {{ d.delta }}</div>{% endfor %}
+      </div>
+      {% if p.plan_statement %}
+      <h2>{{ t('plan_teaser') }}</h2>
+      <p>{{ p.plan_statement }} <span class="small muted">({{ t('expected') }})</span></p>
+      {% endif %}
+    </section>
+    <section class="col">
+      <h2>{{ t('map') }}</h2>
+      {% if p.map %}<img class="map" src="{{ p.map }}" alt="{{ t('map') }}">{% else %}<p class="muted">{{ t('map_missing') }}</p>{% endif %}
+      <p class="small muted">{{ p.architecture }}</p>
+    </section>
+  </div>
+  <footer class="foot">
+    <div><b>{{ t('method') }}:</b> {{ p.footer.promise }}</div>
+    <div><b>{{ t('commit') }}:</b> {% for c in p.commits %}<code>{{ c.sha }}</code>{{ ', ' if not loop.last }}{% endfor %}</div>
+    <div><b>{{ t('tools') }}:</b> {{ p.footer.tools }}</div>
+    <div><b>{{ t('data') }}:</b> {{ p.footer.data }}</div>
+    <div><b>{{ t('robustness') }}:</b> {{ p.footer.robustness }}</div>
+    <div><b>{{ t('ai_cost') }}:</b> {{ p.footer.ai }}</div>
+    <div><b>{{ t('coverage') }}:</b> {{ p.footer.coverage }}</div>
+    <div>{{ p.footer.generated }}</div>
+    {% if p.footer.stubbed %}<div class="warning">{{ p.footer.stubbed }}</div>{% endif %}
+  </footer>
+</main>
+{% if appendix %}
+<div class="appendix">
+  <h1>{{ t('appendix') }}</h1>
+  {% if p.fix_first %}
+  <section>
+    <h2>{{ t('fix_first') }}</h2>
+    <table>
+      <thead><tr><th>{{ t('rank') }}</th><th>{{ t('finding') }}</th><th>{{ t('rule') }}</th><th>{{ t('dimension') }}</th><th>{{ t('severity') }}</th><th class="num">{{ t('bundled') }}</th><th class="num">Prio</th></tr></thead>
+      <tbody>
+      {% for f in p.fix_first %}
+        <tr><td class="num">{{ f.rank }}</td><td>{% if f.link %}<a href="{{ f.link }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</td><td>{{ f.rule }}</td><td>{{ f.dimension }}</td><td class="sev-{{ f.severity }}">{{ f.severity }}</td><td class="num">{{ f.bundled }}</td><td class="num">{{ f.priority }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+  <section>
+    <h2>{{ t('plan') }}</h2>
+    {% if p.plan %}
+    <table>
+      <thead><tr><th>{{ t('rank') }}</th><th>{{ t('measure') }}</th><th>{{ t('expected') }}</th><th>Σ</th><th>{{ t('effort') }}</th><th>{{ t('assumptions') }}</th></tr></thead>
+      <tbody>
+      {% for m in p.plan %}
+        <tr><td class="num">{{ m.rank }}</td><td>{{ m.title }}</td><td class="num">{{ m.impact }}</td><td class="num">{{ m.cumulative }}</td><td class="num">{{ m.effort }}</td><td class="small">{{ m.assumptions }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">{{ t('no_measures') }}</p>{% endif %}
+  </section>
+  <section>
+    <h2>{{ t('security') }}</h2>
+    {% if p.vulns %}
+    <table>
+      <thead><tr><th>{{ t('package') }}</th><th>{{ t('vuln_id') }}</th><th>{{ t('severity') }}</th><th>{{ t('reach') }}</th><th>{{ t('fixed_in') }}</th></tr></thead>
+      <tbody>
+      {% for v in p.vulns %}
+        <tr><td>{{ v.package }}</td><td>{{ v.id }}</td><td class="sev-{{ v.severity }}">{{ v.severity }}</td><td>{{ v.reach }}</td><td>{{ v.fixed }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">{{ t('no_vulns') }}</p>{% endif %}
+    {% for n in p.security_notes %}<p class="small muted">{{ n }}</p>{% endfor %}
+  </section>
+</div>
+{% endif %}
+</div>
+</body>
+</html>
