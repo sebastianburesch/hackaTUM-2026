@@ -1,0 +1,50 @@
+{
+  "name": "reposcope-vscode",
+  "displayName": "RepoScope",
+  "description": "Kritische Stellen der lokalen Codebasis aus RepoScope-Analysen – Diagnostics, CodeLens, Hover und Maßnahmenplan. Liest nur Analyse-Ergebnisse, führt keinen Projektcode aus.",
+  "version": "0.1.0",
+  "publisher": "reposcope",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "vscode": "^1.68.0" },
+  "categories": ["Linters", "Visualization"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["workspaceContains:.git", "onCommand:reposcope.refresh", "onView:reposcope.overview"],
+  "contributes": {
+    "configuration": {
+      "title": "RepoScope",
+      "properties": {
+        "reposcope.serverUrl": { "type": "string", "default": "http://localhost:8080", "description": "URL der RepoScope-Instanz (ohne /api/v1)." },
+        "reposcope.showCodeLens": { "type": "boolean", "default": true, "description": "CodeLens über den betroffenen Zeilen anzeigen." },
+        "reposcope.minSeverity": { "type": "string", "enum": ["info", "low", "medium", "high", "critical"], "default": "low", "description": "Findings unterhalb dieser Schwere ausblenden." },
+        "reposcope.source": { "type": "string", "default": "server", "description": "\"server\" oder Pfad zu einer lokalen findings.json bzw. SARIF-Datei (Offline-Betrieb, relativ zum Workspace)." }
+      }
+    },
+    "commands": [
+      { "command": "reposcope.refresh", "title": "RepoScope: Aktualisieren" },
+      { "command": "reposcope.openReport", "title": "RepoScope: Report im Browser öffnen" },
+      { "command": "reposcope.showFinding", "title": "RepoScope: Finding anzeigen …" },
+      { "command": "reposcope.analyzeHead", "title": "RepoScope: Aktuellen Commit analysieren" },
+      { "command": "reposcope.setToken", "title": "RepoScope: API-Token setzen" }
+    ],
+    "views": { "explorer": [{ "id": "reposcope.overview", "name": "RepoScope" }] },
+    "colors": [
+      { "id": "reposcope.severityCritical", "description": "Kritische Findings", "defaults": { "light": "#b91c1c", "dark": "#f87171", "highContrast": "#f87171" } },
+      { "id": "reposcope.severityHigh", "description": "Findings mit hoher Schwere", "defaults": { "light": "#c2410c", "dark": "#fb923c", "highContrast": "#fb923c" } },
+      { "id": "reposcope.severityMedium", "description": "Findings mittlerer Schwere", "defaults": { "light": "#b45309", "dark": "#fbbf24", "highContrast": "#fbbf24" } },
+      { "id": "reposcope.severityLow", "description": "Findings niedriger Schwere", "defaults": { "light": "#475569", "dark": "#9aabc4", "highContrast": "#9aabc4" } }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node16 --external:vscode --format=cjs --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "tsc -p tsconfig.test.json && node --test out-test/test",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "16.18.126",
+    "@types/vscode": "1.68.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
