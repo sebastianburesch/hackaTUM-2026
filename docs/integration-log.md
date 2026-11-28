@@ -104,3 +104,13 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
   when `lift` is null. Needs a minimum bugfix count before a lift is reported (Abschnitt 2.5).
 - Not yet wired: LLM uses 2–4 (executive summary, comparison reasoning, measure suggestions) in BE-24/26/22;
   `dot`, jscpd and the linters are not installed on dev machines, so frontend fixtures show the reduced variants.
+
+## 2026-11-28 – OPS-01 Benchmark, Precompute, Performance (agent 3)
+
+- Merged `mod/ops-01`: `tools/benchmark/` (`cli.py benchmark|precompute|self-analyze`, Kalibrierung nach
+  alves2010/2011, Performance-Bericht), `benchmark/repos.yaml` (46 Repos), `benchmark/precompute.yaml`
+  (Artemis, Keycloak, ThingsBoard), Makefile-Ziele (CCR-0140).
+- Self-Analyse grün bis auf Abnahme 33: 10 `ARCH-*`-Findings (ARCH-005/006/008/009, Liste in `docs/modules/ops-01.md`),
+  Jaccard 1,0, 1,6 min Erst-, 0,7 min Folgeanalyse.
+- Benchmark-Lauf und Precompute auf den großen Repos noch nicht ausgeführt; `calibration.json` wird erst nach
+  CCR-0140 (BE-21) gelesen.

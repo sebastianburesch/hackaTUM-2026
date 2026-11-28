@@ -1,0 +1,21 @@
+# Precomputed demo repositories (OPS-01, Abschnitt 31/33): Artemis and two additional repositories with
+# ≥ 2 years of history and ≥ 300k LOC without assets (checked at run time from `metrics.loc` = scc and
+# `history.commits`; a repo that misses a criterion fails `make precompute`).
+# Runs against the stack's database when DATABASE_URL/DATA_DIR are set (inside the worker image), so the API serves
+# the results; locally without them everything stays in memory (dry run for runtimes).
+criteria: { min_loc: 300000, min_history_years: 2 }
+presets: [ai-march-2025]               # comparison preset "Vor/nach KI (März 2025)" (BE-26)
+exports: [pptx, sarif, report_html, report_pdf]
+repos:
+  - { name: artemis, project_name: Artemis, url: https://github.com/ls1intum/Artemis }
+  - { name: keycloak, project_name: Keycloak, url: https://github.com/keycloak/keycloak }
+  - { name: thingsboard, project_name: ThingsBoard, url: https://github.com/thingsboard/thingsboard }
+# Runtime budgets in seconds, summed over all snapshots of the matching steps (`*` = whole analysis).
+# heuristic:ops-01 start values from Abschnitt 31 ("< 30 min per repo on 2 cores"); tighten after the first run.
+budgets_s:
+  "*": 1800
+  "repo.*": 300
+  "parse.*": 600
+  "analyze.timeline": 600
+  "analyze.security*": 300
+  "explain.*": 120

@@ -100,14 +100,14 @@ fixtures-frontend: ## Record real API responses as MSW fixtures (+ rounding pari
 pptx-template: ## Generic PPTX template (EX-01, Abschnitt 32)
 	$(UV) python -m app.renderers.pptx ../packages/design-tokens/dist/pptx-theme.json
 
-benchmark: ## Calibration benchmark (OPS-01)
-	@echo "benchmark is provided by OPS-01 (tools/benchmark)" && exit 1
+benchmark: ## Calibration benchmark → backend/rules/grading/calibration.json (OPS-01, hours; ARGS="--limit 5")
+	$(UV) python ../tools/benchmark/cli.py benchmark $(ARGS)
 
-precompute: ## Precompute the demo repositories (OPS-01)
-	@echo "precompute is provided by OPS-01 (tools/benchmark)" && exit 1
+precompute: ## Precompute Artemis + 2 repos incl. robustness, preset, exports (OPS-01; run in the worker image)
+	$(UV) python ../tools/benchmark/cli.py precompute $(ARGS)
 
-self-analyze: ## Dogfooding: analyse this repository (OPS-01)
-	@echo "self-analyze is provided by OPS-01" && exit 1
+self-analyze: ## Dogfooding: analyse this repository, fails on ARCH-* findings (OPS-01)
+	$(UV) python ../tools/benchmark/cli.py self-analyze $(ARGS)
 
 # --- CI aggregate ----------------------------------------------------------------------------------------------------
 ci: lint typecheck test contracts canary determinism ## Everything the PR pipeline runs (except Docker/e2e)
