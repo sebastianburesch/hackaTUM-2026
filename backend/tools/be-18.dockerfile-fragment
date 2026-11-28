@@ -1,9 +1,52 @@
-# BE-18 · Security – tool installation for the worker image (Abschnitt 19.2). Owned by BE-18.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# BE-18 · Security – gitleaks, opengrep (+ pinned opengrep-rules pack), trivy. Owned by BE-18.
+# Release assets and hashes (GitHub release asset digests, checked 2026-11-28):
+#   https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
+#   https://github.com/opengrep/opengrep/releases/tag/v1.33.1
+#   https://github.com/aquasecurity/trivy/releases/tag/v0.76.2
+#   https://github.com/opengrep/opengrep-rules/tree/f1d2b562b414783763fd02a6ed2736eaed622efa
+# osv-scanner is intentionally not installed: OSV data is fetched through the DataSnapshotPort (see docs/modules/be-18.md).
+# The opengrep-rules pack is LGPL-2.1 with the "Commons Clause" (no selling) [VERIFIZIEREN: Lizenz vor kommerzieller
+# Nutzung]; only the language rule folders used by analyze.security.sast are extracted (YAML rule files only).
+ARG TARGETARCH
+ARG GITLEAKS_VERSION=8.30.1
+ARG GITLEAKS_AMD64_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+ARG GITLEAKS_ARM64_SHA256=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+ARG OPENGREP_VERSION=1.33.1
+ARG OPENGREP_AMD64_SHA256=46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808
+ARG OPENGREP_ARM64_SHA256=d1433f63a90b8bc0b6ad4b498a13b372b856ce9a754a43484ba4920fe2d76dcf
+ARG OPENGREP_RULES_COMMIT=f1d2b562b414783763fd02a6ed2736eaed622efa
+ARG OPENGREP_RULES_SHA256=9a5f1cd5c625418cc1c776120123e2d4371df9bb66e099426b17c3488e13619d
+ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_AMD64_SHA256=bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+ARG TRIVY_ARM64_SHA256=ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3
+RUN case "${TARGETARCH}" in \
+      amd64) gl_arch=x64; gl_sha=${GITLEAKS_AMD64_SHA256}; og_arch=x86; og_sha=${OPENGREP_AMD64_SHA256}; tv_arch=64bit; tv_sha=${TRIVY_AMD64_SHA256} ;; \
+      arm64) gl_arch=arm64; gl_sha=${GITLEAKS_ARM64_SHA256}; og_arch=aarch64; og_sha=${OPENGREP_ARM64_SHA256}; tv_arch=ARM64; tv_sha=${TRIVY_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${gl_arch}.tar.gz" \
+ && echo "${gl_sha}  /tmp/gitleaks.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/gitleaks \
+ && tar -xzf /tmp/gitleaks.tar.gz -C /opt/tools/gitleaks gitleaks \
+ && rm /tmp/gitleaks.tar.gz \
+ && register-tool gitleaks /opt/tools/gitleaks/gitleaks "${GITLEAKS_VERSION}" --version-args version \
+ && mkdir -p /opt/tools/opengrep \
+ && curl -fsSL -o /opt/tools/opengrep/opengrep "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_manylinux_${og_arch}" \
+ && echo "${og_sha}  /opt/tools/opengrep/opengrep" | sha256sum -c - \
+ && chmod 0755 /opt/tools/opengrep/opengrep \
+ && register-tool opengrep /opt/tools/opengrep/opengrep "${OPENGREP_VERSION}" --version-args --version \
+ && curl -fsSL -o /tmp/opengrep-rules.tar.gz "https://codeload.github.com/opengrep/opengrep-rules/tar.gz/${OPENGREP_RULES_COMMIT}" \
+ && echo "${OPENGREP_RULES_SHA256}  /tmp/opengrep-rules.tar.gz" | sha256sum -c - \
+ && mkdir -p /app/rules/security/opengrep-rules \
+ && tar -xzf /tmp/opengrep-rules.tar.gz -C /app/rules/security/opengrep-rules --strip-components=1 --wildcards \
+      --exclude='*.test.yaml' --exclude='*.fixed.*' \
+      '*/LICENSE' '*/python/*.yaml' '*/java/*.yaml' '*/javascript/*.yaml' '*/typescript/*.yaml' '*/go/*.yaml' \
+      '*/kotlin/*.yaml' '*/csharp/*.yaml' '*/php/*.yaml' '*/ruby/*.yaml' '*/scala/*.yaml' '*/rust/*.yaml' \
+      '*/c/*.yaml' '*/swift/*.yaml' \
+ && rm /tmp/opengrep-rules.tar.gz \
+ && curl -fsSL -o /tmp/trivy.tar.gz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-${tv_arch}.tar.gz" \
+ && echo "${tv_sha}  /tmp/trivy.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/trivy \
+ && tar -xzf /tmp/trivy.tar.gz -C /opt/tools/trivy trivy \
+ && rm /tmp/trivy.tar.gz \
+ && register-tool trivy /opt/tools/trivy/trivy "${TRIVY_VERSION}" --version-args --version
