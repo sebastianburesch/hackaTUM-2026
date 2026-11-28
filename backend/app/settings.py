@@ -65,6 +65,8 @@ class Settings:
     llm_price_output_per_mtok_eur: float = 0.0
     github_token: str | None = None
     gitlab_token: str | None = None
+    public_base_url: str | None = None
+    """Absolute URL of the web UI (e.g. https://reposcope.example); used for links in exports (CCR-0131)."""
     allow_local_sources: bool = False
     """Tests only: jobs may clone from a local fixture path (file protocol enabled for that clone only)."""
     local_source_roots: tuple[Path, ...] = ()
@@ -151,6 +153,7 @@ def load_settings() -> Settings:
         llm_price_output_per_mtok_eur=_float("LLM_PRICE_OUTPUT_PER_MTOK_EUR", 0.0),
         github_token=_str("GITHUB_TOKEN"),
         gitlab_token=_str("GITLAB_TOKEN"),
+        public_base_url=_str("PUBLIC_BASE_URL"),
         allow_local_sources=_bool("ALLOW_LOCAL_SOURCES", False),
         local_source_roots=tuple(Path(x) for x in (_str("LOCAL_SOURCE_ROOTS", "") or "").split(",") if x),
         pipeline_stub_fixture=_str("PIPELINE_STUB_FIXTURE"),

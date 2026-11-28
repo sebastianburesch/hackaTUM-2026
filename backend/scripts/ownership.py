@@ -69,9 +69,13 @@ EXTRA: dict[str, list[str]] = {
     "be-22": ["backend/app/domain/simulation/**"],
     "be-23": ["backend/app/adapters/llm/**", "backend/app/worker/handlers/judge_finding.py"],
     "be-26": ["backend/rules/filters/ai_markers.yaml", "backend/app/worker/handlers/compare.py"],
-    "ex-01": ["backend/app/worker/handlers/export_pptx.py"],
-    "ex-02": ["backend/app/worker/handlers/export_sarif.py"],
-    "ex-03": ["backend/app/worker/handlers/export_report.py"],
+    "ex-01": ["backend/app/worker/handlers/export_pptx.py", "backend/tests/unit/pptx/**"],
+    "ex-02": [
+        "backend/app/worker/handlers/export_sarif.py",
+        "backend/tests/unit/sarif/**",
+        "backend/tests/fixtures/sarif-2.1.0.schema.json",
+    ],
+    "ex-03": ["backend/app/worker/handlers/export_report.py", "backend/tests/unit/report/**"],
     "ex-04": ["vscode-extension/**"],
     "ops-01": ["tools/benchmark/**", "benchmark/**"],
 }

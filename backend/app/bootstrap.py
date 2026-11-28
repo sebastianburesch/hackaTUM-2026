@@ -231,7 +231,17 @@ def build_backend(
         tools, settings.repo_cache_dir, max_size_bytes=int(settings.max_repo_size_gb * 1024**3), lock=lock
     )
     llm = create_llm_client(
-        settings.llm_provider, {"model": settings.llm_model, "base_url": settings.llm_base_url}
+        settings.llm_provider,
+        {
+            "model": settings.llm_model,
+            "model_cheap": settings.llm_model_cheap,
+            "api_key": settings.llm_api_key,
+            "base_url": settings.llm_base_url,
+            "price_input_per_mtok_eur": settings.llm_price_input_per_mtok_eur,
+            "price_output_per_mtok_eur": settings.llm_price_output_per_mtok_eur,
+            "daily_budget_eur": settings.llm_daily_budget_eur,
+            "llm_calls": metadata.llm_calls,
+        },
     )
     service = AnalysisService(
         metadata,

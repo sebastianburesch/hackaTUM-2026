@@ -98,7 +98,7 @@ fixtures-frontend: ## Record real API responses as MSW fixtures (+ rounding pari
 	$(UV) python -m scripts.export_frontend_fixtures
 
 pptx-template: ## Generic PPTX template (EX-01, Abschnitt 32)
-	@echo "pptx-template is provided by EX-01 (app/renderers/pptx)" && exit 1
+	$(UV) python -m app.renderers.pptx ../packages/design-tokens/dist/pptx-theme.json
 
 benchmark: ## Calibration benchmark (OPS-01)
 	@echo "benchmark is provided by OPS-01 (tools/benchmark)" && exit 1

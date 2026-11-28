@@ -1,6 +1,6 @@
 # CCR-0123 – LLM client wiring (settings, `llm_calls`, cost on responses)
 
-**Requested by:** be-23 · **Status:** proposed · **Date:** 2026-11-28
+**Requested by:** be-23 · **Status:** accepted (integrator, 2026-11-28) · **Date:** 2026-11-28
 
 ## Motivation
 BE-23 ships `GovernedLlmClient` (cache by `prompt_hash`, daily € budget guard, per-call cost records) around the

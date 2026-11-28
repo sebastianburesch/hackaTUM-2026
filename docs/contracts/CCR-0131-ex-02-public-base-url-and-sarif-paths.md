@@ -1,6 +1,6 @@
 # CCR-0131 – EX-02: `PUBLIC_BASE_URL` setting (SARIF `helpUri`) and test-path ownership
 
-**Requested by:** ex-02 · **Status:** proposed · **Date:** 2026-11-28
+**Requested by:** ex-02 · **Status:** accepted (integrator, 2026-11-28) · **Date:** 2026-11-28
 
 ## Motivation
 1. The Steckbrief requires `rules[].helpUri` pointing to the methodology page. SARIF `helpUri` must be an absolute

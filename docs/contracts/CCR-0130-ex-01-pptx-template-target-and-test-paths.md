@@ -1,6 +1,6 @@
 # CCR-0130 – EX-01: `make pptx-template` target and test paths for renderer modules
 
-**Requested by:** ex-01 · **Status:** proposed · **Date:** 2026-11-28
+**Requested by:** ex-01 · **Status:** accepted (integrator, 2026-11-28) · **Date:** 2026-11-28
 
 ## Motivation
 1. The backbone `Makefile` target `pptx-template` still prints "provided by EX-01" and exits 1. EX-01 now ships
