@@ -40,6 +40,7 @@ def main() -> None:
                 fixtures_dir=FIXTURE_ARTIFACTS,
                 git_hardening_dir=root / "hardening",
                 allow_local_sources=True,
+                offline_mode=True,  # recordings must not depend on the network (OSV, registries, Codecov)
                 local_source_roots=(root / "repos",),
                 pipeline_stub_fixture="layered-java",
                 pipeline_stub_fixture_system="fullstack-system",

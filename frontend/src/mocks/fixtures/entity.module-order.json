@@ -40,7 +40,9 @@
   "span": null
  },
  "findingFingerprints": [
-  "c9514daed081a9bc"
+  "c9514daed081a9bc",
+  "660795ad6b1bcfc3",
+  "4ffad8c138eeff09"
  ],
  "metrics": [
   {
@@ -100,6 +102,21 @@
   },
   {
    "entityId": "module:order",
+   "metricId": "knowledge_loss_share",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "module_authors",
+   "value": 2.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "module_congruence",
+   "value": 0.0
+  },
+  {
+   "entityId": "module:order",
    "metricId": "module_file_count",
    "value": 5.0
   },
@@ -117,6 +134,31 @@
    "entityId": "module:order",
    "metricId": "propagation_cost",
    "value": 0.375
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "static_reference_share",
+   "value": 0.25
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "style_consistency",
+   "value": 1.0
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "test_ratio",
+   "value": 0.1
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "top_author_share",
+   "value": 0.8
+  },
+  {
+   "entityId": "module:order",
+   "metricId": "truck_factor",
+   "value": 1.0
   },
   {
    "entityId": "module:order",

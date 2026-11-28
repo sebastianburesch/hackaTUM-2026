@@ -3,41 +3,35 @@
   {
    "bundled": [],
    "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "8484235601badb5f",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "C",
-    "toScore": 58.6
-   },
+   "effort": "S",
+   "fingerprint": "42165050b463e231",
+   "impact": null,
    "isCandidate": false,
-   "primaryEntity": "dep:npm:@petshop/shared-model",
+   "primaryEntity": "file:frontend/src/app/owners/owner-list.component.ts",
    "primarySpan": {
-    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "endLine": 3,
-    "path": "backend/shared-model/package.json",
-    "repo": "backend",
-    "startLine": 3
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 9,
+    "path": "frontend/src/app/owners/owner-list.component.ts",
+    "repo": "frontend",
+    "startLine": 9
    },
    "rank": null,
-   "ruleId": "SYS-002",
+   "ruleId": "PAT-001",
    "severity": "medium",
-   "summary": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
-   "title": "Abweichende Versionen einer gemeinsamen Library",
+   "summary": "Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "subscribe() ohne unsubscribe/takeUntil (1× in app)",
    "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.25,
+  "confidence": 0.0,
   "dimension": "modifiability",
-  "grade": "A",
-  "rating": 5.5,
-  "reason": "Änderbarkeit: Note A, maßgeblich Duplikation (0 %). Konfidenz 25 %.",
-  "score": 100.0,
+  "grade": null,
+  "rating": null,
+  "reason": "Änderbarkeit ist nicht bewertet – es fehlen Change Amplification (Median), Duplikation und Anteil versteckter Kopplung.",
+  "score": null,
   "subRatings": [
    {
     "contributors": [],
@@ -50,9 +44,9 @@
    {
     "contributors": [],
     "metricId": "grading.duplicated_line_share",
-    "rating": 5.5,
+    "rating": null,
     "source": "heitlager2007",
-    "value": 0.0,
+    "value": null,
     "weight": 1.0
    },
    {
@@ -140,9 +134,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.duplicated_line_share",
-    "rating": 5.5,
+    "rating": null,
     "source": "heitlager2007",
-    "value": 0.0,
+    "value": null,
     "weight": 1.0
    }
   },

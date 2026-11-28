@@ -4,40 +4,90 @@
    "bundled": [],
    "dimension": "testability",
    "effort": "M",
-   "fingerprint": "13054939e2f0022a",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
+   "fingerprint": "7740781b00d27a68",
+   "impact": null,
    "isCandidate": false,
-   "primaryEntity": "module:payment",
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 1,
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 12
+   },
+   "rank": null,
+   "ruleId": "PAT-001",
+   "severity": "medium",
+   "summary": "Felder, die der Container per Reflection setzt, lassen sich im Test nur mit Framework oder Reflection befüllen und verstecken Abhängigkeiten. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "Feldinjektion mit @Autowired (1× in payment)",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "testability",
+   "effort": "S",
+   "fingerprint": "fc3a6fe3aeaf814b",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 58.67158
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/Payment.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
     "path": "src/main/java/de/example/shop/payment/Payment.java",
     "repo": "",
     "startLine": 1
    },
    "rank": null,
    "ruleId": "TST-001",
-   "severity": "medium",
-   "summary": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).",
-   "title": "Modul ohne Testreferenzen",
+   "severity": "low",
+   "summary": "Keine der 3 Produktivdateien (101 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "title": "payment ohne Testreferenzen",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "testability",
+   "effort": "S",
+   "fingerprint": "60ea3980c2873b8e",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 58.67158
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/customer/Customer.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 8,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "TST-001",
+   "severity": "low",
+   "summary": "Keine der 3 Produktivdateien (42 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "title": "customer ohne Testreferenzen",
    "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.5,
+  "confidence": 0.75,
   "dimension": "testability",
   "grade": "E",
-  "rating": 0.750814,
-  "reason": "Testbarkeit: Note E, maßgeblich Test-Ratio (3 %). Konfidenz 50 %.",
-  "score": 5.01628,
+  "rating": 0.667209,
+  "reason": "Testbarkeit: Note E, maßgeblich Test-Koevolution (0 %). Konfidenz 75 %.",
+  "score": 3.34418,
   "subRatings": [
    {
     "contributors": [],
@@ -58,16 +108,16 @@
    {
     "contributors": [],
     "metricId": "grading.test_coevolution",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    },
    {
     "contributors": [
      "module:app",
      "module:customer",
-     "module:inventory"
+     "module:inventory/api"
     ],
     "metricId": "grading.test_ratio",
     "rating": 0.689127,
@@ -171,9 +221,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.test_coevolution",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    }
   },
@@ -192,9 +242,9 @@
      "values": {}
     },
     {
-     "entityId": "module:inventory",
+     "entityId": "module:inventory/api",
      "findingFingerprints": [],
-     "label": "inventory",
+     "label": "api",
      "values": {}
     }
    ],
@@ -222,7 +272,7 @@
     "contributors": [
      "module:app",
      "module:customer",
-     "module:inventory"
+     "module:inventory/api"
     ],
     "metricId": "grading.test_ratio",
     "rating": 0.689127,

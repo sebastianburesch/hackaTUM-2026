@@ -4,14 +4,21 @@
    "inCycle": false,
    "isViolation": false,
    "source": "module:customer",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
+   "weight": 1.0
+  },
+  {
+   "inCycle": false,
+   "isViolation": false,
+   "source": "module:inventory/internal",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
    "inCycle": false,
    "isViolation": false,
    "source": "module:order",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
@@ -25,7 +32,7 @@
    "inCycle": false,
    "isViolation": false,
    "source": "module:payment",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
@@ -39,14 +46,14 @@
    "inCycle": false,
    "isViolation": false,
    "source": "module:reporting",
-   "target": "module:inventory",
+   "target": "module:inventory/internal",
    "weight": 1.0
   },
   {
    "inCycle": false,
    "isViolation": false,
    "source": "module:shipping",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   }
  ],
@@ -54,17 +61,11 @@
   {
    "bundled": [],
    "dimension": "modularity",
-   "effort": "M",
+   "effort": null,
    "fingerprint": "c9514daed081a9bc",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 54.8
-   },
+   "impact": null,
    "isCandidate": false,
-   "primaryEntity": "module:order",
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
     "endLine": 4,
@@ -72,74 +73,84 @@
     "repo": "",
     "startLine": 4
    },
-   "rank": 1,
+   "rank": null,
    "ruleId": "ARCH-001",
-   "severity": "high",
+   "severity": "medium",
    "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "Module hängen im Kreis voneinander ab",
+   "title": "order und payment hängen voneinander ab",
    "verdict": null
   },
   {
    "bundled": [],
-   "dimension": "modifiability",
-   "effort": "S",
-   "fingerprint": "810aef7b0bdd7d0b",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
+   "dimension": "modularity",
+   "effort": null,
+   "fingerprint": "43c8b786c9cafca3",
+   "impact": null,
    "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderController.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 12,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "endLine": 20,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
     "repo": "",
-    "startLine": 11
+    "startLine": 17
    },
-   "rank": 2,
-   "ruleId": "PAT-001",
+   "rank": null,
+   "ruleId": "ARCH-009",
    "severity": "medium",
-   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "Fehleranfälliges Code-Muster",
+   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+   "title": "Datenmodell sickert in die API",
    "verdict": null
   },
   {
    "bundled": [],
-   "dimension": "analysability",
-   "effort": "S",
-   "fingerprint": "d0fa19357873cba6",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
-   "isCandidate": false,
+   "dimension": "modularity",
+   "effort": null,
+   "fingerprint": "660795ad6b1bcfc3",
+   "impact": null,
+   "isCandidate": true,
    "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 40,
+    "endLine": 84,
     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
     "repo": "",
-    "startLine": 39
+    "startLine": 1
    },
-   "rank": 3,
-   "ruleId": "PAT-001",
-   "severity": "medium",
-   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "Fehleranfälliges Code-Muster",
+   "rank": null,
+   "ruleId": "ARCH-008",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "title": "Datei liegt vermutlich im falschen Modul",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": null,
+   "fingerprint": "2afe91ec49d84c8b",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "file:src/main/java/de/example/shop/reporting/ReportService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 13,
+    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "ARCH-008",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "title": "Datei liegt vermutlich im falschen Modul",
    "verdict": null
   }
  ],
  "cycles": [
   {
-   "findingFingerprint": "c9514daed081a9bc",
-   "isRuntime": true,
+   "findingFingerprint": null,
+   "isRuntime": false,
    "members": [
     "module:order",
     "module:payment"
@@ -148,11 +159,12 @@
  ],
  "heaviestModules": [
   {
-   "entityId": "module:payment",
+   "entityId": "module:inventory/api",
    "findingFingerprints": [],
-   "label": "payment",
+   "label": "inventory/api",
    "values": {
-    "loc_code": 101.0
+    "fan_in": 5.0,
+    "pagerank": 0.367202
    }
   },
   {
@@ -160,7 +172,35 @@
    "findingFingerprints": [],
    "label": "order",
    "values": {
-    "loc_code": 88.0
+    "fan_in": 1.0,
+    "pagerank": 0.13338
+   }
+  },
+  {
+   "entityId": "module:payment",
+   "findingFingerprints": [],
+   "label": "payment",
+   "values": {
+    "fan_in": 1.0,
+    "pagerank": 0.121319
+   }
+  },
+  {
+   "entityId": "module:inventory/internal",
+   "findingFingerprints": [],
+   "label": "inventory/internal",
+   "values": {
+    "fan_in": 1.0,
+    "pagerank": 0.11957
+   }
+  },
+  {
+   "entityId": "module:app",
+   "findingFingerprints": [],
+   "label": "app",
+   "values": {
+    "fan_in": 0.0,
+    "pagerank": 0.064632
    }
   },
   {
@@ -168,15 +208,17 @@
    "findingFingerprints": [],
    "label": "customer",
    "values": {
-    "loc_code": 42.0
+    "fan_in": 0.0,
+    "pagerank": 0.064632
    }
   },
   {
-   "entityId": "module:inventory",
+   "entityId": "module:reporting",
    "findingFingerprints": [],
-   "label": "inventory",
+   "label": "reporting",
    "values": {
-    "loc_code": 27.0
+    "fan_in": 0.0,
+    "pagerank": 0.064632
    }
   },
   {
@@ -184,7 +226,8 @@
    "findingFingerprints": [],
    "label": "shipping",
    "values": {
-    "loc_code": 13.0
+    "fan_in": 0.0,
+    "pagerank": 0.064632
    }
   }
  ]

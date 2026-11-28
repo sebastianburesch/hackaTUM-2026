@@ -2,7 +2,7 @@
  "crossModuleCommitShare": null,
  "deadCodeFingerprints": [],
  "deviations": [],
- "lintDensityPerKloc": 0.0,
+ "lintDensityPerKloc": null,
  "outdatedDependencyShare": null,
  "reworkRate": null,
  "styleConsistency": 1.0

@@ -4,22 +4,27 @@
   [
    1,
    2,
-   1.0
+   4.0
   ],
   [
    1,
    4,
-   1.0
+   2.0
   ],
   [
    4,
    2,
+   4.0
+  ],
+  [
+   4,
+   3,
    1.0
   ],
   [
    6,
    1,
-   1.0
+   2.0
   ],
   [
    6,
@@ -29,33 +34,27 @@
   [
    7,
    6,
-   1.0
+   2.0
   ]
  ],
- "endpoints": {
-  "1": [
-   "endpoint:GET:/api/owners",
-   "endpoint:GET:/api/owners/{}",
-   "endpoint:POST:/api/owners"
-  ]
- },
+ "endpoints": {},
  "moduleOf": [
-  1,
-  0,
-  0,
-  0,
-  0,
   2,
+  1,
+  1,
+  1,
+  1,
   4,
-  4,
-  3
+  3,
+  3,
+  0
  ],
  "modules": [
-  "module:backend:owner",
-  "module:backend:shared-model",
-  "module:backend:visit",
-  "module:frontend:environments",
-  "module:frontend:owners"
+  "module:environments",
+  "module:owner",
+  "module:typescript:backend:app",
+  "module:typescript:frontend:app",
+  "module:visit"
  ],
  "paths": [
   "backend/shared-model/index.ts",
@@ -69,21 +68,6 @@
   "frontend/src/environments/environment.ts"
  ],
  "productEdges": [
-  [
-   1,
-   2,
-   1.0
-  ],
-  [
-   1,
-   4,
-   1.0
-  ],
-  [
-   4,
-   2,
-   1.0
-  ],
   [
    6,
    8,

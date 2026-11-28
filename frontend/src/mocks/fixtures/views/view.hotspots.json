@@ -1,12 +1,12 @@
 {
  "calibration": {
-  "baseRate": 0.066667,
+  "baseRate": 0.076923,
   "bugfixCommitsInTestWindow": 1,
-  "filesConsidered": 15,
-  "lift": 1.499993,
+  "filesConsidered": 13,
+  "lift": 1.300001,
   "precisionAt10": 0.1,
-  "spearmanP": 0.09288,
-  "spearmanRho": 0.449359,
+  "spearmanP": 0.094341,
+  "spearmanRho": 0.483252,
   "testWindow": [
    "2024-11-05T16:45:00Z",
    "2025-05-05T16:45:00Z"
@@ -57,7 +57,7 @@
    "revisions": 1
   },
   {
-   "complexity": 4.0,
+   "complexity": 3.0,
    "complexityMetric": "ccn_sum",
    "fileId": "file:src/main/java/de/example/shop/order/OrderService.java",
    "hasTests": true,
@@ -112,5 +112,5 @@
    "revisions": 1
   }
  ],
- "paretoStatement": "60 % des Codes ziehen 89 % der Änderungen der letzten 365 Tage an."
+ "paretoStatement": "63 % des Codes ziehen 89 % der Änderungen der letzten 365 Tage an."
 }

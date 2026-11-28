@@ -32,7 +32,8 @@ describe("app shell", () => {
     const router = renderAt("/projects/demo-project");
     expect(await screen.findByText("Zuerst beheben")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/projects/demo-project/a/demo-analysis");
-    expect(await screen.findByText("Stub-Daten")).toBeInTheDocument();
+    // every pipeline step is implemented, so the recorded analysis carries no stub badge any more
+    expect(screen.queryByText("Stub-Daten")).toBeNull();
     const nav = screen.getByRole("navigation", { name: "Analyse" });
     expect(within(nav).getByRole("link", { name: /Architektur/ })).toHaveAttribute("href", "/projects/demo-project/a/demo-analysis/architecture");
     // System view only for system analyses.

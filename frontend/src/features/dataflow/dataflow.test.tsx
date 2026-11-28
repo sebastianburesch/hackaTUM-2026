@@ -20,7 +20,7 @@ describe("FE-14 data flow", () => {
     );
     expect(await screen.findByRole("list", { name: "Schichten" })).toBeInTheDocument();
     expect(screen.getAllByLabelText("Entity-Leak").length).toBeGreaterThan(0);
-    expect(screen.getByText("/api/customers/count")).toBeInTheDocument();
+    expect(screen.getByText("/api/orders/{}", { exact: false })).toBeInTheDocument();
     expect(await screen.findByRole("button", { name: /Pfad in der Modulkarte zeigen/ })).toBeInTheDocument();
   });
 });

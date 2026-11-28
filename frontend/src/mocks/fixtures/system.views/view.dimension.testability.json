@@ -1,13 +1,42 @@
 {
- "findings": [],
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "testability",
+   "effort": "M",
+   "fingerprint": "46984b350b06f755",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 62.49582,
+    "toGrade": "D",
+    "toScore": 65.18942
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 26,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo": "backend",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "TST-001",
+   "severity": "low",
+   "summary": "Keine der 4 Produktivdateien (59 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "title": "owner ohne Testreferenzen",
+   "verdict": null
+  }
+ ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.5,
+  "confidence": 0.75,
   "dimension": "testability",
   "grade": "E",
   "rating": 0.5,
-  "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 50 %.",
+  "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 75 %.",
   "score": 0.0,
   "subRatings": [
    {
@@ -29,16 +58,16 @@
    {
     "contributors": [],
     "metricId": "grading.test_coevolution",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    },
    {
     "contributors": [
-     "module:backend:owner",
-     "module:backend:shared-model",
-     "module:backend:visit"
+     "module:environments",
+     "module:owner",
+     "module:typescript:backend:app"
     ],
     "metricId": "grading.test_ratio",
     "rating": 0.5,
@@ -142,30 +171,30 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.test_coevolution",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    }
   },
   {
    "contributors": [
     {
-     "entityId": "module:backend:owner",
+     "entityId": "module:environments",
+     "findingFingerprints": [],
+     "label": "environments",
+     "values": {}
+    },
+    {
+     "entityId": "module:owner",
      "findingFingerprints": [],
      "label": "owner",
      "values": {}
     },
     {
-     "entityId": "module:backend:shared-model",
+     "entityId": "module:typescript:backend:app",
      "findingFingerprints": [],
-     "label": "shared-model",
-     "values": {}
-    },
-    {
-     "entityId": "module:backend:visit",
-     "findingFingerprints": [],
-     "label": "visit",
+     "label": "app",
      "values": {}
     }
    ],
@@ -191,9 +220,9 @@
    "percentile": null,
    "rating": {
     "contributors": [
-     "module:backend:owner",
-     "module:backend:shared-model",
-     "module:backend:visit"
+     "module:environments",
+     "module:owner",
+     "module:typescript:backend:app"
     ],
     "metricId": "grading.test_ratio",
     "rating": 0.5,

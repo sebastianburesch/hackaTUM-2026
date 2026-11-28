@@ -20,7 +20,7 @@
     "module:reporting",
     "module:shipping"
    ],
-   "violationsOut": 1
+   "violationsOut": 0
   },
   {
    "fileCount": 2,
@@ -47,7 +47,5 @@
    "violationsOut": 0
   }
  ],
- "violationFindingFingerprints": [
-  "911189547338edda"
- ]
+ "violationFindingFingerprints": []
 }

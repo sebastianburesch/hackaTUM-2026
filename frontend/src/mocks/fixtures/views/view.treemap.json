@@ -73,7 +73,14 @@
       "id": "dir:src/main/java/de/example/shop/inventory/api",
       "name": "api",
       "value": 5
-     },
+     }
+    ],
+    "id": "module:inventory/api",
+    "name": "inventory/api",
+    "value": 5
+   },
+   {
+    "children": [
      {
       "children": [
        {
@@ -94,9 +101,9 @@
       "value": 22
      }
     ],
-    "id": "module:inventory",
-    "name": "inventory",
-    "value": 27
+    "id": "module:inventory/internal",
+    "name": "inventory/internal",
+    "value": 22
    },
    {
     "children": [

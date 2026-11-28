@@ -6,7 +6,7 @@
  "edges": [
   {
    "cssClass": "normal",
-   "id": "3f4e6a95da0c",
+   "id": "b9e0821c1b5c",
    "points": [
     [
      82.0,
@@ -17,14 +17,14 @@
      360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/order/OrderController.java",
    "target": "file:src/main/java/de/example/shop/order/Order.java",
-   "weight": 1.0
+   "weight": 2.0
   },
   {
    "cssClass": "normal",
-   "id": "99e046203925",
+   "id": "cebc51006f5d",
    "points": [
     [
      82.0,
@@ -35,14 +35,14 @@
      120.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/order/OrderController.java",
    "target": "file:src/main/java/de/example/shop/order/OrderService.java",
-   "weight": 1.0
+   "weight": 2.0
   },
   {
    "cssClass": "normal",
-   "id": "818d31352dc4",
+   "id": "406f688cfe9e",
    "points": [
     [
      82.0,
@@ -53,10 +53,10 @@
      360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/order/OrderRepository.java",
    "target": "file:src/main/java/de/example/shop/order/Order.java",
-   "weight": 1.0
+   "weight": 2.0
   },
   {
    "cssClass": "violation",
@@ -71,14 +71,14 @@
      0.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/order/OrderRepository.java",
    "target": "file:src/main/java/de/example/shop/order/OrderController.java",
    "weight": 1.0
   },
   {
    "cssClass": "normal",
-   "id": "e5ab86bfdf1b",
+   "id": "a57bf396e675",
    "points": [
     [
      82.0,
@@ -89,10 +89,10 @@
      360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/order/OrderService.java",
    "target": "file:src/main/java/de/example/shop/order/Order.java",
-   "weight": 1.0
+   "weight": 3.0
   }
  ],
  "height": 400.0,

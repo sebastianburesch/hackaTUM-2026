@@ -21,7 +21,7 @@ describe("FE-06 security", () => {
       </Providers>,
     );
     expect(await screen.findByText("Datenstand")).toBeInTheDocument();
-    expect(screen.getByText("OSV im Fixture nicht abgefragt")).toBeInTheDocument();
+    expect(screen.getByText(/OSV nicht verfügbar/)).toBeInTheDocument();
     expect(screen.getByText("Keine bekannten Schwachstellen.")).toBeInTheDocument();
   });
 

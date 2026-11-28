@@ -1,21 +1,134 @@
 {
- "findings": [],
+ "findings": [
+  {
+   "bundled": [],
+   "dimension": "knowledge",
+   "effort": "M",
+   "fingerprint": "1b36d74157299337",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 57.93628
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/Payment.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "KNO-002",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "title": "Modul payment hängt an einer Person",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "knowledge",
+   "effort": "M",
+   "fingerprint": "eebd0050b586e0ef",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 57.93628
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 19,
+    "path": "src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "KNO-002",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 2 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "title": "Modul inventory/internal hängt an einer Person",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "knowledge",
+   "effort": "M",
+   "fingerprint": "2318e4405314d81f",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 57.93628
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/customer/Customer.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "KNO-002",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "title": "Modul customer hängt an einer Person",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "knowledge",
+   "effort": "L",
+   "fingerprint": "4ffad8c138eeff09",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 57.93628
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/order/Order.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 20,
+    "path": "src/main/java/de/example/shop/order/Order.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "KNO-002",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 80 % der 5 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "title": "Modul order hängt an einer Person",
+   "verdict": null
+  }
+ ],
  "notIsoNote": "zusätzlich, nicht Teil von ISO/IEC 25010",
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.666667,
+  "confidence": 1.0,
   "dimension": "knowledge",
-  "grade": "B",
-  "rating": 3.5,
-  "reason": "Wissensverteilung: Note B, maßgeblich Truck Factor (1). Konfidenz 67 %.",
-  "score": 60.0,
+  "grade": "C",
+  "rating": 2.5,
+  "reason": "Wissensverteilung: Note C, maßgeblich Sozio-technische Kongruenz (0 %).",
+  "score": 40.0,
   "subRatings": [
    {
     "contributors": [],
     "metricId": "grading.congruence",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    },
    {
@@ -70,9 +183,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.congruence",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 0.0,
     "weight": 1.0
    }
   },

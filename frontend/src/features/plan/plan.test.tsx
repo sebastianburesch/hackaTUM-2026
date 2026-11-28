@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { createQueryClient, Providers } from "../../app/providers";
 import { buildRoutes } from "../../app/router";
+import measures from "../../mocks/fixtures/measures.json";
 import { server } from "../../mocks/server";
 
 class NoopResizeObserver {
@@ -26,7 +27,7 @@ describe("FE-09 plan & simulator", () => {
         <RouterProvider router={router} />
       </Providers>,
     );
-    expect(await screen.findByText("Maßnahme: Module hängen im Kreis voneinander ab")).toBeInTheDocument();
+    expect(await screen.findByText(measures[0]?.measure.title ?? "")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Refactoring-Simulator/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/projects/demo-project/a/demo-analysis/simulator"));
     const statement = await screen.findByText(/sinkt die Propagation Cost von/);

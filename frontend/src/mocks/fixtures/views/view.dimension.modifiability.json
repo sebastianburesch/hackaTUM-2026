@@ -3,68 +3,34 @@
   {
    "bundled": [],
    "dimension": "modifiability",
-   "effort": "S",
-   "fingerprint": "810aef7b0bdd7d0b",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
+   "effort": "M",
+   "fingerprint": "f65d354d6415dc4a",
+   "impact": null,
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 12,
+    "endLine": 39,
     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
     "repo": "",
-    "startLine": 11
+    "startLine": 39
    },
    "rank": null,
    "ruleId": "PAT-001",
-   "severity": "medium",
-   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "Fehleranfälliges Code-Muster",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "499603eeacf044de",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "rank": null,
-   "ruleId": "EVO-001",
-   "severity": "medium",
-   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-   "title": "Hotspot: Datei wird oft geändert und ist komplex",
+   "severity": "high",
+   "summary": "Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "@Transactional auf privater Methode (1× in payment)",
    "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 0.5,
+  "confidence": 0.25,
   "dimension": "modifiability",
   "grade": "A",
   "rating": 5.5,
-  "reason": "Änderbarkeit: Note A, maßgeblich Duplikation (0 %). Konfidenz 50 %.",
+  "reason": "Änderbarkeit: Note A, maßgeblich Rework-Rate (0 %). Konfidenz 25 %.",
   "score": 100.0,
   "subRatings": [
    {
@@ -78,9 +44,9 @@
    {
     "contributors": [],
     "metricId": "grading.duplicated_line_share",
-    "rating": 5.5,
+    "rating": null,
     "source": "heitlager2007",
-    "value": 0.0,
+    "value": null,
     "weight": 1.0
    },
    {
@@ -168,9 +134,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.duplicated_line_share",
-    "rating": 5.5,
+    "rating": null,
     "source": "heitlager2007",
-    "value": 0.0,
+    "value": null,
     "weight": 1.0
    }
   },

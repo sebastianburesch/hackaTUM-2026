@@ -1,7 +1,7 @@
 {
  "breadcrumb": [
   "repo:",
-  "module:inventory"
+  "module:inventory/internal"
  ],
  "edges": [
   {
@@ -10,14 +10,14 @@
    "points": [
     [
      99.5,
-     40.0
+     160.0
     ],
     [
      99.5,
-     120.0
+     0.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
    "target": "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
    "weight": 1.0
@@ -32,12 +32,12 @@
    "height": 40.0,
    "id": "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
    "label": "InventoryServiceImpl.java",
-   "layer": "application",
+   "layer": null,
    "role": null,
    "size": 15,
    "width": 199.0,
    "x": 0.0,
-   "y": 0.0
+   "y": 120.0
   },
   {
    "aggregatedCount": 1,
@@ -50,7 +50,7 @@
    "size": 7,
    "width": 164.0,
    "x": 17.5,
-   "y": 120.0
+   "y": 0.0
   }
  ],
  "scopeId": "dir:src/main/java/de/example/shop/inventory/internal",

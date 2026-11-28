@@ -1,7 +1,7 @@
 {
  "breadcrumb": [
   "repo:",
-  "module:inventory"
+  "module:inventory/api"
  ],
  "edges": [],
  "height": 40.0,

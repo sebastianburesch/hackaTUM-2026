@@ -1,16 +1,16 @@
 [
  {
   "archived": false,
-  "createdAt": "2026-11-28T16:21:46.671867Z",
+  "createdAt": "2026-11-28T17:36:22.161484Z",
   "id": "demo-project",
   "latestAnalyses": [
    {
     "commitDate": "2025-05-05T16:45:00Z",
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "createdAt": "2026-11-28T16:21:46.671932Z",
+    "createdAt": "2026-11-28T17:36:22.161515Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:21:48.049784Z",
+    "finishedAt": "2026-11-28T17:36:29.164307Z",
     "id": "demo-analysis",
     "jobId": "demo-job-1",
     "kind": "repo",
@@ -18,29 +18,29 @@
     "ref": null,
     "repoKey": "layered-java",
     "repositoryId": "demo-id-11",
-    "startedAt": "2026-11-28T16:21:46.672250Z",
+    "startedAt": "2026-11-28T17:36:22.161676Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
      "dimensions": {
       "analysability": "A",
-      "knowledge": "B",
+      "knowledge": "C",
       "modifiability": "A",
-      "modularity": "C",
+      "modularity": "D",
       "security": null,
       "testability": "E"
      },
-     "findings": 11,
+     "findings": 19,
      "grade": "D",
      "head_snapshot": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "score": 66.95194,
-     "stubbed": true,
+     "score": 57.93628,
+     "stubbed": false,
      "top_findings": [
       "c9514daed081a9bc",
-      "810aef7b0bdd7d0b",
-      "d0fa19357873cba6",
-      "7001492c1805684f",
-      "911189547338edda"
+      "82a52fae16b64c2f",
+      "f65d354d6415dc4a",
+      "1b36d74157299337",
+      "eebd0050b586e0ef"
      ],
      "trend": {
       "delta_score": null,
@@ -65,20 +65,20 @@
    }
   ],
   "settings": {},
-  "updatedAt": "2026-11-28T16:21:46.671867Z"
+  "updatedAt": "2026-11-28T17:36:22.161484Z"
  },
  {
   "archived": false,
-  "createdAt": "2026-11-28T16:21:46.672040Z",
+  "createdAt": "2026-11-28T17:36:22.161561Z",
   "id": "demo-system-project",
   "latestAnalyses": [
    {
     "commitDate": "2024-09-10T11:00:00Z",
     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "createdAt": "2026-11-28T16:21:46.672068Z",
+    "createdAt": "2026-11-28T17:36:22.161580Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:21:49.268371Z",
+    "finishedAt": "2026-11-28T17:36:31.100131Z",
     "id": "demo-system-part-1",
     "jobId": "demo-job-2",
     "kind": "repo",
@@ -86,7 +86,7 @@
     "ref": null,
     "repoKey": "backend",
     "repositoryId": "demo-id-12",
-    "startedAt": "2026-11-28T16:21:48.078539Z",
+    "startedAt": "2026-11-28T17:36:29.198444Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -94,21 +94,20 @@
       "analysability": "A",
       "knowledge": "B",
       "modifiability": "A",
-      "modularity": "C",
+      "modularity": "B",
       "security": null,
       "testability": "E"
      },
-     "findings": 11,
+     "findings": 4,
      "grade": "D",
      "head_snapshot": "660f9972e9082a2694a3c4937ac73397183e9af5",
-     "score": 66.95194,
-     "stubbed": true,
+     "score": 66.3967,
+     "stubbed": false,
      "top_findings": [
-      "c9514daed081a9bc",
-      "810aef7b0bdd7d0b",
-      "d0fa19357873cba6",
-      "7001492c1805684f",
-      "911189547338edda"
+      "bf2c5a984f57c9b4",
+      "8d354cd2714bc650",
+      "c90778b37e40ac38",
+      "46984b350b06f755"
      ],
      "trend": {
       "delta_score": null,
@@ -121,10 +120,10 @@
    {
     "commitDate": "2024-09-11T09:30:00Z",
     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "createdAt": "2026-11-28T16:21:46.672091Z",
+    "createdAt": "2026-11-28T17:36:22.161595Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:21:50.420505Z",
+    "finishedAt": "2026-11-28T17:36:32.392134Z",
     "id": "demo-system-part-2",
     "jobId": "demo-job-3",
     "kind": "repo",
@@ -132,7 +131,7 @@
     "ref": null,
     "repoKey": "frontend",
     "repositoryId": "demo-id-13",
-    "startedAt": "2026-11-28T16:21:49.293312Z",
+    "startedAt": "2026-11-28T17:36:31.126447Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
@@ -144,17 +143,15 @@
       "security": null,
       "testability": "E"
      },
-     "findings": 11,
+     "findings": 3,
      "grade": "D",
      "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "score": 66.95194,
-     "stubbed": true,
+     "score": 70.45752,
+     "stubbed": false,
      "top_findings": [
-      "c9514daed081a9bc",
-      "810aef7b0bdd7d0b",
-      "d0fa19357873cba6",
-      "7001492c1805684f",
-      "911189547338edda"
+      "d92a1260abe21a53",
+      "2fdaa734de4b5c4d",
+      "bf6572f374bdae3f"
      ],
      "trend": {
       "delta_score": null,
@@ -167,10 +164,10 @@
    {
     "commitDate": null,
     "commitSha": null,
-    "createdAt": "2026-11-28T16:21:46.672110Z",
+    "createdAt": "2026-11-28T17:36:22.161607Z",
     "deduplicatedTo": null,
     "error": null,
-    "finishedAt": "2026-11-28T16:21:50.517458Z",
+    "finishedAt": "2026-11-28T17:36:32.481454Z",
     "id": "demo-system-analysis",
     "jobId": "demo-job-4",
     "kind": "system",
@@ -178,27 +175,28 @@
     "ref": null,
     "repoKey": null,
     "repositoryId": null,
-    "startedAt": "2026-11-28T16:21:50.444569Z",
+    "startedAt": "2026-11-28T17:36:32.418883Z",
     "status": "succeeded",
     "summary": {
      "capped": true,
      "dimensions": {
       "analysability": "A",
       "knowledge": null,
-      "modifiability": "A",
+      "modifiability": null,
       "modularity": "B",
       "security": null,
       "testability": "E"
      },
-     "findings": 4,
+     "findings": 8,
      "grade": "D",
      "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "score": 75.732,
-     "stubbed": true,
+     "score": 62.49582,
+     "stubbed": false,
      "top_findings": [
       "7d674d79a120540b",
-      "ceaccc92c92248e5",
-      "8484235601badb5f",
+      "42165050b463e231",
+      "bf2c5a984f57c9b4",
+      "8d354cd2714bc650",
       "9219f4407fddba60"
      ],
      "trend": {
@@ -234,6 +232,6 @@
    }
   ],
   "settings": {},
-  "updatedAt": "2026-11-28T16:21:46.672040Z"
+  "updatedAt": "2026-11-28T17:36:22.161561Z"
  }
 ]

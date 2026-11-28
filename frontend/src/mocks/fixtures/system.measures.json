@@ -1,37 +1,156 @@
 [
  {
   "measure": {
-   "actions": [],
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+      "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+      "file:backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+      "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java"
+     ],
+     "groups": [],
+     "kind": "add_test",
+     "label": "",
+     "params": {}
+    }
+   ],
    "assumptions": [
-    "Die Funktion bleibt erhalten."
+    "Der Test referenziert die Datei direkt."
    ],
    "effort": "M",
    "expectedImpact": [
     {
-     "dimension": "modifiability",
-     "fromGrade": "B",
-     "fromScore": 62.0,
-     "toGrade": "B",
-     "toScore": 66.0
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 65.18942
     },
     {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 56.6,
-     "toGrade": "C",
-     "toScore": 58.6
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 0.0,
+     "toGrade": "E",
+     "toScore": 14.8148
     }
    ],
    "findingFingerprints": [
-    "8484235601badb5f"
+    "46984b350b06f755"
    ],
-   "id": "m-8484235601badb5f",
+   "id": "m-add_tests-46984b350b06f755",
    "literature": [],
-   "priority": 0.28,
-   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
-   "title": "Maßnahme: Abweichende Versionen einer gemeinsamen Library",
-   "type": "upgrade_dependency"
+   "priority": 0.53872,
+   "rationale": "Für die betroffenen Dateien wird eine direkte Testreferenz simuliert.",
+   "title": "Tests ergänzen: owner ohne Testreferenzen",
+   "type": "add_tests"
   },
   "rank": 1
+ },
+ {
+  "measure": {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "sym:typescript:OwnerApiService"
+     ],
+     "groups": [
+      [
+       "list()"
+      ],
+      [
+       "one(number)"
+      ],
+      [
+       "vets()"
+      ],
+      [
+       "visits(number)"
+      ]
+     ],
+     "kind": "split_class",
+     "label": "list() / one(number) / vets() / visits(number)",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Methoden wandern ohne Logikänderung."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 62.49582
+    }
+   ],
+   "findingFingerprints": [
+    "2fdaa734de4b5c4d"
+   ],
+   "id": "m-split_class-2fdaa734de4b5c4d",
+   "literature": [
+    "fowler1999"
+   ],
+   "priority": 0.0,
+   "rationale": "Die Klasse wird entlang ihrer LCOM4-Komponenten aufgeteilt; Komplexität und Kopplung verteilen sich auf die neuen Klassen.",
+   "title": "Klasse aufteilen: Klasse zerfällt in unabhängige Teile",
+   "type": "split_class"
+  },
+  "rank": 2
+ },
+ {
+  "measure": {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "sym:java:de.example.petshop.owner.OwnerService"
+     ],
+     "groups": [
+      [
+       "all()"
+      ],
+      [
+       "create(OwnerDto)"
+      ],
+      [
+       "one(Long)"
+      ]
+     ],
+     "kind": "split_class",
+     "label": "all() / create(OwnerDto) / one(Long)",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Methoden wandern ohne Logikänderung."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 62.49582
+    }
+   ],
+   "findingFingerprints": [
+    "8d354cd2714bc650"
+   ],
+   "id": "m-split_class-8d354cd2714bc650",
+   "literature": [
+    "fowler1999"
+   ],
+   "priority": 0.0,
+   "rationale": "Die Klasse wird entlang ihrer LCOM4-Komponenten aufgeteilt; Komplexität und Kopplung verteilen sich auf die neuen Klassen.",
+   "title": "Klasse aufteilen: Klasse zerfällt in unabhängige Teile",
+   "type": "split_class"
+  },
+  "rank": 3
  }
 ]

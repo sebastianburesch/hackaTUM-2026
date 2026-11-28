@@ -5,27 +5,26 @@
    "confidence": 1.0,
    "dimension": "modularity",
    "grade": "B",
-   "rating": 3.859799,
-   "reason": "Modularität: Note B, maßgeblich Kaputte Verträge (50 %).",
-   "score": 67.19598,
+   "rating": 3.735108,
+   "reason": "Modularität: Note B, maßgeblich Propagation Cost (Bewertung) (44 %).",
+   "score": 64.70216,
    "subRatings": [
     {
      "contributors": [],
      "metricId": "grading.ami",
-     "rating": 4.510645,
+     "rating": 4.510646,
      "source": "heuristic:be-21",
      "value": 0.602129,
      "weight": 1.0
     },
     {
      "contributors": [
-      "7b226c223a32",
-      "7b226c223a32"
+      "4d79d33665ee"
      ],
      "metricId": "grading.broken_contract_share",
-     "rating": 0.5,
+     "rating": 1.25,
      "source": "heuristic:be-21",
-     "value": 0.5,
+     "value": 0.25,
      "weight": 1.0
     },
     {
@@ -55,9 +54,9 @@
     {
      "contributors": [],
      "metricId": "grading.propagation_cost",
-     "rating": 2.64815,
+     "rating": 1.15,
      "source": "heuristic:be-21",
-     "value": 0.185185,
+     "value": 0.4375,
      "weight": 1.0
     }
    ],
@@ -70,12 +69,12 @@
   },
   {
    "benchmarkPercentile": null,
-   "confidence": 0.4,
+   "confidence": 0.6,
    "dimension": "analysability",
    "grade": "A",
-   "rating": 5.5,
-   "reason": "Analysierbarkeit: Note A, maßgeblich Konventions-Entropie (0 %). Konfidenz 40 %.",
-   "score": 100.0,
+   "rating": 5.04929,
+   "reason": "Analysierbarkeit: Note A, maßgeblich Konventions-Entropie (14 %). Konfidenz 60 %.",
+   "score": 90.9858,
    "subRatings": [
     {
      "contributors": [],
@@ -88,17 +87,17 @@
     {
      "contributors": [],
      "metricId": "cognitive_complexity",
-     "rating": null,
+     "rating": 5.5,
      "source": "heitlager2007",
-     "value": null,
+     "value": 0.0,
      "weight": 1.0
     },
     {
      "contributors": [],
      "metricId": "grading.convention_entropy",
-     "rating": 5.5,
+     "rating": 4.14787,
      "source": "heuristic:be-21",
-     "value": 0.0,
+     "value": 0.135213,
      "weight": 1.0
     },
     {
@@ -127,12 +126,12 @@
   },
   {
    "benchmarkPercentile": null,
-   "confidence": 0.25,
+   "confidence": 0.0,
    "dimension": "modifiability",
-   "grade": "A",
-   "rating": 5.5,
-   "reason": "Änderbarkeit: Note A, maßgeblich Duplikation (0 %). Konfidenz 25 %.",
-   "score": 100.0,
+   "grade": null,
+   "rating": null,
+   "reason": "Änderbarkeit ist nicht bewertet – es fehlen Change Amplification (Median), Duplikation und Anteil versteckter Kopplung.",
+   "score": null,
    "subRatings": [
     {
      "contributors": [],
@@ -145,9 +144,9 @@
     {
      "contributors": [],
      "metricId": "grading.duplicated_line_share",
-     "rating": 5.5,
+     "rating": null,
      "source": "heitlager2007",
-     "value": 0.0,
+     "value": null,
      "weight": 1.0
     },
     {
@@ -176,11 +175,11 @@
   },
   {
    "benchmarkPercentile": null,
-   "confidence": 0.5,
+   "confidence": 0.75,
    "dimension": "testability",
    "grade": "E",
    "rating": 0.5,
-   "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 50 %.",
+   "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 75 %.",
    "score": 0.0,
    "subRatings": [
     {
@@ -202,16 +201,16 @@
     {
      "contributors": [],
      "metricId": "grading.test_coevolution",
-     "rating": null,
+     "rating": 0.5,
      "source": "heuristic:be-21",
-     "value": null,
+     "value": 0.0,
      "weight": 1.0
     },
     {
      "contributors": [
-      "module:backend:owner",
-      "module:backend:shared-model",
-      "module:backend:visit"
+      "module:environments",
+      "module:owner",
+      "module:typescript:backend:app"
      ],
      "metricId": "grading.test_ratio",
      "rating": 0.5,
@@ -320,9 +319,75 @@
     },
     {
      "moduleId": "be-15",
+     "reason": "no author pairs that need to coordinate in the window",
+     "status": "reduced",
+     "stepId": "analyze.conway"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "kein Checkout: nur strukturelle Regeln aus syntax.files",
+     "status": "reduced",
+     "stepId": "analyze.curated_rules"
+    },
+    {
+     "moduleId": "be-13",
+     "reason": "tool 'jscpd' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.duplication"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "tool 'biome' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.biome"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "tool 'checkstyle' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.checkstyle"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "tool 'editorconfig-checker' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.editorconfig"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "keine Dockerfiles",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.hadolint"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "tool 'pmd' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.pmd"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "keine Python-Dateien",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.ruff"
+    },
+    {
+     "moduleId": "be-16",
+     "reason": "keine Shell-Skripte",
+     "status": "not_applicable",
+     "stepId": "analyze.lint.shellcheck"
+    },
+    {
+     "moduleId": "be-15",
      "reason": "missing input: history.commits",
      "status": "skipped",
      "stepId": "analyze.many_cooks"
+    },
+    {
+     "moduleId": "be-08",
+     "reason": "Registry data was unavailable or the package was outside the public lookup policy",
+     "status": "reduced",
+     "stepId": "analyze.outdated"
     },
     {
      "moduleId": "be-15",
@@ -341,6 +406,30 @@
      "reason": "missing input: history.commits",
      "status": "skipped",
      "stepId": "analyze.rework"
+    },
+    {
+     "moduleId": "be-18",
+     "reason": "tool 'trivy' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.security.config"
+    },
+    {
+     "moduleId": "be-18",
+     "reason": "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); npm: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten",
+     "status": "reduced",
+     "stepId": "analyze.security.deps"
+    },
+    {
+     "moduleId": "be-18",
+     "reason": "tool 'opengrep' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.security.sast"
+    },
+    {
+     "moduleId": "be-18",
+     "reason": "tool 'gitleaks' not installed",
+     "status": "not_applicable",
+     "stepId": "analyze.security.secrets"
     },
     {
      "moduleId": "be-14",
@@ -365,12 +454,6 @@
      "reason": "tool 'dot' not installed",
      "status": "not_applicable",
      "stepId": "visualize.images"
-    },
-    {
-     "moduleId": "be-20",
-     "reason": "dot not installed: built-in layered layout",
-     "status": "reduced",
-     "stepId": "visualize.layout"
     }
    ],
    "importResolutionRate": 1.0,
@@ -389,139 +472,7 @@
     }
    ],
    "missingRepos": [],
-   "stubbedKeys": [
-    "complexity.functions",
-    "complexity.profile",
-    "contracts.dataflow",
-    "contracts.index",
-    "contracts.specs",
-    "coverage.imports",
-    "coverage.parse",
-    "deps.external_usage",
-    "deps.internal",
-    "deps.inventory",
-    "deps.manifests",
-    "design.classes",
-    "duplication.clones",
-    "duplication.near",
-    "findings.ranked_input",
-    "findings/analyze.architecture_conformance",
-    "findings/analyze.blast_radius",
-    "findings/analyze.coding_standard",
-    "findings/analyze.cohesion",
-    "findings/analyze.complexity_findings",
-    "findings/analyze.concerns",
-    "findings/analyze.contracts",
-    "findings/analyze.conway",
-    "findings/analyze.coupling",
-    "findings/analyze.curated_rules",
-    "findings/analyze.cycles",
-    "findings/analyze.dead_code",
-    "findings/analyze.duplication",
-    "findings/analyze.entity_leak",
-    "findings/analyze.erosion",
-    "findings/analyze.god_class",
-    "findings/analyze.licenses",
-    "findings/analyze.lint.biome",
-    "findings/analyze.lint.checkstyle",
-    "findings/analyze.lint.editorconfig",
-    "findings/analyze.lint.hadolint",
-    "findings/analyze.lint.pmd",
-    "findings/analyze.lint.ruff",
-    "findings/analyze.lint.shellcheck",
-    "findings/analyze.many_cooks",
-    "findings/analyze.module_api",
-    "findings/analyze.outdated",
-    "findings/analyze.ownership",
-    "findings/analyze.security.config",
-    "findings/analyze.security.deps",
-    "findings/analyze.security.sast",
-    "findings/analyze.security.secrets",
-    "findings/analyze.style_consistency",
-    "findings/analyze.system",
-    "findings/analyze.tests",
-    "history.authors",
-    "history.commits",
-    "history.ownership",
-    "infra.services",
-    "inventory.files",
-    "judge.candidates",
-    "judge.judgements",
-    "judge.module_labels",
-    "judge.packets",
-    "judge.previews",
-    "judge.raw",
-    "knowledge.summary",
-    "measures.candidates",
-    "metrics.loc",
-    "metrics/analyze.architecture_conformance",
-    "metrics/analyze.blast_radius",
-    "metrics/analyze.coding_standard",
-    "metrics/analyze.cohesion",
-    "metrics/analyze.complexity_profile",
-    "metrics/analyze.concerns",
-    "metrics/analyze.contracts",
-    "metrics/analyze.conway",
-    "metrics/analyze.coupling",
-    "metrics/analyze.curated_rules",
-    "metrics/analyze.cycles",
-    "metrics/analyze.dead_code",
-    "metrics/analyze.duplication",
-    "metrics/analyze.entity_leak",
-    "metrics/analyze.erosion",
-    "metrics/analyze.god_class",
-    "metrics/analyze.lint.biome",
-    "metrics/analyze.lint.checkstyle",
-    "metrics/analyze.lint.editorconfig",
-    "metrics/analyze.lint.hadolint",
-    "metrics/analyze.lint.pmd",
-    "metrics/analyze.lint.ruff",
-    "metrics/analyze.lint.shellcheck",
-    "metrics/analyze.many_cooks",
-    "metrics/analyze.near_duplicates",
-    "metrics/analyze.outdated",
-    "metrics/analyze.ownership",
-    "metrics/analyze.propagation_cost",
-    "metrics/analyze.responsibilities",
-    "metrics/analyze.security.config",
-    "metrics/analyze.security.deps",
-    "metrics/analyze.security.sast",
-    "metrics/analyze.security.secrets",
-    "metrics/analyze.style_consistency",
-    "metrics/analyze.system",
-    "metrics/analyze.tests",
-    "metrics/model.modules",
-    "model.architecture",
-    "model.graph",
-    "model.modules",
-    "quality.lint",
-    "quality.style",
-    "repo.head",
-    "repo.profile",
-    "report.plan",
-    "security.vulns",
-    "simulator.payload",
-    "structure.summary",
-    "syntax.files",
-    "system.graph",
-    "tests.inventory",
-    "tests.summary",
-    "universal.files",
-    "view.architecture.insights",
-    "view.architecture.layers",
-    "view.architecture.style",
-    "view.care",
-    "view.dataflow",
-    "view.dependencies",
-    "view.llm_usage",
-    "view.plan",
-    "view.quality.complexity",
-    "view.quality.lint",
-    "view.quality.tests",
-    "view.security",
-    "view.system",
-    "view.team"
-   ]
+   "stubbedKeys": []
   },
   "gradeLabel": "Ausreichend",
   "managementSummary": {
@@ -547,15 +498,15 @@
        "kind": "finding"
       },
       {
-       "id": "ceaccc92c92248e5",
+       "id": "42165050b463e231",
        "kind": "finding"
       },
       {
-       "id": "8484235601badb5f",
+       "id": "bf2c5a984f57c9b4",
        "kind": "finding"
       }
      ],
-     "text": "Zuerst angehen: 1. Kaputter Vertrag über Repo-Grenzen; 2. Kaputter Vertrag über Repo-Grenzen; 3. Abweichende Versionen einer gemeinsamen Library."
+     "text": "Zuerst angehen: 1. Kaputter Vertrag über Repo-Grenzen: GET /api/vets; 2. subscribe() ohne unsubscribe/takeUntil (1× in app); 3. Topic ohne Consumer: visits.booked."
     },
     {
      "refs": [
@@ -564,57 +515,63 @@
        "kind": "view"
       }
      ],
-     "text": "Grundlage: 4 gruppierte Findings; Bewertungskonfidenz 43 %, 131 Eingaben aus Platzhaltern."
+     "text": "Grundlage: 8 gruppierte Findings; Bewertungskonfidenz 44 %."
     }
    ]
   },
   "overall": {
    "capReason": "cap_by_weakest_dimension:testability",
    "capped": true,
-   "confidence": 0.43,
+   "confidence": 0.445,
    "grade": "D",
-   "rating": 4.2866,
-   "score": 75.732,
+   "rating": 3.624791,
+   "score": 62.49582,
    "trend": {
     "deltaScore": null,
     "direction": null,
     "reference": null,
     "withinNoise": true
    },
-   "verdict": "Gesamtnote D (Ausreichend), gedeckelt durch Testbarkeit: am schwächsten ist Testbarkeit, zuerst angehen: Kaputter Vertrag über Repo-Grenzen."
+   "verdict": "Gesamtnote D (Ausreichend), gedeckelt durch Testbarkeit: am schwächsten ist Testbarkeit, zuerst angehen: Kaputter Vertrag über Repo-Grenzen: GET /api/vets."
   }
  },
- "miniMapViewKey": "view.graph.module.repo:backend",
+ "miniMapViewKey": null,
  "planTeaser": {
   "fromGrade": "D",
   "matrix": [
    {
-    "effortPoints": 3.0,
-    "impact": 2.0,
-    "measureId": "m-8484235601badb5f",
+    "effortPoints": 5.39,
+    "impact": 2.6936,
+    "measureId": "m-add_tests-46984b350b06f755",
     "quadrant": "big_project"
+   },
+   {
+    "effortPoints": 3.84,
+    "impact": 0.0,
+    "measureId": "m-split_class-2fdaa734de4b5c4d",
+    "quadrant": "fill_in"
+   },
+   {
+    "effortPoints": 3.83,
+    "impact": 0.0,
+    "measureId": "m-split_class-8d354cd2714bc650",
+    "quadrant": "fill_in"
    }
   ],
-  "measureCount": 1,
-  "statement": "Mit Maßnahmen 1–1: C → C",
-  "toGrade": "C"
+  "measureCount": 3,
+  "statement": "Mit Maßnahme 1: D (+3) (erwartete Wirkung, Simulation)",
+  "toGrade": "D"
  },
  "sinceLast": null,
  "topFindings": [
   {
    "bundled": [
-    "ceaccc92c92248e5"
+    "2fdaa734de4b5c4d"
    ],
    "dimension": "modularity",
-   "effort": "M",
+   "effort": "S",
    "fingerprint": "7d674d79a120540b",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "B",
-    "toScore": 60.6
-   },
+   "impact": null,
    "isCandidate": false,
    "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
    "primarySpan": {
@@ -627,79 +584,89 @@
    "rank": 1,
    "ruleId": "SYS-001",
    "severity": "high",
-   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
-   "title": "Kaputter Vertrag über Repo-Grenzen",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modularity",
-   "effort": "M",
-   "fingerprint": "ceaccc92c92248e5",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "B",
-    "toScore": 60.6
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:frontend/src/app/owners/owner-api.service.ts",
-   "primarySpan": {
-    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "endLine": 21,
-    "path": "frontend/src/app/owners/owner-api.service.ts",
-    "repo": "frontend",
-    "startLine": 21
-   },
-   "rank": 2,
-   "ruleId": "SYS-001",
-   "severity": "high",
-   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
-   "title": "Kaputter Vertrag über Repo-Grenzen",
+   "summary": "frontend ruft in frontend/src/app/owners/owner-api.service.ts GET /api/vets auf, doch backend bietet keinen passenden Endpunkt an. Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "title": "Kaputter Vertrag über Repo-Grenzen: GET /api/vets",
    "verdict": null
   },
   {
    "bundled": [],
    "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "8484235601badb5f",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "C",
-    "toScore": 58.6
-   },
+   "effort": "S",
+   "fingerprint": "42165050b463e231",
+   "impact": null,
    "isCandidate": false,
-   "primaryEntity": "dep:npm:@petshop/shared-model",
+   "primaryEntity": "file:frontend/src/app/owners/owner-list.component.ts",
    "primarySpan": {
-    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "endLine": 3,
-    "path": "backend/shared-model/package.json",
-    "repo": "backend",
-    "startLine": 3
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 9,
+    "path": "frontend/src/app/owners/owner-list.component.ts",
+    "repo": "frontend",
+    "startLine": 9
    },
-   "rank": 3,
-   "ruleId": "SYS-002",
+   "rank": 2,
+   "ruleId": "PAT-001",
    "severity": "medium",
-   "summary": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
-   "title": "Abweichende Versionen einer gemeinsamen Library",
+   "summary": "Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "title": "subscribe() ohne unsubscribe/takeUntil (1× in app)",
    "verdict": null
   },
   {
    "bundled": [],
    "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "bf2c5a984f57c9b4",
+   "impact": null,
+   "isCandidate": false,
+   "primaryEntity": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 15,
+    "path": "backend/src/main/java/de/example/petshop/visit/VisitService.java",
+    "repo": "backend",
+    "startLine": 15
+   },
+   "rank": 3,
+   "ruleId": "CON-003",
+   "severity": "medium",
+   "summary": "Für das kafka-Topic visits.booked wurde kein Consumer gefunden. Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.",
+   "title": "Topic ohne Consumer: visits.booked",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "analysability",
    "effort": "M",
-   "fingerprint": "9219f4407fddba60",
+   "fingerprint": "8d354cd2714bc650",
    "impact": {
     "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "C",
-    "toScore": 57.6
+    "fromGrade": "D",
+    "fromScore": 62.49582,
+    "toGrade": "D",
+    "toScore": 62.49582
    },
    "isCandidate": false,
+   "primaryEntity": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 26,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+    "repo": "backend",
+    "startLine": 6
+   },
+   "rank": 4,
+   "ruleId": "DES-002",
+   "severity": "medium",
+   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
+   "title": "Klasse zerfällt in unabhängige Teile",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "9219f4407fddba60",
+   "impact": null,
+   "isCandidate": true,
    "primaryEntity": "endpoint:POST:/api/owners",
    "primarySpan": {
     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
@@ -708,11 +675,11 @@
     "repo": "backend",
     "startLine": 28
    },
-   "rank": 4,
+   "rank": 5,
    "ruleId": "CON-002",
    "severity": "low",
-   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
-   "title": "Endpunkte, die niemand aufruft",
+   "summary": "POST /api/owners wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "title": "Endpunkte, die niemand aufruft: 1 in backend",
    "verdict": null
   }
  ]

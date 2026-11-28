@@ -1,33 +1,71 @@
 {
- "assumptionsNote": "Erwartete Wirkung (Simulation); Annahmen je Maßnahme.",
+ "assumptionsNote": "Alle Wirkungen sind erwartete Wirkungen (Simulation): Jede Maßnahme transformiert das Analysemodell, danach wird mit derselben Bewertungsfunktion neu gerechnet. Die Annahmen stehen je Maßnahme im „Warum?“-Panel; der Aufwand ist eine Projektheuristik (S/M/L).",
  "gradePath": [
-  "C",
-  "B"
+  "D",
+  "D (+6)",
+  "D (+6)",
+  "D"
  ],
  "matrix": [
   {
-   "effortPoints": 3.0,
-   "impact": 4.0,
-   "measureId": "m-c9514daed081a9bc",
+   "effortPoints": 8.31,
+   "impact": 5.66726,
+   "measureId": "m-break_cycle-c9514daed081a9bc",
    "quadrant": "big_project"
   },
   {
-   "effortPoints": 3.0,
-   "impact": 2.0,
-   "measureId": "m-911189547338edda",
-   "quadrant": "big_project"
+   "effortPoints": 3.48,
+   "impact": 0.7353,
+   "measureId": "m-add_tests-60ea3980c2873b8e",
+   "quadrant": "quick_win"
   },
   {
-   "effortPoints": 3.0,
-   "impact": 2.0,
-   "measureId": "m-9dbc222775ecb59e",
-   "quadrant": "big_project"
+   "effortPoints": 3.87,
+   "impact": 0.7353,
+   "measureId": "m-add_tests-fc3a6fe3aeaf814b",
+   "quadrant": "quick_win"
   },
   {
-   "effortPoints": 3.0,
-   "impact": 2.0,
-   "measureId": "m-c255b3a86ade8df8",
-   "quadrant": "big_project"
+   "effortPoints": 1.31,
+   "impact": 0.0,
+   "measureId": "m-fix_violation-43c8b786c9cafca3",
+   "quadrant": "fill_in"
+  },
+  {
+   "effortPoints": 4.37,
+   "impact": 0.0,
+   "measureId": "m-share_knowledge-1b36d74157299337",
+   "quadrant": "thankless"
+  },
+  {
+   "effortPoints": 3.98,
+   "impact": 0.0,
+   "measureId": "m-share_knowledge-2318e4405314d81f",
+   "quadrant": "thankless"
+  },
+  {
+   "effortPoints": 6.49,
+   "impact": 0.0,
+   "measureId": "m-share_knowledge-4ffad8c138eeff09",
+   "quadrant": "thankless"
+  },
+  {
+   "effortPoints": 3.55,
+   "impact": 0.0,
+   "measureId": "m-share_knowledge-eebd0050b586e0ef",
+   "quadrant": "fill_in"
+  },
+  {
+   "effortPoints": 5.43,
+   "impact": 0.0,
+   "measureId": "m-split_class-652b08518c0b5ef8",
+   "quadrant": "thankless"
+  },
+  {
+   "effortPoints": 3.66,
+   "impact": 0.0,
+   "measureId": "m-split_class-c255b3a86ade8df8",
+   "quadrant": "fill_in"
   }
  ],
  "measures": [
@@ -35,111 +73,369 @@
    "actions": [
     {
      "edgeIds": [
-      "1ebb78ef8e9f"
+      "2e3394b41673"
      ],
      "entityIds": [
-      "module:order",
-      "module:payment"
+      "file:src/main/java/de/example/shop/order/OrderService.java",
+      "file:src/main/java/de/example/shop/payment/PaymentService.java"
      ],
      "groups": [],
-     "kind": "cut_edge",
-     "label": "module:order → module:payment",
+     "kind": "invert_edge",
+     "label": "OrderService.java → PaymentService.java",
      "params": {}
     }
    ],
    "assumptions": [
-    "Die Funktion bleibt erhalten."
+    "Die Abhängigkeit wird per Dependency Inversion umgekehrt, die Funktion bleibt erhalten."
    ],
-   "effort": "M",
+   "effort": "S",
    "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 63.60354
+    },
     {
      "dimension": "modularity",
      "fromGrade": "D",
-     "fromScore": 34.0,
+     "fromScore": 28.60912,
      "toGrade": "C",
-     "toScore": 42.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 54.8
+     "toScore": 47.87776
     }
    ],
    "findingFingerprints": [
     "c9514daed081a9bc"
    ],
-   "id": "m-c9514daed081a9bc",
-   "literature": [],
-   "priority": 0.36,
-   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
-   "title": "Maßnahme: Module hängen im Kreis voneinander ab",
+   "id": "m-break_cycle-c9514daed081a9bc",
+   "literature": [
+    "martin2002",
+    "eades1993"
+   ],
+   "priority": 5.66726,
+   "rationale": "Die Kanten aus dem gewichteten Minimum Feedback Arc Set werden umgekehrt; danach wird mit derselben Bewertungsfunktion neu gerechnet (erwartete Wirkung, Simulation).",
+   "title": "Zyklus auflösen: order und payment hängen voneinander ab",
    "type": "break_cycle"
   },
   {
-   "actions": [],
-   "assumptions": [
-    "Die Funktion bleibt erhalten."
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "file:src/main/java/de/example/shop/customer/Customer.java",
+      "file:src/main/java/de/example/shop/customer/CustomerController.java",
+      "file:src/main/java/de/example/shop/customer/CustomerService.java"
+     ],
+     "groups": [],
+     "kind": "add_test",
+     "label": "",
+     "params": {}
+    }
    ],
-   "effort": "M",
+   "assumptions": [
+    "Der Test referenziert die Datei direkt."
+   ],
+   "effort": "S",
    "expectedImpact": [
     {
-     "dimension": "modularity",
+     "dimension": "overall",
      "fromGrade": "D",
-     "fromScore": 34.0,
+     "fromScore": 57.93628,
      "toGrade": "D",
-     "toScore": 38.0
+     "toScore": 58.67158
     },
     {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 9.59418
     }
    ],
    "findingFingerprints": [
-    "911189547338edda"
+    "60ea3980c2873b8e"
    ],
-   "id": "m-911189547338edda",
+   "id": "m-add_tests-60ea3980c2873b8e",
    "literature": [],
-   "priority": 0.18,
-   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
-   "title": "Maßnahme: Verstoß gegen die erkannte Architektur bzw. Schichtrichtung",
+   "priority": 0.29412,
+   "rationale": "Für die betroffenen Dateien wird eine direkte Testreferenz simuliert.",
+   "title": "Tests ergänzen: customer ohne Testreferenzen",
+   "type": "add_tests"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "file:src/main/java/de/example/shop/payment/Payment.java",
+      "file:src/main/java/de/example/shop/payment/PaymentController.java",
+      "file:src/main/java/de/example/shop/payment/PaymentService.java"
+     ],
+     "groups": [],
+     "kind": "add_test",
+     "label": "",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Der Test referenziert die Datei direkt."
+   ],
+   "effort": "S",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 58.67158
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 9.59418
+    }
+   ],
+   "findingFingerprints": [
+    "fc3a6fe3aeaf814b"
+   ],
+   "id": "m-add_tests-fc3a6fe3aeaf814b",
+   "literature": [],
+   "priority": 0.29412,
+   "rationale": "Für die betroffenen Dateien wird eine direkte Testreferenz simuliert.",
+   "title": "Tests ergänzen: payment ohne Testreferenzen",
+   "type": "add_tests"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [
+      "91f83ccc6352"
+     ],
+     "entityIds": [
+      "file:src/main/java/de/example/shop/order/OrderController.java"
+     ],
+     "groups": [],
+     "kind": "reroute_edge",
+     "label": "",
+     "params": {
+      "violations": 1
+     }
+    }
+   ],
+   "assumptions": [
+    "Die Abhängigkeit wird umgekehrt oder umgeleitet, die Funktion bleibt erhalten."
+   ],
+   "effort": "S",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "findingFingerprints": [
+    "43c8b786c9cafca3"
+   ],
+   "id": "m-fix_violation-43c8b786c9cafca3",
+   "literature": [],
+   "priority": 0.0,
+   "rationale": "Die verletzenden Abhängigkeiten werden entfernt bzw. über eine erlaubte Rolle umgeleitet.",
+   "title": "Architekturverstoß beheben: Datenmodell sickert in die API",
    "type": "fix_violation"
   },
   {
-   "actions": [],
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "module:payment"
+     ],
+     "groups": [],
+     "kind": "add_owner",
+     "label": "",
+     "params": {}
+    }
+   ],
    "assumptions": [
-    "Die Funktion bleibt erhalten."
+    "Pairing bzw. Reviews durch eine zweite Person."
    ],
    "effort": "M",
    "expectedImpact": [
     {
-     "dimension": "modularity",
-     "fromGrade": "D",
-     "fromScore": 34.0,
-     "toGrade": "D",
-     "toScore": 38.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
     }
    ],
    "findingFingerprints": [
-    "9dbc222775ecb59e"
+    "1b36d74157299337"
    ],
-   "id": "m-9dbc222775ecb59e",
+   "id": "m-share_knowledge-1b36d74157299337",
    "literature": [],
-   "priority": 0.18,
-   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
-   "title": "Maßnahme: Modul-API wird umgangen",
-   "type": "route_via_api"
+   "priority": 0.0,
+   "rationale": "Für die Dateien des Moduls wird ein zweiter Autor (DOA) simuliert.",
+   "title": "Wissen verteilen: Modul payment hängt an einer Person",
+   "type": "share_knowledge"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "module:customer"
+     ],
+     "groups": [],
+     "kind": "add_owner",
+     "label": "",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Pairing bzw. Reviews durch eine zweite Person."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "findingFingerprints": [
+    "2318e4405314d81f"
+   ],
+   "id": "m-share_knowledge-2318e4405314d81f",
+   "literature": [],
+   "priority": 0.0,
+   "rationale": "Für die Dateien des Moduls wird ein zweiter Autor (DOA) simuliert.",
+   "title": "Wissen verteilen: Modul customer hängt an einer Person",
+   "type": "share_knowledge"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "module:order"
+     ],
+     "groups": [],
+     "kind": "add_owner",
+     "label": "",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Pairing bzw. Reviews durch eine zweite Person."
+   ],
+   "effort": "L",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "findingFingerprints": [
+    "4ffad8c138eeff09"
+   ],
+   "id": "m-share_knowledge-4ffad8c138eeff09",
+   "literature": [],
+   "priority": 0.0,
+   "rationale": "Für die Dateien des Moduls wird ein zweiter Autor (DOA) simuliert.",
+   "title": "Wissen verteilen: Modul order hängt an einer Person",
+   "type": "share_knowledge"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "module:inventory/internal"
+     ],
+     "groups": [],
+     "kind": "add_owner",
+     "label": "",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Pairing bzw. Reviews durch eine zweite Person."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "findingFingerprints": [
+    "eebd0050b586e0ef"
+   ],
+   "id": "m-share_knowledge-eebd0050b586e0ef",
+   "literature": [],
+   "priority": 0.0,
+   "rationale": "Für die Dateien des Moduls wird ein zweiter Autor (DOA) simuliert.",
+   "title": "Wissen verteilen: Modul inventory/internal hängt an einer Person",
+   "type": "share_knowledge"
+  },
+  {
+   "actions": [
+    {
+     "edgeIds": [],
+     "entityIds": [
+      "sym:java:de.example.shop.order.OrderService"
+     ],
+     "groups": [
+      [
+       "find(Long)"
+      ],
+      [
+       "place(Order)"
+      ]
+     ],
+     "kind": "split_class",
+     "label": "find(Long) / place(Order)",
+     "params": {}
+    }
+   ],
+   "assumptions": [
+    "Methoden wandern ohne Logikänderung."
+   ],
+   "effort": "M",
+   "expectedImpact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "findingFingerprints": [
+    "652b08518c0b5ef8"
+   ],
+   "id": "m-split_class-652b08518c0b5ef8",
+   "literature": [
+    "fowler1999"
+   ],
+   "priority": 0.0,
+   "rationale": "Die Klasse wird entlang ihrer LCOM4-Komponenten aufgeteilt; Komplexität und Kopplung verteilen sich auf die neuen Klassen.",
+   "title": "Klasse aufteilen: Klasse vermischt Verantwortlichkeiten",
+   "type": "split_class"
   },
   {
    "actions": [
@@ -150,104 +446,121 @@
      ],
      "groups": [
       [
-       "addPoints",
-       "points"
+       "addPoints(int)",
+       "points()"
       ],
       [
-       "endpoint",
-       "subscribe"
+       "endpoint()",
+       "subscribe(String)"
       ]
      ],
      "kind": "split_class",
-     "label": "Kunden-Punkte / Newsletter",
+     "label": "addPoints(int) / endpoint()",
      "params": {}
     }
    ],
    "assumptions": [
-    "Die Funktion bleibt erhalten."
+    "Methoden wandern ohne Logikänderung."
    ],
    "effort": "M",
    "expectedImpact": [
     {
-     "dimension": "analysability",
-     "fromGrade": "C",
-     "fromScore": 52.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
     }
    ],
    "findingFingerprints": [
     "c255b3a86ade8df8"
    ],
-   "id": "m-c255b3a86ade8df8",
-   "literature": [],
-   "priority": 0.14,
-   "rationale": "Fixture-Maßnahme (wird von BE-22 berechnet).",
-   "title": "Maßnahme: Klasse zerfällt in unabhängige Teile",
+   "id": "m-split_class-c255b3a86ade8df8",
+   "literature": [
+    "fowler1999"
+   ],
+   "priority": 0.0,
+   "rationale": "Die Klasse wird entlang ihrer LCOM4-Komponenten aufgeteilt; Komplexität und Kopplung verteilen sich auf die neuen Klassen.",
+   "title": "Klasse aufteilen: Klasse zerfällt in unabhängige Teile",
    "type": "split_class"
   }
  ],
  "simulatorAvailable": true,
- "statement": "Mit Maßnahmen 1–4: C → B",
+ "statement": "Mit Maßnahmen 1–3: D (+7) (erwartete Wirkung, Simulation)",
  "steps": [
   {
    "cumulativeImpact": [
     {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 63.60354
+    },
+    {
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 28.60912,
      "toGrade": "C",
-     "toScore": 54.8
+     "toScore": 47.87776
     }
    ],
-   "measureId": "m-c9514daed081a9bc",
+   "measureId": "m-break_cycle-c9514daed081a9bc",
    "rank": 1
   },
   {
    "cumulativeImpact": [
     {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 64.33884
+    },
+    {
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 28.60912,
      "toGrade": "C",
-     "toScore": 56.8
+     "toScore": 47.87776
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 9.59418
     }
    ],
-   "measureId": "m-911189547338edda",
+   "measureId": "m-add_tests-60ea3980c2873b8e",
    "rank": 2
   },
   {
    "cumulativeImpact": [
     {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 58.8
-    }
-   ],
-   "measureId": "m-9dbc222775ecb59e",
-   "rank": 3
-  },
-  {
-   "cumulativeImpact": [
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 65.07412
+    },
     {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "B",
-     "toScore": 60.8
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 28.60912,
+     "toGrade": "C",
+     "toScore": 47.87776
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 15.84418
     }
    ],
-   "measureId": "m-c255b3a86ade8df8",
-   "rank": 4
+   "measureId": "m-add_tests-fc3a6fe3aeaf814b",
+   "rank": 3
   }
  ]
 }

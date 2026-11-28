@@ -1,0 +1,121 @@
+{
+ "explain": "Heuristik ohne Laufzeitdaten – Reflection, Framework-Verdrahtung und externe Aufrufer sind möglich.",
+ "finding": {
+  "category": "maintenance",
+  "confidence": 0.5,
+  "dimension": "analysability",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/customer/Customer.java",
+   "module:customer"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "module:customer",
+    "id": "93e5c2edbef3",
+    "label": "1 Dateien ohne eingehende Abhängigkeit und ohne Änderung im Fenster",
+    "metricId": "dead_code_candidates",
+    "source": {
+     "moduleId": "be-16",
+     "stepId": "analyze.dead_code",
+     "stepVersion": "1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 10,
+      "path": "src/main/java/de/example/shop/customer/Customer.java",
+      "repo": "",
+      "startLine": 1
+     }
+    ],
+    "unit": "files",
+    "value": 1
+   }
+  ],
+  "fingerprint": "7139b027c1676ec7",
+  "fix": {
+   "actions": [],
+   "pattern": "remove_dead_code",
+   "text": "Prüfe Reflection, Konfiguration und externe Aufrufer; wird die Datei wirklich nicht genutzt, entferne sie."
+  },
+  "impact": [],
+  "isCandidate": true,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 10,
+      "path": "src/main/java/de/example/shop/customer/Customer.java",
+      "repo": "",
+      "startLine": 1
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10"
+    }
+   ]
+  },
+  "literature": [],
+  "moduleId": "be-16",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 10,
+   "path": "src/main/java/de/example/shop/customer/Customer.java",
+   "repo": "",
+   "startLine": 1
+  },
+  "priority": 0.027918,
+  "productionWeight": 0.5,
+  "ruleId": "MNT-001",
+  "scope": "repo",
+  "severity": "low",
+  "summary": "1 Dateien (Customer.java) haben keine eingehende Abhängigkeit, keine Endpunkte und wurden seit 365 Tagen nicht geändert. Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
+  "tags": [],
+  "title": "Kandidat für toten Code in customer"
+ },
+ "preview": null,
+ "rank": 12,
+ "related": [],
+ "rule": {
+  "dimension": "analysability",
+  "id": "MNT-001",
+  "literature": [],
+  "module": "be-16",
+  "oneLiner": "Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
+  "title": "Kandidat für toten Code{% if module is defined %} in {{ module }}{% endif %}"
+ },
+ "snippets": [
+  {
+   "content": "package de.example.shop.customer;\n\npublic class Customer {\n    private String name;\n    private String email;\n\n    public String getName() {\n        return name;\n    }\n}",
+   "firstLine": 1,
+   "highlight": [
+    1,
+    10
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   }
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { createQueryClient, Providers } from "../../app/providers";
 import { buildRoutes } from "../../app/router";
+import hotspots from "../../mocks/fixtures/views/view.hotspots.json";
 import { server } from "../../mocks/server";
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
@@ -18,9 +19,9 @@ describe("FE-04 hotspots", () => {
         <RouterProvider router={router} />
       </Providers>,
     );
-    expect(await screen.findByText("20 % des Codes ziehen 50 % der Änderungen an.")).toBeInTheDocument();
+    expect(await screen.findByText(hotspots.paretoStatement)).toBeInTheDocument();
     expect(await screen.findByRole("img", { name: /Die größten Hotspots: Payment/ })).toBeInTheDocument();
     expect(screen.getByText("Kalibrierung")).toBeInTheDocument();
-    expect(screen.getByText(/Zu wenige Bugfix-Commits/)).toBeInTheDocument();
+    expect(screen.getByText(/Bugfix-Commits im Testfenster/)).toBeInTheDocument();
   });
 });

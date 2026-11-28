@@ -13,6 +13,26 @@
       "children": [
        {
         "children": [],
+        "id": "file:frontend/src/environments/environment.ts",
+        "name": "environment.ts",
+        "value": 3
+       }
+      ],
+      "id": "dir:frontend/src/environments",
+      "name": "environments",
+      "value": 3
+     }
+    ],
+    "id": "module:environments",
+    "name": "environments",
+    "value": 3
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [],
         "id": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
         "name": "OwnerController.java",
         "value": 26
@@ -41,7 +61,7 @@
       "value": 59
      }
     ],
-    "id": "module:backend:owner",
+    "id": "module:owner",
     "name": "owner",
     "value": 59
    },
@@ -61,49 +81,9 @@
       "value": 4
      }
     ],
-    "id": "module:backend:shared-model",
-    "name": "shared-model",
+    "id": "module:typescript:backend:app",
+    "name": "app",
     "value": 4
-   },
-   {
-    "children": [
-     {
-      "children": [
-       {
-        "children": [],
-        "id": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
-        "name": "VisitService.java",
-        "value": 13
-       }
-      ],
-      "id": "dir:backend/src/main/java/de/example/petshop/visit",
-      "name": "visit",
-      "value": 13
-     }
-    ],
-    "id": "module:backend:visit",
-    "name": "visit",
-    "value": 13
-   },
-   {
-    "children": [
-     {
-      "children": [
-       {
-        "children": [],
-        "id": "file:frontend/src/environments/environment.ts",
-        "name": "environment.ts",
-        "value": 3
-       }
-      ],
-      "id": "dir:frontend/src/environments",
-      "name": "environments",
-      "value": 3
-     }
-    ],
-    "id": "module:frontend:environments",
-    "name": "environments",
-    "value": 3
    },
    {
     "children": [
@@ -127,9 +107,29 @@
       "value": 30
      }
     ],
-    "id": "module:frontend:owners",
-    "name": "owners",
+    "id": "module:typescript:frontend:app",
+    "name": "app",
     "value": 30
+   },
+   {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [],
+        "id": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+        "name": "VisitService.java",
+        "value": 13
+       }
+      ],
+      "id": "dir:backend/src/main/java/de/example/petshop/visit",
+      "name": "visit",
+      "value": 13
+     }
+    ],
+    "id": "module:visit",
+    "name": "visit",
+    "value": 13
    }
   ],
   "id": "repo:",

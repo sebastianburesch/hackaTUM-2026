@@ -3,17 +3,17 @@
   {
    "bundled": [],
    "dimension": "modularity",
-   "effort": "M",
+   "effort": "S",
    "fingerprint": "c9514daed081a9bc",
    "impact": {
     "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 54.8
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 63.60354
    },
    "isCandidate": false,
-   "primaryEntity": "module:order",
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
     "endLine": 4,
@@ -23,31 +23,53 @@
    },
    "rank": null,
    "ruleId": "ARCH-001",
-   "severity": "high",
+   "severity": "medium",
    "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "Module hängen im Kreis voneinander ab",
+   "title": "order und payment hängen voneinander ab",
    "verdict": null
   },
   {
    "bundled": [],
    "dimension": "modularity",
-   "effort": "M",
-   "fingerprint": "7001492c1805684f",
+   "effort": "S",
+   "fingerprint": "82a52fae16b64c2f",
+   "impact": null,
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/order/OrderService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 36,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 36
+   },
+   "rank": null,
+   "ruleId": "CON-001",
+   "severity": "high",
+   "summary": "src/main/java/de/example/shop/order/OrderService.java ruft POST /check auf, doch kein bekannter Endpunkt passt dazu. Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf schlägt zur Laufzeit fehl oder trifft eine veraltete API.",
+   "title": "Aufruf ohne passenden Endpunkt: POST /check",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "43c8b786c9cafca3",
    "impact": {
     "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 57.93628
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/order/OrderController.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 18,
+    "endLine": 20,
     "path": "src/main/java/de/example/shop/order/OrderController.java",
     "repo": "",
-    "startLine": 18
+    "startLine": 17
    },
    "rank": null,
    "ruleId": "ARCH-009",
@@ -60,56 +82,110 @@
    "bundled": [],
    "dimension": "modularity",
    "effort": "M",
-   "fingerprint": "911189547338edda",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+   "fingerprint": "660795ad6b1bcfc3",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 29,
-    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
     "repo": "",
-    "startLine": 29
+    "startLine": 1
    },
    "rank": null,
-   "ruleId": "ARCH-003",
-   "severity": "medium",
-   "summary": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
-   "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung",
+   "ruleId": "ARCH-008",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "title": "Datei liegt vermutlich im falschen Modul",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "4a118008b09c3c3a",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "endpoint:GET:/api/orders/{}",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 17,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 17
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "GET /api/orders/{} wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/order/OrderController.java",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "f2074839f7b9a7d4",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "endpoint:GET:/api/customers/count",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 8,
+    "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+    "repo": "",
+    "startLine": 8
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "GET /api/customers/count wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/customer/CustomerController.java",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "S",
+   "fingerprint": "ae696283ba441f45",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "endpoint:GET:/api/payments/stock",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 15,
+    "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+    "repo": "",
+    "startLine": 15
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "GET /api/payments/stock wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/payment/PaymentController.java",
    "verdict": null
   },
   {
    "bundled": [],
    "dimension": "modularity",
    "effort": "M",
-   "fingerprint": "9dbc222775ecb59e",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
-   "isCandidate": false,
-   "primaryEntity": "module:inventory",
+   "fingerprint": "2afe91ec49d84c8b",
+   "impact": null,
+   "isCandidate": true,
+   "primaryEntity": "file:src/main/java/de/example/shop/reporting/ReportService.java",
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 3,
+    "endLine": 13,
     "path": "src/main/java/de/example/shop/reporting/ReportService.java",
     "repo": "",
-    "startLine": 3
+    "startLine": 1
    },
    "rank": null,
-   "ruleId": "ARCH-007",
-   "severity": "medium",
-   "summary": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
-   "title": "Modul-API wird umgangen",
+   "ruleId": "ARCH-008",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "title": "Datei liegt vermutlich im falschen Modul",
    "verdict": null
   }
  ],
@@ -118,22 +194,32 @@
   "benchmarkPercentile": null,
   "confidence": 0.833333,
   "dimension": "modularity",
-  "grade": "C",
-  "rating": 2.581503,
-  "reason": "Modularität: Note C, maßgeblich Code in Modulzyklen (65 %). Konfidenz 83 %.",
-  "score": 41.63006,
+  "grade": "D",
+  "rating": 1.930456,
+  "reason": "Modularität: Note D, maßgeblich Kaputte Verträge (100 %). Konfidenz 83 %.",
+  "score": 28.60912,
   "subRatings": [
    {
     "contributors": [],
     "metricId": "grading.ami",
-    "rating": 3.10058,
+    "rating": 3.417542,
     "source": "heuristic:be-21",
-    "value": 0.390087,
+    "value": 0.437631,
+    "weight": 1.0
+   },
+   {
+    "contributors": [
+     "1edccf921466"
+    ],
+    "metricId": "grading.broken_contract_share",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 1.0,
     "weight": 1.0
    },
    {
     "contributors": [],
-    "metricId": "grading.broken_contract_share",
+    "metricId": "grading.conformance",
     "rating": null,
     "source": "heuristic:be-21",
     "value": null,
@@ -141,18 +227,10 @@
    },
    {
     "contributors": [],
-    "metricId": "grading.conformance",
-    "rating": 3.28788,
-    "source": "heuristic:be-21",
-    "value": 0.818182,
-    "weight": 1.0
-   },
-   {
-    "contributors": [],
     "metricId": "grading.cross_module_edge_share",
-    "rating": 2.7549,
+    "rating": 1.970588,
     "source": "heuristic:be-21",
-    "value": 0.411765,
+    "value": 0.529412,
     "weight": 1.0
    },
    {
@@ -169,7 +247,7 @@
    {
     "contributors": [],
     "metricId": "grading.propagation_cost",
-    "rating": 2.7699,
+    "rating": 2.769896,
     "source": "heuristic:be-21",
     "value": 0.17301,
     "weight": 1.0
@@ -210,14 +288,21 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.ami",
-    "rating": 3.10058,
+    "rating": 3.417542,
     "source": "heuristic:be-21",
-    "value": 0.390087,
+    "value": 0.437631,
     "weight": 1.0
    }
   },
   {
-   "contributors": [],
+   "contributors": [
+    {
+     "entityId": "1edccf921466",
+     "findingFingerprints": [],
+     "label": "1edccf921466",
+     "values": {}
+    }
+   ],
    "definition": {
     "definition": "Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).",
     "direction": "lower_is_better",
@@ -239,11 +324,13 @@
    },
    "percentile": null,
    "rating": {
-    "contributors": [],
+    "contributors": [
+     "1edccf921466"
+    ],
     "metricId": "grading.broken_contract_share",
-    "rating": null,
+    "rating": 0.5,
     "source": "heuristic:be-21",
-    "value": null,
+    "value": 1.0,
     "weight": 1.0
    }
   },
@@ -274,9 +361,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.conformance",
-    "rating": 3.28788,
+    "rating": null,
     "source": "heuristic:be-21",
-    "value": 0.818182,
+    "value": null,
     "weight": 1.0
    }
   },
@@ -307,9 +394,9 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.cross_module_edge_share",
-    "rating": 2.7549,
+    "rating": 1.970588,
     "source": "heuristic:be-21",
-    "value": 0.411765,
+    "value": 0.529412,
     "weight": 1.0
    }
   },
@@ -389,7 +476,7 @@
    "rating": {
     "contributors": [],
     "metricId": "grading.propagation_cost",
-    "rating": 2.7699,
+    "rating": 2.769896,
     "source": "heuristic:be-21",
     "value": 0.17301,
     "weight": 1.0

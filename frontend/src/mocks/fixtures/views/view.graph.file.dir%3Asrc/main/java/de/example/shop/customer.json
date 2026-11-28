@@ -17,7 +17,7 @@
      0.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "file:src/main/java/de/example/shop/customer/CustomerService.java",
    "target": "file:src/main/java/de/example/shop/customer/CustomerController.java",
    "weight": 1.0

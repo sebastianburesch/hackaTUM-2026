@@ -6,10 +6,13 @@
    "dimension": "modularity",
    "edgeIds": [
     "1ebb78ef8e9f",
-    "48855e803a11"
+    "2e3394b41673",
+    "48855e803a11",
+    "eb3afc32c8cc"
    ],
-   "effort": "M",
+   "effort": "S",
    "entityIds": [
+    "file:src/main/java/de/example/shop/order/OrderService.java",
     "module:order",
     "module:payment"
    ],
@@ -18,25 +21,17 @@
      "context": null,
      "entityId": "module:order",
      "id": "0185fab021af",
-     "label": "1 Import(e) lösen den Zyklus",
+     "label": "1 Importe zu trennen",
      "metricId": "cut_import_count",
      "source": {
       "moduleId": "be-11",
       "stepId": "analyze.cycles",
-      "stepVersion": "fixture-1",
-      "tool": "networkx",
+      "stepVersion": "1.0.0",
+      "tool": null,
       "toolVersion": null
      },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 4,
-       "path": "src/main/java/de/example/shop/order/OrderService.java",
-       "repo": "",
-       "startLine": 4
-      }
-     ],
-     "unit": "imports",
+     "spans": [],
+     "unit": null,
      "value": 1.0
     },
     {
@@ -48,13 +43,64 @@
      "source": {
       "moduleId": "be-11",
       "stepId": "analyze.cycles",
-      "stepVersion": "fixture-1",
-      "tool": "networkx",
+      "stepVersion": "1.0.0",
+      "tool": null,
       "toolVersion": null
      },
      "spans": [],
-     "unit": "modules",
+     "unit": null,
      "value": 2
+    },
+    {
+     "context": null,
+     "entityId": "module:order",
+     "id": "740cb5b2b87d",
+     "label": "Kein Laufzeit-Zyklus",
+     "metricId": "product_cycle",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.cycles",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": false
+    },
+    {
+     "context": null,
+     "entityId": "module:order",
+     "id": "878735f0b10c",
+     "label": "Module im Laufzeit-Zyklus",
+     "metricId": "runtime_cycle_members",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.cycles",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 0
+    },
+    {
+     "context": null,
+     "entityId": "module:order",
+     "id": "dc3971f8f7e0",
+     "label": "order → payment → order",
+     "metricId": "cycle_path",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.cycles",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": "order → payment → order"
     }
    ],
    "fingerprint": "c9514daed081a9bc",
@@ -70,27 +116,27 @@
       ],
       "groups": [],
       "kind": "cut_edge",
-      "label": "module:order → module:payment",
+      "label": "order → payment (1)",
       "params": {}
      }
     ],
     "pattern": "dependency_inversion",
-    "text": "Kehre Abhängigkeiten über Schnittstellen um."
+    "text": "Kehre Abhängigkeiten über Schnittstellen um. Zu trennende Importe: order → payment (1)."
    },
    "impact": [
     {
-     "dimension": "modularity",
+     "dimension": "overall",
      "fromGrade": "D",
-     "fromScore": 34.0,
-     "toGrade": "C",
-     "toScore": 42.0
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 63.60354
     },
     {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
+     "dimension": "modularity",
+     "fromGrade": "D",
+     "fromScore": 28.60912,
      "toGrade": "C",
-     "toScore": 54.8
+     "toScore": 47.87776
     }
    ],
    "isCandidate": false,
@@ -124,814 +170,114 @@
     "repo": "",
     "startLine": 4
    },
-   "priority": 0.36,
+   "priority": 0.5,
    "productionWeight": 0.5,
    "ruleId": "ARCH-001",
    "scope": "repo",
-   "severity": "high",
+   "severity": "medium",
    "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
    "tags": [],
-   "title": "Module hängen im Kreis voneinander ab"
+   "title": "order und payment hängen voneinander ab"
   },
   {
-   "category": "patterns",
-   "confidence": 1.0,
-   "dimension": "modifiability",
+   "category": "contracts",
+   "confidence": 0.9,
+   "dimension": "modularity",
    "edgeIds": [],
    "effort": "S",
    "entityIds": [
-    "file:src/main/java/de/example/shop/payment/PaymentService.java",
-    "module:payment"
+    "file:src/main/java/de/example/shop/order/OrderService.java"
    ],
    "facts": [
     {
      "context": null,
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java#field-injection",
-     "id": "368ebb23f83c",
-     "label": "1× Feldinjektion",
-     "metricId": "fan_out",
+     "entityId": "file:src/main/java/de/example/shop/order/OrderService.java",
+     "id": "04629b6d9597",
+     "label": "1 Aufruf(e) ohne passenden Endpunkt in src/main/java/de/example/shop/order/OrderService.java",
+     "metricId": "contracts.broken_calls",
      "source": {
-      "moduleId": "be-16",
-      "stepId": "analyze.curated_rules",
-      "stepVersion": "fixture-1",
-      "tool": "ast-grep",
+      "moduleId": "be-19",
+      "stepId": "analyze.contracts",
+      "stepVersion": "1",
+      "tool": null,
       "toolVersion": null
      },
      "spans": [
       {
        "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 12,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "endLine": 36,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
        "repo": "",
-       "startLine": 11
+       "startLine": 36
       }
      ],
      "unit": null,
      "value": 1
     }
    ],
-   "fingerprint": "810aef7b0bdd7d0b",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "modifiability",
-     "fromGrade": "C",
-     "fromScore": 58.0,
-     "toGrade": "B",
-     "toScore": 62.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
+   "fingerprint": "82a52fae16b64c2f",
+   "fix": {
+    "actions": [],
+    "pattern": "fix_contract",
+    "text": "Gleiche den Aufruf POST /check mit der Server-API ab (Pfad, Methode, Präfix) oder entferne ihn, wenn der Endpunkt bewusst abgeschafft wurde."
+   },
+   "impact": [],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L11-L12",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L36",
     "spans": [
      {
       "span": {
        "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 12,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "endLine": 36,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
        "repo": "",
-       "startLine": 11
+       "startLine": 36
       },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L11-L12"
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L36"
      }
     ]
    },
    "literature": [],
-   "moduleId": "be-16",
+   "moduleId": "be-19",
    "occurrences": [
     {
      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 12,
-     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+     "endLine": 36,
+     "path": "src/main/java/de/example/shop/order/OrderService.java",
      "repo": "",
-     "startLine": 11
+     "startLine": 36
     }
    ],
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 12,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "endLine": 36,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
     "repo": "",
-    "startLine": 11
+    "startLine": 36
    },
-   "priority": 0.28,
+   "priority": 0.402022,
    "productionWeight": 0.5,
-   "ruleId": "PAT-001",
+   "ruleId": "CON-001",
    "scope": "repo",
-   "severity": "medium",
-   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "tags": [
-    "field-injection"
-   ],
-   "title": "Fehleranfälliges Code-Muster"
-  },
-  {
-   "category": "patterns",
-   "confidence": 1.0,
-   "dimension": "analysability",
-   "edgeIds": [],
-   "effort": "S",
-   "entityIds": [
-    "file:src/main/java/de/example/shop/payment/PaymentService.java",
-    "module:payment"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java#transactional-private",
-     "id": "3ed56cd12378",
-     "label": "1× @Transactional auf private Methode",
-     "metricId": "fan_out",
-     "source": {
-      "moduleId": "be-16",
-      "stepId": "analyze.curated_rules",
-      "stepVersion": "fixture-1",
-      "tool": "ast-grep",
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 40,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 39
-      }
-     ],
-     "unit": null,
-     "value": 1
-    }
-   ],
-   "fingerprint": "d0fa19357873cba6",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "analysability",
-     "fromGrade": "C",
-     "fromScore": 52.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L39-L40",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 40,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 39
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L39-L40"
-     }
-    ]
-   },
-   "literature": [],
-   "moduleId": "be-16",
-   "occurrences": [
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 40,
-     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-     "repo": "",
-     "startLine": 39
-    }
-   ],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 40,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 39
-   },
-   "priority": 0.28,
-   "productionWeight": 0.5,
-   "ruleId": "PAT-001",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "tags": [
-    "transactional-private"
-   ],
-   "title": "Fehleranfälliges Code-Muster"
-  },
-  {
-   "category": "evolution",
-   "confidence": 1.0,
-   "dimension": "modifiability",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "file:src/main/java/de/example/shop/payment/PaymentService.java"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-     "id": "3b9c39cd6de0",
-     "label": "2 Änderungen",
-     "metricId": "revisions_12m",
-     "source": {
-      "moduleId": "be-14",
-      "stepId": "analyze.hotspots",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [],
-     "unit": null,
-     "value": 2
-    },
-    {
-     "context": {
-      "median": null,
-      "percentileBenchmark": null,
-      "percentileRepo": null,
-      "rank": 1,
-      "threshold": null,
-      "thresholdSource": null,
-      "total": 17
-     },
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-     "id": "92a62f8d8b7a",
-     "label": "Hotspot-Score 1,0 (Top 1)",
-     "metricId": "hotspot_score",
-     "source": {
-      "moduleId": "be-14",
-      "stepId": "analyze.hotspots",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 1
-      }
-     ],
-     "unit": null,
-     "value": 1.0
-    }
-   ],
-   "fingerprint": "499603eeacf044de",
-   "fix": {
-    "actions": [],
-    "pattern": "extract_class",
-    "text": "Zerlege die Datei entlang ihrer Verantwortlichkeiten und sichere die häufig geänderten Teile mit Tests ab."
-   },
-   "impact": [
-    {
-     "dimension": "modifiability",
-     "fromGrade": "C",
-     "fromScore": 58.0,
-     "toGrade": "B",
-     "toScore": 62.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 1
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
-     }
-    ]
-   },
-   "literature": [
-    "tornhill2015",
-    "nagappan2005"
-   ],
-   "moduleId": "be-14",
-   "occurrences": [],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "priority": 0.14,
-   "productionWeight": 0.5,
-   "ruleId": "EVO-001",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "severity": "high",
+   "summary": "src/main/java/de/example/shop/order/OrderService.java ruft POST /check auf, doch kein bekannter Endpunkt passt dazu. Der Client ruft einen Endpunkt auf, den es im Server nicht gibt – der Aufruf schlägt zur Laufzeit fehl oder trifft eine veraltete API.",
    "tags": [],
-   "title": "Hotspot: Datei wird oft geändert und ist komplex"
-  },
-  {
-   "category": "architecture",
-   "confidence": 1.0,
-   "dimension": "modularity",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "file:src/main/java/de/example/shop/order/OrderController.java",
-    "sym:java:de.example.shop.order.Order"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "file:src/main/java/de/example/shop/order/OrderController.java",
-     "id": "437cbaa19e88",
-     "label": "1 Endpunkt gibt die Entity Order zurück",
-     "metricId": "fan_in",
-     "source": {
-      "moduleId": "be-12",
-      "stepId": "analyze.entity_leak",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 18,
-       "path": "src/main/java/de/example/shop/order/OrderController.java",
-       "repo": "",
-       "startLine": 18
-      }
-     ],
-     "unit": null,
-     "value": 1
-    }
-   ],
-   "fingerprint": "7001492c1805684f",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "modularity",
-     "fromGrade": "D",
-     "fromScore": 34.0,
-     "toGrade": "D",
-     "toScore": 38.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L18",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 18,
-       "path": "src/main/java/de/example/shop/order/OrderController.java",
-       "repo": "",
-       "startLine": 18
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L18"
-     }
-    ]
-   },
-   "literature": [
-    "parnas1972"
-   ],
-   "moduleId": "be-12",
-   "occurrences": [
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 18,
-     "path": "src/main/java/de/example/shop/order/OrderController.java",
-     "repo": "",
-     "startLine": 18
-    }
-   ],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 18,
-    "path": "src/main/java/de/example/shop/order/OrderController.java",
-    "repo": "",
-    "startLine": 18
-   },
-   "priority": 0.18,
-   "productionWeight": 0.5,
-   "ruleId": "ARCH-009",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
-   "tags": [],
-   "title": "Datenmodell sickert in die API"
-  },
-  {
-   "category": "architecture",
-   "confidence": 1.0,
-   "dimension": "modularity",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "file:src/main/java/de/example/shop/customer/CustomerController.java",
-    "file:src/main/java/de/example/shop/customer/CustomerService.java",
-    "file:src/main/java/de/example/shop/order/OrderController.java",
-    "file:src/main/java/de/example/shop/order/OrderRepository.java"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "repo:",
-     "id": "44c268321c28",
-     "label": "2 Importe gegen die Schichtrichtung",
-     "metricId": "layer_violation_imports",
-     "source": {
-      "moduleId": "be-10",
-      "stepId": "analyze.architecture_conformance",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 29,
-       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
-       "repo": "",
-       "startLine": 29
-      },
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 14,
-       "path": "src/main/java/de/example/shop/order/OrderRepository.java",
-       "repo": "",
-       "startLine": 14
-      }
-     ],
-     "unit": "imports",
-     "value": 2
-    }
-   ],
-   "fingerprint": "911189547338edda",
-   "fix": {
-    "actions": [],
-    "pattern": "dependency_inversion",
-    "text": "Abhängigkeit auf eine erlaubte Schnittstelle verlagern."
-   },
-   "impact": [
-    {
-     "dimension": "modularity",
-     "fromGrade": "D",
-     "fromScore": 34.0,
-     "toGrade": "D",
-     "toScore": 38.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L29",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 29,
-       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
-       "repo": "",
-       "startLine": 29
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L29"
-     },
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 14,
-       "path": "src/main/java/de/example/shop/order/OrderRepository.java",
-       "repo": "",
-       "startLine": 14
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderRepository.java#L14"
-     }
-    ]
-   },
-   "literature": [
-    "martin2002"
-   ],
-   "moduleId": "be-10",
-   "occurrences": [
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 29,
-     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
-     "repo": "",
-     "startLine": 29
-    },
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 14,
-     "path": "src/main/java/de/example/shop/order/OrderRepository.java",
-     "repo": "",
-     "startLine": 14
-    }
-   ],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 29,
-    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
-    "repo": "",
-    "startLine": 29
-   },
-   "priority": 0.18,
-   "productionWeight": 0.5,
-   "ruleId": "ARCH-003",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
-   "tags": [],
-   "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung"
-  },
-  {
-   "category": "architecture",
-   "confidence": 1.0,
-   "dimension": "modularity",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "module:inventory",
-    "module:reporting"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "module:inventory",
-     "id": "a2834a8b4429",
-     "label": "80 % der Zugriffe gehen über die API, 1 Datei umgeht sie",
-     "metricId": "fan_in",
-     "source": {
-      "moduleId": "be-10",
-      "stepId": "analyze.module_api",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 3,
-       "path": "src/main/java/de/example/shop/reporting/ReportService.java",
-       "repo": "",
-       "startLine": 3
-      }
-     ],
-     "unit": null,
-     "value": 0.8
-    }
-   ],
-   "fingerprint": "9dbc222775ecb59e",
-   "fix": {
-    "actions": [],
-    "pattern": "route_through_module_api",
-    "text": "Den Aufruf über die öffentliche Schnittstelle unter api führen."
-   },
-   "impact": [
-    {
-     "dimension": "modularity",
-     "fromGrade": "D",
-     "fromScore": 34.0,
-     "toGrade": "D",
-     "toScore": 38.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L3",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 3,
-       "path": "src/main/java/de/example/shop/reporting/ReportService.java",
-       "repo": "",
-       "startLine": 3
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L3"
-     }
-    ]
-   },
-   "literature": [
-    "parnas1972"
-   ],
-   "moduleId": "be-10",
-   "occurrences": [
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 3,
-     "path": "src/main/java/de/example/shop/reporting/ReportService.java",
-     "repo": "",
-     "startLine": 3
-    }
-   ],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 3,
-    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
-    "repo": "",
-    "startLine": 3
-   },
-   "priority": 0.18,
-   "productionWeight": 0.5,
-   "ruleId": "ARCH-007",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
-   "tags": [],
-   "title": "Modul-API wird umgangen"
-  },
-  {
-   "category": "testing",
-   "confidence": 1.0,
-   "dimension": "testability",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "module:payment"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "module:payment",
-     "id": "94782d6a2c87",
-     "label": "3 Dateien, kein Test referenziert sie (statisch geschätzt)",
-     "metricId": "module_file_count",
-     "source": {
-      "moduleId": "be-17",
-      "stepId": "analyze.tests",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [],
-     "unit": null,
-     "value": 3
-    }
-   ],
-   "fingerprint": "13054939e2f0022a",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "testability",
-     "fromGrade": "D",
-     "fromScore": 30.0,
-     "toGrade": "D",
-     "toScore": 34.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 1,
-       "path": "src/main/java/de/example/shop/payment/Payment.java",
-       "repo": "",
-       "startLine": 1
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1"
-     },
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 1,
-       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
-       "repo": "",
-       "startLine": 1
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L1"
-     },
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 1,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 1
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1"
-     }
-    ]
-   },
-   "literature": [],
-   "moduleId": "be-17",
-   "occurrences": [
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 1,
-     "path": "src/main/java/de/example/shop/payment/Payment.java",
-     "repo": "",
-     "startLine": 1
-    },
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 1,
-     "path": "src/main/java/de/example/shop/payment/PaymentController.java",
-     "repo": "",
-     "startLine": 1
-    },
-    {
-     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-     "endLine": 1,
-     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-     "repo": "",
-     "startLine": 1
-    }
-   ],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 1,
-    "path": "src/main/java/de/example/shop/payment/Payment.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "priority": 0.14,
-   "productionWeight": 0.5,
-   "ruleId": "TST-001",
-   "scope": "repo",
-   "severity": "medium",
-   "summary": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).",
-   "tags": [],
-   "title": "Modul ohne Testreferenzen"
+   "title": "Aufruf ohne passenden Endpunkt: POST /check"
   },
   {
    "category": "design",
    "confidence": 1.0,
    "dimension": "analysability",
-   "edgeIds": [],
+   "edgeIds": [
+    "757daa2fbace",
+    "76d6d34c67de"
+   ],
    "effort": "M",
    "entityIds": [
+    "file:src/main/java/de/example/shop/order/OrderService.java",
     "sym:java:de.example.shop.order.OrderService"
    ],
    "facts": [
@@ -939,38 +285,16 @@
      "context": null,
      "entityId": "sym:java:de.example.shop.order.OrderService",
      "id": "99858b1eb319",
-     "label": "3 Bereiche: Persistenz, HTTP, Messaging",
+     "label": "http, messaging, persistence",
      "metricId": "concern_count",
      "source": {
       "moduleId": "be-12",
       "stepId": "analyze.concerns",
-      "stepVersion": "fixture-1",
+      "stepVersion": "1.0.0",
       "tool": null,
       "toolVersion": null
      },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 5,
-       "path": "src/main/java/de/example/shop/order/OrderService.java",
-       "repo": "",
-       "startLine": 5
-      },
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 8,
-       "path": "src/main/java/de/example/shop/order/OrderService.java",
-       "repo": "",
-       "startLine": 8
-      },
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 6,
-       "path": "src/main/java/de/example/shop/order/OrderService.java",
-       "repo": "",
-       "startLine": 6
-      }
-     ],
+     "spans": [],
      "unit": null,
      "value": 3
     }
@@ -979,25 +303,18 @@
    "fix": null,
    "impact": [
     {
-     "dimension": "analysability",
-     "fromGrade": "C",
-     "fromScore": 52.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
     }
    ],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L5",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L10-L40",
     "spans": [
      {
       "span": {
@@ -1028,6 +345,56 @@
        "startLine": 8
       },
       "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L8"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 40,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
+       "repo": "",
+       "startLine": 10
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L10-L40"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
+       "repo": "",
+       "startLine": 12
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L12"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 13,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
+       "repo": "",
+       "startLine": 13
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L13"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 14,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
+       "repo": "",
+       "startLine": 14
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L14"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 26,
+       "path": "src/main/java/de/example/shop/order/OrderService.java",
+       "repo": "",
+       "startLine": 18
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderService.java#L18-L26"
      }
     ]
    },
@@ -1056,16 +423,44 @@
      "path": "src/main/java/de/example/shop/order/OrderService.java",
      "repo": "",
      "startLine": 8
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 12,
+     "path": "src/main/java/de/example/shop/order/OrderService.java",
+     "repo": "",
+     "startLine": 12
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 13,
+     "path": "src/main/java/de/example/shop/order/OrderService.java",
+     "repo": "",
+     "startLine": 13
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 14,
+     "path": "src/main/java/de/example/shop/order/OrderService.java",
+     "repo": "",
+     "startLine": 14
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 26,
+     "path": "src/main/java/de/example/shop/order/OrderService.java",
+     "repo": "",
+     "startLine": 18
     }
    ],
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 5,
+    "endLine": 40,
     "path": "src/main/java/de/example/shop/order/OrderService.java",
     "repo": "",
-    "startLine": 5
+    "startLine": 10
    },
-   "priority": 0.14,
+   "priority": 0.111673,
    "productionWeight": 0.5,
    "ruleId": "DES-003",
    "scope": "repo",
@@ -1075,12 +470,1124 @@
    "title": "Klasse vermischt Verantwortlichkeiten"
   },
   {
+   "category": "patterns",
+   "confidence": 0.9,
+   "dimension": "modifiability",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/PaymentService.java",
+    "module:payment"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:payment",
+     "id": "6cf608f865d0",
+     "label": "1× „@Transactional auf privater Methode“ in 1 Dateien",
+     "metricId": "curated_hits",
+     "source": {
+      "moduleId": "be-16",
+      "stepId": "analyze.curated_rules",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 39,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 39
+      }
+     ],
+     "unit": "occurrences",
+     "value": 1
+    }
+   ],
+   "fingerprint": "f65d354d6415dc4a",
+   "fix": {
+    "actions": [],
+    "pattern": "curated_fix",
+    "text": "Annotation auf eine öffentliche Methode einer Spring-Bean verschieben oder TransactionTemplate verwenden."
+   },
+   "impact": [],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L39",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 39,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 39
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L39"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-16",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 39,
+     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+     "repo": "",
+     "startLine": 39
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 39,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 39
+   },
+   "priority": 0.357353,
+   "productionWeight": 0.5,
+   "ruleId": "PAT-001",
+   "scope": "repo",
+   "severity": "high",
+   "summary": "Spring-Proxys greifen nur bei öffentlichen Aufrufen von außen; die Transaktion wird stillschweigend nicht geöffnet. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "tags": [
+    "curated",
+    "transactional-private"
+   ],
+   "title": "@Transactional auf privater Methode (1× in payment)"
+  },
+  {
+   "category": "patterns",
+   "confidence": 0.9,
+   "dimension": "testability",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/PaymentService.java",
+    "module:payment"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:payment",
+     "id": "6cf608f865d0",
+     "label": "1× „Feldinjektion mit @Autowired“ in 1 Dateien",
+     "metricId": "curated_hits",
+     "source": {
+      "moduleId": "be-16",
+      "stepId": "analyze.curated_rules",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 12
+      }
+     ],
+     "unit": "occurrences",
+     "value": 1
+    }
+   ],
+   "fingerprint": "7740781b00d27a68",
+   "fix": {
+    "actions": [],
+    "pattern": "curated_fix",
+    "text": "Konstruktorinjektion: `private final OrderRepository repo;` plus Konstruktor-Parameter."
+   },
+   "impact": [],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L12",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 12
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L12"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-16",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 12,
+     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+     "repo": "",
+     "startLine": 12
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 12
+   },
+   "priority": 0.178676,
+   "productionWeight": 0.5,
+   "ruleId": "PAT-001",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Felder, die der Container per Reflection setzt, lassen sich im Test nur mit Framework oder Reflection befüllen und verstecken Abhängigkeiten. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "tags": [
+    "curated",
+    "field-injection"
+   ],
+   "title": "Feldinjektion mit @Autowired (1× in payment)"
+  },
+  {
+   "category": "architecture",
+   "confidence": 0.833333,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/PaymentService.java",
+    "module:order"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:order",
+     "id": "4f86ad9c9b94",
+     "label": "Verschiebekandidaten",
+     "metricId": "misplaced_file_count",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.erosion",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "660795ad6b1bcfc3",
+   "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 84,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
+     }
+    ]
+   },
+   "literature": [
+    "vinh2010"
+   ],
+   "moduleId": "be-11",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 84,
+     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+     "repo": "",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.101103,
+   "productionWeight": 0.5,
+   "ruleId": "ARCH-008",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "tags": [],
+   "title": "Datei liegt vermutlich im falschen Modul"
+  },
+  {
+   "category": "knowledge",
+   "confidence": 1.0,
+   "dimension": "knowledge",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/Payment.java",
+    "file:src/main/java/de/example/shop/payment/PaymentController.java",
+    "file:src/main/java/de/example/shop/payment/PaymentService.java",
+    "module:payment"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:payment",
+     "id": "8acc5fe7d868",
+     "label": "Ohne eine Person wären 100 % der 3 Dateien ohne Wissensträger",
+     "metricId": "truck_factor",
+     "source": {
+      "moduleId": "be-15",
+      "stepId": "analyze.ownership",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/payment/Payment.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 19,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 84,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "authors",
+     "value": 1
+    }
+   ],
+   "fingerprint": "1b36d74157299337",
+   "fix": {
+    "actions": [],
+    "pattern": "knowledge_transfer",
+    "text": "Verteile das Wissen über payment: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L12",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/payment/Payment.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L12"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 19,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L1-L19"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 84,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
+     }
+    ]
+   },
+   "literature": [
+    "avelino2016"
+   ],
+   "moduleId": "be-15",
+   "occurrences": [],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 12,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.198529,
+   "productionWeight": 0.5,
+   "ruleId": "KNO-002",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "tags": [],
+   "title": "Modul payment hängt an einer Person"
+  },
+  {
+   "category": "testing",
+   "confidence": 0.8,
+   "dimension": "testability",
+   "edgeIds": [],
+   "effort": "S",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/Payment.java",
+    "file:src/main/java/de/example/shop/payment/PaymentController.java",
+    "file:src/main/java/de/example/shop/payment/PaymentService.java",
+    "module:payment"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:payment",
+     "id": "8b8e67b4501c",
+     "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "metricId": "static_reference_share",
+     "source": {
+      "moduleId": "be-17",
+      "stepId": "analyze.tests",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/payment/Payment.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 15,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 76,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "ratio",
+     "value": 0.0
+    }
+   ],
+   "fingerprint": "fc3a6fe3aeaf814b",
+   "fix": {
+    "actions": [],
+    "pattern": "add_characterization_tests",
+    "text": "Sichere die meistgeänderten Klassen von payment mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 58.67158
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 9.59418
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L10",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/payment/Payment.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L10"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 15,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L1-L15"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 76,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L76"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-17",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 10,
+     "path": "src/main/java/de/example/shop/payment/Payment.java",
+     "repo": "",
+     "startLine": 1
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 15,
+     "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+     "repo": "",
+     "startLine": 1
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 76,
+     "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+     "repo": "",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.158824,
+   "productionWeight": 0.5,
+   "ruleId": "TST-001",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "Keine der 3 Produktivdateien (101 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "tags": [],
+   "title": "payment ohne Testreferenzen"
+  },
+  {
+   "category": "architecture",
+   "confidence": 1.0,
+   "dimension": "modularity",
+   "edgeIds": [
+    "91f83ccc6352"
+   ],
+   "effort": "S",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/order/OrderController.java"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "file:src/main/java/de/example/shop/order/OrderController.java",
+     "id": "823dcfb95fcd",
+     "label": "Order",
+     "metricId": "entity_leak_count",
+     "source": {
+      "moduleId": "be-12",
+      "stepId": "analyze.entity_leak",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "43c8b786c9cafca3",
+   "fix": null,
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L17-L20",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 20,
+       "path": "src/main/java/de/example/shop/order/OrderController.java",
+       "repo": "",
+       "startLine": 17
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L17-L20"
+     }
+    ]
+   },
+   "literature": [
+    "parnas1972"
+   ],
+   "moduleId": "be-12",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 20,
+     "path": "src/main/java/de/example/shop/order/OrderController.java",
+     "repo": "",
+     "startLine": 17
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 20,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 17
+   },
+   "priority": 0.198529,
+   "productionWeight": 0.5,
+   "ruleId": "ARCH-009",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
+   "tags": [],
+   "title": "Datenmodell sickert in die API"
+  },
+  {
+   "category": "knowledge",
+   "confidence": 1.0,
+   "dimension": "knowledge",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/customer/Customer.java",
+    "file:src/main/java/de/example/shop/customer/CustomerController.java",
+    "file:src/main/java/de/example/shop/customer/CustomerService.java",
+    "module:customer"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:customer",
+     "id": "a9343f7e5002",
+     "label": "Ohne eine Person wären 100 % der 3 Dateien ohne Wissensträger",
+     "metricId": "truck_factor",
+     "source": {
+      "moduleId": "be-15",
+      "stepId": "analyze.ownership",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 31,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "authors",
+     "value": 1
+    }
+   ],
+   "fingerprint": "2318e4405314d81f",
+   "fix": {
+    "actions": [],
+    "pattern": "knowledge_transfer",
+    "text": "Verteile das Wissen über customer: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 12,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerController.java#L1-L12"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 31,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L1-L31"
+     }
+    ]
+   },
+   "literature": [
+    "avelino2016"
+   ],
+   "moduleId": "be-15",
+   "occurrences": [],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.111673,
+   "productionWeight": 0.5,
+   "ruleId": "KNO-002",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 3 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "tags": [],
+   "title": "Modul customer hängt an einer Person"
+  },
+  {
+   "category": "testing",
+   "confidence": 0.8,
+   "dimension": "testability",
+   "edgeIds": [],
+   "effort": "S",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/customer/Customer.java",
+    "file:src/main/java/de/example/shop/customer/CustomerController.java",
+    "file:src/main/java/de/example/shop/customer/CustomerService.java",
+    "module:customer"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:customer",
+     "id": "51c48378d01c",
+     "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "metricId": "static_reference_share",
+     "source": {
+      "moduleId": "be-17",
+      "stepId": "analyze.tests",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 8,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 24,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "ratio",
+     "value": 0.0
+    }
+   ],
+   "fingerprint": "60ea3980c2873b8e",
+   "fix": {
+    "actions": [],
+    "pattern": "add_characterization_tests",
+    "text": "Sichere die meistgeänderten Klassen von customer mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 58.67158
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 3.34418,
+     "toGrade": "E",
+     "toScore": 9.59418
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L8",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 8,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L8"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerController.java#L1-L10"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 24,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L1-L24"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-17",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 8,
+     "path": "src/main/java/de/example/shop/customer/Customer.java",
+     "repo": "",
+     "startLine": 1
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 10,
+     "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+     "repo": "",
+     "startLine": 1
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 24,
+     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+     "repo": "",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 8,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.089338,
+   "productionWeight": 0.5,
+   "ruleId": "TST-001",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "Keine der 3 Produktivdateien (42 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "tags": [],
+   "title": "customer ohne Testreferenzen"
+  },
+  {
+   "category": "maintenance",
+   "confidence": 0.5,
+   "dimension": "analysability",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/customer/Customer.java",
+    "module:customer"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:customer",
+     "id": "93e5c2edbef3",
+     "label": "1 Dateien ohne eingehende Abhängigkeit und ohne Änderung im Fenster",
+     "metricId": "dead_code_candidates",
+     "source": {
+      "moduleId": "be-16",
+      "stepId": "analyze.dead_code",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "files",
+     "value": 1
+    }
+   ],
+   "fingerprint": "7139b027c1676ec7",
+   "fix": {
+    "actions": [],
+    "pattern": "remove_dead_code",
+    "text": "Prüfe Reflection, Konfiguration und externe Aufrufer; wird die Datei wirklich nicht genutzt, entferne sie."
+   },
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 10,
+       "path": "src/main/java/de/example/shop/customer/Customer.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/Customer.java#L1-L10"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-16",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 10,
+     "path": "src/main/java/de/example/shop/customer/Customer.java",
+     "repo": "",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/customer/Customer.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.027918,
+   "productionWeight": 0.5,
+   "ruleId": "MNT-001",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "1 Dateien (Customer.java) haben keine eingehende Abhängigkeit, keine Endpunkte und wurden seit 365 Tagen nicht geändert. Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
+   "tags": [],
+   "title": "Kandidat für toten Code in customer"
+  },
+  {
+   "category": "knowledge",
+   "confidence": 1.0,
+   "dimension": "knowledge",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+    "file:src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+    "module:inventory/internal"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:inventory/internal",
+     "id": "1610cb451eaa",
+     "label": "Ohne eine Person wären 100 % der 2 Dateien ohne Wissensträger",
+     "metricId": "truck_factor",
+     "source": {
+      "moduleId": "be-15",
+      "stepId": "analyze.ownership",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 19,
+       "path": "src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 9,
+       "path": "src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "authors",
+     "value": 1
+    }
+   ],
+   "fingerprint": "eebd0050b586e0ef",
+   "fix": {
+    "actions": [],
+    "pattern": "knowledge_transfer",
+    "text": "Verteile das Wissen über inventory/internal: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java#L1-L19",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 19,
+       "path": "src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java#L1-L19"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 9,
+       "path": "src/main/java/de/example/shop/inventory/internal/StockRepository.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/inventory/internal/StockRepository.java#L1-L9"
+     }
+    ]
+   },
+   "literature": [
+    "avelino2016"
+   ],
+   "moduleId": "be-15",
+   "occurrences": [],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 19,
+    "path": "src/main/java/de/example/shop/inventory/internal/InventoryServiceImpl.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.117647,
+   "productionWeight": 0.5,
+   "ruleId": "KNO-002",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 100 % der 2 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
+   "tags": [],
+   "title": "Modul inventory/internal hängt an einer Person"
+  },
+  {
    "category": "design",
    "confidence": 1.0,
    "dimension": "analysability",
    "edgeIds": [],
    "effort": "M",
    "entityIds": [
+    "file:src/main/java/de/example/shop/customer/CustomerService.java",
     "sym:java:de.example.shop.customer.CustomerService"
    ],
    "facts": [
@@ -1088,24 +1595,16 @@
      "context": null,
      "entityId": "sym:java:de.example.shop.customer.CustomerService",
      "id": "88ec72f82114",
-     "label": "LCOM4 = 2 (zwei unabhängige Methodengruppen)",
+     "label": "2 Methodengruppen",
      "metricId": "lcom4",
      "source": {
       "moduleId": "be-12",
       "stepId": "analyze.cohesion",
-      "stepVersion": "fixture-1",
+      "stepVersion": "1.0.0",
       "tool": null,
       "toolVersion": null
      },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 31,
-       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
-       "repo": "",
-       "startLine": 7
-      }
-     ],
+     "spans": [],
      "unit": null,
      "value": 2
     }
@@ -1120,16 +1619,16 @@
       ],
       "groups": [
        [
-        "addPoints",
-        "points"
+        "addPoints(int)",
+        "points()"
        ],
        [
-        "endpoint",
-        "subscribe"
+        "endpoint()",
+        "subscribe(String)"
        ]
       ],
       "kind": "split_class",
-      "label": "Kunden-Punkte / Newsletter",
+      "label": "",
       "params": {}
      }
     ],
@@ -1138,25 +1637,18 @@
    },
    "impact": [
     {
-     "dimension": "analysability",
-     "fromGrade": "C",
-     "fromScore": 52.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 52.8
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
     }
    ],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L7-L31",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L6-L31",
     "spans": [
      {
       "span": {
@@ -1164,9 +1656,49 @@
        "endLine": 31,
        "path": "src/main/java/de/example/shop/customer/CustomerService.java",
        "repo": "",
-       "startLine": 7
+       "startLine": 6
       },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L7-L31"
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L6-L31"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 18,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 16
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L16-L18"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 22,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 20
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L20-L22"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 26,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 24
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L24-L26"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 30,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "repo": "",
+       "startLine": 28
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerService.java#L28-L30"
      }
     ]
    },
@@ -1175,15 +1707,44 @@
     "bieman1995"
    ],
    "moduleId": "be-12",
-   "occurrences": [],
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 18,
+     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+     "repo": "",
+     "startLine": 16
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 22,
+     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+     "repo": "",
+     "startLine": 20
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 26,
+     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+     "repo": "",
+     "startLine": 24
+    },
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 30,
+     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+     "repo": "",
+     "startLine": 28
+    }
+   ],
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
     "endLine": 31,
     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
     "repo": "",
-    "startLine": 7
+    "startLine": 6
    },
-   "priority": 0.14,
+   "priority": 0.074449,
    "productionWeight": 0.5,
    "ruleId": "DES-002",
    "scope": "repo",
@@ -1193,97 +1754,485 @@
    "title": "Klasse zerfällt in unabhängige Teile"
   },
   {
-   "category": "design",
-   "confidence": 1.0,
-   "dimension": "analysability",
-   "edgeIds": [],
-   "effort": "L",
+   "category": "contracts",
+   "confidence": 0.7,
+   "dimension": "modularity",
+   "edgeIds": [
+    "91f83ccc6352"
+   ],
+   "effort": "S",
    "entityIds": [
-    "sym:java:de.example.shop.payment.PaymentService"
+    "endpoint:GET:/api/orders/{}",
+    "file:src/main/java/de/example/shop/order/OrderController.java"
    ],
    "facts": [
     {
      "context": null,
-     "entityId": "sym:java:de.example.shop.payment.PaymentService",
-     "id": "d5e9c6d85531",
-     "label": "WMC 19 (Summe der Methodenkomplexität)",
-     "metricId": "wmc",
+     "entityId": "file:src/main/java/de/example/shop/order/OrderController.java",
+     "id": "7ea5d6eb3f12",
+     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "metricId": "contracts.orphan_endpoints",
      "source": {
-      "moduleId": "be-12",
-      "stepId": "analyze.god_class",
-      "stepVersion": "fixture-1",
+      "moduleId": "be-19",
+      "stepId": "analyze.contracts",
+      "stepVersion": "1",
       "tool": null,
       "toolVersion": null
      },
      "spans": [
       {
        "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "endLine": 17,
+       "path": "src/main/java/de/example/shop/order/OrderController.java",
        "repo": "",
-       "startLine": 10
+       "startLine": 17
       }
      ],
      "unit": null,
-     "value": 19
+     "value": 1
     }
    ],
-   "fingerprint": "eb34e81d08867a98",
+   "fingerprint": "4a118008b09c3c3a",
    "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L17",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 17,
+       "path": "src/main/java/de/example/shop/order/OrderController.java",
+       "repo": "",
+       "startLine": 17
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L17"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-19",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 17,
+     "path": "src/main/java/de/example/shop/order/OrderController.java",
+     "repo": "",
+     "startLine": 17
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 17,
+    "path": "src/main/java/de/example/shop/order/OrderController.java",
+    "repo": "",
+    "startLine": 17
+   },
+   "priority": 0.069485,
+   "productionWeight": 0.5,
+   "ruleId": "CON-002",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "GET /api/orders/{} wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "tags": [],
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/order/OrderController.java"
+  },
+  {
+   "category": "contracts",
+   "confidence": 0.7,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "S",
+   "entityIds": [
+    "endpoint:GET:/api/customers/count",
+    "file:src/main/java/de/example/shop/customer/CustomerController.java"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+     "id": "5404e71bb5b8",
+     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "metricId": "contracts.orphan_endpoints",
+     "source": {
+      "moduleId": "be-19",
+      "stepId": "analyze.contracts",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 8,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 8
+      }
+     ],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "f2074839f7b9a7d4",
+   "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerController.java#L8",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 8,
+       "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+       "repo": "",
+       "startLine": 8
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/customer/CustomerController.java#L8"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-19",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 8,
+     "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+     "repo": "",
+     "startLine": 8
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 8,
+    "path": "src/main/java/de/example/shop/customer/CustomerController.java",
+    "repo": "",
+    "startLine": 8
+   },
+   "priority": 0.069485,
+   "productionWeight": 0.5,
+   "ruleId": "CON-002",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "GET /api/customers/count wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "tags": [],
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/customer/CustomerController.java"
+  },
+  {
+   "category": "knowledge",
+   "confidence": 1.0,
+   "dimension": "knowledge",
+   "edgeIds": [],
+   "effort": "L",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/order/Order.java",
+    "file:src/main/java/de/example/shop/order/OrderController.java",
+    "file:src/main/java/de/example/shop/order/OrderRepository.java",
+    "file:src/test/java/de/example/shop/order/OrderServiceTest.java",
+    "module:order"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:order",
+     "id": "1e8e6c9ea83f",
+     "label": "Ohne eine Person wären 80 % der 5 Dateien ohne Wissensträger",
+     "metricId": "truck_factor",
+     "source": {
+      "moduleId": "be-15",
+      "stepId": "analyze.ownership",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 20,
+       "path": "src/main/java/de/example/shop/order/Order.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 21,
+       "path": "src/main/java/de/example/shop/order/OrderController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 16,
+       "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+       "repo": "",
+       "startLine": 1
+      },
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 11,
+       "path": "src/test/java/de/example/shop/order/OrderServiceTest.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": "authors",
+     "value": 1
+    }
+   ],
+   "fingerprint": "4ffad8c138eeff09",
+   "fix": {
+    "actions": [],
+    "pattern": "knowledge_transfer",
+    "text": "Verteile das Wissen über order: Pair-Programming, Reviews durch eine zweite Person und kleine Änderungen von weiteren Teammitgliedern."
+   },
    "impact": [
     {
-     "dimension": "analysability",
-     "fromGrade": "C",
-     "fromScore": 52.0,
-     "toGrade": "B",
-     "toScore": 60.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 50.8,
-     "toGrade": "C",
-     "toScore": 54.8
+     "fromGrade": "D",
+     "fromScore": 57.93628,
+     "toGrade": "D",
+     "toScore": 57.93628
     }
    ],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L10-L84",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/Order.java#L1-L20",
     "spans": [
      {
       "span": {
        "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "endLine": 20,
+       "path": "src/main/java/de/example/shop/order/Order.java",
        "repo": "",
-       "startLine": 10
+       "startLine": 1
       },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L10-L84"
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/Order.java#L1-L20"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 21,
+       "path": "src/main/java/de/example/shop/order/OrderController.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderController.java#L1-L21"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 16,
+       "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/order/OrderRepository.java#L1-L16"
+     },
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 11,
+       "path": "src/test/java/de/example/shop/order/OrderServiceTest.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/test/java/de/example/shop/order/OrderServiceTest.java#L1-L11"
      }
     ]
    },
    "literature": [
-    "lanza2006"
+    "avelino2016"
    ],
-   "moduleId": "be-12",
+   "moduleId": "be-15",
    "occurrences": [],
    "primarySpan": {
     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "endLine": 20,
+    "path": "src/main/java/de/example/shop/order/Order.java",
     "repo": "",
-    "startLine": 10
+    "startLine": 1
    },
-   "priority": 0.14,
+   "priority": 0.068244,
    "productionWeight": 0.5,
-   "ruleId": "DES-001",
+   "ruleId": "KNO-002",
    "scope": "repo",
-   "severity": "high",
-   "summary": "Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und zu ändern.",
+   "severity": "medium",
+   "summary": "Truck Factor 1: Ohne die wichtigste Person wären 80 % der 5 Dateien ohne Wissensträger. Fällt eine Person aus, kennt niemand mehr dieses Modul.",
    "tags": [],
-   "title": "God Class"
+   "title": "Modul order hängt an einer Person"
+  },
+  {
+   "category": "contracts",
+   "confidence": 0.7,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "S",
+   "entityIds": [
+    "endpoint:GET:/api/payments/stock",
+    "file:src/main/java/de/example/shop/payment/PaymentController.java"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "file:src/main/java/de/example/shop/payment/PaymentController.java",
+     "id": "634ee8f1a664",
+     "label": "1 Endpunkt(e) ohne Aufrufer",
+     "metricId": "contracts.orphan_endpoints",
+     "source": {
+      "moduleId": "be-19",
+      "stepId": "analyze.contracts",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 15,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 15
+      }
+     ],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "ae696283ba441f45",
+   "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L15",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 15,
+       "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+       "repo": "",
+       "startLine": 15
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L15"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-19",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 15,
+     "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+     "repo": "",
+     "startLine": 15
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 15,
+    "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+    "repo": "",
+    "startLine": 15
+   },
+   "priority": 0.052114,
+   "productionWeight": 0.5,
+   "ruleId": "CON-002",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "GET /api/payments/stock wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
+   "tags": [],
+   "title": "Endpunkte, die niemand aufruft: 1 in src/main/java/de/example/shop/payment/PaymentController.java"
+  },
+  {
+   "category": "architecture",
+   "confidence": 0.666667,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/reporting/ReportService.java",
+    "module:inventory/internal"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:inventory/internal",
+     "id": "16c3f246dabf",
+     "label": "Verschiebekandidaten",
+     "metricId": "misplaced_file_count",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.erosion",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "2afe91ec49d84c8b",
+   "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L1-L13",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 13,
+       "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/reporting/ReportService.java#L1-L13"
+     }
+    ]
+   },
+   "literature": [
+    "vinh2010"
+   ],
+   "moduleId": "be-11",
+   "occurrences": [
+    {
+     "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+     "endLine": 13,
+     "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+     "repo": "",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 13,
+    "path": "src/main/java/de/example/shop/reporting/ReportService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.044118,
+   "productionWeight": 0.5,
+   "ruleId": "ARCH-008",
+   "scope": "repo",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "tags": [],
+   "title": "Datei liegt vermutlich im falschen Modul"
   }
  ],
  "nextCursor": null,
@@ -1298,7 +2247,15 @@
   8,
   9,
   10,
-  11
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
  ],
- "total": 11
+ "total": 19
 }

@@ -1,65 +1,73 @@
 {
  "cells": [
   {
-   "col": 1,
+   "col": 7,
    "kind": "forward",
    "row": 0,
    "weight": 1.0
   },
   {
-   "col": 1,
-   "kind": "backward",
-   "row": 2,
-   "weight": 1.0
-  },
-  {
-   "col": 3,
-   "kind": "cycle",
-   "row": 2,
-   "weight": 1.0
-  },
-  {
-   "col": 1,
-   "kind": "backward",
-   "row": 3,
-   "weight": 1.0
-  },
-  {
    "col": 2,
    "kind": "cycle",
-   "row": 3,
+   "row": 1,
+   "weight": 1.0
+  },
+  {
+   "col": 7,
+   "kind": "forward",
+   "row": 1,
+   "weight": 1.0
+  },
+  {
+   "col": 1,
+   "kind": "cycle",
+   "row": 2,
    "weight": 2.0
   },
   {
-   "col": 1,
-   "kind": "backward",
+   "col": 7,
+   "kind": "forward",
+   "row": 2,
+   "weight": 1.0
+  },
+  {
+   "col": 5,
+   "kind": "forward",
+   "row": 3,
+   "weight": 1.0
+  },
+  {
+   "col": 7,
+   "kind": "forward",
    "row": 4,
    "weight": 1.0
   },
   {
-   "col": 1,
-   "kind": "backward",
+   "col": 7,
+   "kind": "forward",
    "row": 5,
    "weight": 1.0
   }
  ],
  "entities": [
   "module:customer",
-  "module:inventory",
   "module:order",
   "module:payment",
   "module:reporting",
   "module:shipping",
-  "module:app"
+  "module:inventory/internal",
+  "module:app",
+  "module:inventory/api"
  ],
  "labels": [
   "customer",
-  "inventory",
   "order",
   "payment",
   "reporting",
   "shipping",
-  "app"
+  "inventory/internal",
+  "app",
+  "inventory/api"
  ],
  "ordering": "layer_then_name"
 }

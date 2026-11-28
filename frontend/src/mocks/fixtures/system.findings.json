@@ -2,10 +2,10 @@
  "items": [
   {
    "category": "system",
-   "confidence": 1.0,
+   "confidence": 0.9,
    "dimension": "modularity",
    "edgeIds": [],
-   "effort": "M",
+   "effort": "S",
    "entityIds": [
     "file:frontend/src/app/owners/owner-api.service.ts",
     "repo:backend",
@@ -14,14 +14,14 @@
    "facts": [
     {
      "context": null,
-     "entityId": "file:frontend/src/app/owners/owner-api.service.ts#/api/vets",
-     "id": "3bcd8355f675",
-     "label": "GET /api/vets hat keinen Endpunkt im Backend",
-     "metricId": "fan_out",
+     "entityId": "repo:frontend",
+     "id": "7b36f51728bd",
+     "label": "GET /api/vets hat keinen Endpunkt in backend",
+     "metricId": "system.broken_contracts",
      "source": {
       "moduleId": "be-27",
       "stepId": "analyze.system",
-      "stepVersion": "fixture-1",
+      "stepVersion": "1",
       "tool": null,
       "toolVersion": null
      },
@@ -39,23 +39,12 @@
     }
    ],
    "fingerprint": "7d674d79a120540b",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "modularity",
-     "fromGrade": "C",
-     "fromScore": 48.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 56.6,
-     "toGrade": "B",
-     "toScore": 60.6
-    }
-   ],
+   "fix": {
+    "actions": [],
+    "pattern": "fix_contract",
+    "text": "Gleiche den Aufruf GET /api/vets mit der API des Ziel-Repos ab oder entferne ihn, wenn der Endpunkt abgeschafft wurde."
+   },
+   "impact": [],
    "isCandidate": false,
    "judgement": null,
    "links": {
@@ -92,261 +81,634 @@
     "repo": "frontend",
     "startLine": 25
    },
-   "priority": 0.56,
+   "priority": 1.3,
    "productionWeight": 1.0,
    "ruleId": "SYS-001",
    "scope": "system",
    "severity": "high",
-   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "summary": "frontend ruft in frontend/src/app/owners/owner-api.service.ts GET /api/vets auf, doch backend bietet keinen passenden Endpunkt an. Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
    "tags": [],
-   "title": "Kaputter Vertrag über Repo-Grenzen"
+   "title": "Kaputter Vertrag über Repo-Grenzen: GET /api/vets"
   },
   {
-   "category": "system",
+   "category": "design",
    "confidence": 1.0,
-   "dimension": "modularity",
+   "dimension": "analysability",
    "edgeIds": [],
    "effort": "M",
    "entityIds": [
     "file:frontend/src/app/owners/owner-api.service.ts",
-    "repo:backend",
-    "repo:frontend"
+    "sym:typescript:OwnerApiService"
    ],
    "facts": [
     {
      "context": null,
-     "entityId": "file:frontend/src/app/owners/owner-api.service.ts#{*}/api/owners/{}/visits",
-     "id": "b2b79fd9eb3b",
-     "label": "GET {*}/api/owners/{}/visits hat keinen Endpunkt im Backend",
-     "metricId": "fan_out",
+     "entityId": "sym:typescript:OwnerApiService",
+     "id": "f6ed7614c68f",
+     "label": "4 Methodengruppen",
+     "metricId": "lcom4",
      "source": {
-      "moduleId": "be-27",
-      "stepId": "analyze.system",
-      "stepVersion": "fixture-1",
+      "moduleId": "be-12",
+      "stepId": "analyze.cohesion",
+      "stepVersion": "1.0.0",
       "tool": null,
       "toolVersion": null
      },
-     "spans": [
-      {
-       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-       "endLine": 21,
-       "path": "frontend/src/app/owners/owner-api.service.ts",
-       "repo": "frontend",
-       "startLine": 21
-      }
-     ],
+     "spans": [],
      "unit": null,
-     "value": 1
+     "value": 4
     }
    ],
-   "fingerprint": "ceaccc92c92248e5",
-   "fix": null,
+   "fingerprint": "2fdaa734de4b5c4d",
+   "fix": {
+    "actions": [
+     {
+      "edgeIds": [],
+      "entityIds": [
+       "sym:typescript:OwnerApiService"
+      ],
+      "groups": [
+       [
+        "list()"
+       ],
+       [
+        "one(number)"
+       ],
+       [
+        "vets()"
+       ],
+       [
+        "visits(number)"
+       ]
+      ],
+      "kind": "split_class",
+      "label": "",
+      "params": {}
+     }
+    ],
+    "pattern": "extract_class",
+    "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+   },
    "impact": [
     {
-     "dimension": "modularity",
-     "fromGrade": "C",
-     "fromScore": 48.0,
-     "toGrade": "C",
-     "toScore": 56.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 56.6,
-     "toGrade": "B",
-     "toScore": 60.6
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 62.49582
     }
    ],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/fullstack-frontend/commit/0176639030cdda526e8f3a667710e4b3e405cba6",
-    "primary": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L21",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L7-L27",
     "spans": [
      {
       "span": {
        "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-       "endLine": 21,
+       "endLine": 27,
        "path": "frontend/src/app/owners/owner-api.service.ts",
        "repo": "frontend",
-       "startLine": 21
+       "startLine": 7
       },
-      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L21"
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L7-L27"
+     },
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 14,
+       "path": "frontend/src/app/owners/owner-api.service.ts",
+       "repo": "frontend",
+       "startLine": 12
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L12-L14"
+     },
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 18,
+       "path": "frontend/src/app/owners/owner-api.service.ts",
+       "repo": "frontend",
+       "startLine": 16
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L16-L18"
+     },
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 22,
+       "path": "frontend/src/app/owners/owner-api.service.ts",
+       "repo": "frontend",
+       "startLine": 20
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L20-L22"
+     },
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 26,
+       "path": "frontend/src/app/owners/owner-api.service.ts",
+       "repo": "frontend",
+       "startLine": 24
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-api.service.ts#L24-L26"
      }
     ]
    },
-   "literature": [],
-   "moduleId": "be-27",
+   "literature": [
+    "hitz1995",
+    "bieman1995"
+   ],
+   "moduleId": "be-12",
    "occurrences": [
     {
      "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "endLine": 21,
+     "endLine": 14,
      "path": "frontend/src/app/owners/owner-api.service.ts",
      "repo": "frontend",
-     "startLine": 21
+     "startLine": 12
+    },
+    {
+     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "endLine": 18,
+     "path": "frontend/src/app/owners/owner-api.service.ts",
+     "repo": "frontend",
+     "startLine": 16
+    },
+    {
+     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "endLine": 22,
+     "path": "frontend/src/app/owners/owner-api.service.ts",
+     "repo": "frontend",
+     "startLine": 20
+    },
+    {
+     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "endLine": 26,
+     "path": "frontend/src/app/owners/owner-api.service.ts",
+     "repo": "frontend",
+     "startLine": 24
     }
    ],
    "primarySpan": {
     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "endLine": 21,
+    "endLine": 27,
     "path": "frontend/src/app/owners/owner-api.service.ts",
     "repo": "frontend",
-    "startLine": 21
+    "startLine": 7
    },
-   "priority": 0.56,
+   "priority": 0.361111,
    "productionWeight": 1.0,
-   "ruleId": "SYS-001",
+   "ruleId": "DES-002",
    "scope": "system",
-   "severity": "high",
-   "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
+   "severity": "medium",
+   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
    "tags": [],
-   "title": "Kaputter Vertrag über Repo-Grenzen"
+   "title": "Klasse zerfällt in unabhängige Teile"
   },
   {
-   "category": "system",
-   "confidence": 1.0,
+   "category": "patterns",
+   "confidence": 0.9,
    "dimension": "modifiability",
    "edgeIds": [],
-   "effort": "M",
+   "effort": "S",
    "entityIds": [
-    "dep:npm:@petshop/shared-model",
-    "repo:backend",
-    "repo:frontend"
+    "file:frontend/src/app/owners/owner-list.component.ts",
+    "module:typescript:frontend:app"
    ],
    "facts": [
     {
      "context": null,
-     "entityId": "dep:npm:@petshop/shared-model",
-     "id": "5dd8153c189e",
-     "label": "veröffentlicht 2.0.0, genutzt 1.4.0",
-     "metricId": "fan_in",
+     "entityId": "module:typescript:frontend:app",
+     "id": "858ab4cdba41",
+     "label": "1× „subscribe() ohne unsubscribe/takeUntil“ in 1 Dateien",
+     "metricId": "curated_hits",
      "source": {
-      "moduleId": "be-27",
-      "stepId": "analyze.system",
-      "stepVersion": "fixture-1",
+      "moduleId": "be-16",
+      "stepId": "analyze.curated_rules",
+      "stepVersion": "1",
       "tool": null,
       "toolVersion": null
      },
      "spans": [
       {
        "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-       "endLine": 7,
-       "path": "frontend/package.json",
+       "endLine": 9,
+       "path": "frontend/src/app/owners/owner-list.component.ts",
        "repo": "frontend",
-       "startLine": 7
+       "startLine": 9
+      }
+     ],
+     "unit": "occurrences",
+     "value": 1
+    }
+   ],
+   "fingerprint": "42165050b463e231",
+   "fix": {
+    "actions": [],
+    "pattern": "curated_fix",
+    "text": "takeUntilDestroyed(), async-Pipe oder explizites unsubscribe in ngOnDestroy."
+   },
+   "impact": [],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/fullstack-frontend/commit/0176639030cdda526e8f3a667710e4b3e405cba6",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-list.component.ts#L9",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 9,
+       "path": "frontend/src/app/owners/owner-list.component.ts",
+       "repo": "frontend",
+       "startLine": 9
       },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/app/owners/owner-list.component.ts#L9"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-16",
+   "occurrences": [
+    {
+     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "endLine": 9,
+     "path": "frontend/src/app/owners/owner-list.component.ts",
+     "repo": "frontend",
+     "startLine": 9
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 9,
+    "path": "frontend/src/app/owners/owner-list.component.ts",
+    "repo": "frontend",
+    "startLine": 9
+   },
+   "priority": 0.65,
+   "productionWeight": 1.0,
+   "ruleId": "PAT-001",
+   "scope": "system",
+   "severity": "medium",
+   "summary": "Nicht beendete Subscriptions halten Komponenten im Speicher und lösen Effekte nach dem Zerstören aus. Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
+   "tags": [
+    "curated",
+    "rxjs-unmanaged-subscribe"
+   ],
+   "title": "subscribe() ohne unsubscribe/takeUntil (1× in app)"
+  },
+  {
+   "category": "contracts",
+   "confidence": 0.8,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "S",
+   "entityIds": [
+    "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
+    "topic:visits.booked"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "topic:visits.booked",
+     "id": "d1149de7bab8",
+     "label": "Topic visits.booked (kafka) hat keinen Consumer",
+     "metricId": "contracts.unmatched_topics",
+     "source": {
+      "moduleId": "be-19",
+      "stepId": "analyze.contracts",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
       {
        "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-       "endLine": 3,
-       "path": "backend/shared-model/package.json",
+       "endLine": 15,
+       "path": "backend/src/main/java/de/example/petshop/visit/VisitService.java",
        "repo": "backend",
-       "startLine": 3
+       "startLine": 15
       }
      ],
      "unit": null,
-     "value": 2
+     "value": 1
     }
    ],
-   "fingerprint": "8484235601badb5f",
+   "fingerprint": "bf2c5a984f57c9b4",
    "fix": null,
+   "impact": [],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/fullstack-backend/commit/660f9972e9082a2694a3c4937ac73397183e9af5",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/visit/VisitService.java#L15",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 15,
+       "path": "backend/src/main/java/de/example/petshop/visit/VisitService.java",
+       "repo": "backend",
+       "startLine": 15
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/visit/VisitService.java#L15"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-19",
+   "occurrences": [
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 15,
+     "path": "backend/src/main/java/de/example/petshop/visit/VisitService.java",
+     "repo": "backend",
+     "startLine": 15
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 15,
+    "path": "backend/src/main/java/de/example/petshop/visit/VisitService.java",
+    "repo": "backend",
+    "startLine": 15
+   },
+   "priority": 0.123457,
+   "productionWeight": 0.5,
+   "ruleId": "CON-003",
+   "scope": "system",
+   "severity": "medium",
+   "summary": "Für das kafka-Topic visits.booked wurde kein Consumer gefunden. Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.",
+   "tags": [],
+   "title": "Topic ohne Consumer: visits.booked"
+  },
+  {
+   "category": "architecture",
+   "confidence": 0.6666666666666666,
+   "dimension": "modularity",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:frontend/src/environments/environment.ts",
+    "module:typescript:frontend:app"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:typescript:frontend:app",
+     "id": "74bb8728f978",
+     "label": "Verschiebekandidaten",
+     "metricId": "misplaced_file_count",
+     "source": {
+      "moduleId": "be-11",
+      "stepId": "analyze.erosion",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 1
+    }
+   ],
+   "fingerprint": "edb0dd60a5caf584",
+   "fix": null,
+   "impact": [],
+   "isCandidate": true,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/fullstack-frontend/commit/0176639030cdda526e8f3a667710e4b3e405cba6",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/environments/environment.ts#L1-L3",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+       "endLine": 3,
+       "path": "frontend/src/environments/environment.ts",
+       "repo": "frontend",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/src/environments/environment.ts#L1-L3"
+     }
+    ]
+   },
+   "literature": [
+    "vinh2010"
+   ],
+   "moduleId": "be-11",
+   "occurrences": [
+    {
+     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+     "endLine": 3,
+     "path": "frontend/src/environments/environment.ts",
+     "repo": "frontend",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
+    "endLine": 3,
+    "path": "frontend/src/environments/environment.ts",
+    "repo": "frontend",
+    "startLine": 1
+   },
+   "priority": 0.12037,
+   "productionWeight": 1.0,
+   "ruleId": "ARCH-008",
+   "scope": "system",
+   "severity": "low",
+   "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+   "tags": [],
+   "title": "Datei liegt vermutlich im falschen Modul"
+  },
+  {
+   "category": "design",
+   "confidence": 1.0,
+   "dimension": "analysability",
+   "edgeIds": [
+    "3ad2168dccbd",
+    "4cdbde8654b2",
+    "7518d3bbacc7",
+    "e9a5a16af3d2"
+   ],
+   "effort": "M",
+   "entityIds": [
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+    "sym:java:de.example.petshop.owner.OwnerService"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "sym:java:de.example.petshop.owner.OwnerService",
+     "id": "b50c729a3129",
+     "label": "3 Methodengruppen",
+     "metricId": "lcom4",
+     "source": {
+      "moduleId": "be-12",
+      "stepId": "analyze.cohesion",
+      "stepVersion": "1.0.0",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 3
+    }
+   ],
+   "fingerprint": "8d354cd2714bc650",
+   "fix": {
+    "actions": [
+     {
+      "edgeIds": [],
+      "entityIds": [
+       "sym:java:de.example.petshop.owner.OwnerService"
+      ],
+      "groups": [
+       [
+        "all()"
+       ],
+       [
+        "create(OwnerDto)"
+       ],
+       [
+        "one(Long)"
+       ]
+      ],
+      "kind": "split_class",
+      "label": "",
+      "params": {}
+     }
+    ],
+    "pattern": "extract_class",
+    "text": "Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class)."
+   },
    "impact": [
     {
-     "dimension": "modifiability",
-     "fromGrade": "B",
-     "fromScore": 62.0,
-     "toGrade": "B",
-     "toScore": 66.0
-    },
-    {
      "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 56.6,
-     "toGrade": "C",
-     "toScore": 58.6
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 62.49582
     }
    ],
    "isCandidate": false,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/fullstack-backend/commit/660f9972e9082a2694a3c4937ac73397183e9af5",
-    "primary": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/shared-model/package.json#L3",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L6-L26",
     "spans": [
      {
       "span": {
        "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-       "endLine": 3,
-       "path": "backend/shared-model/package.json",
+       "endLine": 26,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
        "repo": "backend",
-       "startLine": 3
+       "startLine": 6
       },
-      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/shared-model/package.json#L3"
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L6-L26"
      },
      {
       "span": {
-       "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-       "endLine": 7,
-       "path": "frontend/package.json",
-       "repo": "frontend",
-       "startLine": 7
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 16,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+       "repo": "backend",
+       "startLine": 14
       },
-      "url": "https://github.com/reposcope-fixtures/fullstack-frontend/blob/0176639030cdda526e8f3a667710e4b3e405cba6/package.json#L7"
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L14-L16"
+     },
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 20,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+       "repo": "backend",
+       "startLine": 18
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L18-L20"
+     },
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 25,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+       "repo": "backend",
+       "startLine": 22
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L22-L25"
      }
     ]
    },
-   "literature": [],
-   "moduleId": "be-27",
+   "literature": [
+    "hitz1995",
+    "bieman1995"
+   ],
+   "moduleId": "be-12",
    "occurrences": [
     {
      "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-     "endLine": 3,
-     "path": "backend/shared-model/package.json",
+     "endLine": 16,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
      "repo": "backend",
-     "startLine": 3
+     "startLine": 14
     },
     {
-     "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-     "endLine": 7,
-     "path": "frontend/package.json",
-     "repo": "frontend",
-     "startLine": 7
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 20,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+     "repo": "backend",
+     "startLine": 18
+    },
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 25,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+     "repo": "backend",
+     "startLine": 22
     }
    ],
    "primarySpan": {
     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "endLine": 3,
-    "path": "backend/shared-model/package.json",
+    "endLine": 26,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
     "repo": "backend",
-    "startLine": 3
+    "startLine": 6
    },
-   "priority": 0.28,
-   "productionWeight": 1.0,
-   "ruleId": "SYS-002",
+   "priority": 0.100309,
+   "productionWeight": 0.5,
+   "ruleId": "DES-002",
    "scope": "system",
    "severity": "medium",
-   "summary": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
+   "summary": "Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.",
    "tags": [],
-   "title": "Abweichende Versionen einer gemeinsamen Library"
+   "title": "Klasse zerfällt in unabhängige Teile"
   },
   {
    "category": "contracts",
-   "confidence": 1.0,
+   "confidence": 0.7,
    "dimension": "modularity",
-   "edgeIds": [],
-   "effort": "M",
+   "edgeIds": [
+    "132b083ea540"
+   ],
+   "effort": "S",
    "entityIds": [
-    "endpoint:POST:/api/owners"
+    "endpoint:POST:/api/owners",
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo:backend"
    ],
    "facts": [
     {
      "context": null,
-     "entityId": "endpoint:POST:/api/owners",
-     "id": "d3afd50b8775",
-     "label": "1 Endpunkt(e) ohne Aufrufer",
-     "metricId": "fan_in",
+     "entityId": "repo:backend",
+     "id": "a0e726ee04ef",
+     "label": "1 Endpunkt(e) ohne Aufrufer in backend",
+     "metricId": "system.orphan_endpoints",
      "source": {
       "moduleId": "be-27",
       "stepId": "analyze.system",
-      "stepVersion": "fixture-1",
+      "stepVersion": "1",
       "tool": null,
       "toolVersion": null
      },
@@ -360,28 +722,13 @@
       }
      ],
      "unit": null,
-     "value": 0
+     "value": 1
     }
    ],
    "fingerprint": "9219f4407fddba60",
    "fix": null,
-   "impact": [
-    {
-     "dimension": "modularity",
-     "fromGrade": "C",
-     "fromScore": 48.0,
-     "toGrade": "C",
-     "toScore": 50.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 56.6,
-     "toGrade": "C",
-     "toScore": 57.6
-    }
-   ],
-   "isCandidate": false,
+   "impact": [],
+   "isCandidate": true,
    "judgement": null,
    "links": {
     "commit": "https://github.com/reposcope-fixtures/fullstack-backend/commit/660f9972e9082a2694a3c4937ac73397183e9af5",
@@ -417,14 +764,193 @@
     "repo": "backend",
     "startLine": 28
    },
-   "priority": 0.07,
+   "priority": 0.070216,
    "productionWeight": 0.5,
    "ruleId": "CON-002",
    "scope": "system",
    "severity": "low",
-   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
+   "summary": "POST /api/owners wird von keinem bekannten Client aufgerufen. Ungenutzte Endpunkte sind Pflegeaufwand und Angriffsfläche ohne Nutzen – oder ihr Client liegt außerhalb der Analyse.",
    "tags": [],
-   "title": "Endpunkte, die niemand aufruft"
+   "title": "Endpunkte, die niemand aufruft: 1 in backend"
+  },
+  {
+   "category": "testing",
+   "confidence": 0.8,
+   "dimension": "testability",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+    "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+    "module:owner"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "module:owner",
+     "id": "78952e95e130",
+     "label": "0 von 4 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+     "metricId": "static_reference_share",
+     "source": {
+      "moduleId": "be-17",
+      "stepId": "analyze.tests",
+      "stepVersion": "1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 26,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 3,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 10,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 20,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+       "repo": "backend",
+       "startLine": 1
+      }
+     ],
+     "unit": "ratio",
+     "value": 0.0
+    }
+   ],
+   "fingerprint": "46984b350b06f755",
+   "fix": {
+    "actions": [],
+    "pattern": "add_characterization_tests",
+    "text": "Sichere die meistgeänderten Klassen von owner mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+   },
+   "impact": [
+    {
+     "dimension": "overall",
+     "fromGrade": "D",
+     "fromScore": 62.49582,
+     "toGrade": "D",
+     "toScore": 65.18942
+    },
+    {
+     "dimension": "testability",
+     "fromGrade": "E",
+     "fromScore": 0.0,
+     "toGrade": "E",
+     "toScore": 14.8148
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/fullstack-backend/commit/660f9972e9082a2694a3c4937ac73397183e9af5",
+    "primary": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerController.java#L1-L26",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 26,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerController.java#L1-L26"
+     },
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 3,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerDto.java#L1-L3"
+     },
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 10,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerListener.java#L1-L10"
+     },
+     {
+      "span": {
+       "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+       "endLine": 20,
+       "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+       "repo": "backend",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/fullstack-backend/blob/660f9972e9082a2694a3c4937ac73397183e9af5/src/main/java/de/example/petshop/owner/OwnerService.java#L1-L20"
+     }
+    ]
+   },
+   "literature": [],
+   "moduleId": "be-17",
+   "occurrences": [
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 26,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+     "repo": "backend",
+     "startLine": 1
+    },
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 3,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+     "repo": "backend",
+     "startLine": 1
+    },
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 10,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
+     "repo": "backend",
+     "startLine": 1
+    },
+    {
+     "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+     "endLine": 20,
+     "path": "backend/src/main/java/de/example/petshop/owner/OwnerService.java",
+     "repo": "backend",
+     "startLine": 1
+    }
+   ],
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 26,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo": "backend",
+    "startLine": 1
+   },
+   "priority": 0.055556,
+   "productionWeight": 0.5,
+   "ruleId": "TST-001",
+   "scope": "system",
+   "severity": "low",
+   "summary": "Keine der 4 Produktivdateien (59 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "tags": [],
+   "title": "owner ohne Testreferenzen"
   }
  ],
  "nextCursor": null,
@@ -432,7 +958,11 @@
   1,
   2,
   3,
-  4
+  4,
+  5,
+  6,
+  7,
+  8
  ],
- "total": 4
+ "total": 8
 }

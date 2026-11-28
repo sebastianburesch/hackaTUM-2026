@@ -27,9 +27,75 @@
    },
    {
     "moduleId": "be-15",
+    "reason": "no author pairs that need to coordinate in the window",
+    "status": "reduced",
+    "stepId": "analyze.conway"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "kein Checkout: nur strukturelle Regeln aus syntax.files",
+    "status": "reduced",
+    "stepId": "analyze.curated_rules"
+   },
+   {
+    "moduleId": "be-13",
+    "reason": "tool 'jscpd' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.duplication"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'biome' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.biome"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'checkstyle' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.checkstyle"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'editorconfig-checker' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.editorconfig"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "keine Dockerfiles",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.hadolint"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "tool 'pmd' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.pmd"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "keine Python-Dateien",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.ruff"
+   },
+   {
+    "moduleId": "be-16",
+    "reason": "keine Shell-Skripte",
+    "status": "not_applicable",
+    "stepId": "analyze.lint.shellcheck"
+   },
+   {
+    "moduleId": "be-15",
     "reason": "missing input: history.commits",
     "status": "skipped",
     "stepId": "analyze.many_cooks"
+   },
+   {
+    "moduleId": "be-08",
+    "reason": "Registry data was unavailable or the package was outside the public lookup policy",
+    "status": "reduced",
+    "stepId": "analyze.outdated"
    },
    {
     "moduleId": "be-15",
@@ -48,6 +114,30 @@
     "reason": "missing input: history.commits",
     "status": "skipped",
     "stepId": "analyze.rework"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'trivy' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.config"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); npm: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt); OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten",
+    "status": "reduced",
+    "stepId": "analyze.security.deps"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'opengrep' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.sast"
+   },
+   {
+    "moduleId": "be-18",
+    "reason": "tool 'gitleaks' not installed",
+    "status": "not_applicable",
+    "stepId": "analyze.security.secrets"
    },
    {
     "moduleId": "be-14",
@@ -72,12 +162,6 @@
     "reason": "tool 'dot' not installed",
     "status": "not_applicable",
     "stepId": "visualize.images"
-   },
-   {
-    "moduleId": "be-20",
-    "reason": "dot not installed: built-in layered layout",
-    "status": "reduced",
-    "stepId": "visualize.layout"
    }
   ],
   "importResolutionRate": 1.0,
@@ -96,139 +180,7 @@
    }
   ],
   "missingRepos": [],
-  "stubbedKeys": [
-   "complexity.functions",
-   "complexity.profile",
-   "contracts.dataflow",
-   "contracts.index",
-   "contracts.specs",
-   "coverage.imports",
-   "coverage.parse",
-   "deps.external_usage",
-   "deps.internal",
-   "deps.inventory",
-   "deps.manifests",
-   "design.classes",
-   "duplication.clones",
-   "duplication.near",
-   "findings.ranked_input",
-   "findings/analyze.architecture_conformance",
-   "findings/analyze.blast_radius",
-   "findings/analyze.coding_standard",
-   "findings/analyze.cohesion",
-   "findings/analyze.complexity_findings",
-   "findings/analyze.concerns",
-   "findings/analyze.contracts",
-   "findings/analyze.conway",
-   "findings/analyze.coupling",
-   "findings/analyze.curated_rules",
-   "findings/analyze.cycles",
-   "findings/analyze.dead_code",
-   "findings/analyze.duplication",
-   "findings/analyze.entity_leak",
-   "findings/analyze.erosion",
-   "findings/analyze.god_class",
-   "findings/analyze.licenses",
-   "findings/analyze.lint.biome",
-   "findings/analyze.lint.checkstyle",
-   "findings/analyze.lint.editorconfig",
-   "findings/analyze.lint.hadolint",
-   "findings/analyze.lint.pmd",
-   "findings/analyze.lint.ruff",
-   "findings/analyze.lint.shellcheck",
-   "findings/analyze.many_cooks",
-   "findings/analyze.module_api",
-   "findings/analyze.outdated",
-   "findings/analyze.ownership",
-   "findings/analyze.security.config",
-   "findings/analyze.security.deps",
-   "findings/analyze.security.sast",
-   "findings/analyze.security.secrets",
-   "findings/analyze.style_consistency",
-   "findings/analyze.system",
-   "findings/analyze.tests",
-   "history.authors",
-   "history.commits",
-   "history.ownership",
-   "infra.services",
-   "inventory.files",
-   "judge.candidates",
-   "judge.judgements",
-   "judge.module_labels",
-   "judge.packets",
-   "judge.previews",
-   "judge.raw",
-   "knowledge.summary",
-   "measures.candidates",
-   "metrics.loc",
-   "metrics/analyze.architecture_conformance",
-   "metrics/analyze.blast_radius",
-   "metrics/analyze.coding_standard",
-   "metrics/analyze.cohesion",
-   "metrics/analyze.complexity_profile",
-   "metrics/analyze.concerns",
-   "metrics/analyze.contracts",
-   "metrics/analyze.conway",
-   "metrics/analyze.coupling",
-   "metrics/analyze.curated_rules",
-   "metrics/analyze.cycles",
-   "metrics/analyze.dead_code",
-   "metrics/analyze.duplication",
-   "metrics/analyze.entity_leak",
-   "metrics/analyze.erosion",
-   "metrics/analyze.god_class",
-   "metrics/analyze.lint.biome",
-   "metrics/analyze.lint.checkstyle",
-   "metrics/analyze.lint.editorconfig",
-   "metrics/analyze.lint.hadolint",
-   "metrics/analyze.lint.pmd",
-   "metrics/analyze.lint.ruff",
-   "metrics/analyze.lint.shellcheck",
-   "metrics/analyze.many_cooks",
-   "metrics/analyze.near_duplicates",
-   "metrics/analyze.outdated",
-   "metrics/analyze.ownership",
-   "metrics/analyze.propagation_cost",
-   "metrics/analyze.responsibilities",
-   "metrics/analyze.security.config",
-   "metrics/analyze.security.deps",
-   "metrics/analyze.security.sast",
-   "metrics/analyze.security.secrets",
-   "metrics/analyze.style_consistency",
-   "metrics/analyze.system",
-   "metrics/analyze.tests",
-   "metrics/model.modules",
-   "model.architecture",
-   "model.graph",
-   "model.modules",
-   "quality.lint",
-   "quality.style",
-   "repo.head",
-   "repo.profile",
-   "report.plan",
-   "security.vulns",
-   "simulator.payload",
-   "structure.summary",
-   "syntax.files",
-   "system.graph",
-   "tests.inventory",
-   "tests.summary",
-   "universal.files",
-   "view.architecture.insights",
-   "view.architecture.layers",
-   "view.architecture.style",
-   "view.care",
-   "view.dataflow",
-   "view.dependencies",
-   "view.llm_usage",
-   "view.plan",
-   "view.quality.complexity",
-   "view.quality.lint",
-   "view.quality.tests",
-   "view.security",
-   "view.system",
-   "view.team"
-  ]
+  "stubbedKeys": []
  },
  "dataSnapshots": [],
  "determinism": "Gleicher Commit, gleiche Konfiguration und gleiche Tool-Versionen ergeben ein byte-identisches Report-JSON. Zeit ist das Commit-Datum von HEAD, Zufall ist fest geseedet.",
@@ -450,6 +402,10 @@
    "id": "wong2011"
   },
   {
+   "citation": "Zaidman, A., Van Rompaey, B., van Deursen, A., & Demeyer, S. (2011). Studying the co-evolution of production and test code in open source and industrial developer test processes through repository mining. Empirical Software Engineering, 16(3).",
+   "id": "zaidman2011"
+  },
+  {
    "citation": "Zimmermann, T., Weißgerber, P., Diehl, S., & Zeller, A. (2005). Mining Version Histories to Guide Software Changes. IEEE TSE, 31(6).",
    "id": "zimmermann2005"
   }
@@ -462,11 +418,117 @@
   "findingsWithLlmShare": 0.0,
   "inputTokens": 0,
   "outputTokens": 0,
-  "previewEstimatedCostEur": 0.0,
+  "previewEstimatedCostEur": 0.071772,
   "provider": "none",
   "rejected": 0
  },
  "metrics": [
+  {
+   "definition": "Abstraktheit im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "abstractness",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Abstraktheit",
+   "oneLiner": "Abstraktheit",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der OSV-Alias-Gruppen für die installierte Version.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "advisory_count",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "cvss"
+   ],
+   "module": "be-18",
+   "name": "Advisories je Paket",
+   "oneLiner": "Wie viele Advisories betreffen das Paket?",
+   "source": "cvss",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Adjustierte gegenseitige Information im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "ami",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Adjustierte gegenseitige Information",
+   "oneLiner": "Adjustierte gegenseitige Information",
+   "source": "vinh2010",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Statisch erkannte Fremdzugriffe aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "atfd",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Statisch erkannte Fremdzugriffe",
+   "oneLiner": "Statisch erkannte Fremdzugriffe",
+   "source": "lanza2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil kürzester Abhängigkeitspfade durch den Knoten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "betweenness",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Anteil kürzester Abhängigkeitspfade durch den Knoten",
+   "oneLiner": "Anteil kürzester Abhängigkeitspfade durch den Knoten",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
   {
    "definition": "Fix-Commits, die die Datei berühren, geteilt durch alle Commits, die sie berühren.",
    "direction": "lower_is_better",
@@ -546,6 +608,28 @@
    "whyImportant": null
   },
   {
+   "definition": "Kopplung an andere Typen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cbo",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Kopplung an andere Typen",
+   "oneLiner": "Kopplung an andere Typen",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "McCabe-Komplexität pro Funktion (lizard).",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -560,7 +644,7 @@
    "module": "be-13",
    "name": "Zyklomatische Komplexität",
    "oneLiner": "Wie viele unabhängige Pfade hat die Funktion?",
-   "source": null,
+   "source": "mccabe1976",
    "status": "draft",
    "tool": "lizard",
    "unit": "paths",
@@ -653,6 +737,71 @@
    "whyImportant": null
   },
   {
+   "definition": "Anzahl der Commits (ohne Merges, Bots, Massen-Commits) im Fenster vor dem HEAD-Datum.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "changes_window",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "bird2011"
+   ],
+   "module": "be-15",
+   "name": "Änderungen (Fenster)",
+   "oneLiner": "Wie oft wurde die Datei in den letzten 365 Tagen geändert?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "commits",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Methoden im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "ck_wmc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Anzahl der Methoden",
+   "oneLiner": "Anzahl der Methoden",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen im Klon aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "clone_lines",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen im Klon",
+   "oneLiner": "Zeilen im Klon",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Cognitive Complexity nach Campbell (2018) pro Funktion.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -667,10 +816,32 @@
    "module": "be-13",
    "name": "Cognitive Complexity",
    "oneLiner": "Wie schwer ist die Funktion zu lesen?",
-   "source": null,
+   "source": "campbell2018",
    "status": "draft",
    "tool": null,
    "unit": "points",
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in schwer verständlichen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cognitive_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in schwer verständlichen Funktionen",
+   "oneLiner": "Zeilen in schwer verständlichen Funktionen",
+   "source": "campbell2018",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -688,7 +859,7 @@
    "module": "be-12",
    "name": "Verantwortungsbereiche",
    "oneLiner": "Wie viele technische Bereiche berührt die Klasse?",
-   "source": null,
+   "source": "lanza2006",
    "status": "draft",
    "tool": null,
    "unit": "concerns",
@@ -714,6 +885,211 @@
    "whyImportant": null
   },
   {
+   "definition": "Aufrufe ohne passenden Endpunkt; null, wenn im Umfang keine Endpunkte erkannt wurden.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.broken_calls",
+   "levels": [
+    "file",
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "Kaputte Verträge",
+   "oneLiner": "Wie viele Aufrufe treffen keinen Endpunkt?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der erkannten Client-Aufrufe (Datei, Zeile, Methode, Route).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.calls",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "HTTP-Aufrufe",
+   "oneLiner": "Wie viele ausgehende HTTP-Aufrufe enthält der Code?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der erkannten Endpunkte (Code und OpenAPI, je Methode und normalisierter Route einmal).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.endpoints",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "Endpunkte",
+   "oneLiner": "Wie viele HTTP-Endpunkte bietet der Code an?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Zugeordnete Aufrufe geteilt durch zugeordnete plus kaputte Aufrufe; null, wenn kein Aufruf beurteilbar ist (keine Endpunkte oder nur Platzhalter-Routen).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.match_rate",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "Match-Rate der Verträge",
+   "oneLiner": "Welcher Anteil der beurteilbaren Aufrufe trifft einen Endpunkt?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Endpunkte ohne zugeordneten Aufruf; null, wenn im Umfang keine Client-Aufrufe erkannt wurden. Nicht zugeordnete OpenAPI-Operationen zählen nicht.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.orphan_endpoints",
+   "levels": [
+    "file",
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "Verwaiste Endpunkte",
+   "oneLiner": "Wie viele Endpunkte ruft kein bekannter Client auf?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Topics, die nur gesendet oder nur empfangen werden; null, wenn nicht auf beiden Seiten Topics erkannt wurden.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "contracts.unmatched_topics",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-19",
+   "name": "Topics ohne Gegenseite",
+   "oneLiner": "Wie viele Topics haben nur Producer oder nur Consumer?",
+   "source": "heuristic:be-19",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Normalisierte Shannon-Entropie der Bezeichner-Stile (camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE) je Sprache und Art, gewichtet nach Anzahl; einwortige Kleinbuchstaben-Bezeichner sind mehrdeutig und zählen nicht.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": "H = -\\frac{\\sum p_i \\log p_i}{\\log 4}",
+   "id": "convention_entropy",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "shannon1948"
+   ],
+   "module": "be-16",
+   "name": "Konventions-Entropie",
+   "oneLiner": "Wie uneinheitlich sind die Namenskonventionen?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Commits (ohne Merges und Bots) im Fenster, deren Betreff Conventional Commits 1.0.0 folgt; *_last_month für den letzten Monat mit Commits.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "conventional_commit_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "convcommits"
+   ],
+   "module": "be-16",
+   "name": "Anteil Conventional Commits",
+   "oneLiner": "Folgen die Commit-Nachrichten Conventional Commits?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Abhängige Modulpaare mit disjunkten Autorengruppen, von deren nötigen Abstimmungspaaren weniger als 50 % zeitnah am selben Modul gearbeitet haben.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "conway_gaps",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cataldo2008",
+    "conway1968"
+   ],
+   "module": "be-15",
+   "name": "Conway-Lücken",
+   "oneLiner": "Wie viele gekoppelte Modulpaare werden von getrennten Personengruppen bearbeitet?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "pairs",
+   "whyImportant": null
+  },
+  {
+   "definition": "Copyleft-Lizenzkennzeichnung aus den statisch erkannten Paket-Metadaten.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "copyleft_license",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Copyleft-Lizenz",
+   "oneLiner": "Copyleft-Lizenz im Komponentenverzeichnis.",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anteil der Commits im Fenster, die mindestens zwei Module berühren.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -733,6 +1109,26 @@
    "whyImportant": null
   },
   {
+   "definition": "Fundstellen der kuratierten Regeln aus rules/curated/ (z. B. Feldinjektion, leerer catch), je Repo und Modul; curated_rule_hits je Regel (sym:curated:<id>).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "curated_hits",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Kuratierte Muster",
+   "oneLiner": "Wie oft kommen bekannte, fehleranfällige Muster vor?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "occurrences",
+   "whyImportant": null
+  },
+  {
    "definition": "Gewicht des minimalen Feedback Arc Sets der Komponente (Kosten nach Stabilität).",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -747,10 +1143,31 @@
    "module": "be-11",
    "name": "Zu schneidende Importe",
    "oneLiner": "Wie viele Import-Stellen müssen weg, damit der Zyklus verschwindet?",
-   "source": null,
+   "source": "eades1993",
    "status": "draft",
    "tool": null,
    "unit": "imports",
+   "whyImportant": null
+  },
+  {
+   "definition": "Höchster CVSS-v3-Basiswert (aus dem Vektor berechnet) der Advisories des Pakets.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cvss_max",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "cvss"
+   ],
+   "module": "be-18",
+   "name": "Höchster CVSS-Wert",
+   "oneLiner": "Wie schwer wiegt die schwerste Schwachstelle?",
+   "source": "cvss",
+   "status": "stable",
+   "tool": null,
+   "unit": "points",
    "whyImportant": null
   },
   {
@@ -768,10 +1185,90 @@
    "module": "be-11",
    "name": "Module im Zyklus",
    "oneLiner": "Wie viele Module gehören zu diesem Zyklus?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "modules",
+   "whyImportant": null
+  },
+  {
+   "definition": "Belegpfad des Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "cycle_path",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Belegpfad des Zyklus",
+   "oneLiner": "Belegpfad des Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Präzise geparste Produktivdateien ohne eingehende Kante, ohne Änderung im Fenster, ohne Endpunkte/Messaging, ohne Einstiegspunkt-Namen und ohne Framework-Verdrahtung (Kandidat).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "dead_code_candidates",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Kandidaten für toten Code",
+   "oneLiner": "Wie viele Dateien werden scheinbar nicht verwendet?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Kandidaten geteilt durch alle präzise geparsten Produktivdateien; dead_code_lines = Zeilen der Kandidaten.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "dead_code_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Anteil toter Code (Kandidaten)",
+   "oneLiner": "Welcher Anteil der betrachteten Produktivdateien ist Kandidat für toten Code?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Konfigurationsdateien aus repo.profile (editorconfig, checkstyle, ruff, eslint, prettier, …); Skript-Konfigurationen werden nur als vorhanden gezählt (declared_standards_unreadable).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "declared_standards",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Deklarierte Standards",
+   "oneLiner": "Welche Style- und Lint-Konfigurationen liegen im Repo?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
    "whyImportant": null
   },
   {
@@ -819,6 +1316,156 @@
    "whyImportant": null
   },
   {
+   "definition": "Abstand von der Hauptsequenz im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "distance_main_sequence",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Abstand von der Hauptsequenz",
+   "oneLiner": "Abstand von der Hauptsequenz",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Vererbungstiefe im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "dit",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Vererbungstiefe",
+   "oneLiner": "Vererbungstiefe",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil duplizierter Zeilen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "duplicated_line_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Anteil duplizierter Zeilen",
+   "oneLiner": "Anteil duplizierter Zeilen",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Endpunkte mit Persistenztypen aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "entity_leak_count",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Endpunkte mit Persistenztypen",
+   "oneLiner": "Endpunkte mit Persistenztypen",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Höchster EPSS-Wert (FIRST) der CVEs des Pakets.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "epss_max",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "epss"
+   ],
+   "module": "be-18",
+   "name": "Höchste EPSS-Wahrscheinlichkeit",
+   "oneLiner": "Wie wahrscheinlich ist eine Ausnutzung in den nächsten 30 Tagen?",
+   "source": "epss",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Erwartete Folgeänderungen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "expected_blast_radius",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Erwartete Folgeänderungen",
+   "oneLiner": "Erwartete Folgeänderungen",
+   "source": "zimmermann2005",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Erwartete Folgeänderungen im Produktgraphen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "expected_blast_radius_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Erwartete Folgeänderungen im Produktgraphen",
+   "oneLiner": "Erwartete Folgeänderungen im Produktgraphen",
+   "source": "zimmermann2005",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anzahl verschiedener Dateien bzw. Module mit einer Kante auf diesen Knoten.",
    "direction": "neutral",
    "factTemplate": null,
@@ -834,10 +1481,32 @@
    "module": "be-11",
    "name": "Eingehende Abhängigkeiten",
    "oneLiner": "Wie viele andere Teile hängen hiervon ab?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "dependencies",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete eingehende Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "fan_in_weighted",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete eingehende Abhängigkeiten",
+   "oneLiner": "Gewichtete eingehende Abhängigkeiten",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -856,10 +1525,117 @@
    "module": "be-11",
    "name": "Ausgehende Abhängigkeiten",
    "oneLiner": "Von wie vielen anderen Teilen hängt dieser Teil ab?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "dependencies",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete ausgehende Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "fan_out_weighted",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete ausgehende Abhängigkeiten",
+   "oneLiner": "Gewichtete ausgehende Abhängigkeiten",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateizyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_count",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateizyklen",
+   "oneLiner": "Dateizyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Laufzeit-Dateizyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_count_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Dateizyklen",
+   "oneLiner": "Laufzeit-Dateizyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien im Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "file_cycle_members",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateien im Zyklus",
+   "oneLiner": "Dateien im Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Erreichte fremde Module aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "foreign_modules",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Erreichte fremde Module",
+   "oneLiner": "Erreichte fremde Module",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -1335,6 +2111,369 @@
    "whyImportant": null
   },
   {
+   "definition": "Coverage laut Codecov für den analysierten Commit oder höchstens N Commits davor (imported_commits_behind); Quelle und Commit werden angezeigt.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imported_line_rate",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Importierte Line Coverage",
+   "oneLiner": "Welche Line Coverage meldet die externe Quelle für diesen Commit?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach application aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_application",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach application",
+   "oneLiner": "Importe nach application",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach domain aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_domain",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach domain",
+   "oneLiner": "Importe nach domain",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach infrastructure aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_infrastructure",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach infrastructure",
+   "oneLiner": "Importe nach infrastructure",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach persistence aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_persistence",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach persistence",
+   "oneLiner": "Importe nach persistence",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach presentation aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_presentation",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach presentation",
+   "oneLiner": "Importe nach presentation",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Importe nach shared aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "imports_to_shared",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Importe nach shared",
+   "oneLiner": "Importe nach shared",
+   "source": "heuristic:be-12",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil hoher Einrückungskomplexität aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "indent_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Anteil hoher Einrückungskomplexität",
+   "oneLiner": "Anteil hoher Einrückungskomplexität",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien mit Leerzeichen-Einrückung geteilt durch Dateien mit eindeutiger Einrückung (universal.files).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "indent_spaces_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Anteil Leerzeichen-Einrückung",
+   "oneLiner": "Wird mit Leerzeichen oder Tabs eingerückt?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Normalisierte Shannon-Entropie der Einrückungsbreiten (2, 4, 8, andere) über alle Dateien.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "indent_width_entropy",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "shannon1948"
+   ],
+   "module": "be-16",
+   "name": "Entropie der Einrückungsbreite",
+   "oneLiner": "Wie einheitlich ist die Einrückungsbreite?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Instabilität im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "instability",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Instabilität",
+   "oneLiner": "Instabilität",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "God-Class-Kandidat aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "is_god_class",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "God-Class-Kandidat",
+   "oneLiner": "God-Class-Kandidat",
+   "source": "lanza2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Keystores (p12, pfx, jks, keystore, bks) und PEM-/Key-Dateien mit privatem Schlüssel, die gitleaks nicht bereits meldet.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "key_file_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Committete Schlüsseldateien",
+   "oneLiner": "Wie viele Schlüsseldateien wurden committet?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Änderungsanteil der Hauptperson an einem Hotspot-Kandidaten; gesetzt nur, wenn er über 80 % liegt.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "knowledge_island_share",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "bird2011"
+   ],
+   "module": "be-15",
+   "name": "Wissensinsel",
+   "oneLiner": "Hat bei einem Hotspot fast nur eine Person geändert?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Hotspot-Kandidaten, an denen eine Person über 80 % der Änderungen gemacht hat.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "knowledge_islands",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-15",
+   "name": "Wissensinseln",
+   "oneLiner": "Wie viele Hotspots kennt im Wesentlichen nur eine Person?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Dateien, deren DOA-Autoren alle seit über 180 Tagen vor dem HEAD-Datum keinen Commit mehr gemacht haben.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "knowledge_loss_share",
+   "levels": [
+    "repo",
+    "module",
+    "file"
+   ],
+   "literature": [
+    "fritz2014",
+    "avelino2016"
+   ],
+   "module": "be-15",
+   "name": "Wissensverlust",
+   "oneLiner": "Welcher Anteil der Dateien hat keinen aktiven Wissensträger mehr?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Größter Dateizyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "largest_file_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Größter Dateizyklus",
+   "oneLiner": "Größter Dateizyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Größter Modulzyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "largest_module_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Größter Modulzyklus",
+   "oneLiner": "Größter Modulzyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anzahl der Import-Stellen zwischen zwei Schichten entgegen der erlaubten Richtung.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -1350,7 +2489,7 @@
    "module": "be-10",
    "name": "Importe gegen die Schichtrichtung",
    "oneLiner": "Wie viele Importe laufen gegen die erlaubte Richtung?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "imports",
@@ -1371,10 +2510,29 @@
    "module": "be-12",
    "name": "LCOM4",
    "oneLiner": "In wie viele unabhängige Teile zerfällt die Klasse?",
-   "source": null,
+   "source": "hitz1995",
    "status": "draft",
    "tool": null,
    "unit": "components",
+   "whyImportant": null
+  },
+  {
+   "definition": "95. Perzentil (nearest rank) der Länge nicht-leerer Zeilen (Tab = 4 Zeichen) über die geparsten Quelldateien.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "line_length_p95",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Zeilenlänge (p95)",
+   "oneLiner": "Wie lang sind die längsten üblichen Zeilen?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "characters",
    "whyImportant": null
   },
   {
@@ -1399,6 +2557,142 @@
    "whyImportant": null
   },
   {
+   "definition": "Dateien ohne Verstoß geteilt durch alle geprüften Dateien (Baseline-Modus); *_repo_config analog mit der Konfiguration des Repos.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_conformance",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Lint-Konformität",
+   "oneLiner": "Welcher Anteil der geprüften Dateien ist ohne Befund?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Verstöße im Baseline-Modus geteilt durch die Codezeilen der geprüften Dateien in Tausend; ohne metrics.loc nicht bestimmbar (null).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": "\\frac{\\text{violations}}{\\text{LOC}/1000}",
+   "id": "lint_density",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Lint-Dichte",
+   "oneLiner": "Wie viele Lint-Verstöße kommen auf 1000 Codezeilen?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "per_kloc",
+   "whyImportant": null
+  },
+  {
+   "definition": "Zieldateien des Linters im Baseline-Modus (nach Sprache bzw. Dateiname, ohne generierten und vendorten Code).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_files_checked",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Geprüfte Dateien",
+   "oneLiner": "Wie viele Dateien hat der Linter geprüft?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Höchster Schweregrad der Befunde einer Regel als Rang (0 = info, 1 = low, 2 = medium, 3 = high, 4 = critical) laut rules/lint/severity.yaml.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_rule_severity",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Schweregrad je Regel",
+   "oneLiner": "Wie schwer wiegt die Regel?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "rank",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Befunde je Regel im Baseline-Modus; Entität sym:lint:<tool>/<regel>. lint_rule_severity enthält den höchsten Schweregrad als Rang (0 = info … 4 = critical).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_rule_violations",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Verstöße je Regel",
+   "oneLiner": "Welche Linter-Regeln schlagen am häufigsten an?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "violations",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Befunde im Baseline-Modus (rules/lint/<tool>/), je Repo und Modul; generierter und vendorter Code zählt nicht.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_violations",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [
+    "sarif"
+   ],
+   "module": "be-16",
+   "name": "Lint-Verstöße",
+   "oneLiner": "Wie viele Verstöße meldet der Linter mit unserer festen Konfiguration?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "violations",
+   "whyImportant": null
+  },
+  {
+   "definition": "Befunde im Modus repo_config – nur wenn das Tool die Konfiguration ohne Plugins oder Installation lesen kann; nicht für die Timeline.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "lint_violations_repo_config",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Lint-Verstöße (Repo-Konfiguration)",
+   "oneLiner": "Wie viele Verstöße meldet der Linter mit der eigenen Konfiguration des Repos?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "violations",
+   "whyImportant": null
+  },
+  {
    "definition": "Anzahl der Codezeilen ohne Kommentare und Leerzeilen (scc).",
    "direction": "neutral",
    "factTemplate": "{{ value | num }} Codezeilen",
@@ -1420,6 +2714,165 @@
    "whyImportant": null
   },
   {
+   "definition": "Differenz zur aktuellen Hauptversion der öffentlichen Registry.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "major_version_lag",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Major-Rückstand",
+   "oneLiner": "Abstand zur aktuellen Hauptversion.",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "versions",
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien mit mindestens drei Neben-Autoren (unter 5 % Anteil) und mindestens zehn Änderungen in den letzten 365 Tagen.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "many_cooks_files",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "bird2011"
+   ],
+   "module": "be-15",
+   "name": "Dateien mit vielen Köchen",
+   "oneLiner": "Wie viele häufig geänderte Dateien haben viele Gelegenheits-Autoren?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Arithmetisches Mittel der Hauptversionsdifferenzen der messbaren direkten Abhängigkeiten.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "mean_major_lag",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Mittlerer Major-Rückstand",
+   "oneLiner": "Wie viele Hauptversionen fehlen im Mittel?",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "versions",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Personen mit weniger als 5 % der Änderungen an der Datei (gesamte Historie ohne Merges, Bots und Massen-Commits).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "minor_contributors",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "bird2011"
+   ],
+   "module": "be-15",
+   "name": "Neben-Autoren",
+   "oneLiner": "Wie viele Personen haben nur gelegentlich an der Datei gearbeitet?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "authors",
+   "whyImportant": null
+  },
+  {
+   "definition": "Fehlgeschlagene Vorkommen eines trivy-Checks in einer Datei.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "misconfig_checks",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Fehlgeschlagene Checks je Datei",
+   "oneLiner": "Wie oft schlägt der Check in dieser Datei fehl?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": "trivy",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Fehlgeschlagene trivy-Checks (alle Schweregrade) für Dockerfiles, Kubernetes, Terraform, Helm, CloudFormation und ARM.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "misconfig_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Unsichere Konfigurationen",
+   "oneLiner": "Wie viele Konfigurationsprüfungen schlagen fehl?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": "trivy",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Fehlgeschlagene trivy-Checks mit Schweregrad HIGH oder CRITICAL.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "misconfig_high_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Schwere unsichere Konfigurationen",
+   "oneLiner": "Wie viele davon sind HIGH oder CRITICAL?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": "trivy",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien mit anderem Zielmodul im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "misplaced_file_count",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Dateien mit anderem Zielmodul",
+   "oneLiner": "Dateien mit anderem Zielmodul",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Modularität der strukturellen Partition auf dem ungerichteten, gewichteten Dateigraphen.",
    "direction": "higher_is_better",
    "factTemplate": null,
@@ -1434,8 +2887,69 @@
    "module": "be-09",
    "name": "Modularität Q",
    "oneLiner": "Wie gut trennt die Ordnerstruktur zusammengehörige Dateien?",
-   "source": null,
+   "source": "newman2004",
    "status": "draft",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil externer Modulzugriffe über die erkannte öffentliche Schnittstelle.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_api_share",
+   "levels": [
+    "module"
+   ],
+   "literature": [],
+   "module": "be-10",
+   "name": "Anteil über die Modul-API",
+   "oneLiner": "Wie häufig wird die öffentliche Schnittstelle verwendet?",
+   "source": "heuristic:be-10",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl verschiedener Personen mit normalisiertem DOA > 0,75 und absolutem DOA ≥ 3,293 in mindestens einer Datei des Moduls. Personen nur gezählt, nie genannt.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_authors",
+   "levels": [
+    "module"
+   ],
+   "literature": [
+    "fritz2014"
+   ],
+   "module": "be-15",
+   "name": "Wissensträger im Modul",
+   "oneLiner": "Wie viele Personen sind Autor (DOA) mindestens einer Datei des Moduls?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "authors",
+   "whyImportant": null
+  },
+  {
+   "definition": "Sozio-technische Kongruenz eingeschränkt auf die Abstimmungspaare, die das Modul betreffen.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_congruence",
+   "levels": [
+    "module"
+   ],
+   "literature": [
+    "cataldo2008"
+   ],
+   "module": "be-15",
+   "name": "Kongruenz je Modul (Proxy)",
+   "oneLiner": "Wie gut stimmen sich die Personen ab, die an diesem Modul oder abhängigen Modulen arbeiten?",
+   "source": null,
+   "status": "stable",
    "tool": null,
    "unit": "ratio",
    "whyImportant": null
@@ -1455,10 +2969,32 @@
    "module": "be-11",
    "name": "Modulzyklen",
    "oneLiner": "Wie viele Gruppen von Modulen hängen im Kreis voneinander ab?",
-   "source": null,
+   "source": "martin2002",
    "status": "draft",
    "tool": null,
    "unit": "cycles",
+   "whyImportant": null
+  },
+  {
+   "definition": "Laufzeit-Modulzyklen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "module_cycle_count_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Modulzyklen",
+   "oneLiner": "Laufzeit-Modulzyklen",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -1474,10 +3010,179 @@
    "module": "be-09",
    "name": "Dateien im Modul",
    "oneLiner": "Wie viele Dateien gehören zu diesem Modul?",
-   "source": null,
+   "source": "heuristic:be-09",
    "status": "draft",
    "tool": null,
    "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Bezeichner im dominanten Stil je (Sprache, Art) geteilt durch alle klassifizierbaren Bezeichner.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "naming_conformance",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Namens-Konformität",
+   "oneLiner": "Welcher Anteil der Bezeichner folgt dem dominanten Stil seiner Art?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Beinahe-Duplikate je 1.000 Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "near_duplicate_rate",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Beinahe-Duplikate je 1.000 Funktionen",
+   "oneLiner": "Beinahe-Duplikate je 1.000 Funktionen",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Normalisierte gegenseitige Information im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "nmi",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Normalisierte gegenseitige Information",
+   "oneLiner": "Normalisierte gegenseitige Information",
+   "source": "vinh2010",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Direkte Unterklassen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "noc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Direkte Unterklassen",
+   "oneLiner": "Direkte Unterklassen",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Hotspot-Kandidaten (evolution.hotspots), deren DOA-Autoren alle seit über 180 Tagen inaktiv sind.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "orphaned_hotspots",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "fritz2014"
+   ],
+   "module": "be-15",
+   "name": "Verwaiste Hotspots",
+   "oneLiner": "Wie viele Hotspots haben keinen aktiven Wissensträger mehr?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der direkt deklarierten und messbaren Abhängigkeiten mit mindestens einer Hauptversion Rückstand.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "outdated_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-08",
+   "name": "Anteil mit Major-Rückstand",
+   "oneLiner": "Wie viele der überprüfbaren direkten Abhängigkeiten liegen zurück?",
+   "source": "heuristic:be-08",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gewichtete Bedeutung im Abhängigkeitsgraphen im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "pagerank",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
+   "oneLiner": "Gewichtete Bedeutung im Abhängigkeitsgraphen",
+   "source": "heuristic:be-11",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Parameter pro Funktion aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "parameter_count",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Parameter pro Funktion",
+   "oneLiner": "Parameter pro Funktion",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -1502,6 +3207,28 @@
    "whyImportant": null
   },
   {
+   "definition": "Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "product_cycle",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Laufzeit-Zyklus",
+   "oneLiner": "Laufzeit-Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
    "definition": "Anteil der Dateipaare (inkl. Selbstbezug), die transitiv voneinander abhängen.",
    "direction": "lower_is_better",
    "factTemplate": "Propagation Cost {{ value | pct }}",
@@ -1518,10 +3245,120 @@
    "module": "be-11",
    "name": "Propagation Cost",
    "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
-   "source": null,
+   "source": "maccormack2006",
    "status": "draft",
    "tool": "networkx",
    "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost auf Dateiebene im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_file",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost auf Dateiebene",
+   "oneLiner": "Propagation Cost auf Dateiebene",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost auf Modulebene im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_module",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost auf Modulebene",
+   "oneLiner": "Propagation Cost auf Modulebene",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Laufzeit-Abhängigkeiten im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Laufzeit-Abhängigkeiten",
+   "oneLiner": "Propagation Cost der Laufzeit-Abhängigkeiten",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Produktionsdateien im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product_file",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Produktionsdateien",
+   "oneLiner": "Propagation Cost der Produktionsdateien",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Propagation Cost der Produktionsmodule im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "propagation_cost_product_module",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Propagation Cost der Produktionsmodule",
+   "oneLiner": "Propagation Cost der Produktionsmodule",
+   "source": "maccormack2006",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
    "whyImportant": null
   },
   {
@@ -1590,6 +3427,171 @@
    "whyImportant": null
   },
   {
+   "definition": "Methoden und statisch aufgelöste Aufrufe im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "rfc",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Methoden und statisch aufgelöste Aufrufe",
+   "oneLiner": "Methoden und statisch aufgelöste Aufrufe",
+   "source": "ck1994",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Module im Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "runtime_cycle_members",
+   "levels": [
+    "class",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-11",
+   "name": "Module im Laufzeit-Zyklus",
+   "oneLiner": "Module im Laufzeit-Zyklus",
+   "source": "martin2002",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Treffer sicherheitsrelevanter Regeln mit Konfidenz LOW (werden nie zu Findings).",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "sast_low_confidence_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cwe"
+   ],
+   "module": "be-18",
+   "name": "SAST-Treffer niedriger Konfidenz",
+   "oneLiner": "Wie viele Treffer wurden wegen niedriger Konfidenz verworfen?",
+   "source": "cwe",
+   "status": "stable",
+   "tool": "opengrep",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Treffer sicherheitsrelevanter opengrep-Regeln mit Konfidenz MEDIUM oder HIGH.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "sast_match_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cwe",
+    "owasp"
+   ],
+   "module": "be-18",
+   "name": "SAST-Treffer",
+   "oneLiner": "Wie viele unsichere Code-Muster wurden gefunden?",
+   "source": "cwe",
+   "status": "stable",
+   "tool": "opengrep",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Treffer einer opengrep-Regel in einer Datei.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "sast_matches",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "cwe"
+   ],
+   "module": "be-18",
+   "name": "SAST-Treffer je Datei",
+   "oneLiner": "Wie oft greift die Regel in dieser Datei?",
+   "source": "cwe",
+   "status": "stable",
+   "tool": "opengrep",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Commits mit Funden derselben Regel in derselben Datei.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "secret_commits",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Commits mit dem Secret",
+   "oneLiner": "In wie vielen Commits taucht der Fund auf?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": "gitleaks",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gitleaks-Funde, gruppiert nach Regel und Datei, über die gesamte von HEAD erreichbare Historie.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "secret_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Secrets in der Historie",
+   "oneLiner": "Wie viele Secrets liegen in der Git-Historie?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": "gitleaks",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Secret-Funde, deren Datei im analysierten Commit noch existiert.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "secret_in_head_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-18",
+   "name": "Secrets noch im aktuellen Stand",
+   "oneLiner": "Wie viele betroffene Dateien existieren noch in HEAD?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
    "definition": "1 − Kaplan-Meier-Überlebensrate nach 14 Tagen auf einer Stichprobe von Dateien. Branchen-Kennzahl, Auflösung = Abstand der Timeline-Snapshots.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -1629,6 +3631,278 @@
    "status": "stable",
    "tool": null,
    "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der nötigen Abstimmungspaare (CR = TA·TD·TAᵀ auf Modulebene, Fenster 365 Tage), die innerhalb von 30 Tagen am selben Modul gearbeitet haben (Proxy für tatsächliche Abstimmung).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": "\\frac{|CR \\wedge CA|}{|CR|}",
+   "id": "socio_technical_congruence",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cataldo2008"
+   ],
+   "module": "be-15",
+   "name": "Sozio-technische Kongruenz (Proxy)",
+   "oneLiner": "Stimmen sich die Personen ab, deren Code voneinander abhängt?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Tage zwischen dem ersten Commit, der die Konfigurationsdatei berührt (first_commit_with), und HEAD.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "standard_age_days",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Alter des Standards",
+   "oneLiner": "Seit wann gibt es die Konfiguration?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "days",
+   "whyImportant": null
+  },
+  {
+   "definition": "Mittel der Lint-Konformität im Modus repo_config über alle Linter, die die Repo-Konfiguration lesen konnten.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "standard_conformance",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Konformität zum deklarierten Standard",
+   "oneLiner": "Hält sich der Code an die eigene Linter-Konfiguration?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Wie static_reference_share, zusätzlich Dateien, die eine direkt referenzierte Produktivdatei importiert (deps.internal).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "static_reference_2hop_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Testreferenzierung (2 Hops)",
+   "oneLiner": "Welcher Anteil wird von Tests direkt oder über einen Zwischenschritt referenziert?",
+   "source": "heuristic:be-17",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Produktivdateien, die ein Test importiert oder per Namenskonvention (FooTest ↔ Foo) zugeordnet bekommt, geteilt durch alle Produktivdateien. Statische Schätzung ohne Testausführung – keine gemessene Ausführung.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "static_reference_share",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Statisch geschätzte Testreferenzierung",
+   "oneLiner": "Welcher Anteil der Produktivdateien wird von einem Test direkt referenziert?",
+   "source": "heuristic:be-17",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Nach Codezeilen gewichteter Anteil der Dateien, die in allen Stil-Dimensionen (Einrückung, Breite, Zeilenenden, Anführungszeichen, Semikolons, Klammern) dem dominanten Stil ihrer Sprache folgen.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "style_consistency",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Stil-Konsistenz",
+   "oneLiner": "Folgt der Code einem einheitlichen Stil?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien mit mindestens einer abweichenden Stil-Dimension.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "style_deviating_files",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Abweichende Dateien",
+   "oneLiner": "Wie viele Dateien weichen vom dominanten Stil ab?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der bestimmbaren Stil-Dimensionen einer Datei, die vom dominanten Stil abweichen (mixed zählt immer als Abweichung).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "style_deviation_share",
+   "levels": [
+    "file"
+   ],
+   "literature": [],
+   "module": "be-16",
+   "name": "Stil-Abweichung",
+   "oneLiner": "In wie vielen Stil-Dimensionen weicht die Datei ab?",
+   "source": "heuristic:be-16",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Repo-übergreifende HTTP-Aufrufe ohne passenden Endpunkt im Repo mit dem längsten gemeinsamen Routen-Präfix.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.broken_contracts",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Kaputte Verträge über Repo-Grenzen",
+   "oneLiner": "Wie viele Aufrufe treffen im Ziel-Repo keinen Endpunkt?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Summe der Einzelbelege aller Verbindungen des System-Graphen.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.connections",
+   "levels": [
+    "system"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Verbindungen im System",
+   "oneLiner": "Wie viele Einzelbelege verbinden die Repos?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Repos, zu denen dieses Repo mindestens eine Verbindung (ohne gemeinsame Änderungen) hat.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.dependencies",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Genutzte Repos",
+   "oneLiner": "Von wie vielen anderen Repos hängt dieses Repo ab?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der Repos mit mindestens einer Verbindung (ohne gemeinsame Änderungen) zu diesem Repo – hohe Werte kennzeichnen zentrale Repos.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.dependents",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Abhängige Repos",
+   "oneLiner": "Wie viele andere Repos hängen an diesem Repo?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Endpunkte ohne Aufrufer aus irgendeinem Repo; null, wenn im System keine Client-Aufrufe erkannt wurden.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.orphan_endpoints",
+   "levels": [
+    "repo",
+    "system"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Verwaiste Endpunkte im System",
+   "oneLiner": "Wie viele Endpunkte ruft im ganzen System niemand auf?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Summe der Einzelbelege aller Verbindungsarten (HTTP, Library, Messaging, Proto, Infrastruktur, gemeinsame Änderungen) von Repo A nach Repo B; Entität repo:<a>-><b>.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "system.pair_coupling",
+   "levels": [
+    "system"
+   ],
+   "literature": [],
+   "module": "be-27",
+   "name": "Kopplung je Repo-Paar",
+   "oneLiner": "Wie viele Verbindungen laufen von einem Repo zum anderen?",
+   "source": "heuristic:be-27",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
    "whyImportant": null
   },
   {
@@ -1675,6 +3949,322 @@
    "whyImportant": null
   },
   {
+   "definition": "Kohäsion öffentlicher Methoden aus statischer Analyse.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "tcc",
+   "levels": [
+    "class"
+   ],
+   "literature": [],
+   "module": "be-12",
+   "name": "Kohäsion öffentlicher Methoden",
+   "oneLiner": "Kohäsion öffentlicher Methoden",
+   "source": "bieman1995",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Commits im Fenster (ohne Merges, Bots, Massen-Commits), die Produktivcode und zugleich Tests ändern.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "test_coevolution",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "zaidman2011"
+   ],
+   "module": "be-17",
+   "name": "Test-Koevolution",
+   "oneLiner": "Ändern Commits am Produktivcode auch die Tests?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Testdateien geteilt durch Test- plus Produktivdateien.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "test_file_share",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Anteil Testdateien",
+   "oneLiner": "Welcher Anteil der Quelldateien sind Tests?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Dateien nach den Mustern aus rules/filters/tests.yaml bzw. mit Dateiklasse test.",
+   "direction": "neutral",
+   "factTemplate": null,
+   "formula": null,
+   "id": "test_files",
+   "levels": [
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Testdateien",
+   "oneLiner": "Wie viele Testdateien wurden erkannt?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "files",
+   "whyImportant": null
+  },
+  {
+   "definition": "Codezeilen der Testdateien geteilt durch Codezeilen der Produktivdateien (metrics.loc), je Repo und Modul.",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": "\\frac{\\text{LOC}_{test}}{\\text{LOC}_{prod}}",
+   "id": "test_ratio",
+   "levels": [
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-17",
+   "name": "Test-/Produktivcode-Verhältnis",
+   "oneLiner": "Wie viel Testcode gibt es im Verhältnis zum Produktivcode?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Anteil der Dateien des Moduls, deren DOA-Autor die Person mit den meisten Autorschaften im Modul ist.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "top_author_share",
+   "levels": [
+    "module"
+   ],
+   "literature": [
+    "avelino2016"
+   ],
+   "module": "be-15",
+   "name": "Wissenskonzentration",
+   "oneLiner": "Wie viel des Moduls kennt die wichtigste Person allein?",
+   "source": "heuristic:be-15",
+   "status": "stable",
+   "tool": null,
+   "unit": "ratio",
+   "whyImportant": null
+  },
+  {
+   "definition": "Gierig: Die Person, die Autor (DOA) der meisten Dateien ist, wird entfernt, bis mehr als 50 % der Dateien keinen Autor mehr haben. Gezählt werden die entfernten Personen (repo- und modulweise).",
+   "direction": "higher_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "truck_factor",
+   "levels": [
+    "repo",
+    "module"
+   ],
+   "literature": [
+    "avelino2016"
+   ],
+   "module": "be-15",
+   "name": "Truck Factor",
+   "oneLiner": "Wie viele Personen dürften ausfallen, bis das Wissen über den Code verloren ist?",
+   "source": null,
+   "status": "stable",
+   "tool": null,
+   "unit": "authors",
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in komplexen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_complexity_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in komplexen Funktionen",
+   "oneLiner": "Zeilen in komplexen Funktionen",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Codezeilen pro Funktion aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_nloc",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Codezeilen pro Funktion",
+   "oneLiner": "Codezeilen pro Funktion",
+   "source": "heitlager2007",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Zeilen in großen Funktionen aus statischer Analyse.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "unit_size_high_risk_share",
+   "levels": [
+    "function",
+    "file",
+    "module",
+    "repo"
+   ],
+   "literature": [],
+   "module": "be-13",
+   "name": "Zeilen in großen Funktionen",
+   "oneLiner": "Zeilen in großen Funktionen",
+   "source": "heuristic:be-13",
+   "status": "stable",
+   "tool": null,
+   "unit": null,
+   "whyImportant": null
+  },
+  {
+   "definition": "Anzahl der OSV-Advisories (Alias-Gruppen) für exakt aufgelöste Paketversionen; null, wenn OSV nicht abgefragt werden konnte.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "vuln_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cvss"
+   ],
+   "module": "be-18",
+   "name": "Bekannte Schwachstellen",
+   "oneLiner": "Wie viele bekannte Schwachstellen stecken in den Abhängigkeiten?",
+   "source": "cvss",
+   "status": "stable",
+   "tool": "osv",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Schwachstellen, deren CVE im Known-Exploited-Vulnerabilities-Katalog steht (Datenstand siehe Report).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "vuln_kev_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "kev"
+   ],
+   "module": "be-18",
+   "name": "Aktiv ausgenutzte Schwachstellen",
+   "oneLiner": "Wie viele stehen im CISA-KEV-Katalog?",
+   "source": "kev",
+   "status": "stable",
+   "tool": null,
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
+   "definition": "Maximum der Projektformel über alle Advisories des Pakets.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": "\\frac{cvss}{10} \\cdot (0.5 + 0.5\\,epss) \\cdot (kev\\,?\\,1.5 : 1) \\cdot r",
+   "id": "vuln_priority",
+   "levels": [
+    "file"
+   ],
+   "literature": [
+    "cvss",
+    "epss",
+    "kev"
+   ],
+   "module": "be-18",
+   "name": "Schwachstellen-Priorität",
+   "oneLiner": "Wie dringend ist das Update dieses Pakets?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": null,
+   "unit": "score",
+   "whyImportant": null
+  },
+  {
+   "definition": "Maximum der Projektformel cvss_norm × (0,5 + 0,5·EPSS) × (KEV ? 1,5 : 1) × Erreichbarkeitsfaktor (0,3/0,8/1,0).",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": "\\frac{cvss}{10} \\cdot (0.5 + 0.5\\,epss) \\cdot (kev\\,?\\,1.5 : 1) \\cdot r",
+   "id": "vuln_priority_max",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cvss",
+    "epss",
+    "kev"
+   ],
+   "module": "be-18",
+   "name": "Höchste Schwachstellen-Priorität",
+   "oneLiner": "Wie dringend ist die dringendste Schwachstelle?",
+   "source": "heuristic:be-18",
+   "status": "stable",
+   "tool": null,
+   "unit": "score",
+   "whyImportant": null
+  },
+  {
+   "definition": "Schwachstellen mit Erreichbarkeit imported oder symbol_reached.",
+   "direction": "lower_is_better",
+   "factTemplate": null,
+   "formula": null,
+   "id": "vuln_reachable_count",
+   "levels": [
+    "repo"
+   ],
+   "literature": [
+    "cvss"
+   ],
+   "module": "be-18",
+   "name": "Erreichbare Schwachstellen",
+   "oneLiner": "Wie viele davon betreffen tatsächlich importierte Pakete?",
+   "source": "cvss",
+   "status": "stable",
+   "tool": "osv",
+   "unit": "count",
+   "whyImportant": null
+  },
+  {
    "definition": "Summe der zyklomatischen Komplexität aller Methoden der Klasse.",
    "direction": "lower_is_better",
    "factTemplate": null,
@@ -1689,7 +4279,7 @@
    "module": "be-12",
    "name": "Weighted Methods per Class",
    "oneLiner": "Wie viel Logik steckt in der Klasse?",
-   "source": null,
+   "source": "ck1994",
    "status": "draft",
    "tool": null,
    "unit": "complexity",
@@ -1707,7 +4297,7 @@
    ],
    "module": "be-11",
    "oneLiner": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "Module hängen im Kreis voneinander ab"
+   "title": "{% if pair_title | default(\"\") %}{{ pair_title }} hängen voneinander ab{% else %}Module hängen im Kreis voneinander ab{% endif %}"
   },
   {
    "dimension": "modularity",
@@ -1795,7 +4385,7 @@
    "literature": [],
    "module": "be-19",
    "oneLiner": "Der Client ruft einen Endpunkt auf, den es im Server nicht gibt.",
-   "title": "Aufruf ohne passenden Endpunkt"
+   "title": "Aufruf ohne passenden Endpunkt{% if route is defined %}: {{ method }} {{ route }}{% endif %}"
   },
   {
    "dimension": "modularity",
@@ -1803,7 +4393,7 @@
    "literature": [],
    "module": "be-19",
    "oneLiner": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
-   "title": "Endpunkte, die niemand aufruft"
+   "title": "Endpunkte, die niemand aufruft{% if path is defined %}: {{ n }} in {{ path }}{% endif %}"
   },
   {
    "dimension": "modularity",
@@ -1811,7 +4401,7 @@
    "literature": [],
    "module": "be-19",
    "oneLiner": "Nachrichten werden gesendet, die niemand empfängt, oder erwartet, die niemand sendet.",
-   "title": "Topic ohne Consumer bzw. ohne Producer"
+   "title": "Topic ohne {{ missing | default(\"Consumer bzw. ohne Producer\") }}{% if topic is defined %}: {{ topic }}{% endif %}"
   },
   {
    "dimension": "analysability",
@@ -1968,7 +4558,7 @@
    ],
    "module": "be-15",
    "oneLiner": "Für einen viel geänderten, komplexen Bereich ist niemand mehr aktiv, der ihn kennt.",
-   "title": "Verwaister Hotspot: das Wissen ist gegangen"
+   "title": "Verwaister Hotspot: {{ name | default(\"Datei\") }} kennt niemand Aktives mehr"
   },
   {
    "dimension": "knowledge",
@@ -1978,7 +4568,7 @@
    ],
    "module": "be-15",
    "oneLiner": "Fällt eine Person aus, kennt niemand mehr dieses Modul.",
-   "title": "Modul hängt an einer Person"
+   "title": "Modul {{ name | default(\"\") }} hängt an einer Person"
   },
   {
    "dimension": "knowledge",
@@ -1989,7 +4579,7 @@
    ],
    "module": "be-15",
    "oneLiner": "Gekoppelte Module, an denen getrennte Personengruppen arbeiten, brauchen viel Abstimmung.",
-   "title": "Conway-Lücke: gekoppelte Module, getrennte Teams"
+   "title": "Conway-Lücke: {{ a_name | default(\"Modul\") }} und {{ b_name | default(\"Modul\") }} sind gekoppelt, die Teams getrennt"
   },
   {
    "dimension": "knowledge",
@@ -1999,7 +4589,7 @@
    ],
    "module": "be-15",
    "oneLiner": "Viele Gelegenheits-Autoren an derselben Datei gehen mit mehr Fehlern einher.",
-   "title": "Viele Köche: viele Gelegenheits-Autoren an einer häufig geänderten Datei"
+   "title": "Viele Köche: {{ name | default(\"Datei\") }} hat viele Gelegenheits-Autoren"
   },
   {
    "dimension": "security",
@@ -2015,7 +4605,7 @@
    "literature": [],
    "module": "be-16",
    "oneLiner": "Diese Dateien werden scheinbar nirgends verwendet (Kandidat, bitte prüfen).",
-   "title": "Kandidat für toten Code"
+   "title": "Kandidat für toten Code{% if module is defined %} in {{ module }}{% endif %}"
   },
   {
    "dimension": "per_rule",
@@ -2023,7 +4613,7 @@
    "literature": [],
    "module": "be-16",
    "oneLiner": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
-   "title": "Fehleranfälliges Code-Muster"
+   "title": "{{ pattern | default(\"Fehleranfälliges Code-Muster\") }}{% if count is defined %} ({{ count }}× in {{ module }}){% endif %}"
   },
   {
    "dimension": "security",
@@ -2035,7 +4625,7 @@
    ],
    "module": "be-18",
    "oneLiner": "Eine Abhängigkeit mit bekannter Schwachstelle wird im Code verwendet.",
-   "title": "Erreichbare bekannte Schwachstelle"
+   "title": "Erreichbare Schwachstelle in {{ package }} {{ version }}{% if kev %} (aktiv ausgenutzt){% endif %}"
   },
   {
    "dimension": "security",
@@ -2045,7 +4635,7 @@
    ],
    "module": "be-18",
    "oneLiner": "Eine deklarierte, aber nicht importierte Abhängigkeit hat eine bekannte Schwachstelle.",
-   "title": "Bekannte Schwachstelle in nicht importierter Abhängigkeit"
+   "title": "Bekannte Schwachstelle in nicht importierter Abhängigkeit {{ package }} {{ version }}"
   },
   {
    "dimension": "security",
@@ -2053,7 +4643,7 @@
    "literature": [],
    "module": "be-18",
    "oneLiner": "Ein Geheimnis in der Historie bleibt auch nach dem Löschen abrufbar und muss rotiert werden.",
-   "title": "Secret bzw. Schlüsseldatei in der Git-Historie"
+   "title": "{% if kind == 'key_file' %}Schlüsseldatei {{ path }} in der Git-Historie{% else %}Secret ({{ rule }}) in {{ path }}{% if not in_head %} – nur noch in der Historie{% endif %}{% endif %}"
   },
   {
    "dimension": "security",
@@ -2064,7 +4654,7 @@
    ],
    "module": "be-18",
    "oneLiner": "Ein bekanntes unsicheres Muster (SAST) wurde gefunden.",
-   "title": "Unsicheres Code-Muster"
+   "title": "Unsicheres Code-Muster {{ rule }} in {{ path }}"
   },
   {
    "dimension": "security",
@@ -2072,15 +4662,17 @@
    "literature": [],
    "module": "be-18",
    "oneLiner": "Docker- bzw. IaC-Konfiguration enthält eine unsichere Einstellung.",
-   "title": "Unsichere Konfiguration"
+   "title": "Unsichere Konfiguration in {{ path }}: {{ title }}"
   },
   {
    "dimension": "analysability",
    "id": "STD-001",
-   "literature": [],
+   "literature": [
+    "sarif"
+   ],
    "module": "be-16",
    "oneLiner": "Gehäufte Verstöße gegen den Coding Standard erschweren Lesen und Review.",
-   "title": "Verstöße gegen den Coding Standard"
+   "title": "{{ count | default(\"Gehäufte\") }} Verstöße gegen {{ tool | default(\"den Linter\") }}{% if rule is defined %}/{{ rule }}{% endif %}{% if module is defined %} in {{ module }}{% endif %}"
   },
   {
    "dimension": "analysability",
@@ -2090,7 +4682,7 @@
    ],
    "module": "be-16",
    "oneLiner": "Uneinheitliche Benennung erhöht den Leseaufwand.",
-   "title": "Uneinheitliche Namenskonventionen"
+   "title": "Uneinheitliche Namenskonventionen{% if language is defined %} in {{ language }}{% endif %}"
   },
   {
    "dimension": "analysability",
@@ -2098,7 +4690,7 @@
    "literature": [],
    "module": "be-16",
    "oneLiner": "Ein Modul mit eigenem Stil ist für das übrige Team schwerer zu lesen.",
-   "title": "Modul weicht vom Stil des Repos ab"
+   "title": "{% if module is defined %}{{ module }} weicht{% else %}Modul weicht{% endif %} vom Stil des Repos ab"
   },
   {
    "dimension": "modularity",
@@ -2106,7 +4698,7 @@
    "literature": [],
    "module": "be-27",
    "oneLiner": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
-   "title": "Kaputter Vertrag über Repo-Grenzen"
+   "title": "Kaputter Vertrag über Repo-Grenzen{% if label is defined %}: {{ label }}{% endif %}"
   },
   {
    "dimension": "modifiability",
@@ -2114,7 +4706,7 @@
    "literature": [],
    "module": "be-27",
    "oneLiner": "Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.",
-   "title": "Abweichende Versionen einer gemeinsamen Library"
+   "title": "Abweichende Versionen einer gemeinsamen Library{% if library is defined %}: {{ library }}{% endif %}"
   },
   {
    "dimension": "modifiability",
@@ -2124,7 +4716,7 @@
    ],
    "module": "be-27",
    "oneLiner": "Beide Seiten eines Vertrags werden regelmäßig innerhalb von 48 Stunden gemeinsam geändert.",
-   "title": "Versteckte Kopplung über Repo-Grenzen"
+   "title": "Versteckte Kopplung über Repo-Grenzen{% if a is defined %}: {{ a }} und {{ b }}{% endif %}"
   },
   {
    "dimension": "modularity",
@@ -2132,7 +4724,7 @@
    "literature": [],
    "module": "be-27",
    "oneLiner": "Mehrere Repos haben unterschiedliche Kopien desselben Protobuf-Vertrags.",
-   "title": "Abweichende Kopien derselben .proto-Datei"
+   "title": "Abweichende Kopien derselben .proto-Datei{% if name is defined %}: {{ name }}{% endif %}"
   },
   {
    "dimension": "modularity",
@@ -2140,25 +4732,26 @@
    "literature": [],
    "module": "be-27",
    "oneLiner": "Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.",
-   "title": "Dienst, den kein anderer Dienst aufruft"
+   "title": "Dienst, den kein anderer Dienst aufruft{% if repo is defined %}: {{ repo }}{% endif %}"
   },
   {
    "dimension": "testability",
    "id": "TST-001",
    "literature": [],
    "module": "be-17",
-   "oneLiner": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, keine Coverage).",
-   "title": "Modul ohne Testreferenzen"
+   "oneLiner": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+   "title": "{% if module is defined %}{{ module }}{% else %}Modul{% endif %} ohne Testreferenzen"
   },
   {
    "dimension": "testability",
    "id": "TST-002",
    "literature": [
-    "mann1945"
+    "mann1945",
+    "kendall1975"
    ],
    "module": "be-17",
    "oneLiner": "Produktivcode ändert sich zunehmend ohne begleitende Teständerungen.",
-   "title": "Tests wachsen nicht mehr mit"
+   "title": "Tests wachsen nicht mehr mit{% if first_month is defined %} ({{ first_month }} bis {{ last_month }}){% endif %}"
   },
   {
    "dimension": "testability",
@@ -2173,6 +4766,66 @@
  ],
  "securityPromise": "Es wurde kein Code des analysierten Repositorys ausgeführt: keine Builds, Tests, Installationen, Hooks oder Skripte – nur eigene, gepinnte Werkzeuge in einem gehärteten Container.",
  "thresholds": [
+  {
+   "description": "Stichtag des Presets „Vor/nach KI (März 2025)“.",
+   "metricId": "grading/comparison.yaml#ai_cutoff",
+   "source": "heuristic:be-26",
+   "value": "2025-03-01"
+  },
+  {
+   "description": "Bootstrap-Resamples für das KI der Medianverschiebung (seeded).",
+   "metricId": "grading/comparison.yaml#bootstrap_resamples",
+   "source": "efron1979",
+   "value": 2000.0
+  },
+  {
+   "description": "… mit mindestens 5 neuen Stellen gegenüber Base …",
+   "metricId": "grading/comparison.yaml#growth_min_added_sites",
+   "source": "heuristic:be-26",
+   "value": 5.0
+  },
+  {
+   "description": "[CA: qualifiesForGrowth] Eine Modulkante gilt als deutlich gewachsen ab 8 Import-Stellen im Head …",
+   "metricId": "grading/comparison.yaml#growth_min_head_sites",
+   "source": "heuristic:be-26",
+   "value": 8.0
+  },
+  {
+   "description": "… und mindestens 25 % Zuwachs; beide Module müssen in Base existieren (sonst null).",
+   "metricId": "grading/comparison.yaml#growth_min_relative",
+   "source": "heuristic:be-26",
+   "value": 0.25
+  },
+  {
+   "description": "… oder deren Rang-Perzentil um mehr als 25 Prozentpunkte steigt.",
+   "metricId": "grading/comparison.yaml#hotspot_rank_jump",
+   "source": "heuristic:be-26",
+   "value": 0.25
+  },
+  {
+   "description": "Neu entstehende Hotspots = Dateien, die in die Top 10 % (P90) aufsteigen.",
+   "metricId": "grading/comparison.yaml#hotspot_top_share",
+   "source": "heuristic:be-26",
+   "value": 0.1
+  },
+  {
+   "description": "Signifikanzniveau für Mann-Whitney-U der Verteilungen (CC und Größe pro Funktion).",
+   "metricId": "grading/comparison.yaml#significance_alpha",
+   "source": "mannwhitney1947",
+   "value": 0.05
+  },
+  {
+   "description": "Strukturänderung gilt als signifikant ab einer Jaccard-Distanz der Modulkantenmengen von 0,1 (oder bei wachsenden Kanten bzw. neuen/entfallenen Modulen).",
+   "metricId": "grading/comparison.yaml#structural_change_distance",
+   "source": "heuristic:be-26",
+   "value": 0.1
+  },
+  {
+   "description": "Default-Länge der Vergleichsfenster A (vor base) und B (base bis head).",
+   "metricId": "grading/comparison.yaml#window_days",
+   "source": "heuristic:be-26",
+   "value": 365.0
+  },
   {
    "description": "[POC] Kopplungsgrad ≥ 0,3 (bzw. ≥ 0,5 relativ zur selteneren Datei) ohne Abhängigkeitspfad ≤ 2.",
    "metricId": "grading/evolution.yaml#hidden_coupling_degree",
@@ -2190,6 +4843,54 @@
    "metricId": "grading/evolution.yaml#rework_rate_finding",
    "source": "heuristic:be-14",
    "value": 0.3
+  },
+  {
+   "description": "KNO-003, wenn die Autorengruppen gekoppelter Module disjunkt sind und weniger als 50 % der nötigen Abstimmungspaare innerhalb von 30 Tagen am selben Modul gearbeitet haben.",
+   "metricId": "grading/knowledge.yaml#conway_gap_coverage",
+   "source": "heuristic:be-15",
+   "value": 0.5
+  },
+  {
+   "description": "… und absolutem DOA ≥ 3,293.",
+   "metricId": "grading/knowledge.yaml#doa_author_absolute",
+   "source": "avelino2016",
+   "value": 3.293
+  },
+  {
+   "description": "DOA-Autor einer Datei ab normalisiertem DOA > 0,75 …",
+   "metricId": "grading/knowledge.yaml#doa_author_normalized",
+   "source": "avelino2016",
+   "value": 0.75
+  },
+  {
+   "description": "Wissensverlust, wenn alle DOA-Autoren einer Datei seit über 180 Tagen (vor HEAD) inaktiv sind.",
+   "metricId": "grading/knowledge.yaml#inactive_days",
+   "source": "heuristic:be-15",
+   "value": 180.0
+  },
+  {
+   "description": "[POC] Wissensinsel: Hotspot, an dem eine Person mehr als 80 % der Änderungen gemacht hat.",
+   "metricId": "grading/knowledge.yaml#knowledge_island_share",
+   "source": "heuristic:be-15",
+   "value": 0.8
+  },
+  {
+   "description": "KNO-004 ab drei Neben-Autoren und mindestens zehn Änderungen in den letzten 365 Tagen.",
+   "metricId": "grading/knowledge.yaml#many_cooks_min_minor_authors",
+   "source": "heuristic:be-15",
+   "value": 3.0
+  },
+  {
+   "description": "Neben-Autor mit weniger als 5 % der Änderungen einer Datei.",
+   "metricId": "grading/knowledge.yaml#minor_contributor_share",
+   "source": "bird2011",
+   "value": 0.05
+  },
+  {
+   "description": "Truck Factor = Personen, nach deren Wegfall mehr als 50 % der Dateien verwaist sind.",
+   "metricId": "grading/knowledge.yaml#truck_factor_coverage",
+   "source": "avelino2016",
+   "value": 0.5
   },
   {
    "description": "gemeinsamer Präfix wird übersprungen",
@@ -2220,6 +4921,180 @@
    "metricId": "grading/noise.yaml#relative_noise",
    "source": "heuristic:ADR-0012",
    "value": 0.03
+  },
+  {
+   "description": "STD-001 erst ab 3 Verstößen derselben Regel in einem Modul; höchstens 8 Findings je Linter.",
+   "metricId": "grading/quality.yaml#lint_min_occurrences",
+   "source": "heuristic:be-16",
+   "value": 3.0
+  },
+  {
+   "description": "STD-002 ab normalisierter Konventions-Entropie 0,5 (über 4 Stile) bei mindestens 30 klassifizierbaren Bezeichnern einer Art.",
+   "metricId": "grading/quality.yaml#naming_entropy",
+   "source": "shannon1948",
+   "value": 0.5
+  },
+  {
+   "description": "STD-003, wenn die Stil-Konsistenz eines Moduls (≥ 3 Dateien) mindestens 30 Prozentpunkte unter der des Repos liegt.",
+   "metricId": "grading/quality.yaml#style_module_gap",
+   "source": "heuristic:be-16",
+   "value": 0.3
+  },
+  {
+   "description": "trivy-Checks unter MEDIUM bleiben Kennzahl (misconfig_count), kein Finding.",
+   "metricId": "grading/security.yaml#config_min_severity",
+   "source": "heuristic:be-18",
+   "value": "MEDIUM"
+  },
+  {
+   "description": "CVSS-Band critical ab 9,0 (FIRST CVSS v3.1 qualitative rating).",
+   "metricId": "grading/security.yaml#cvss_critical",
+   "source": "cvss",
+   "value": 9.0
+  },
+  {
+   "description": "CVSS-Band high ab 7,0.",
+   "metricId": "grading/security.yaml#cvss_high",
+   "source": "cvss",
+   "value": 7.0
+  },
+  {
+   "description": "CVSS-Band medium ab 4,0.",
+   "metricId": "grading/security.yaml#cvss_medium",
+   "source": "cvss",
+   "value": 4.0
+  },
+  {
+   "description": "Faktor für CVEs im CISA-KEV-Katalog.",
+   "metricId": "grading/security.yaml#kev_multiplier",
+   "source": "kev",
+   "value": 1.5
+  },
+  {
+   "description": "Prioritätsfaktor für nur deklarierte Abhängigkeiten (Steckbrief BE-18).",
+   "metricId": "grading/security.yaml#reach_factor_declared",
+   "source": "heuristic:be-18",
+   "value": 0.3
+  },
+  {
+   "description": "Prioritätsfaktor für importierte Abhängigkeiten.",
+   "metricId": "grading/security.yaml#reach_factor_imported",
+   "source": "heuristic:be-18",
+   "value": 0.8
+  },
+  {
+   "description": "Prioritätsfaktor, wenn ein betroffenes Symbol importiert bzw. referenziert wird.",
+   "metricId": "grading/security.yaml#reach_factor_symbol_reached",
+   "source": "heuristic:be-18",
+   "value": 1.0
+  },
+  {
+   "description": "[MVP] SAST-Treffer mit Konfidenz LOW werden nie zu Findings.",
+   "metricId": "grading/security.yaml#sast_min_confidence",
+   "source": "heuristic:be-18",
+   "value": "MEDIUM"
+  },
+  {
+   "description": "Grundaufwand für Rotation des Secrets und Bereinigung der Historie.",
+   "metricId": "grading/simulation.yaml#effort_base_remove_secret",
+   "source": "heuristic:be-22",
+   "value": 2.0
+  },
+  {
+   "description": "Grundaufwand für Pairing bzw. Reviews durch eine zweite Person.",
+   "metricId": "grading/simulation.yaml#effort_base_share_knowledge",
+   "source": "heuristic:be-22",
+   "value": 2.0
+  },
+  {
+   "description": "Grundaufwand für Extract Class (neue Klasse, Aufrufer anpassen).",
+   "metricId": "grading/simulation.yaml#effort_base_split_class",
+   "source": "heuristic:be-22",
+   "value": 1.0
+  },
+  {
+   "description": "Grundaufwand eines Upgrades (Changelog prüfen, Regressionsrisiko).",
+   "metricId": "grading/simulation.yaml#effort_base_upgrade_dependency",
+   "source": "heuristic:be-22",
+   "value": 1.0
+  },
+  {
+   "description": "150 betroffene Codezeilen ergeben einen Aufwandspunkt.",
+   "metricId": "grading/simulation.yaml#effort_loc_per_point",
+   "source": "heuristic:be-22",
+   "value": 150.0
+  },
+  {
+   "description": "Unter 6 Punkten Aufwand M, sonst L.",
+   "metricId": "grading/simulation.yaml#effort_m_max",
+   "source": "heuristic:be-22",
+   "value": 6.0
+  },
+  {
+   "description": "Unter 2 Punkten Aufwand S.",
+   "metricId": "grading/simulation.yaml#effort_s_max",
+   "source": "heuristic:be-22",
+   "value": 2.0
+  },
+  {
+   "description": "Aufwandspunkte je eingehender Abhängigkeit der betroffenen Dateien (Abstimmungsaufwand).",
+   "metricId": "grading/simulation.yaml#effort_w_fan_in",
+   "source": "heuristic:be-22",
+   "value": 0.2
+  },
+  {
+   "description": "Aufwandspunkte je betroffener Datei.",
+   "metricId": "grading/simulation.yaml#effort_w_files",
+   "source": "heuristic:be-22",
+   "value": 0.5
+  },
+  {
+   "description": "Aufwandspunkte je zu ändernder Referenzstelle (Import-Stellen, Klon-Instanzen).",
+   "metricId": "grading/simulation.yaml#effort_w_refs",
+   "source": "heuristic:be-22",
+   "value": 0.5
+  },
+  {
+   "description": "TST-002 bei signifikant fallender monatlicher Test-Koevolution (Mann-Kendall, p < 0,05, ≥ 6 Monate mit ≥ 3 Produktiv-Commits).",
+   "metricId": "grading/testing.yaml#coevolution_trend_alpha",
+   "source": "mann1945",
+   "value": 0.05
+  },
+  {
+   "description": "TST-001 nur für Module mit mindestens 3 Produktivdateien, von denen kein Test eine referenziert.",
+   "metricId": "grading/testing.yaml#untested_module_min_files",
+   "source": "heuristic:be-17",
+   "value": 3.0
+  },
+  {
+   "description": "Band = Median ± max(2 · 1,4826 · MAD, 5 % des Medians) (robuste Streuung, MAD-Skalierung 1,4826).",
+   "metricId": "grading/timeline.yaml#band_k",
+   "source": "rousseeuw1993",
+   "value": 2.0
+  },
+  {
+   "description": "Mindestbreite des Bands 5 % des Medians, damit konstante Reihen nicht bei jeder Kleinigkeit driften.",
+   "metricId": "grading/timeline.yaml#band_min_relative",
+   "source": "heuristic:be-25",
+   "value": 0.05
+  },
+  {
+   "description": "Baseline-Band aus den Snapshots im Jahr vor dem Stichtag (Default 01.03.2025).",
+   "metricId": "grading/timeline.yaml#baseline_days",
+   "source": "heuristic:be-25",
+   "value": 365.0
+  },
+  {
+   "description": "Springt die Import-Auflösungsrate zwischen zwei Snapshots um mehr als 15 Prozentpunkte, wird der spätere Snapshot markiert und Drift auf ihm hat reduzierte Konfidenz.",
+   "metricId": "grading/timeline.yaml#import_coverage_jump",
+   "source": "heuristic:be-25",
+   "value": 0.15
+  },
+  {
+   "description": "Ein Band braucht mindestens zwei Baseline-Punkte, sonst „zu wenige Daten“.",
+   "metricId": "grading/timeline.yaml#min_baseline_points",
+   "source": "heuristic:be-25",
+   "value": 2.0
   },
   {
    "description": "modifiability: Note 5.5 bei 1",
@@ -2972,5 +5847,41 @@
    "value": 100.0
   }
  ],
- "toolVersions": {}
+ "toolVersions": {
+  "plugin:broad-c": "1.0.0",
+  "plugin:broad-cpp": "1.0.0",
+  "plugin:broad-csharp": "1.0.0",
+  "plugin:broad-dart": "1.0.0",
+  "plugin:broad-elixir": "1.0.0",
+  "plugin:broad-erlang": "1.0.0",
+  "plugin:broad-fortran": "1.0.0",
+  "plugin:broad-fsharp": "1.0.0",
+  "plugin:broad-go": "1.0.0",
+  "plugin:broad-groovy": "1.0.0",
+  "plugin:broad-haskell": "1.0.0",
+  "plugin:broad-java": "1.0.0",
+  "plugin:broad-javascript": "1.0.0",
+  "plugin:broad-julia": "1.0.0",
+  "plugin:broad-kotlin": "1.0.0",
+  "plugin:broad-lua": "1.0.0",
+  "plugin:broad-ocaml": "1.0.0",
+  "plugin:broad-perl": "1.0.0",
+  "plugin:broad-php": "1.0.0",
+  "plugin:broad-python": "1.0.0",
+  "plugin:broad-r": "1.0.0",
+  "plugin:broad-ruby": "1.0.0",
+  "plugin:broad-rust": "1.0.0",
+  "plugin:broad-scala": "1.0.0",
+  "plugin:broad-shell": "1.0.0",
+  "plugin:broad-solidity": "1.0.0",
+  "plugin:broad-swift": "1.0.0",
+  "plugin:broad-typescript": "1.0.0",
+  "plugin:broad-visual-basic": "1.0.0",
+  "plugin:broad-zig": "1.0.0",
+  "plugin:go": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:java": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:kotlin": "1.0.0+tree-sitter-language-pack/0.13.0",
+  "plugin:python": "1.0.0+cpython-3.12-ast",
+  "plugin:typescript": "1.0.0+tree-sitter-language-pack/0.13.0"
+ }
 }

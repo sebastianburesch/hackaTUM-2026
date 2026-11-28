@@ -2,7 +2,7 @@
  "calibration": {
   "baseRate": 0.0,
   "bugfixCommitsInTestWindow": 0,
-  "filesConsidered": 13,
+  "filesConsidered": 8,
   "lift": null,
   "precisionAt10": 0.0,
   "spearmanP": null,
@@ -24,80 +24,25 @@
  ],
  "hotspots": [
   {
-   "complexity": 4.0,
-   "complexityMetric": "ccn_sum",
+   "complexity": 21.0,
+   "complexityMetric": "nloc",
    "fileId": "file:frontend/src/app/owners/owner-api.service.ts",
    "hasTests": false,
-   "hotspotScore": 0.4,
+   "hotspotScore": 1.0,
    "isCandidate": false,
    "rank": 1,
    "relativeChurn": 1.333333,
    "revisions": 2
   },
   {
-   "complexity": 15.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:backend/src/main/resources/openapi.yml",
-   "hasTests": false,
-   "hotspotScore": 0.066667,
-   "isCandidate": false,
-   "rank": 2,
-   "relativeChurn": 1.0,
-   "revisions": 1
-  },
-  {
-   "complexity": 13.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:backend/pom.xml",
-   "hasTests": false,
-   "hotspotScore": 0.062222,
-   "isCandidate": false,
-   "rank": 3,
-   "relativeChurn": 1.0,
-   "revisions": 1
-  },
-  {
-   "complexity": 10.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:frontend/package.json",
-   "hasTests": false,
-   "hotspotScore": 0.057778,
-   "isCandidate": false,
-   "rank": 4,
-   "relativeChurn": 1.0,
-   "revisions": 1
-  },
-  {
    "complexity": 9.0,
    "complexityMetric": "nloc",
-   "fileId": "file:backend/docker-compose.yml",
+   "fileId": "file:frontend/src/app/owners/owner-list.component.ts",
    "hasTests": false,
-   "hotspotScore": 0.053333,
+   "hotspotScore": 0.098765,
    "isCandidate": false,
-   "rank": 5,
-   "relativeChurn": 1.0,
-   "revisions": 1
-  },
-  {
-   "complexity": 6.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:frontend/tsconfig.json",
-   "hasTests": false,
-   "hotspotScore": 0.048889,
-   "isCandidate": false,
-   "rank": 6,
-   "relativeChurn": 1.166667,
-   "revisions": 1
-  },
-  {
-   "complexity": 5.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:backend/shared-model/package.json",
-   "hasTests": false,
-   "hotspotScore": 0.044444,
-   "isCandidate": false,
-   "rank": 7,
-   "relativeChurn": 1.0,
+   "rank": 2,
+   "relativeChurn": 1.222222,
    "revisions": 1
   },
   {
@@ -105,9 +50,9 @@
    "complexityMetric": "nloc",
    "fileId": "file:backend/shared-model/index.ts",
    "hasTests": false,
-   "hotspotScore": 0.026667,
+   "hotspotScore": 0.061728,
    "isCandidate": false,
-   "rank": 8,
+   "rank": 3,
    "relativeChurn": 1.0,
    "revisions": 1
   },
@@ -116,9 +61,9 @@
    "complexityMetric": "ccn_sum",
    "fileId": "file:backend/src/main/java/de/example/petshop/owner/OwnerController.java",
    "hasTests": false,
-   "hotspotScore": 0.026667,
+   "hotspotScore": 0.061728,
    "isCandidate": false,
-   "rank": 9,
+   "rank": 4,
    "relativeChurn": 1.230769,
    "revisions": 1
   },
@@ -127,21 +72,10 @@
    "complexityMetric": "ccn_sum",
    "fileId": "file:backend/src/main/java/de/example/petshop/owner/OwnerService.java",
    "hasTests": false,
-   "hotspotScore": 0.026667,
+   "hotspotScore": 0.061728,
    "isCandidate": false,
-   "rank": 10,
+   "rank": 5,
    "relativeChurn": 1.3,
-   "revisions": 1
-  },
-  {
-   "complexity": 3.0,
-   "complexityMetric": "nloc",
-   "fileId": "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
-   "hasTests": false,
-   "hotspotScore": 0.017778,
-   "isCandidate": false,
-   "rank": 11,
-   "relativeChurn": 1.333333,
    "revisions": 1
   },
   {
@@ -149,9 +83,9 @@
    "complexityMetric": "nloc",
    "fileId": "file:frontend/src/environments/environment.ts",
    "hasTests": false,
-   "hotspotScore": 0.017778,
+   "hotspotScore": 0.049383,
    "isCandidate": false,
-   "rank": 12,
+   "rank": 6,
    "relativeChurn": 1.0,
    "revisions": 1
   },
@@ -160,10 +94,21 @@
    "complexityMetric": "ccn_sum",
    "fileId": "file:backend/src/main/java/de/example/petshop/visit/VisitService.java",
    "hasTests": false,
-   "hotspotScore": 0.013333,
+   "hotspotScore": 0.037037,
    "isCandidate": false,
-   "rank": 13,
+   "rank": 7,
    "relativeChurn": 1.307692,
+   "revisions": 1
+  },
+  {
+   "complexity": 1.0,
+   "complexityMetric": "ccn_sum",
+   "fileId": "file:backend/src/main/java/de/example/petshop/owner/OwnerDto.java",
+   "hasTests": false,
+   "hotspotScore": 0.012346,
+   "isCandidate": false,
+   "rank": 8,
+   "relativeChurn": 1.333333,
    "revisions": 1
   },
   {
@@ -171,23 +116,12 @@
    "complexityMetric": "ccn_sum",
    "fileId": "file:backend/src/main/java/de/example/petshop/owner/OwnerListener.java",
    "hasTests": false,
-   "hotspotScore": 0.004444,
+   "hotspotScore": 0.012346,
    "isCandidate": false,
-   "rank": 14,
+   "rank": 9,
    "relativeChurn": 1.2,
-   "revisions": 1
-  },
-  {
-   "complexity": 1.0,
-   "complexityMetric": "ccn_sum",
-   "fileId": "file:frontend/src/app/owners/owner-list.component.ts",
-   "hasTests": false,
-   "hotspotScore": 0.004444,
-   "isCandidate": false,
-   "rank": 15,
-   "relativeChurn": 1.222222,
    "revisions": 1
   }
  ],
- "paretoStatement": "89 % des Codes ziehen 81 % der Änderungen der letzten 365 Tage an."
+ "paretoStatement": "89 % des Codes ziehen 80 % der Änderungen der letzten 365 Tage an."
 }

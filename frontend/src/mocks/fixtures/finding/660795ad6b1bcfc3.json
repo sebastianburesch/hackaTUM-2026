@@ -1,0 +1,96 @@
+{
+ "explain": null,
+ "finding": {
+  "category": "architecture",
+  "confidence": 0.833333,
+  "dimension": "modularity",
+  "edgeIds": [],
+  "effort": "M",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "module:order"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "module:order",
+    "id": "4f86ad9c9b94",
+    "label": "Verschiebekandidaten",
+    "metricId": "misplaced_file_count",
+    "source": {
+     "moduleId": "be-11",
+     "stepId": "analyze.erosion",
+     "stepVersion": "1.0.0",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [],
+    "unit": null,
+    "value": 1
+   }
+  ],
+  "fingerprint": "660795ad6b1bcfc3",
+  "fix": null,
+  "impact": [],
+  "isCandidate": true,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 84,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 1
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
+    }
+   ]
+  },
+  "literature": [
+   "vinh2010"
+  ],
+  "moduleId": "be-11",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 84,
+   "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+   "repo": "",
+   "startLine": 1
+  },
+  "priority": 0.101103,
+  "productionWeight": 0.5,
+  "ruleId": "ARCH-008",
+  "scope": "repo",
+  "severity": "low",
+  "summary": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+  "tags": [],
+  "title": "Datei liegt vermutlich im falschen Modul"
+ },
+ "preview": null,
+ "rank": 6,
+ "related": [],
+ "rule": {
+  "dimension": "modularity",
+  "id": "ARCH-008",
+  "literature": [
+   "vinh2010"
+  ],
+  "module": "be-11",
+  "oneLiner": "Eine Datei, die fast nur mit einem anderen Modul zusammenarbeitet, gehört vermutlich dorthin.",
+  "title": "Datei liegt vermutlich im falschen Modul"
+ },
+ "snippets": []
+}

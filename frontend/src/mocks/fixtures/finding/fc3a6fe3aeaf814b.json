@@ -1,0 +1,218 @@
+{
+ "explain": "Die Testreferenzierung wird aus Importen und Namenskonventionen geschätzt; sie misst nicht, welcher Code bei Tests ausgeführt wird.",
+ "finding": {
+  "category": "testing",
+  "confidence": 0.8,
+  "dimension": "testability",
+  "edgeIds": [],
+  "effort": "S",
+  "entityIds": [
+   "file:src/main/java/de/example/shop/payment/Payment.java",
+   "file:src/main/java/de/example/shop/payment/PaymentController.java",
+   "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "module:payment"
+  ],
+  "facts": [
+   {
+    "context": null,
+    "entityId": "module:payment",
+    "id": "8b8e67b4501c",
+    "label": "0 von 3 Produktivdateien werden von Tests referenziert (statisch geschätzt)",
+    "metricId": "static_reference_share",
+    "source": {
+     "moduleId": "be-17",
+     "stepId": "analyze.tests",
+     "stepVersion": "1",
+     "tool": null,
+     "toolVersion": null
+    },
+    "spans": [
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 10,
+      "path": "src/main/java/de/example/shop/payment/Payment.java",
+      "repo": "",
+      "startLine": 1
+     },
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 15,
+      "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+      "repo": "",
+      "startLine": 1
+     },
+     {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 76,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 1
+     }
+    ],
+    "unit": "ratio",
+    "value": 0.0
+   }
+  ],
+  "fingerprint": "fc3a6fe3aeaf814b",
+  "fix": {
+   "actions": [],
+   "pattern": "add_characterization_tests",
+   "text": "Sichere die meistgeänderten Klassen von payment mit ersten Tests ab (Charakterisierungstests), bevor du sie änderst."
+  },
+  "impact": [
+   {
+    "dimension": "overall",
+    "fromGrade": "D",
+    "fromScore": 57.93628,
+    "toGrade": "D",
+    "toScore": 58.67158
+   },
+   {
+    "dimension": "testability",
+    "fromGrade": "E",
+    "fromScore": 3.34418,
+    "toGrade": "E",
+    "toScore": 9.59418
+   }
+  ],
+  "isCandidate": false,
+  "judgement": null,
+  "links": {
+   "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L10",
+   "spans": [
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 10,
+      "path": "src/main/java/de/example/shop/payment/Payment.java",
+      "repo": "",
+      "startLine": 1
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/Payment.java#L1-L10"
+    },
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 15,
+      "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+      "repo": "",
+      "startLine": 1
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentController.java#L1-L15"
+    },
+    {
+     "span": {
+      "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+      "endLine": 76,
+      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+      "repo": "",
+      "startLine": 1
+     },
+     "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L76"
+    }
+   ]
+  },
+  "literature": [],
+  "moduleId": "be-17",
+  "occurrences": [
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   },
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 15,
+    "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+    "repo": "",
+    "startLine": 1
+   },
+   {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 76,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   }
+  ],
+  "primarySpan": {
+   "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+   "endLine": 10,
+   "path": "src/main/java/de/example/shop/payment/Payment.java",
+   "repo": "",
+   "startLine": 1
+  },
+  "priority": 0.158824,
+  "productionWeight": 0.5,
+  "ruleId": "TST-001",
+  "scope": "repo",
+  "severity": "low",
+  "summary": "Keine der 3 Produktivdateien (101 Codezeilen) wird von einem Test importiert oder per Namenskonvention zugeordnet. Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+  "tags": [],
+  "title": "payment ohne Testreferenzen"
+ },
+ "preview": null,
+ "rank": 8,
+ "related": [],
+ "rule": {
+  "dimension": "testability",
+  "id": "TST-001",
+  "literature": [],
+  "module": "be-17",
+  "oneLiner": "Kein Test referenziert dieses Modul direkt (statisch geschätzt, ohne Testausführung).",
+  "title": "{% if module is defined %}{{ module }}{% else %}Modul{% endif %} ohne Testreferenzen"
+ },
+ "snippets": [
+  {
+   "content": "package de.example.shop.payment;\n\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.Id;\n\n@Entity\npublic class Payment {\n    @Id\n    private Long id;\n    private long amountCents;\n    private String status;\n}",
+   "firstLine": 1,
+   "highlight": [
+    1,
+    10
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 10,
+    "path": "src/main/java/de/example/shop/payment/Payment.java",
+    "repo": "",
+    "startLine": 1
+   }
+  },
+  {
+   "content": "package de.example.shop.payment;\n\nimport de.example.shop.inventory.api.InventoryApi;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class PaymentController {\n    private final InventoryApi inventory;\n\n    public PaymentController(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    @GetMapping(\"/api/payments/stock\")\n    public int stock() {\n        return inventory.stockLevel();\n    }\n}",
+   "firstLine": 1,
+   "highlight": [
+    1,
+    15
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 15,
+    "path": "src/main/java/de/example/shop/payment/PaymentController.java",
+    "repo": "",
+    "startLine": 1
+   }
+  },
+  {
+   "content": "package de.example.shop.payment;\n\nimport de.example.shop.order.Order;\nimport de.example.shop.order.OrderRepository;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class PaymentService {\n    @Autowired\n    private OrderRepository orderRepository;\n\n    private long totalCharged;\n    private int failures;\n    private int retries;\n    private String lastError;\n\n    public void charge(Order order) {\n        Order stored = orderRepository.findById(order.getId());\n        if (stored == null) {\n            failures++;\n            lastError = \"missing order\";\n            return;\n        }\n        long amount = stored.getAmountCents();\n        if (amount <= 0) {\n            failures++;\n            lastError = \"invalid amount\";\n        } else if (amount > 1_000_000) {\n            retries++;\n            book(amount / 2);\n            book(amount - amount / 2);\n        } else {\n            book(amount);\n        }\n    }\n\n    @Transactional\n    private void book(long amount) {\n        for (int attempt = 0; attempt < 3; attempt++) {\n            if (attempt > 0 && failures > 10) {\n                break;\n            }\n            totalCharged += amount;\n            return;\n        }\n        retries++;\n    }\n\n    public long refund(long amount, boolean partial, boolean notify) {\n        if (partial && amount > totalCharged) {\n            lastError = \"refund too large\";\n            return 0;\n        }\n        if (notify || amount > 100) {\n            retries++;\n        }\n        totalCharged -= amount;\n        return amount;\n    }\n\n    public String report() {\n        StringBuilder text = new StringBuilder();\n        text.append(\"charged=\").append(totalCharged);\n        text.append(\", failures=\").append(failures);\n        text.append(\", retries=\").append(retries);\n        if (lastError != null) {\n            text.append(\", lastError=\").append(lastError);\n        }\n        return text.toString();\n    }\n\n    public int score() {\n        int value = 0;\n        if (failures > 0) {\n            value += failures;\n        }\n        if (retries > 0 && failures > 0) {\n            value *= 2;",
+   "firstLine": 1,
+   "highlight": [
+    1,
+    76
+   ],
+   "language": "java",
+   "span": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 76,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   }
+  }
+ ]
+}

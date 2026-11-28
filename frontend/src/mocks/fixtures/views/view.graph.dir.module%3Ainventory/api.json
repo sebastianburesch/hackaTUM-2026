@@ -1,6 +1,6 @@
 {
  "breadcrumb": [
-  "repo:backend"
+  "repo:"
  ],
  "edges": [],
  "height": 40.0,
@@ -10,16 +10,16 @@
    "aggregatedCount": 1,
    "hasChildren": true,
    "height": 40.0,
-   "id": "dir:backend/src/main/java/de/example/petshop/owner",
-   "label": "owner",
-   "layer": "presentation",
+   "id": "dir:src/main/java/de/example/shop/inventory/api",
+   "label": "api",
+   "layer": null,
    "role": null,
-   "size": 59,
+   "size": 5,
    "width": 80.0,
    "x": 0.0,
    "y": 0.0
   }
  ],
- "scopeId": "module:backend:owner",
+ "scopeId": "module:inventory/api",
  "width": 80.0
 }

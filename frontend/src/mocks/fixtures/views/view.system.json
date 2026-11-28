@@ -1,6 +1,15 @@
 {
  "connections": [],
  "findings": [],
- "isMonorepo": false,
- "repos": []
+ "isMonorepo": true,
+ "repos": [
+  {
+   "codeLines": 0,
+   "entityId": "subsystem:src/main/java",
+   "grade": null,
+   "isSubsystem": true,
+   "key": "src/main/java",
+   "role": null
+  }
+ ]
 }

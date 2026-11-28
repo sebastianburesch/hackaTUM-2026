@@ -1,7 +1,9 @@
 {
  "config": [],
  "coverageNotes": [
-  "OSV im Fixture nicht abgefragt"
+  "maven: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt)",
+  "npm: keine transitiven Abhängigkeiten im Inventar (kein Lockfile erkannt)",
+  "OSV nicht verfügbar (DataUnavailable): keine Schwachstellendaten"
  ],
  "dataSnapshots": [],
  "sast": [],

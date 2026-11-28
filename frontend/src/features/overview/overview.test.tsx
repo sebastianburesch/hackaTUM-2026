@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { createQueryClient, Providers } from "../../app/providers";
 import { buildRoutes } from "../../app/router";
+import overview from "../../mocks/fixtures/overview.json";
 import { server } from "../../mocks/server";
 import { TOUR_STORAGE_KEY } from "./Tour";
 
@@ -27,11 +28,11 @@ function renderAt(path: string) {
 describe("FE-02 overview", () => {
   it("shows grade, verdict, five fix-first cards, plan teaser and the tour", async () => {
     const router = renderAt("/projects/demo-project/a/demo-analysis");
-    expect(await screen.findByText("Befriedigend")).toBeInTheDocument();
+    expect(await screen.findByText(overview.hero.gradeLabel)).toBeInTheDocument();
     const fixFirst = screen.getByText("Zuerst beheben").closest("section");
     expect(fixFirst).not.toBeNull();
     expect(within(fixFirst as HTMLElement).getAllByRole("button")).toHaveLength(5);
-    expect(screen.getByText("Mit Maßnahmen 1–4: C → B")).toBeInTheDocument();
+    expect(screen.getByText(overview.planTeaser.statement.split(" (")[0] ?? "", { exact: false })).toBeInTheDocument();
 
     const tour = screen.getByRole("dialog", { name: "Geführte Tour" });
     fireEvent.click(within(tour).getByRole("button", { name: "Nicht mehr zeigen" }));

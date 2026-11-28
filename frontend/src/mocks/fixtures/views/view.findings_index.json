@@ -1,38 +1,42 @@
 {
- "candidates": 0,
+ "candidates": 6,
  "dimensions": [
   {
-   "count": 4,
+   "count": 3,
    "value": "analysability"
   },
   {
-   "count": 2,
-   "value": "modifiability"
-  },
-  {
    "count": 4,
-   "value": "modularity"
+   "value": "knowledge"
   },
   {
    "count": 1,
+   "value": "modifiability"
+  },
+  {
+   "count": 8,
+   "value": "modularity"
+  },
+  {
+   "count": 3,
    "value": "testability"
   }
  ],
  "modules": [
   {
-   "count": 1,
+   "count": 5,
    "value": "module:customer"
   },
   {
-   "count": 1,
-   "value": "module:inventory"
+   "count": 2,
+   "value": "module:inventory/internal"
   },
   {
-   "count": 3,
+   "count": 7,
    "value": "module:order"
   },
   {
-   "count": 5,
+   "count": 7,
    "value": "module:payment"
   },
   {
@@ -46,12 +50,8 @@
    "value": "ARCH-001"
   },
   {
-   "count": 1,
-   "value": "ARCH-003"
-  },
-  {
-   "count": 1,
-   "value": "ARCH-007"
+   "count": 2,
+   "value": "ARCH-008"
   },
   {
    "count": 1,
@@ -59,7 +59,11 @@
   },
   {
    "count": 1,
-   "value": "DES-001"
+   "value": "CON-001"
+  },
+  {
+   "count": 3,
+   "value": "CON-002"
   },
   {
    "count": 1,
@@ -70,15 +74,19 @@
    "value": "DES-003"
   },
   {
+   "count": 4,
+   "value": "KNO-002"
+  },
+  {
    "count": 1,
-   "value": "EVO-001"
+   "value": "MNT-001"
   },
   {
    "count": 2,
    "value": "PAT-001"
   },
   {
-   "count": 1,
+   "count": 2,
    "value": "TST-001"
   }
  ],
@@ -88,9 +96,13 @@
    "value": "high"
   },
   {
+   "count": 8,
+   "value": "low"
+  },
+  {
    "count": 9,
    "value": "medium"
   }
  ],
- "total": 11
+ "total": 19
 }

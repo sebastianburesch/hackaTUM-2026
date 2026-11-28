@@ -1,60 +1,67 @@
 {
- "congruence": null,
+ "congruence": 0.0,
  "conwayGaps": [],
  "knowledgeIslands": [],
  "manyCooks": [],
  "modules": [
   {
    "authors": 1,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:app",
-   "topAuthorShare": null,
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   },
   {
    "authors": 1,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:customer",
-   "topAuthorShare": null,
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   },
   {
    "authors": 1,
-   "knowledgeLossShare": null,
-   "moduleId": "module:inventory",
-   "topAuthorShare": null,
+   "knowledgeLossShare": 0.0,
+   "moduleId": "module:inventory/api",
+   "topAuthorShare": 1.0,
+   "truckFactor": 1
+  },
+  {
+   "authors": 1,
+   "knowledgeLossShare": 0.0,
+   "moduleId": "module:inventory/internal",
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   },
   {
    "authors": 2,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:order",
-   "topAuthorShare": null,
+   "topAuthorShare": 0.8,
    "truckFactor": 1
   },
   {
    "authors": 1,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:payment",
-   "topAuthorShare": null,
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   },
   {
    "authors": 1,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:reporting",
-   "topAuthorShare": null,
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   },
   {
    "authors": 1,
-   "knowledgeLossShare": null,
+   "knowledgeLossShare": 0.0,
    "moduleId": "module:shipping",
-   "topAuthorShare": null,
+   "topAuthorShare": 1.0,
    "truckFactor": 1
   }
  ],
  "orphanedHotspots": [],
- "proxyNote": "Sozio-technische Kongruenz ist ein Proxy aus gemeinsamen Änderungen.",
+ "proxyNote": "Sozio-technische Kongruenz ist ein Proxy: Abstimmung wird aus zeitnahen Änderungen am selben Modul abgeleitet (30 Tage), nicht aus Kommunikation (Cataldo et al. 2008).",
  "truckFactor": 1
 }

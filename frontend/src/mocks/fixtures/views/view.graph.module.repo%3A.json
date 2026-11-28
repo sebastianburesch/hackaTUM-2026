@@ -3,38 +3,56 @@
  "edges": [
   {
    "cssClass": "normal",
-   "id": "a93483e06f8c",
+   "id": "70e72403736b",
    "points": [
     [
      40.0,
      40.0
     ],
     [
-     163.5,
-     0.0
+     283.5,
+     360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:customer",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
    "cssClass": "normal",
-   "id": "cd21baf5db0b",
+   "id": "f201dfa734f5",
    "points": [
     [
-     287.0,
+     283.5,
+     160.0
+    ],
+    [
+     283.5,
+     360.0
+    ]
+   ],
+   "productWeight": 0.0,
+   "source": "module:inventory/internal",
+   "target": "module:inventory/api",
+   "weight": 1.0
+  },
+  {
+   "cssClass": "normal",
+   "id": "4e9bc2cc43bf",
+   "points": [
+    [
+     160.0,
      40.0
     ],
     [
-     163.5,
-     0.0
+     283.5,
+     360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:order",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
@@ -42,35 +60,35 @@
    "id": "1ebb78ef8e9f",
    "points": [
     [
-     287.0,
+     160.0,
      40.0
     ],
     [
-     407.0,
+     280.0,
      0.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:order",
    "target": "module:payment",
    "weight": 1.0
   },
   {
    "cssClass": "normal",
-   "id": "807290e7cba6",
+   "id": "2a32d3293733",
    "points": [
     [
-     407.0,
+     280.0,
      40.0
     ],
     [
-     163.5,
-     0.0
+     283.5,
+     360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:payment",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   },
   {
@@ -78,57 +96,57 @@
    "id": "48855e803a11",
    "points": [
     [
-     407.0,
+     280.0,
      40.0
     ],
     [
-     287.0,
+     160.0,
      0.0
     ]
    ],
-   "productWeight": 2.0,
+   "productWeight": 0.0,
    "source": "module:payment",
    "target": "module:order",
    "weight": 2.0
   },
   {
    "cssClass": "normal",
-   "id": "c327d1384a6b",
+   "id": "26766eef0e02",
    "points": [
     [
-     530.5,
+     403.5,
      40.0
     ],
     [
-     163.5,
-     0.0
+     283.5,
+     120.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:reporting",
-   "target": "module:inventory",
+   "target": "module:inventory/internal",
    "weight": 1.0
   },
   {
    "cssClass": "normal",
-   "id": "b90733454fb8",
+   "id": "78047886b2e0",
    "points": [
     [
-     654.0,
+     527.0,
      40.0
     ],
     [
-     163.5,
-     0.0
+     283.5,
+     360.0
     ]
    ],
-   "productWeight": 1.0,
+   "productWeight": 0.0,
    "source": "module:shipping",
-   "target": "module:inventory",
+   "target": "module:inventory/api",
    "weight": 1.0
   }
  ],
- "height": 160.0,
+ "height": 400.0,
  "level": "module",
  "nodes": [
   {
@@ -138,11 +156,11 @@
    "id": "module:app",
    "label": "app",
    "layer": null,
-   "role": "feature",
+   "role": null,
    "size": 9,
    "width": 80.0,
-   "x": 307.0,
-   "y": 120.0
+   "x": 243.5,
+   "y": 240.0
   },
   {
    "aggregatedCount": 1,
@@ -151,7 +169,7 @@
    "id": "module:customer",
    "label": "customer",
    "layer": "application",
-   "role": "feature",
+   "role": "application",
    "size": 42,
    "width": 80.0,
    "x": 0.0,
@@ -161,14 +179,27 @@
    "aggregatedCount": 1,
    "hasChildren": true,
    "height": 40.0,
-   "id": "module:inventory",
-   "label": "inventory",
-   "layer": "application",
-   "role": "feature",
-   "size": 27,
-   "width": 87.0,
-   "x": 120.0,
-   "y": 0.0
+   "id": "module:inventory/api",
+   "label": "inventory/api",
+   "layer": null,
+   "role": null,
+   "size": 5,
+   "width": 115.0,
+   "x": 226.0,
+   "y": 360.0
+  },
+  {
+   "aggregatedCount": 1,
+   "hasChildren": true,
+   "height": 40.0,
+   "id": "module:inventory/internal",
+   "label": "inventory/internal",
+   "layer": "persistence",
+   "role": "persistence",
+   "size": 22,
+   "width": 150.0,
+   "x": 208.5,
+   "y": 120.0
   },
   {
    "aggregatedCount": 1,
@@ -177,10 +208,10 @@
    "id": "module:order",
    "label": "order",
    "layer": "application",
-   "role": "feature",
+   "role": "application",
    "size": 88,
    "width": 80.0,
-   "x": 247.0,
+   "x": 120.0,
    "y": 0.0
   },
   {
@@ -190,10 +221,10 @@
    "id": "module:payment",
    "label": "payment",
    "layer": "application",
-   "role": "feature",
+   "role": "application",
    "size": 101,
    "width": 80.0,
-   "x": 367.0,
+   "x": 240.0,
    "y": 0.0
   },
   {
@@ -203,10 +234,10 @@
    "id": "module:reporting",
    "label": "reporting",
    "layer": "application",
-   "role": "feature",
+   "role": "application",
    "size": 10,
    "width": 87.0,
-   "x": 487.0,
+   "x": 360.0,
    "y": 0.0
   },
   {
@@ -216,13 +247,13 @@
    "id": "module:shipping",
    "label": "shipping",
    "layer": "application",
-   "role": "feature",
+   "role": "application",
    "size": 13,
    "width": 80.0,
-   "x": 614.0,
+   "x": 487.0,
    "y": 0.0
   }
  ],
  "scopeId": "repo:",
- "width": 694.0
+ "width": 567.0
 }
