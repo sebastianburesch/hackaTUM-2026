@@ -1,41 +1,56 @@
 # Finding rules of BE-27 (Abschnitt 13.6, 25). Owned by BE-27.
-# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
-# thresholds_ref and the explanation card, then set status: stable.
+# The `is defined` guards keep the templates renderable for the backbone fixture builder, which emits these rules
+# without template variables; the real steps always pass all of them.
 - id: SYS-001
   module: be-27
-  status: draft
-  title_template: Kaputter Vertrag über Repo-Grenzen
-  summary_template: Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.
+  title_template: 'Kaputter Vertrag über Repo-Grenzen{% if label is defined %}: {{ label }}{% endif %}'
+  summary_template: '{% if label is defined %}{{ source_repo }} ruft in {{ path }} {{ label }} auf, doch
+    {{ target_repo }} bietet keinen passenden Endpunkt an. {% endif %}Ein Repo ruft einen Endpunkt eines anderen
+    Repos auf, den es dort nicht gibt.'
   dimension: modularity
   category: system
   default_severity: high
-  confidence: 1.0
+  confidence: 0.9
   literature: []
+  fix:
+    pattern: fix_contract
+    template: 'Gleiche den Aufruf{% if label is defined %} {{ label }}{% endif %} mit der API des Ziel-Repos ab oder
+      entferne ihn, wenn der Endpunkt abgeschafft wurde.'
   explain:
     one_liner: Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.
+    why_important: Nur gemeldet, wenn das Ziel-Repo überhaupt Endpunkte hat; Ziel = Repo mit dem längsten
+      gemeinsamen Routen-Präfix.
   scope: system
 - id: SYS-002
   module: be-27
-  status: draft
-  title_template: Abweichende Versionen einer gemeinsamen Library
-  summary_template: Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.
+  title_template: 'Abweichende Versionen einer gemeinsamen Library{% if library is defined %}: {{ library }}{% endif %}'
+  summary_template: '{% if library is defined %}{{ library }} wird in {{ repos | join(", ") }} mit unterschiedlichen
+    Versionen veröffentlicht bzw. genutzt. {% endif %}Repos verwenden unterschiedliche Versionen derselben gemeinsamen
+    Library.'
   dimension: modifiability
   category: system
   default_severity: medium
   confidence: 1.0
   literature: []
+  fix:
+    pattern: upgrade_dependency
+    template: 'Bringe alle Nutzer{% if library is defined %} von {{ library }}{% endif %} auf die veröffentlichte
+      Version oder dokumentiere bewusst abweichende Versionen.'
   explain:
     one_liner: Repos verwenden unterschiedliche Versionen derselben gemeinsamen Library.
   scope: system
 - id: SYS-003
   module: be-27
-  status: draft
-  title_template: Versteckte Kopplung über Repo-Grenzen
-  summary_template: Beide Seiten eines Vertrags werden regelmäßig innerhalb von 48 Stunden gemeinsam geändert.
+  title_template: 'Versteckte Kopplung über Repo-Grenzen{% if a is defined %}: {{ a }} und {{ b }}{% endif %}'
+  summary_template: '{% if a is defined %}{{ a }} und {{ b }} wurden {{ times }}-mal innerhalb von 48 Stunden
+    gemeinsam geändert. {% endif %}Beide Seiten eines Vertrags werden regelmäßig gemeinsam geändert – Änderungen
+    sind nur koordiniert möglich.'
   dimension: modifiability
   category: system
   default_severity: medium
-  confidence: 1.0
+  severity_rules:
+    - { when: "times is defined and times >= 6", severity: high }
+  confidence: 0.8
   literature:
   - zimmermann2005
   explain:
@@ -43,9 +58,10 @@
   scope: system
 - id: SYS-004
   module: be-27
-  status: draft
-  title_template: Abweichende Kopien derselben .proto-Datei
-  summary_template: Mehrere Repos haben unterschiedliche Kopien desselben Protobuf-Vertrags.
+  title_template: 'Abweichende Kopien derselben .proto-Datei{% if name is defined %}: {{ name }}{% endif %}'
+  summary_template: '{% if name is defined %}{{ name }} liegt in {{ source_repo }} und {{ target_repo }} in
+    unterschiedlichen Fassungen vor. {% endif %}Mehrere Repos haben unterschiedliche Kopien desselben
+    Protobuf-Vertrags.'
   dimension: modularity
   category: system
   default_severity: medium
@@ -56,14 +72,16 @@
   scope: system
 - id: SYS-005
   module: be-27
-  status: draft
-  title_template: Dienst, den kein anderer Dienst aufruft
-  summary_template: Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.
+  title_template: 'Dienst, den kein anderer Dienst aufruft{% if repo is defined %}: {{ repo }}{% endif %}'
+  summary_template: '{% if repo is defined %}{{ repo }} bietet {{ n }} Endpunkt(e) an, die aus keinem anderen Repo
+    erreicht werden. {% endif %}Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.'
   dimension: modularity
   category: system
   default_severity: info
-  confidence: 1.0
+  confidence: 0.6
+  candidate: true
   literature: []
   explain:
     one_liner: Für diesen Dienst wurde kein Aufrufer in den anderen Repos gefunden.
+    why_important: Externe Aufrufer (Browser, Partner) sind unsichtbar, daher Kandidat.
   scope: system
