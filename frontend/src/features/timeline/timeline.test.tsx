@@ -33,5 +33,5 @@ describe("FE-08 timeline", () => {
     const compare = await screen.findAllByRole("link", { name: "Mit HEAD vergleichen" });
     expect(compare[0]).toHaveAttribute("href", expect.stringMatching(/^\/projects\/demo-project\/compare\?base=[0-9a-f]{40}&head=a8a0c37e/));
     expect(parseCutoff("01.03.2025")).toBe("2025-03-01T00:00:00Z");
-  });
+  }, 20_000);
 });

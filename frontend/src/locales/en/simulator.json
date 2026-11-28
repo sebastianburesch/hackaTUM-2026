@@ -1,3 +1,26 @@
 {
-  "title": "Refactoring simulator"
+  "title": "Refactoring simulator",
+  "subtitle": "Cut dependencies and see the effect immediately",
+  "toPlan": "Back to the action plan",
+  "statement_one": "If we cut this {{count}} edge, propagation cost drops from {{from}} to {{to}}.",
+  "statement_other": "If we cut these {{count}} edges, propagation cost drops from {{from}} to {{to}}.",
+  "scenario": "Scenario",
+  "all": "all",
+  "reset": "Reset selection",
+  "noCycles": "No cycles – nothing to cut",
+  "noCyclesBody": "Propagation cost is {{pc}}.",
+  "metrics": {
+    "title": "Metrics before/after",
+    "propagationCost": "Propagation cost",
+    "largestCycleSize": "Largest cyclic component",
+    "cycleCount": "Number of cycles",
+    "filesInCycles": "Files in cycles",
+    "modulesInCycles": "Modules in cycles"
+  },
+  "candidates": {
+    "title": "Candidate edges",
+    "subtitle": "{{count}} edges whose removal breaks cycles – cross-module first",
+    "toggle": "Cut edge {{from}} → {{to}}"
+  },
+  "method": "Computed in the browser on the file graph: propagation cost after MacCormack et al. (2006), candidates via greedy feedback arc set (Eades et al. 1993)."
 }

@@ -1,3 +1,44 @@
 {
-  "title": "Action plan"
+  "title": "Action plan",
+  "subtitle": "Ordered measures with expected impact",
+  "toSimulator": "Refactoring simulator",
+  "empty": "No action plan",
+  "emptyBody": "No measures were computed for this analysis.",
+  "path": {
+    "label": "Grade path",
+    "title": "Grade path",
+    "subtitle": "Overall score after each measure (simulation)",
+    "today": "Today",
+    "step": "After {{n}}"
+  },
+  "measures": {
+    "title": "Measures",
+    "after": "afterwards",
+    "finding": "Finding {{n}}"
+  },
+  "type": {
+    "break_cycle": "Break cycle",
+    "fix_layer_violation": "Fix layer violation",
+    "split_class": "Split class",
+    "extract_module": "Extract module",
+    "reduce_complexity": "Reduce complexity",
+    "remove_duplication": "Remove duplication",
+    "add_tests": "Add tests",
+    "upgrade_dependency": "Upgrade dependency",
+    "share_knowledge": "Share knowledge"
+  },
+  "matrix": {
+    "title": "Impact and effort",
+    "subtitle": "Number = order in the plan",
+    "effort": "Effort",
+    "impact": "Impact",
+    "measure": "Measure {{n}}",
+    "q": {
+      "quick_win": "Quick win",
+      "big_project": "Big project",
+      "fill_in": "Fill-in",
+      "thankless": "Thankless"
+    },
+    "explain": "Top left: quick wins (high impact, low effort). Top right: big projects. Bottom: fill-ins and thankless measures."
+  }
 }
