@@ -3,7 +3,7 @@
 # thresholds_ref and the explanation card, then set status: stable.
 - id: ARCH-009
   module: be-12
-  status: draft
+  status: stable
   title_template: Datenmodell sickert in die API
   summary_template: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
   dimension: modularity
@@ -16,7 +16,7 @@
     one_liner: Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.
 - id: DES-001
   module: be-12
-  status: draft
+  status: stable
   title_template: God Class
   summary_template: Eine Klasse, die viel selbst macht und auf fremde Daten zugreift, ist schwer zu verstehen und
     zu ändern.
@@ -31,7 +31,7 @@
       ändern.
 - id: DES-002
   module: be-12
-  status: draft
+  status: stable
   title_template: Klasse zerfällt in unabhängige Teile
   summary_template: Methodengruppen ohne gemeinsame Felder deuten auf mehrere Klassen in einer.
   dimension: analysability
@@ -48,7 +48,7 @@
     template: Teile die Klasse entlang ihrer unabhängigen Methodengruppen auf (Extract Class).
 - id: DES-003
   module: be-12
-  status: draft
+  status: stable
   title_template: Klasse vermischt Verantwortlichkeiten
   summary_template: Eine Klasse, die mehrere technische Bereiche berührt, ändert sich aus vielen Gründen.
   dimension: analysability
