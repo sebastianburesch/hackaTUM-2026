@@ -38,7 +38,11 @@
    }
   ],
   "fingerprint": "9dbc222775ecb59e",
-  "fix": null,
+  "fix": {
+   "actions": [],
+   "pattern": "route_through_module_api",
+   "text": "Den Aufruf über die öffentliche Schnittstelle unter api führen."
+  },
   "impact": [
    {
     "dimension": "modularity",
@@ -117,7 +121,7 @@
  },
  "snippets": [
   {
-   "content": "package de.example.shop.reporting;\n\nimport de.example.shop.inventory.internal.StockRepository;\nimport org.springframework.stereotype.Service;\n\n@Service",
+   "content": "package de.example.shop.reporting;\n\nimport de.example.shop.inventory.internal.StockRepository;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class ReportService {\n    private final StockRepository stock = new StockRepository();\n\n    public String stockReport() {\n        return \"stock=\" + stock.level();\n    }\n}",
    "firstLine": 1,
    "highlight": [
     3,

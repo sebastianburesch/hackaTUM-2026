@@ -9,6 +9,7 @@
   direction: lower_is_better
   levels: [class]
   literature: [hitz1995]
+  source: hitz1995
 - id: wmc
   module: be-12
   status: draft
@@ -19,6 +20,7 @@
   direction: lower_is_better
   levels: [class]
   literature: [ck1994]
+  source: ck1994
 - id: concern_count
   module: be-12
   status: draft
@@ -29,3 +31,92 @@
   direction: lower_is_better
   levels: [class]
   literature: [lanza2006]
+  source: lanza2006
+- id: tcc
+  module: be-12
+  name: Kohäsion öffentlicher Methoden
+  one_liner: Kohäsion öffentlicher Methoden
+  definition: Kohäsion öffentlicher Methoden aus statischer Analyse.
+  direction: neutral
+  levels: [class]
+  source: bieman1995
+- id: atfd
+  module: be-12
+  name: Statisch erkannte Fremdzugriffe
+  one_liner: Statisch erkannte Fremdzugriffe
+  definition: Statisch erkannte Fremdzugriffe aus statischer Analyse.
+  direction: neutral
+  levels: [class]
+  source: lanza2006
+- id: is_god_class
+  module: be-12
+  name: God-Class-Kandidat
+  one_liner: God-Class-Kandidat
+  definition: God-Class-Kandidat aus statischer Analyse.
+  direction: neutral
+  levels: [class]
+  source: lanza2006
+- id: foreign_modules
+  module: be-12
+  name: Erreichte fremde Module
+  one_liner: Erreichte fremde Module
+  definition: Erreichte fremde Module aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: entity_leak_count
+  module: be-12
+  name: Endpunkte mit Persistenztypen
+  one_liner: Endpunkte mit Persistenztypen
+  definition: Endpunkte mit Persistenztypen aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_presentation
+  module: be-12
+  name: Importe nach presentation
+  one_liner: Importe nach presentation
+  definition: Importe nach presentation aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_application
+  module: be-12
+  name: Importe nach application
+  one_liner: Importe nach application
+  definition: Importe nach application aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_domain
+  module: be-12
+  name: Importe nach domain
+  one_liner: Importe nach domain
+  definition: Importe nach domain aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_persistence
+  module: be-12
+  name: Importe nach persistence
+  one_liner: Importe nach persistence
+  definition: Importe nach persistence aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_infrastructure
+  module: be-12
+  name: Importe nach infrastructure
+  one_liner: Importe nach infrastructure
+  definition: Importe nach infrastructure aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12
+- id: imports_to_shared
+  module: be-12
+  name: Importe nach shared
+  one_liner: Importe nach shared
+  definition: Importe nach shared aus statischer Analyse.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-12

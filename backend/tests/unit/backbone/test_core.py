@@ -21,7 +21,7 @@ from app.domain.models.scores import GradingConfig, ScoringInput
 from app.domain.repo_url import InvalidRepoUrl, parse_repo_url
 from app.pipeline.config import load_pipeline_config
 from app.pipeline.findings import FindingBuilderFactory, FindingBuildError
-from app.pipeline.rules import load_non_production_filter, load_rule_catalog
+from app.pipeline.rules import load_non_production_filter, load_rule_catalog, template_environment
 from app.ports.tools import PathNotAllowed, ToolInvocation, ToolName, ToolTimeout
 from tests.support import BACKEND_DIR, RULES_DIR
 
@@ -159,7 +159,8 @@ def test_finding_builder_uses_templates_severity_rules_and_weights() -> None:
     finding = fb.add(
         rule_id="ARCH-001", entities=("module:b", "module:a"), occurrences=(span,), template_vars={"n": 5}
     )
-    assert finding.title == CATALOG.rules["ARCH-001"].title_template
+    title = template_environment().from_string(CATALOG.rules["ARCH-001"].title_template)
+    assert finding.title == title.render(n=5).strip()
     assert finding.severity is Severity.CRITICAL  # severity rule n >= 4
     assert finding.production_weight == 0.5  # only test code
     assert finding.entity_ids == ("module:a", "module:b")

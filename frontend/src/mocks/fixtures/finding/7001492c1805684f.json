@@ -159,8 +159,8 @@
  },
  "snippets": [
   {
-   "content": "    }\n\n    @GetMapping(\"/{id}\")\n    public Order getOrder(@PathVariable Long id) {\n        return orderService.find(id);\n    }\n}",
-   "firstLine": 15,
+   "content": "        this.orderService = orderService;\n    }\n\n    @GetMapping(\"/{id}\")\n    public Order getOrder(@PathVariable Long id) {\n        return orderService.find(id);\n    }\n}",
+   "firstLine": 14,
    "highlight": [
     18,
     18

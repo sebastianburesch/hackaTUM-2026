@@ -19,3 +19,13 @@
   direction: lower_is_better
   levels: [module, repo]
   literature: [martin2002]
+  source: martin2002
+- id: module_api_share
+  module: be-10
+  name: Anteil über die Modul-API
+  one_liner: Wie häufig wird die öffentliche Schnittstelle verwendet?
+  definition: Anteil externer Modulzugriffe über die erkannte öffentliche Schnittstelle.
+  unit: ratio
+  direction: higher_is_better
+  levels: [module]
+  source: heuristic:be-10

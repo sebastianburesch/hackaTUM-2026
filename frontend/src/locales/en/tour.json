@@ -1,3 +1,35 @@
 {
-  "title": "Guided tour"
+  "title": "Guided tour",
+  "start": "Start guided tour",
+  "progress": "Step {{step}} of {{total}}",
+  "close": "Close tour",
+  "skip": "Don't show again",
+  "back": "Back",
+  "next": "Next",
+  "done": "Done",
+  "steps": {
+    "grade": {
+      "title": "The overall grade",
+      "body": "At the top: the grade with a plain-language verdict, trend and a three-sentence summary. Every reference in brackets is clickable."
+    },
+    "fix-first": {
+      "title": "What do we do first?",
+      "body": "The five most important problems with expected impact and effort. A click opens details with code lines and a fix."
+    },
+    "map": {
+      "title": "The module map",
+      "body": "How do the parts fit together? Red edges are cycles or layer violations.",
+      "link": "View architecture"
+    },
+    "dataflow": {
+      "title": "Follow the data",
+      "body": "Trace an entity from the database model to the UI.",
+      "link": "Open data flow"
+    },
+    "compare": {
+      "title": "Before/after AI",
+      "body": "Compare the state before and after March 2025: has the codebase become better or worse since?",
+      "link": "Start comparison"
+    }
+  }
 }

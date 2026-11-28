@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { server } from "../mocks/server";
+import { FeaturePlaceholder } from "../ui";
 import { createQueryClient, Providers } from "./providers";
 import { buildRoutes } from "./router";
 
@@ -44,9 +45,14 @@ describe("app shell", () => {
     expect(await within(dialog).findByText("Fakten")).toBeInTheDocument();
   });
 
-  it("shows placeholders for modules that are not built yet", async () => {
-    renderAt("/projects/demo-project/a/demo-analysis/hotspots");
-    expect(await screen.findByText("Wird gebaut")).toBeInTheDocument();
+  it("renders the placeholder of modules that are not built yet", () => {
+    // All FE modules are built now; the placeholder stays available for new features.
+    render(
+      <Providers client={createQueryClient()}>
+        <FeaturePlaceholder module="fe-99" title="Neu" />
+      </Providers>,
+    );
+    expect(screen.getByText("Wird gebaut")).toBeInTheDocument();
   });
 
   it("shows the system navigation for system analyses", async () => {

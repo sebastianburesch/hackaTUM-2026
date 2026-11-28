@@ -11,7 +11,7 @@
    "manifestPath": "pom.xml",
    "name": "org.springframework.boot:spring-boot-starter-web",
    "purl": null,
-   "scope": null,
+   "scope": "runtime",
    "version": "3.2.0"
   }
  ]

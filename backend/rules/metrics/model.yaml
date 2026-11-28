@@ -8,6 +8,7 @@
   unit: files
   direction: neutral
   levels: [module]
+  source: heuristic:be-09
 - id: modularity_q
   module: be-09
   status: draft
@@ -19,3 +20,4 @@
   direction: higher_is_better
   levels: [repo]
   literature: [newman2004]
+  source: newman2004

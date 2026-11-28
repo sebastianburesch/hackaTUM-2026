@@ -2,14 +2,22 @@
  "banner": {
   "alternatives": [
    [
+    "clean",
+    0.0
+   ],
+   [
+    "feature_sliced",
+    0.0
+   ],
+   [
     "hexagonal",
-    0.31
+    0.0
    ]
   ],
-  "confidence": 0.9,
-  "ruleSource": "template",
-  "style": "layered",
-  "why": "Dateinamen-Konventionen ordnen die meisten Dateien den Schichten presentation → application → persistence → domain zu."
+  "confidence": 0.0,
+  "ruleSource": "derived",
+  "style": "derived",
+  "why": "Schichtung aus dem Modulgraphen abgeleitet."
  },
  "explicitConfigs": []
 }

@@ -47,7 +47,11 @@
    }
   ],
   "fingerprint": "911189547338edda",
-  "fix": null,
+  "fix": {
+   "actions": [],
+   "pattern": "dependency_inversion",
+   "text": "Abhängigkeit auf eine erlaubte Schnittstelle verlagern."
+  },
   "impact": [
    {
     "dimension": "modularity",
@@ -194,8 +198,8 @@
  },
  "snippets": [
   {
-   "content": "import org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
-   "firstLine": 4,
+   "content": "import de.example.shop.inventory.api.InventoryApi;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class CustomerService {\n    private final InventoryApi inventory;\n    private int loyaltyPoints;\n    private String newsletterAddress;\n\n    public CustomerService(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    public void addPoints(int points) {\n        loyaltyPoints += points;\n    }\n\n    public int points() {\n        return loyaltyPoints;\n    }\n\n    public void subscribe(String address) {\n        newsletterAddress = address;\n    }\n\n    public String endpoint() {\n        return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;\n    }\n}",
+   "firstLine": 3,
    "highlight": [
     29,
     29
@@ -207,22 +211,6 @@
     "path": "src/main/java/de/example/shop/customer/CustomerService.java",
     "repo": "",
     "startLine": 29
-   }
-  },
-  {
-   "content": "    }\n\n    public String linkFor(Long id) {\n        return OrderController.class.getSimpleName() + \"/\" + id;\n    }\n}",
-   "firstLine": 11,
-   "highlight": [
-    14,
-    14
-   ],
-   "language": "java",
-   "span": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 14,
-    "path": "src/main/java/de/example/shop/order/OrderRepository.java",
-    "repo": "",
-    "startLine": 14
    }
   }
  ]

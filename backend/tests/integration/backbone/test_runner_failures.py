@@ -52,8 +52,10 @@ class SneakyCycles(PipelineStep):
 
 def _run(backend_factory: BackendFactory, repo: Path, extra: list[type[PipelineStep]]) -> object:
     backend = backend_factory()
+    overrides = {step.id: step for step in extra}
+    steps = [step for step in all_steps() if step.id not in overrides]
     backend.registry = StepRegistry(
-        [*all_steps(), *extra],
+        [*steps, *overrides.values()],
         stub_source=FixtureSource(FIXTURE_ARTIFACTS, "layered-java"),
         system_stub_source=FixtureSource(FIXTURE_ARTIFACTS, "fullstack-system"),
     )

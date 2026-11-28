@@ -1,3 +1,60 @@
 {
-  "title": "Systemsicht"
+  "title": "System",
+  "subtitle": "{{repos}} Repositories und {{connections}} Verbindungsarten zwischen ihnen",
+  "subtitleMonorepo": "Teilsysteme des Monorepos und ihre Verbindungen",
+  "empty": "Keine Systemsicht",
+  "emptyBody": "Die Systemsicht entsteht bei Projekten mit mehreren Repositories (oder Teilsystemen im Monorepo).",
+  "kind": {
+    "http": "REST",
+    "library": "Library",
+    "messaging": "Messaging",
+    "proto": "gRPC/Proto",
+    "infra": "Infrastruktur",
+    "cochange": "Gemeinsame Änderungen"
+  },
+  "role": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "library": "Library",
+    "service": "Service",
+    "monorepo": "Monorepo",
+    "other": "Sonstiges"
+  },
+  "graph": {
+    "title": "Systemkarte",
+    "subtitle": "Knoten = Repositories (Größe = Codezeilen), Kanten = Verbindungen nach Art",
+    "pick": "Klicke auf eine Verbindung, um die einzelnen Verträge mit Codezeilen zu sehen.",
+    "noConnections": "Keine Verbindungen zwischen den Repositories.",
+    "grade": "Note {{grade}}",
+    "dashed": "gestrichelt = mindestens ein kaputter Vertrag"
+  },
+  "repos": {
+    "title": "Repositories",
+    "subtitle": "Repo-Filter gilt für alle Seiten",
+    "loc": "{{loc}} Codezeilen",
+    "subsystem": "Teilsystem",
+    "filter": "Nur dieses Repo"
+  },
+  "contracts": {
+    "title": "{{kind}}: {{source}} → {{target}}",
+    "subtitle_one": "{{count}} Verbindung",
+    "subtitle_other": "{{count}} Verbindungen",
+    "close": "Schließen",
+    "label": "Vertrag",
+    "source": "Aufrufstelle",
+    "target": "Ziel",
+    "status": "Status"
+  },
+  "status": {
+    "ok": "passt",
+    "broken": "kaputt",
+    "missing": "Ziel fehlt",
+    "orphan": "verwaist",
+    "drift": "abweichend"
+  },
+  "findings": {
+    "title": "System-Findings",
+    "subtitle": "Probleme über Repo-Grenzen",
+    "none": "Keine System-Findings."
+  }
 }

@@ -1,3 +1,10 @@
 {
-  "title": "Wirkungsanalyse"
+  "title": "Wirkung",
+  "summary": "Eine Änderung betrifft {{dependents}} abhängige Dateien in {{modules}} Modulen, {{tests}} Tests und {{endpoints}} Endpunkte.",
+  "dependents": "Transitiv abhängig",
+  "distance": "({{d}})",
+  "cochange": "Ändert sich oft mit",
+  "none": "keine",
+  "tests": "Betroffene Tests: {{files}}",
+  "endpoints": "Endpunkte im Wirkungsbereich: {{list}}"
 }

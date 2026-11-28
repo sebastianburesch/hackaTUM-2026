@@ -2,14 +2,22 @@
  "banner": {
   "alternatives": [
    [
-    "hexagonal",
-    0.31
+    "layered",
+    0.714891
+   ],
+   [
+    "mvc",
+    0.706228
+   ],
+   [
+    "clean",
+    0.0
    ]
   ],
-  "confidence": 0.736364,
+  "confidence": 0.714891,
   "ruleSource": "template",
   "style": "layered",
-  "why": "Dateinamen-Konventionen ordnen die meisten Dateien den Schichten presentation → application → persistence → domain zu."
+  "why": "Konformität gewichtet mit der Quadratwurzel der Dateirollen-Abdeckung."
  },
  "explicitConfigs": []
 }

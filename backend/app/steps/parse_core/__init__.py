@@ -1,10 +1,12 @@
-"""BE-02 · Universelle & breite Analyse (Steckbrief: IMPLEMENTATION_GUIDE_V2.md, Abschnitt 23).
-
-Owned by the module. Fill ``STEPS`` with your ``@register_step`` classes; until then the backbone runs
-fixture stubs with the declarations from ``app/contracts/steps.py``."""
+"""BE-02 universal measurements and broad language plugins."""
 
 from app.contracts.plugins import LanguagePlugin
 from app.pipeline.step import PipelineStep
+from app.steps.parse_core.broad import LANGUAGES, BroadPlugin
+from app.steps.parse_core.steps import Complexity, Loc, Universal
 
-STEPS: tuple[type[PipelineStep], ...] = ()
-LANGUAGE_PLUGINS: tuple[LanguagePlugin, ...] = ()
+STEPS: tuple[type[PipelineStep], ...] = (Loc, Complexity, Universal)
+LANGUAGE_PLUGINS: tuple[LanguagePlugin, ...] = tuple(
+    BroadPlugin(language, extensions, pattern)
+    for language, (extensions, pattern) in sorted(LANGUAGES.items())
+)

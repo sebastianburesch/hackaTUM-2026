@@ -75,7 +75,7 @@
     }
    ],
    "pattern": "dependency_inversion",
-   "text": "Kehre eine der Abhängigkeiten über ein Interface um (Dependency Inversion)."
+   "text": "Kehre Abhängigkeiten über Schnittstellen um."
   },
   "impact": [
    {
@@ -194,11 +194,11 @@
   ],
   "module": "be-11",
   "oneLiner": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-  "title": "Module hängen im Kreis voneinander ab"
+  "title": "{% if pair_title | default(\"\") %}{{ pair_title }} hängen voneinander ab{% else %}Module hängen im Kreis voneinander ab{% endif %}"
  },
  "snippets": [
   {
-   "content": "package de.example.shop.order;\n\nimport de.example.shop.inventory.api.InventoryApi;\nimport de.example.shop.payment.PaymentService;\nimport jakarta.persistence.EntityManager;\nimport org.springframework.kafka.core.KafkaTemplate;\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\npublic class OrderService {",
+   "content": "package de.example.shop.order;\n\nimport de.example.shop.inventory.api.InventoryApi;\nimport de.example.shop.payment.PaymentService;\nimport jakarta.persistence.EntityManager;\nimport org.springframework.kafka.core.KafkaTemplate;\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\npublic class OrderService {\n    private final EntityManager entityManager;\n    private final RestTemplate restTemplate;\n    private final KafkaTemplate<String, String> kafka;\n    private final PaymentService paymentService;\n    private final InventoryApi inventory;\n\n    public OrderService(EntityManager entityManager, RestTemplate restTemplate,\n                        KafkaTemplate<String, String> kafka, PaymentService paymentService,\n                        InventoryApi inventory) {\n        this.entityManager = entityManager;\n        this.restTemplate = restTemplate;\n        this.kafka = kafka;\n        this.paymentService = paymentService;\n        this.inventory = inventory;\n    }\n\n    public Order find(Long id) {\n        return entityManager.find(Order.class, id);\n    }\n\n    public void place(Order order) {\n        if (!inventory.isAvailable(order.getId())) {\n            throw new IllegalStateException(\"not available\");\n        }\n        restTemplate.postForObject(\"https://fraud.example.com/check\", order, String.class);\n        paymentService.charge(order);\n        kafka.send(\"orders.placed\", String.valueOf(order.getId()));\n    }\n}",
    "firstLine": 1,
    "highlight": [
     4,

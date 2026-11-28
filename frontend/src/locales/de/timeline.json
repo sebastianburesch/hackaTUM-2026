@@ -1,3 +1,70 @@
 {
-  "title": "Verlauf & Drift"
+  "title": "Verlauf & Drift",
+  "subtitle": "Entwicklung über die ganze Historie, Stichtag {{cutoff}}",
+  "subtitleNoCutoff": "Entwicklung über die ganze Historie",
+  "metrics": "Kennzahlen",
+  "none": "Keine Daten.",
+  "noSeries": "Kein Verlauf verfügbar",
+  "noSeriesBody": "Die Zeitreihe wird aus historischen Snapshots berechnet (Timeline-Phase).",
+  "metric": {
+    "loc_code": "Codezeilen",
+    "propagation_cost": "Propagation Cost",
+    "largest_cycle": "Größter Zyklus",
+    "cycle_count": "Anzahl Zyklen",
+    "files": "Dateien",
+    "test_ratio": "Test-Ratio",
+    "hotspot_share": "Hotspot-Anteil",
+    "score:overall": "Gesamtpunktzahl"
+  },
+  "chart": {
+    "title": "Kennzahlen im Zeitverlauf",
+    "subtitle": "Senkrechte Linien: Tags und Stichtag; schattiert: Baseline-Band vor dem Stichtag",
+    "explain": "Jeder Punkt ist ein analysierter Snapshot. Liegt eine Kennzahl nach dem Stichtag außerhalb des schattierten Bandes, ist das Drift."
+  },
+  "score": {
+    "title": "Gesamtpunktzahl",
+    "summary": "{{count}} Snapshots, zuletzt {{value}} Punkte"
+  },
+  "drift": {
+    "title": "Drift seit dem Stichtag",
+    "subtitle": "Vergleich mit dem Baseline-Band vor {{cutoff}}",
+    "metric": "Kennzahl",
+    "status": "Status",
+    "band": "Baseline-Band",
+    "delta": "Δ zur Baseline",
+    "sustained": "anhaltend",
+    "reduced": "(wenig Daten)",
+    "s": {
+      "good": "gut",
+      "bad": "schlecht",
+      "neutral": "neutral",
+      "within": "im Band",
+      "emerging_good": "aufkommend gut",
+      "emerging_bad": "aufkommend schlecht",
+      "insufficient_data": "zu wenig Daten"
+    }
+  },
+  "api": {
+    "title": "API-Stabilität",
+    "subtitle": "Endpunkte seit dem Stichtag",
+    "added_one": "{{count}} hinzugefügt",
+    "added_other": "{{count}} hinzugefügt",
+    "removed_one": "{{count}} entfernt",
+    "removed_other": "{{count}} entfernt",
+    "stable": "Keine Änderungen an Endpunkten."
+  },
+  "modules": {
+    "title": "Drift pro Modul",
+    "subtitle": "Vorher/nachher je Kennzahl",
+    "module": "Modul",
+    "before": "Vorher",
+    "after": "Nachher"
+  },
+  "points": {
+    "title": "Snapshots",
+    "subtitle": "Analyse öffnen oder mit dem aktuellen Stand vergleichen",
+    "open": "Analyse öffnen",
+    "compare": "Mit HEAD vergleichen",
+    "head": "aktueller Stand"
+  }
 }

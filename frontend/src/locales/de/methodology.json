@@ -1,3 +1,78 @@
 {
-  "title": "Methodik"
+  "title": "Methodik",
+  "subtitle": "Wie jede Zahl entsteht – Definitionen, Formeln, Schwellwerte, Quellen und Grenzen",
+  "promise": {
+    "title": "Sicherheit & Determinismus"
+  },
+  "robustness": {
+    "title": "Robustheit",
+    "subtitle": "Zwei unabhängige Läufe: identische Top-Findings?",
+    "jaccard": "Top-10-Jaccard {{value}}",
+    "identical": "Report-Hash identisch",
+    "different": "Report-Hash abweichend",
+    "none": "Noch keine Robustheitsprüfung.",
+    "start": "Robustheitsprüfung starten",
+    "queued": "Prüfung eingereiht"
+  },
+  "calibration": {
+    "title": "Kalibrierung",
+    "precisionAt10": "Precision@10",
+    "lift": "Lift",
+    "spearmanRho": "Spearman ρ"
+  },
+  "llm": {
+    "title": "KI-Kostenzähler",
+    "enabled": "LLM aktiv ({{provider}})",
+    "disabled": "LLM ausgeschaltet – die Analyse ist ohne KI vollständig. Unten die Anfragen, die gestellt würden.",
+    "tokens": "Tokens",
+    "cost": "Kosten",
+    "cache": "Cache-Quote",
+    "share": "Findings mit KI",
+    "rejected": "Verworfene Antworten",
+    "preview": "Geschätzt bei Aktivierung",
+    "previews_one": "{{count}} vorbereitete Anfrage ansehen",
+    "previews_other": "{{count}} vorbereitete Anfragen ansehen",
+    "estimate": "≈ {{tokens}} Tokens, {{cost}} €"
+  },
+  "coverage": {
+    "title": "Abdeckung",
+    "imports": "Import-Auflösung {{rate}}",
+    "language": "Sprache",
+    "tier": "Tiefe",
+    "files": "Dateien",
+    "loc": "Codezeilen",
+    "tiers": {
+      "precise": "präzise",
+      "broad": "breit",
+      "universal": "universell"
+    },
+    "noGaps": "Keine ausgefallenen Schritte.",
+    "missingRepos": "Fehlende Repositories: {{repos}}"
+  },
+  "data": {
+    "title": "Tools & Datenstand",
+    "snapshot": "{{source}} abgerufen am {{date}}",
+    "noSnapshots": "Keine externen Datenquellen abgefragt."
+  },
+  "exports": {
+    "title": "Downloads",
+    "sarif": "SARIF",
+    "report_html": "Bericht (HTML)",
+    "report_pdf": "Bericht (PDF)",
+    "report_md": "Bericht (Markdown)",
+    "download": "Datei herunterladen",
+    "running": "Export läuft ({{status}}) …"
+  },
+  "metrics": {
+    "title": "Kennzahlen",
+    "count": "{{count}} Kennzahlen",
+    "search": "Kennzahl suchen …"
+  },
+  "rules": {
+    "title": "Regeln",
+    "count": "{{count}} Regeln"
+  },
+  "literature": {
+    "title": "Literatur"
+  }
 }

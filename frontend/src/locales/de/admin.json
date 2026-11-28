@@ -1,3 +1,22 @@
 {
-  "title": "KI-Kosten"
+  "title": "KI-Kosten",
+  "subtitle": "Nutzung des Sprachmodells über alle Analysen",
+  "calls": "Aufrufe",
+  "tokens": "Tokens",
+  "cost": "Kosten gesamt",
+  "cache": "Cache-Quote",
+  "today": "Heute / Tagesbudget",
+  "budget": "Anteil des Tagesbudgets",
+  "recent": "Letzte Aufrufe",
+  "none": "Noch keine Aufrufe.",
+  "col": {
+    "createdAt": "Zeit",
+    "purpose": "Zweck",
+    "model": "Modell",
+    "inputTokens": "Eingabe",
+    "outputTokens": "Ausgabe",
+    "costEur": "Kosten (€)",
+    "cached": "Cache",
+    "analysisId": "Analyse"
+  }
 }

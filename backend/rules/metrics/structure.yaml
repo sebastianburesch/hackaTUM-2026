@@ -10,6 +10,7 @@
   direction: lower_is_better
   levels: [file, module, repo]
   literature: [maccormack2006]
+  source: maccormack2006
   tool: networkx
   fact_template: "Propagation Cost {{ value | pct }}"
 - id: module_cycle_count
@@ -22,6 +23,7 @@
   direction: lower_is_better
   levels: [repo]
   literature: [martin2002]
+  source: martin2002
 - id: cycle_member_count
   module: be-11
   status: draft
@@ -32,6 +34,7 @@
   direction: lower_is_better
   levels: [module]
   literature: [martin2002]
+  source: martin2002
 - id: cut_import_count
   module: be-11
   status: draft
@@ -42,6 +45,7 @@
   direction: lower_is_better
   levels: [module]
   literature: [eades1993]
+  source: eades1993
 - id: fan_in
   module: be-11
   status: draft
@@ -52,6 +56,7 @@
   direction: neutral
   levels: [file, module]
   literature: [ck1994]
+  source: ck1994
 - id: fan_out
   module: be-11
   status: draft
@@ -62,3 +67,252 @@
   direction: lower_is_better
   levels: [file, module]
   literature: [ck1994]
+  source: ck1994
+- id: module_cycle_count_product
+  module: be-11
+  name: Laufzeit-Modulzyklen
+  one_liner: Laufzeit-Modulzyklen
+  definition: Laufzeit-Modulzyklen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: largest_module_cycle
+  module: be-11
+  name: Größter Modulzyklus
+  one_liner: Größter Modulzyklus
+  definition: Größter Modulzyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: file_cycle_count
+  module: be-11
+  name: Dateizyklen
+  one_liner: Dateizyklen
+  definition: Dateizyklen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: file_cycle_count_product
+  module: be-11
+  name: Laufzeit-Dateizyklen
+  one_liner: Laufzeit-Dateizyklen
+  definition: Laufzeit-Dateizyklen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: largest_file_cycle
+  module: be-11
+  name: Größter Dateizyklus
+  one_liner: Größter Dateizyklus
+  definition: Größter Dateizyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: file_cycle_members
+  module: be-11
+  name: Dateien im Zyklus
+  one_liner: Dateien im Zyklus
+  definition: Dateien im Zyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: cycle_path
+  module: be-11
+  name: Belegpfad des Zyklus
+  one_liner: Belegpfad des Zyklus
+  definition: Belegpfad des Zyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: product_cycle
+  module: be-11
+  name: Laufzeit-Zyklus
+  one_liner: Laufzeit-Zyklus
+  definition: Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: runtime_cycle_members
+  module: be-11
+  name: Module im Laufzeit-Zyklus
+  one_liner: Module im Laufzeit-Zyklus
+  definition: Module im Laufzeit-Zyklus im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: propagation_cost_file
+  module: be-11
+  name: Propagation Cost auf Dateiebene
+  one_liner: Propagation Cost auf Dateiebene
+  definition: Propagation Cost auf Dateiebene im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: maccormack2006
+- id: propagation_cost_module
+  module: be-11
+  name: Propagation Cost auf Modulebene
+  one_liner: Propagation Cost auf Modulebene
+  definition: Propagation Cost auf Modulebene im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: maccormack2006
+- id: propagation_cost_product
+  module: be-11
+  name: Propagation Cost der Laufzeit-Abhängigkeiten
+  one_liner: Propagation Cost der Laufzeit-Abhängigkeiten
+  definition: Propagation Cost der Laufzeit-Abhängigkeiten im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: maccormack2006
+- id: propagation_cost_product_file
+  module: be-11
+  name: Propagation Cost der Produktionsdateien
+  one_liner: Propagation Cost der Produktionsdateien
+  definition: Propagation Cost der Produktionsdateien im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: maccormack2006
+- id: propagation_cost_product_module
+  module: be-11
+  name: Propagation Cost der Produktionsmodule
+  one_liner: Propagation Cost der Produktionsmodule
+  definition: Propagation Cost der Produktionsmodule im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: maccormack2006
+- id: fan_in_weighted
+  module: be-11
+  name: Gewichtete eingehende Abhängigkeiten
+  one_liner: Gewichtete eingehende Abhängigkeiten
+  definition: Gewichtete eingehende Abhängigkeiten im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: fan_out_weighted
+  module: be-11
+  name: Gewichtete ausgehende Abhängigkeiten
+  one_liner: Gewichtete ausgehende Abhängigkeiten
+  definition: Gewichtete ausgehende Abhängigkeiten im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: pagerank
+  module: be-11
+  name: Gewichtete Bedeutung im Abhängigkeitsgraphen
+  one_liner: Gewichtete Bedeutung im Abhängigkeitsgraphen
+  definition: Gewichtete Bedeutung im Abhängigkeitsgraphen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: heuristic:be-11
+- id: betweenness
+  module: be-11
+  name: Anteil kürzester Abhängigkeitspfade durch den Knoten
+  one_liner: Anteil kürzester Abhängigkeitspfade durch den Knoten
+  definition: Anteil kürzester Abhängigkeitspfade durch den Knoten im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: heuristic:be-11
+- id: instability
+  module: be-11
+  name: Instabilität
+  one_liner: Instabilität
+  definition: Instabilität im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: abstractness
+  module: be-11
+  name: Abstraktheit
+  one_liner: Abstraktheit
+  definition: Abstraktheit im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: distance_main_sequence
+  module: be-11
+  name: Abstand von der Hauptsequenz
+  one_liner: Abstand von der Hauptsequenz
+  definition: Abstand von der Hauptsequenz im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: martin2002
+- id: ck_wmc
+  module: be-11
+  name: Anzahl der Methoden
+  one_liner: Anzahl der Methoden
+  definition: Anzahl der Methoden im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: cbo
+  module: be-11
+  name: Kopplung an andere Typen
+  one_liner: Kopplung an andere Typen
+  definition: Kopplung an andere Typen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: rfc
+  module: be-11
+  name: Methoden und statisch aufgelöste Aufrufe
+  one_liner: Methoden und statisch aufgelöste Aufrufe
+  definition: Methoden und statisch aufgelöste Aufrufe im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: dit
+  module: be-11
+  name: Vererbungstiefe
+  one_liner: Vererbungstiefe
+  definition: Vererbungstiefe im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: noc
+  module: be-11
+  name: Direkte Unterklassen
+  one_liner: Direkte Unterklassen
+  definition: Direkte Unterklassen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: ck1994
+- id: expected_blast_radius
+  module: be-11
+  name: Erwartete Folgeänderungen
+  one_liner: Erwartete Folgeänderungen
+  definition: Erwartete Folgeänderungen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: zimmermann2005
+- id: expected_blast_radius_product
+  module: be-11
+  name: Erwartete Folgeänderungen im Produktgraphen
+  one_liner: Erwartete Folgeänderungen im Produktgraphen
+  definition: Erwartete Folgeänderungen im Produktgraphen im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: zimmermann2005
+- id: ami
+  module: be-11
+  name: Adjustierte gegenseitige Information
+  one_liner: Adjustierte gegenseitige Information
+  definition: Adjustierte gegenseitige Information im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: vinh2010
+- id: nmi
+  module: be-11
+  name: Normalisierte gegenseitige Information
+  one_liner: Normalisierte gegenseitige Information
+  definition: Normalisierte gegenseitige Information im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: vinh2010
+- id: misplaced_file_count
+  module: be-11
+  name: Dateien mit anderem Zielmodul
+  one_liner: Dateien mit anderem Zielmodul
+  definition: Dateien mit anderem Zielmodul im statischen Abhängigkeitsgraphen.
+  direction: neutral
+  levels: [class, file, module, repo]
+  source: heuristic:be-11

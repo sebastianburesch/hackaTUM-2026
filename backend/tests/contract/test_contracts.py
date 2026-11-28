@@ -13,6 +13,7 @@ from app.contracts.steps import STEP_SPEC_BY_ID, STEP_SPECS
 from app.domain.models.common import BinaryArtifact
 from app.domain.models.findings import FindingList
 from app.domain.models.metrics import MetricTable
+from app.pipeline.language import LanguageRegistry
 from app.pipeline.registry import RegistryError, StepRegistry, register_step
 from app.pipeline.rules import load_rule_catalog
 from app.pipeline.step import PipelineStep, StepResult
@@ -54,7 +55,11 @@ def test_real_steps_match_their_declaration_and_plans_validate() -> None:
         assert not plan.missing
         stages = [int(s.spec.stage) for s in plan.steps]
         assert stages == sorted(stages)
-    assert all_language_plugins() == ()
+    plugins = all_language_plugins()
+    languages = LanguageRegistry(plugins)
+    assert {plugin.id for plugin in languages.plugins} == {plugin.id for plugin in plugins}
+    assert len(languages.versions()) == len(plugins)
+    assert all(plugin.id and plugin.version and plugin.extensions for plugin in plugins)
 
 
 def test_registry_rejects_wrong_declarations() -> None:

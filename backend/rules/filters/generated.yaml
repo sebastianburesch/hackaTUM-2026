@@ -13,7 +13,7 @@ markers:
   - "@generated"
   - "DO NOT EDIT"
   - "auto-generated"
-  - "^// Code generated .* DO NOT EDIT\.$"
+  - '^// Code generated .* DO NOT EDIT\.$'
 minified:
   average_line_length: 300
   max_line_length: 2000

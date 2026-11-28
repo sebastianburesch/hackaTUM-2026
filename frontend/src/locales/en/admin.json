@@ -1,3 +1,22 @@
 {
-  "title": "AI costs"
+  "title": "AI cost",
+  "subtitle": "Language model usage across all analyses",
+  "calls": "Calls",
+  "tokens": "Tokens",
+  "cost": "Total cost",
+  "cache": "Cache rate",
+  "today": "Today / daily budget",
+  "budget": "Share of the daily budget",
+  "recent": "Recent calls",
+  "none": "No calls yet.",
+  "col": {
+    "createdAt": "Time",
+    "purpose": "Purpose",
+    "model": "Model",
+    "inputTokens": "Input",
+    "outputTokens": "Output",
+    "costEur": "Cost (€)",
+    "cached": "Cache",
+    "analysisId": "Analysis"
+  }
 }

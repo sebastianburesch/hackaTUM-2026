@@ -1,3 +1,10 @@
 {
-  "title": "Impact analysis"
+  "title": "Impact",
+  "summary": "A change affects {{dependents}} dependent files in {{modules}} modules, {{tests}} tests and {{endpoints}} endpoints.",
+  "dependents": "Transitively dependent",
+  "distance": "({{d}})",
+  "cochange": "Often changes with",
+  "none": "none",
+  "tests": "Affected tests: {{files}}",
+  "endpoints": "Endpoints in the impact area: {{list}}"
 }

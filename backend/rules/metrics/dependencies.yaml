@@ -1,2 +1,35 @@
-# Metric catalog of BE-08 (Abschnitt 13.6). Owned by BE-08.
-[]
+- id: outdated_share
+  module: be-08
+  name: Anteil mit Major-Rückstand
+  one_liner: Wie viele der überprüfbaren direkten Abhängigkeiten liegen zurück?
+  definition: Anteil der direkt deklarierten und messbaren Abhängigkeiten mit mindestens einer Hauptversion Rückstand.
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-08
+- id: mean_major_lag
+  module: be-08
+  name: Mittlerer Major-Rückstand
+  one_liner: Wie viele Hauptversionen fehlen im Mittel?
+  definition: Arithmetisches Mittel der Hauptversionsdifferenzen der messbaren direkten Abhängigkeiten.
+  unit: versions
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-08
+- id: major_version_lag
+  module: be-08
+  name: Major-Rückstand
+  one_liner: Abstand zur aktuellen Hauptversion.
+  definition: Differenz zur aktuellen Hauptversion der öffentlichen Registry.
+  unit: versions
+  direction: lower_is_better
+  levels: [file]
+  source: heuristic:be-08
+- id: copyleft_license
+  module: be-08
+  name: Copyleft-Lizenz
+  one_liner: Copyleft-Lizenz im Komponentenverzeichnis.
+  definition: Copyleft-Lizenzkennzeichnung aus den statisch erkannten Paket-Metadaten.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-08

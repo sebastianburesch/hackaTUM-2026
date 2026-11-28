@@ -77,26 +77,38 @@ USER root
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-02.dockerfile-fragment ---
-# BE-02 · Universelle & breite Analyse – tool installation for the worker image (Abschnitt 19.2). Owned by BE-02.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# SCC artifacts and hashes: https://github.com/boyter/scc/releases/tag/v3.5.0
+ARG TARGETARCH
+ARG SCC_VERSION=3.5.0
+ARG SCC_AMD64_SHA256=6c31f4d0cf3b7a8c5ca910fa4e451949434798f6541ec5dea4b83f4973e13772
+ARG SCC_ARM64_SHA256=64446b1ca954aa1ac34984bbb4f098f46e6c69c84d64a7d096275ea6e50461eb
+RUN case "${TARGETARCH}" in \
+      amd64) scc_arch=x86_64; scc_sha=${SCC_AMD64_SHA256} ;; \
+      arm64) scc_arch=arm64; scc_sha=${SCC_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/scc.tar.gz "https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_${scc_arch}.tar.gz" \
+ && echo "${scc_sha}  /tmp/scc.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/scc \
+ && tar -xzf /tmp/scc.tar.gz -C /opt/tools/scc scc \
+ && rm /tmp/scc.tar.gz \
+ && register-tool scc /opt/tools/scc/scc "${SCC_VERSION}"
+
+# Lizard and both runtime dependencies are pinned to PyPI wheel hashes.
+ARG LIZARD_VERSION=1.19.0
+ARG LIZARD_SHA256=47ce752610c567b9ce427ac2cb4662a0a7631f0791e5ebafdc3572874ea8004f
+RUN uv venv --python /opt/venv/bin/python /opt/tools/lizard \
+ && printf '%s\n' "lizard==${LIZARD_VERSION} --hash=sha256:${LIZARD_SHA256}" \
+    "pathspec==1.1.1 --hash=sha256:a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189" \
+    "pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9" \
+    > /tmp/lizard-requirements.txt \
+ && uv pip install --python /opt/tools/lizard/bin/python --only-binary :all: --require-hashes -r /tmp/lizard-requirements.txt \
+ && rm /tmp/lizard-requirements.txt \
+ && register-tool lizard /opt/tools/lizard/bin/lizard "${LIZARD_VERSION}"
 
 # --- be-03.dockerfile-fragment ---
-# BE-03 · Sprache Java – tool installation for the worker image (Abschnitt 19.2). Owned by BE-03.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# The worker uses the Java grammar bundled in the hash-locked analysis extra.
+RUN uv sync --frozen --no-dev --extra analysis
 
 # --- be-04.dockerfile-fragment ---
 # BE-04 · Sprache TypeScript/JavaScript – tool installation for the worker image (Abschnitt 19.2). Owned by BE-04.
@@ -143,15 +155,22 @@ USER root
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-08.dockerfile-fragment ---
-# BE-08 · Abhängigkeiten – tool installation for the worker image (Abschnitt 19.2). Owned by BE-08.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# Release assets and hashes: https://github.com/anchore/syft/releases/tag/v1.46.0
+ARG TARGETARCH
+ARG SYFT_VERSION=1.46.0
+ARG SYFT_AMD64_SHA256=d654f678b709eb53c393d38519d5ed7d2e57205529404018614cfefa0fb2b5ca
+ARG SYFT_ARM64_SHA256=9fafef4db4f032ce81008d3a1529985d41ceb6ccdf2b388c9ce2f1ed7d32082e
+RUN case "${TARGETARCH}" in \
+      amd64) syft_sha=${SYFT_AMD64_SHA256} ;; \
+      arm64) syft_sha=${SYFT_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/syft.tar.gz "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_${TARGETARCH}.tar.gz" \
+ && echo "${syft_sha}  /tmp/syft.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/syft \
+ && tar -xzf /tmp/syft.tar.gz -C /opt/tools/syft syft \
+ && rm /tmp/syft.tar.gz \
+ && register-tool syft /opt/tools/syft/syft "${SYFT_VERSION}" --version-args version
 
 # --- be-09.dockerfile-fragment ---
 # BE-09 · Modell & Module – tool installation for the worker image (Abschnitt 19.2). Owned by BE-09.
@@ -198,15 +217,22 @@ USER root
 #   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
 
 # --- be-13.dockerfile-fragment ---
-# BE-13 · Komplexität & Duplikation – tool installation for the worker image (Abschnitt 19.2). Owned by BE-13.
-#
-# Rules: pin every tool with ARG <TOOL>_VERSION and ARG <TOOL>_SHA256, verify the checksum, install into
-# /opt/tools/<tool>/ and register it:   RUN register-tool <name> <absolute-path> <version> [--version-args ...]
-# <name> must be a value of app.ports.tools.ToolName. Afterwards run `make dockerfile` (CI checks it is current).
-# Example:
-#   ARG SCC_VERSION=3.4.0
-#   ARG SCC_SHA256=<sha256 of the release archive>
-#   RUN curl -fsSL -o /tmp/scc.tgz https://github.com/boyter/scc/releases/download/v${SCC_VERSION}/scc_Linux_x86_64.tar.gz \n#    && echo "${SCC_SHA256}  /tmp/scc.tgz" | sha256sum -c - \n#    && mkdir -p /opt/tools/scc && tar -xzf /tmp/scc.tgz -C /opt/tools/scc scc && rm /tmp/scc.tgz \n#    && register-tool scc /opt/tools/scc/scc ${SCC_VERSION}
+# Binary and hashes: https://github.com/kucherenko/jscpd/releases/tag/v5.4.3
+ARG TARGETARCH
+ARG JSCPD_VERSION=5.4.3
+ARG JSCPD_AMD64_SHA256=291452d6005e3fa17b531552bf76f87ff85bc4ae31533e0c17a7997f84079868
+ARG JSCPD_ARM64_SHA256=f363875348817f8e999ca090266b1265ba29322d6b5d1f6280aa0d136ab1ca9e
+RUN case "${TARGETARCH}" in \
+      amd64) jscpd_arch=x64; jscpd_sha=${JSCPD_AMD64_SHA256} ;; \
+      arm64) jscpd_arch=arm64; jscpd_sha=${JSCPD_ARM64_SHA256} ;; \
+      *) exit 1 ;; \
+    esac \
+ && curl -fsSL -o /tmp/jscpd.tar.gz "https://github.com/kucherenko/jscpd/releases/download/v${JSCPD_VERSION}/jscpd-linux-${jscpd_arch}-musl.tar.gz" \
+ && echo "${jscpd_sha}  /tmp/jscpd.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/tools/jscpd \
+ && tar -xzf /tmp/jscpd.tar.gz -C /opt/tools/jscpd jscpd \
+ && rm /tmp/jscpd.tar.gz \
+ && register-tool jscpd /opt/tools/jscpd/jscpd "${JSCPD_VERSION}"
 
 # --- be-14.dockerfile-fragment ---
 # BE-14 · Evolution – tool installation for the worker image (Abschnitt 19.2). Owned by BE-14.
