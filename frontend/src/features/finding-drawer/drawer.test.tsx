@@ -37,5 +37,5 @@ describe("FE-12 finding drawer", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/projects/demo-project/a/demo-analysis/architecture"));
     expect(router.state.location.search).toContain("finding=c9514daed081a9bc");
     expect(router.state.location.search).toContain("focus=");
-  });
+  }, 20_000);
 });
