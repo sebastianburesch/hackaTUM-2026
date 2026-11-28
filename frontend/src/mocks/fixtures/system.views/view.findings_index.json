@@ -10,7 +10,12 @@
    "value": "modularity"
   }
  ],
- "modules": [],
+ "modules": [
+  {
+   "count": 2,
+   "value": "module:frontend:owners"
+  }
+ ],
  "rules": [
   {
    "count": 1,

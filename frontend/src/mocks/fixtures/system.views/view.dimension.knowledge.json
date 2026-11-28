@@ -3,13 +3,38 @@
  "notIsoNote": "zusätzlich, nicht Teil von ISO/IEC 25010",
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.0,
   "dimension": "knowledge",
-  "grade": "C",
-  "rating": 2.5,
-  "reason": "",
-  "score": 40.0,
-  "subRatings": [],
+  "grade": null,
+  "rating": null,
+  "reason": "Wissensverteilung ist nicht bewertet – es fehlen Sozio-technische Kongruenz, Wissensverlust und Truck Factor.",
+  "score": null,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "grading.congruence",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.knowledge_loss_share",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.truck_factor",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -17,5 +42,105 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Proxy der sozio-technischen Kongruenz nach Cataldo et al. 2008 (knowledge.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.congruence",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "cataldo2008"
+    ],
+    "module": "be-21",
+    "name": "Sozio-technische Kongruenz",
+    "oneLiner": "Arbeiten die richtigen Personen zusammen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.congruence",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Dateien, deren Hauptautoren seit über 180 Tagen inaktiv sind (knowledge.summary).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.knowledge_loss_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "fritz2014"
+    ],
+    "module": "be-21",
+    "name": "Wissensverlust",
+    "oneLiner": "Wie viel Code gehört inaktiven Autoren?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.knowledge_loss_share",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Truck Factor nach Avelino et al. 2016 (knowledge.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.truck_factor",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "avelino2016"
+    ],
+    "module": "be-21",
+    "name": "Truck Factor",
+    "oneLiner": "Wie viele Personen dürften ausfallen, bis Wissen verloren geht?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "authors",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.truck_factor",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  }
+ ]
 }

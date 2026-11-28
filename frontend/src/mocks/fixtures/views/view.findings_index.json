@@ -21,14 +21,18 @@
  "modules": [
   {
    "count": 1,
-   "value": "module:inventory"
+   "value": "module:customer"
   },
   {
    "count": 1,
+   "value": "module:inventory"
+  },
+  {
+   "count": 3,
    "value": "module:order"
   },
   {
-   "count": 4,
+   "count": 5,
    "value": "module:payment"
   },
   {

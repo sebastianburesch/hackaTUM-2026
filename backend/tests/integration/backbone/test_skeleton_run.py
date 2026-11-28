@@ -9,6 +9,7 @@ import pytest
 from app.contracts.artifacts import Key
 from app.domain.models.findings import FindingList
 from app.domain.models.report import Report
+from app.domain.models.scores import ScoreSet
 from app.domain.models.syntax import SyntaxIndex
 from app.services.analyses import RepoInput
 from tests.conftest import BackendFactory, drain
@@ -33,7 +34,10 @@ def test_skeleton_run_produces_typed_report(
     analysis = backend.metadata.analyses.get(analysis_id)  # type: ignore[attr-defined]
     assert analysis.status == "succeeded", analysis.error
     report = backend.artifacts.get(analysis, Key.REPORT, Report)  # type: ignore[attr-defined]
-    assert report.overall.grade.value == "C"
+    # the grade is whatever the scoring (BE-21) computes from the inputs; the report must carry it unchanged
+    # (CCR-0004: was hard-coded "C" from the placeholder ratings of the fixture builder)
+    scores = backend.artifacts.get(analysis, Key.SCORES, ScoreSet)  # type: ignore[attr-defined]
+    assert report.overall.grade == scores.overall.grade
     assert report.meta.kind == "repo"
 
     runs = backend.metadata.step_runs.list_for_analysis(analysis_id)  # type: ignore[attr-defined]

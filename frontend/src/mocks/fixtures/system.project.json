@@ -1,15 +1,15 @@
 {
  "archived": false,
- "createdAt": "2026-11-28T16:00:34.093399Z",
+ "createdAt": "2026-11-28T16:12:31.915902Z",
  "id": "demo-system-project",
  "latestAnalyses": [
   {
    "commitDate": "2024-09-10T11:00:00Z",
    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-   "createdAt": "2026-11-28T16:00:34.093423Z",
+   "createdAt": "2026-11-28T16:12:31.915928Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T16:00:36.591883Z",
+   "finishedAt": "2026-11-28T16:12:34.423171Z",
    "id": "demo-system-part-1",
    "jobId": "demo-job-2",
    "kind": "repo",
@@ -17,22 +17,22 @@
    "ref": null,
    "repoKey": "backend",
    "repositoryId": "demo-id-12",
-   "startedAt": "2026-11-28T16:00:35.466263Z",
+   "startedAt": "2026-11-28T16:12:33.298390Z",
    "status": "succeeded",
    "summary": {
-    "capped": false,
+    "capped": true,
     "dimensions": {
-     "analysability": "C",
-     "knowledge": "C",
-     "modifiability": "C",
-     "modularity": "D",
-     "security": "A",
-     "testability": "D"
+     "analysability": "A",
+     "knowledge": "B",
+     "modifiability": "A",
+     "modularity": "C",
+     "security": null,
+     "testability": "E"
     },
     "findings": 11,
-    "grade": "C",
+    "grade": "D",
     "head_snapshot": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "score": 50.8,
+    "score": 66.95194,
     "stubbed": true,
     "top_findings": [
      "c9514daed081a9bc",
@@ -52,10 +52,10 @@
   {
    "commitDate": "2024-09-11T09:30:00Z",
    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-   "createdAt": "2026-11-28T16:00:34.093443Z",
+   "createdAt": "2026-11-28T16:12:31.915949Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T16:00:37.722226Z",
+   "finishedAt": "2026-11-28T16:12:35.539440Z",
    "id": "demo-system-part-2",
    "jobId": "demo-job-3",
    "kind": "repo",
@@ -63,22 +63,22 @@
    "ref": null,
    "repoKey": "frontend",
    "repositoryId": "demo-id-13",
-   "startedAt": "2026-11-28T16:00:36.618713Z",
+   "startedAt": "2026-11-28T16:12:34.446344Z",
    "status": "succeeded",
    "summary": {
-    "capped": false,
+    "capped": true,
     "dimensions": {
-     "analysability": "C",
-     "knowledge": "C",
-     "modifiability": "C",
-     "modularity": "D",
-     "security": "A",
-     "testability": "D"
+     "analysability": "A",
+     "knowledge": "B",
+     "modifiability": "A",
+     "modularity": "C",
+     "security": null,
+     "testability": "E"
     },
     "findings": 11,
-    "grade": "C",
+    "grade": "D",
     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "score": 50.8,
+    "score": 66.95194,
     "stubbed": true,
     "top_findings": [
      "c9514daed081a9bc",
@@ -98,10 +98,10 @@
   {
    "commitDate": null,
    "commitSha": null,
-   "createdAt": "2026-11-28T16:00:34.093460Z",
+   "createdAt": "2026-11-28T16:12:31.915966Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T16:00:37.821589Z",
+   "finishedAt": "2026-11-28T16:12:35.637902Z",
    "id": "demo-system-analysis",
    "jobId": "demo-job-4",
    "kind": "system",
@@ -109,22 +109,22 @@
    "ref": null,
    "repoKey": null,
    "repositoryId": null,
-   "startedAt": "2026-11-28T16:00:37.746224Z",
+   "startedAt": "2026-11-28T16:12:35.562638Z",
    "status": "succeeded",
    "summary": {
-    "capped": false,
+    "capped": true,
     "dimensions": {
-     "analysability": "B",
-     "knowledge": "C",
-     "modifiability": "B",
-     "modularity": "C",
-     "security": "B",
-     "testability": "D"
+     "analysability": "A",
+     "knowledge": null,
+     "modifiability": "A",
+     "modularity": "B",
+     "security": null,
+     "testability": "E"
     },
     "findings": 4,
-    "grade": "C",
+    "grade": "D",
     "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-    "score": 56.6,
+    "score": 75.732,
     "stubbed": true,
     "top_findings": [
      "7d674d79a120540b",
@@ -165,5 +165,5 @@
   }
  ],
  "settings": {},
- "updatedAt": "2026-11-28T16:00:34.093399Z"
+ "updatedAt": "2026-11-28T16:12:31.915902Z"
 }

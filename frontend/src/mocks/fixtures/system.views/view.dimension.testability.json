@@ -3,13 +3,50 @@
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.5,
   "dimension": "testability",
-  "grade": "D",
-  "rating": 1.5,
-  "reason": "",
-  "score": 20.0,
-  "subRatings": [],
+  "grade": "E",
+  "rating": 0.5,
+  "reason": "Testbarkeit: Note E, maßgeblich Statische Testreferenzierung (0 %). Konfidenz 50 %.",
+  "score": 0.0,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "grading.imported_line_rate",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.static_reference_share",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.test_coevolution",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [
+     "module:backend:owner",
+     "module:backend:shared-model",
+     "module:backend:visit"
+    ],
+    "metricId": "grading.test_ratio",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -17,5 +54,153 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Line Rate aus einer importierten Coverage-Quelle mit Commit-Bezug (tests.summary.imported_coverage).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.imported_line_rate",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Importierte Coverage",
+    "oneLiner": "Welche Zeilenabdeckung meldet die externe Quelle?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.imported_line_rate",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Statisch geschätzter Anteil der Produktivdateien, die ein Test referenziert – keine Coverage (tests.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.static_reference_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Statische Testreferenzierung",
+    "oneLiner": "Wie viele Produktivdateien werden von einem Test erwähnt?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.static_reference_share",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Produktiv-Commits, die auch Tests ändern (tests.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.test_coevolution",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Test-Koevolution",
+    "oneLiner": "Werden Tests zusammen mit dem Code geändert?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.test_coevolution",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [
+    {
+     "entityId": "module:backend:owner",
+     "findingFingerprints": [],
+     "label": "owner",
+     "values": {}
+    },
+    {
+     "entityId": "module:backend:shared-model",
+     "findingFingerprints": [],
+     "label": "shared-model",
+     "values": {}
+    },
+    {
+     "entityId": "module:backend:visit",
+     "findingFingerprints": [],
+     "label": "visit",
+     "values": {}
+    }
+   ],
+   "definition": {
+    "definition": "Testcodezeilen geteilt durch Produktivcodezeilen (tests.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.test_ratio",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Test-Ratio",
+    "oneLiner": "Wie viel Testcode gibt es je Produktivcode?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [
+     "module:backend:owner",
+     "module:backend:shared-model",
+     "module:backend:visit"
+    ],
+    "metricId": "grading.test_ratio",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  }
+ ]
 }

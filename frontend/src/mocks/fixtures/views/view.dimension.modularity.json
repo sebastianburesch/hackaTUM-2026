@@ -4,6 +4,34 @@
    "bundled": [],
    "dimension": "modularity",
    "effort": "M",
+   "fingerprint": "c9514daed081a9bc",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 50.8,
+    "toGrade": "C",
+    "toScore": 54.8
+   },
+   "isCandidate": false,
+   "primaryEntity": "module:order",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 4,
+    "path": "src/main/java/de/example/shop/order/OrderService.java",
+    "repo": "",
+    "startLine": 4
+   },
+   "rank": null,
+   "ruleId": "ARCH-001",
+   "severity": "high",
+   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
+   "title": "Module hängen im Kreis voneinander ab",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
    "fingerprint": "7001492c1805684f",
    "impact": {
     "dimension": "overall",
@@ -83,46 +111,70 @@
    "summary": "Direkte Zugriffe an der Modul-API vorbei machen interne Details zur öffentlichen Schnittstelle.",
    "title": "Modul-API wird umgangen",
    "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modularity",
-   "effort": "M",
-   "fingerprint": "c9514daed081a9bc",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 54.8
-   },
-   "isCandidate": false,
-   "primaryEntity": "module:order",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 4,
-    "path": "src/main/java/de/example/shop/order/OrderService.java",
-    "repo": "",
-    "startLine": 4
-   },
-   "rank": null,
-   "ruleId": "ARCH-001",
-   "severity": "high",
-   "summary": "Module, die sich gegenseitig brauchen, lassen sich nicht einzeln ändern, testen oder herauslösen.",
-   "title": "Module hängen im Kreis voneinander ab",
-   "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.833333,
   "dimension": "modularity",
-  "grade": "D",
-  "rating": 2.2,
-  "reason": "",
-  "score": 34.0,
-  "subRatings": [],
+  "grade": "C",
+  "rating": 2.581503,
+  "reason": "Modularität: Note C, maßgeblich Code in Modulzyklen (65 %). Konfidenz 83 %.",
+  "score": 41.63006,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "grading.ami",
+    "rating": 3.10058,
+    "source": "heuristic:be-21",
+    "value": 0.390087,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.broken_contract_share",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.conformance",
+    "rating": 3.28788,
+    "source": "heuristic:be-21",
+    "value": 0.818182,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.cross_module_edge_share",
+    "rating": 2.7549,
+    "source": "heuristic:be-21",
+    "value": 0.411765,
+    "weight": 1.0
+   },
+   {
+    "contributors": [
+     "module:order",
+     "module:payment"
+    ],
+    "metricId": "grading.cycle_code_share",
+    "rating": 0.994253,
+    "source": "heuristic:be-21",
+    "value": 0.651724,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.propagation_cost",
+    "rating": 2.7699,
+    "source": "heuristic:be-21",
+    "value": 0.17301,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -130,5 +182,218 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Adjusted Mutual Information zwischen Ordner-Modulen und Abhängigkeits-Clustern (D3, structure.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.ami",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "vinh2010"
+    ],
+    "module": "be-21",
+    "name": "Ordner ↔ Cluster (AMI)",
+    "oneLiner": "Passt die Ordnerstruktur zu den tatsächlichen Abhängigkeiten?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.ami",
+    "rating": 3.10058,
+    "source": "heuristic:be-21",
+    "value": 0.390087,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.broken_contract_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Kaputte Verträge",
+    "oneLiner": "Wie viele HTTP-Aufrufe treffen keinen Endpunkt?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.broken_contract_share",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Modulabhängigkeiten in erlaubter Richtung (structure.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.conformance",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "martin2002"
+    ],
+    "module": "be-21",
+    "name": "Architektur-Konformität",
+    "oneLiner": "Hält sich der Code an die erkannte Architektur?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.conformance",
+    "rating": 3.28788,
+    "source": "heuristic:be-21",
+    "value": 0.818182,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Dateiabhängigkeiten zwischen verschiedenen Modulen (structure.summary).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.cross_module_edge_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "parnas1972"
+    ],
+    "module": "be-21",
+    "name": "Modulkopplung",
+    "oneLiner": "Wie viele Abhängigkeiten gehen über Modulgrenzen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.cross_module_edge_share",
+    "rating": 2.7549,
+    "source": "heuristic:be-21",
+    "value": 0.411765,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [
+    {
+     "entityId": "module:order",
+     "findingFingerprints": [],
+     "label": "order",
+     "values": {}
+    },
+    {
+     "entityId": "module:payment",
+     "findingFingerprints": [],
+     "label": "payment",
+     "values": {}
+    }
+   ],
+   "definition": {
+    "definition": "Anteil der Codezeilen in Modulen, die Teil eines Modulzyklus sind (structure.summary).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.cycle_code_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "maccormack2006"
+    ],
+    "module": "be-21",
+    "name": "Code in Modulzyklen",
+    "oneLiner": "Wie viel Code steckt in Modulzyklen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [
+     "module:order",
+     "module:payment"
+    ],
+    "metricId": "grading.cycle_code_share",
+    "rating": 0.994253,
+    "source": "heuristic:be-21",
+    "value": 0.651724,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Propagation Cost der Produktivdateien (ersatzweise aller Dateien) aus structure.summary.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.propagation_cost",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "maccormack2006"
+    ],
+    "module": "be-21",
+    "name": "Propagation Cost (Bewertung)",
+    "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.propagation_cost",
+    "rating": 2.7699,
+    "source": "heuristic:be-21",
+    "value": 0.17301,
+    "weight": 1.0
+   }
+  }
+ ]
 }

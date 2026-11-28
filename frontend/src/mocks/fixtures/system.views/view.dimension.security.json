@@ -3,13 +3,22 @@
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.0,
   "dimension": "security",
-  "grade": "B",
-  "rating": 4.3,
-  "reason": "",
-  "score": 76.0,
-  "subRatings": [],
+  "grade": null,
+  "rating": null,
+  "reason": "Sicherheit ist nicht bewertet – es fehlen Schwachstellen-Exposition.",
+  "score": null,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "grading.vuln_exposure",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -17,5 +26,40 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Σ Schweregrad-Gewicht (kritisch 10, hoch 5, mittel 2, niedrig 1) × Erreichbarkeit (deklariert 0,3, importiert 0,7, Symbol erreicht 1,0) × 2 bei KEV (security.vulns); null ohne Datenstand.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.vuln_exposure",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "cvss",
+     "kev"
+    ],
+    "module": "be-21",
+    "name": "Schwachstellen-Exposition",
+    "oneLiner": "Wie stark ist das Repo bekannten Schwachstellen ausgesetzt?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "index",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.vuln_exposure",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  }
+ ]
 }

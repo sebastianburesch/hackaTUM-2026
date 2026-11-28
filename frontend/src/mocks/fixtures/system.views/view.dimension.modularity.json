@@ -32,34 +32,6 @@
    "bundled": [],
    "dimension": "modularity",
    "effort": "M",
-   "fingerprint": "9219f4407fddba60",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 56.6,
-    "toGrade": "C",
-    "toScore": 57.6
-   },
-   "isCandidate": false,
-   "primaryEntity": "endpoint:POST:/api/owners",
-   "primarySpan": {
-    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-    "endLine": 28,
-    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
-    "repo": "backend",
-    "startLine": 28
-   },
-   "rank": null,
-   "ruleId": "CON-002",
-   "severity": "low",
-   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
-   "title": "Endpunkte, die niemand aufruft",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modularity",
-   "effort": "M",
    "fingerprint": "ceaccc92c92248e5",
    "impact": {
     "dimension": "overall",
@@ -83,6 +55,34 @@
    "summary": "Ein Repo ruft einen Endpunkt eines anderen Repos auf, den es dort nicht gibt.",
    "title": "Kaputter Vertrag über Repo-Grenzen",
    "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "9219f4407fddba60",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 56.6,
+    "toGrade": "C",
+    "toScore": 57.6
+   },
+   "isCandidate": false,
+   "primaryEntity": "endpoint:POST:/api/owners",
+   "primarySpan": {
+    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
+    "endLine": 28,
+    "path": "backend/src/main/java/de/example/petshop/owner/OwnerController.java",
+    "repo": "backend",
+    "startLine": 28
+   },
+   "rank": null,
+   "ruleId": "CON-002",
+   "severity": "low",
+   "summary": "Diese Endpunkte werden von keinem bekannten Client aufgerufen.",
+   "title": "Endpunkte, die niemand aufruft",
+   "verdict": null
   }
  ],
  "notIsoNote": null,
@@ -90,11 +90,63 @@
   "benchmarkPercentile": null,
   "confidence": 1.0,
   "dimension": "modularity",
-  "grade": "C",
-  "rating": 2.9,
-  "reason": "",
-  "score": 48.0,
-  "subRatings": [],
+  "grade": "B",
+  "rating": 3.859799,
+  "reason": "Modularität: Note B, maßgeblich Kaputte Verträge (50 %).",
+  "score": 67.19598,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "grading.ami",
+    "rating": 4.510645,
+    "source": "heuristic:be-21",
+    "value": 0.602129,
+    "weight": 1.0
+   },
+   {
+    "contributors": [
+     "7b226c223a32",
+     "7b226c223a32"
+    ],
+    "metricId": "grading.broken_contract_share",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.5,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.conformance",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 1.0,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.cross_module_edge_share",
+    "rating": 4.5,
+    "source": "heuristic:be-21",
+    "value": 0.2,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.cycle_code_share",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.propagation_cost",
+    "rating": 2.64815,
+    "source": "heuristic:be-21",
+    "value": 0.185185,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -102,5 +154,218 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Adjusted Mutual Information zwischen Ordner-Modulen und Abhängigkeits-Clustern (D3, structure.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.ami",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "vinh2010"
+    ],
+    "module": "be-21",
+    "name": "Ordner ↔ Cluster (AMI)",
+    "oneLiner": "Passt die Ordnerstruktur zu den tatsächlichen Abhängigkeiten?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.ami",
+    "rating": 4.510645,
+    "source": "heuristic:be-21",
+    "value": 0.602129,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [
+    {
+     "entityId": "7b226c223a32",
+     "findingFingerprints": [],
+     "label": "7b226c223a32",
+     "values": {}
+    },
+    {
+     "entityId": "7b226c223a32",
+     "findingFingerprints": [],
+     "label": "7b226c223a32",
+     "values": {}
+    }
+   ],
+   "definition": {
+    "definition": "Anteil der Client-Aufrufe ohne passenden Endpunkt (D2, contracts.index).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.broken_contract_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Kaputte Verträge",
+    "oneLiner": "Wie viele HTTP-Aufrufe treffen keinen Endpunkt?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [
+     "7b226c223a32",
+     "7b226c223a32"
+    ],
+    "metricId": "grading.broken_contract_share",
+    "rating": 0.5,
+    "source": "heuristic:be-21",
+    "value": 0.5,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Modulabhängigkeiten in erlaubter Richtung (structure.summary).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.conformance",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "martin2002"
+    ],
+    "module": "be-21",
+    "name": "Architektur-Konformität",
+    "oneLiner": "Hält sich der Code an die erkannte Architektur?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.conformance",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 1.0,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Dateiabhängigkeiten zwischen verschiedenen Modulen (structure.summary).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.cross_module_edge_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "parnas1972"
+    ],
+    "module": "be-21",
+    "name": "Modulkopplung",
+    "oneLiner": "Wie viele Abhängigkeiten gehen über Modulgrenzen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.cross_module_edge_share",
+    "rating": 4.5,
+    "source": "heuristic:be-21",
+    "value": 0.2,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der Codezeilen in Modulen, die Teil eines Modulzyklus sind (structure.summary).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.cycle_code_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "maccormack2006"
+    ],
+    "module": "be-21",
+    "name": "Code in Modulzyklen",
+    "oneLiner": "Wie viel Code steckt in Modulzyklen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.cycle_code_share",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Propagation Cost der Produktivdateien (ersatzweise aller Dateien) aus structure.summary.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.propagation_cost",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "maccormack2006"
+    ],
+    "module": "be-21",
+    "name": "Propagation Cost (Bewertung)",
+    "oneLiner": "Wie weit breitet sich eine Änderung im Mittel aus?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.propagation_cost",
+    "rating": 2.64815,
+    "source": "heuristic:be-21",
+    "value": 0.185185,
+    "weight": 1.0
+   }
+  }
+ ]
 }

@@ -53,7 +53,8 @@ def test_analysis_overview_views_and_caching(api: tuple[TestClient, str, str]) -
     overview = client.get(f"/api/v1/analyses/{aid}/overview")
     assert overview.status_code == 200
     body = overview.json()
-    assert body["hero"]["overall"]["grade"] == "C"
+    # exact grade is checked against the scores artifact in test_skeleton_run (CCR-0004)
+    assert body["hero"]["overall"]["grade"] in {"A", "B", "C", "D", "E"} and body["hero"]["gradeLabel"]
     assert body["topFindings"][0]["ruleId"] == "ARCH-001"
     etag = overview.headers["etag"]
     assert client.get(f"/api/v1/analyses/{aid}/overview", headers={"If-None-Match": etag}).status_code == 304

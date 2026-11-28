@@ -3,13 +3,54 @@
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.4,
   "dimension": "analysability",
-  "grade": "B",
-  "rating": 4.2,
-  "reason": "",
-  "score": 74.0,
-  "subRatings": [],
+  "grade": "A",
+  "rating": 5.5,
+  "reason": "Analysierbarkeit: Note A, maßgeblich Konventions-Entropie (0 %). Konfidenz 40 %.",
+  "score": 100.0,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "ccn",
+    "rating": null,
+    "source": "heitlager2007",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "cognitive_complexity",
+    "rating": null,
+    "source": "heitlager2007",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.convention_entropy",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.lint_density",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.style_consistency",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 1.0,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -17,5 +58,167 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "McCabe-Komplexität pro Funktion (lizard).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "ccn",
+    "levels": [
+     "function"
+    ],
+    "literature": [
+     "mccabe1976"
+    ],
+    "module": "be-13",
+    "name": "Zyklomatische Komplexität",
+    "oneLiner": "Wie viele unabhängige Pfade hat die Funktion?",
+    "source": null,
+    "status": "draft",
+    "tool": "lizard",
+    "unit": "paths",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "ccn",
+    "rating": null,
+    "source": "heitlager2007",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Cognitive Complexity nach Campbell (2018) pro Funktion.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "cognitive_complexity",
+    "levels": [
+     "function"
+    ],
+    "literature": [
+     "campbell2018"
+    ],
+    "module": "be-13",
+    "name": "Cognitive Complexity",
+    "oneLiner": "Wie schwer ist die Funktion zu lesen?",
+    "source": null,
+    "status": "draft",
+    "tool": null,
+    "unit": "points",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "cognitive_complexity",
+    "rating": null,
+    "source": "heitlager2007",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Normalisierte Entropie der Konventionen (quality.style).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.convention_entropy",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "shannon1948"
+    ],
+    "module": "be-21",
+    "name": "Konventions-Entropie",
+    "oneLiner": "Wie uneinheitlich sind Benennungen und Stil?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.convention_entropy",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Summe der Lint-Befunde je 1000 Codezeilen über alle Schweregrade (quality.lint, Baseline-Modus).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.lint_density",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Lint-Dichte",
+    "oneLiner": "Wie viele Lint-Befunde gibt es je 1000 Zeilen?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "per_kloc",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.lint_density",
+    "rating": null,
+    "source": "heuristic:be-21",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Nach Codezeilen gewichteter Anteil der Dateien im dominanten Stil (quality.style).",
+    "direction": "higher_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.style_consistency",
+    "levels": [
+     "repo"
+    ],
+    "literature": [],
+    "module": "be-21",
+    "name": "Stil-Konsistenz",
+    "oneLiner": "Ist der Code einheitlich formatiert?",
+    "source": "heuristic:be-21",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.style_consistency",
+    "rating": 5.5,
+    "source": "heuristic:be-21",
+    "value": 1.0,
+    "weight": 1.0
+   }
+  }
+ ]
 }

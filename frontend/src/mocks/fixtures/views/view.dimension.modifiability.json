@@ -3,34 +3,6 @@
   {
    "bundled": [],
    "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "499603eeacf044de",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 50.8,
-    "toGrade": "C",
-    "toScore": 52.8
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "rank": null,
-   "ruleId": "EVO-001",
-   "severity": "medium",
-   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-   "title": "Hotspot: Datei wird oft geändert und ist komplex",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modifiability",
    "effort": "S",
    "fingerprint": "810aef7b0bdd7d0b",
    "impact": {
@@ -55,18 +27,79 @@
    "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
    "title": "Fehleranfälliges Code-Muster",
    "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modifiability",
+   "effort": "M",
+   "fingerprint": "499603eeacf044de",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 50.8,
+    "toGrade": "C",
+    "toScore": 52.8
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "rank": null,
+   "ruleId": "EVO-001",
+   "severity": "medium",
+   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "title": "Hotspot: Datei wird oft geändert und ist komplex",
+   "verdict": null
   }
  ],
  "notIsoNote": null,
  "score": {
   "benchmarkPercentile": null,
-  "confidence": 1.0,
+  "confidence": 0.5,
   "dimension": "modifiability",
-  "grade": "C",
-  "rating": 3.4,
-  "reason": "",
-  "score": 58.0,
-  "subRatings": [],
+  "grade": "A",
+  "rating": 5.5,
+  "reason": "Änderbarkeit: Note A, maßgeblich Duplikation (0 %). Konfidenz 50 %.",
+  "score": 100.0,
+  "subRatings": [
+   {
+    "contributors": [],
+    "metricId": "change_amplification_median",
+    "rating": null,
+    "source": "heuristic:be-14",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "grading.duplicated_line_share",
+    "rating": 5.5,
+    "source": "heitlager2007",
+    "value": 0.0,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "hidden_coupling_share",
+    "rating": null,
+    "source": "heuristic:be-14",
+    "value": null,
+    "weight": 1.0
+   },
+   {
+    "contributors": [],
+    "metricId": "rework_rate",
+    "rating": 5.5,
+    "source": "heuristic:be-14",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  ],
   "trend": {
    "deltaScore": null,
    "direction": null,
@@ -74,5 +107,141 @@
    "withinNoise": true
   }
  },
- "subMetrics": []
+ "subMetrics": [
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Median der Anzahl berührter Module je Commit im Fenster (Commits ohne bekanntes Modul ausgenommen).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "change_amplification_median",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "hassan2009"
+    ],
+    "module": "be-14",
+    "name": "Change Amplification (Median)",
+    "oneLiner": "Wie viele Module berührt ein typischer Commit?",
+    "source": null,
+    "status": "stable",
+    "tool": null,
+    "unit": "modules",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "change_amplification_median",
+    "rating": null,
+    "source": "heuristic:be-14",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil duplizierter Codezeilen (duplication.clones). Stützstellen nach Heitlager et al. 2007.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "grading.duplicated_line_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "heitlager2007"
+    ],
+    "module": "be-21",
+    "name": "Duplikation",
+    "oneLiner": "Wie viel Code ist kopiert?",
+    "source": null,
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "grading.duplicated_line_share",
+    "rating": 5.5,
+    "source": "heitlager2007",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Gekoppelte Co-Change-Paare (Kopplungsgrad ≥ 0,3 bzw. ≥ 0,5 relativ zur selteneren Datei) ohne Abhängigkeitspfad der Länge ≤ 2 geteilt durch alle gekoppelten Paare.",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "hidden_coupling_share",
+    "levels": [
+     "repo"
+    ],
+    "literature": [
+     "gall1998",
+     "zimmermann2005",
+     "wong2011"
+    ],
+    "module": "be-14",
+    "name": "Anteil versteckter Kopplung",
+    "oneLiner": "Wie viel der gemeinsamen Änderungen hat keine sichtbare Code-Abhängigkeit?",
+    "source": "heuristic:be-14",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "hidden_coupling_share",
+    "rating": null,
+    "source": "heuristic:be-14",
+    "value": null,
+    "weight": 1.0
+   }
+  },
+  {
+   "contributors": [],
+   "definition": {
+    "definition": "Anteil der hinzugefügten Zeilen, die innerhalb von weniger als 21 Tagen wieder gelöscht bzw. umgeschrieben werden (FIFO-Abgleich der numstat-Ereignisse pro Datei).",
+    "direction": "lower_is_better",
+    "factTemplate": null,
+    "formula": null,
+    "id": "rework_rate",
+    "levels": [
+     "module",
+     "repo"
+    ],
+    "literature": [
+     "tornhill2015"
+    ],
+    "module": "be-14",
+    "name": "Rework-Rate",
+    "oneLiner": "Wie viel neuer Code wird kurz darauf wieder umgeschrieben?",
+    "source": "heuristic:be-14",
+    "status": "stable",
+    "tool": null,
+    "unit": "ratio",
+    "whyImportant": null
+   },
+   "percentile": null,
+   "rating": {
+    "contributors": [],
+    "metricId": "rework_rate",
+    "rating": 5.5,
+    "source": "heuristic:be-14",
+    "value": 0.0,
+    "weight": 1.0
+   }
+  }
+ ]
 }

@@ -117,10 +117,7 @@
    "repo.head",
    "repo.profile",
    "repo.snapshots",
-   "report",
-   "report.narrative",
    "report.plan",
-   "report.top_findings",
    "security.vulns",
    "simulator.payload",
    "structure.summary",
@@ -135,16 +132,12 @@
    "view.care",
    "view.dataflow",
    "view.dependencies",
-   "view.dimension.*",
    "view.dsm.module",
    "view.filegraph",
-   "view.findings_index",
    "view.graph.*",
    "view.images",
    "view.images.*",
    "view.llm_usage",
-   "view.methodology",
-   "view.overview",
    "view.plan",
    "view.quality.complexity",
    "view.quality.lint",
@@ -156,11 +149,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T16:00:34.093333Z",
+ "createdAt": "2026-11-28T16:12:31.915834Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T16:00:35.437728Z",
+ "finishedAt": "2026-11-28T16:12:33.269106Z",
  "id": "demo-analysis",
  "jobId": "demo-job-1",
  "kind": "repo",
@@ -213,28 +206,28 @@
   },
   {
    "counts": {
-    "stubbed": 22,
-    "succeeded": 2
+    "stubbed": 15,
+    "succeeded": 9
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T16:00:34.093555Z",
+ "startedAt": "2026-11-28T16:12:31.916054Z",
  "status": "succeeded",
  "summary": {
-  "capped": false,
+  "capped": true,
   "dimensions": {
-   "analysability": "C",
-   "knowledge": "C",
-   "modifiability": "C",
-   "modularity": "D",
-   "security": "A",
-   "testability": "D"
+   "analysability": "A",
+   "knowledge": "B",
+   "modifiability": "A",
+   "modularity": "C",
+   "security": null,
+   "testability": "E"
   },
   "findings": 11,
-  "grade": "C",
+  "grade": "D",
   "head_snapshot": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-  "score": 50.8,
+  "score": 66.95194,
   "stubbed": true,
   "top_findings": [
    "c9514daed081a9bc",

@@ -192,10 +192,7 @@
    "quality.style",
    "repo.head",
    "repo.profile",
-   "report",
-   "report.narrative",
    "report.plan",
-   "report.top_findings",
    "security.vulns",
    "simulator.payload",
    "structure.summary",
@@ -210,16 +207,12 @@
    "view.care",
    "view.dataflow",
    "view.dependencies",
-   "view.dimension.*",
    "view.dsm.module",
    "view.filegraph",
-   "view.findings_index",
    "view.graph.*",
    "view.images",
    "view.images.*",
    "view.llm_usage",
-   "view.methodology",
-   "view.overview",
    "view.plan",
    "view.quality.complexity",
    "view.quality.lint",
@@ -230,11 +223,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T16:00:34.093460Z",
+ "createdAt": "2026-11-28T16:12:31.915966Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T16:00:37.821589Z",
+ "finishedAt": "2026-11-28T16:12:35.637902Z",
  "id": "demo-system-analysis",
  "jobId": "demo-job-4",
  "kind": "system",
@@ -281,28 +274,28 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 20,
-    "succeeded": 2
+    "stubbed": 13,
+    "succeeded": 9
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T16:00:37.746224Z",
+ "startedAt": "2026-11-28T16:12:35.562638Z",
  "status": "succeeded",
  "summary": {
-  "capped": false,
+  "capped": true,
   "dimensions": {
-   "analysability": "B",
-   "knowledge": "C",
-   "modifiability": "B",
-   "modularity": "C",
-   "security": "B",
-   "testability": "D"
+   "analysability": "A",
+   "knowledge": null,
+   "modifiability": "A",
+   "modularity": "B",
+   "security": null,
+   "testability": "E"
   },
   "findings": 4,
-  "grade": "C",
+  "grade": "D",
   "head_snapshot": "0176639030cdda526e8f3a667710e4b3e405cba6",
-  "score": 56.6,
+  "score": 75.732,
   "stubbed": true,
   "top_findings": [
    "7d674d79a120540b",

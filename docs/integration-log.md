@@ -50,3 +50,15 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
   overall grade). The skeleton test's grade C still holds because `report` is a stub; it will surface when BE-24
   delivers – see the BE-24 entry.
 - CCR-0003: grading/ranking config and sub-rating specs reachable from steps (BE-21 mirrors the defaults).
+
+## 2026-11-28 – BE-24 Explain & Report (agent 2)
+
+- Merged `mod/be-24`: real `explain.rank`, `explain.narrative`, `explain.report` and the views
+  `view.overview`, `view.findings_index`, `view.dimension.*`, `view.methodology`.
+- Consumer deviation: with real scoring + report the skeleton run of layered-java now yields grade **D** instead of
+  the placeholder **C** (testability E caps the overall grade). Classified as **fixture expectation** (the
+  hard-coded letter came from the fixture builder's placeholder ratings), not a producer bug. The two backbone
+  assertions now compare against the computed scores – CCR-0004, decided with the user.
+- ARCH-001 stays the top finding (skeleton and API tests).
+- `make fixtures` (unchanged apart from the CCR-0002 churn, reverted) and `make fixtures-frontend` re-recorded:
+  overview, methodology and dimension views now come from the real BE-24 steps.
