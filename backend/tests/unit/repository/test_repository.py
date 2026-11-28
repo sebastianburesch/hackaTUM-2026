@@ -104,3 +104,25 @@ def test_profile_recognizes_layered_java(git_factory, tmp_path):
     assert result.has_language("java")
     assert result.build_systems == ("maven",)
     assert "src/main/java" in {subsystem.root for subsystem in result.subsystems}
+
+
+def test_cutoff_excludes_commit_at_midnight(tmp_path):
+    from tests.fixtures.repo_spec import Author, Commit, RepoSpec
+
+    author = Author("Fixture", "fixture@example.com")
+    spec = RepoSpec(
+        name="cutoff-midnight",
+        commits=(
+            Commit("2025-02-28T23:59:59+00:00", author, "before cutoff", {"README.md": "before\n"}),
+            Commit("2025-03-01T00:00:00+00:00", author, "cutoff exact", {"README.md": "after\n"}),
+        ),
+    )
+    scratch = tmp_path / "git-scratch"
+    scratch.mkdir()
+    git = CliGit(tool_runner((tmp_path,), scratch), build_repo(spec, tmp_path))
+    head = run_step(Fetch(), git, tmp_path)["repo.head"]
+    result = run_step(Snapshots(), git, tmp_path, **{"repo.head": head})["repo.snapshots"]
+    assert isinstance(result, SnapshotList)
+    cutoff = next(snapshot for snapshot in result.snapshots if "cutoff" in snapshot.markers)
+    assert cutoff.date < utc(2025, 3, 1)
+    assert cutoff.sha != result.head.sha

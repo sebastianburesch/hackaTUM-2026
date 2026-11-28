@@ -40,7 +40,8 @@ EXTENSIONS = {
         "Haskell": "hs lhs",
         "Clojure": "clj cljs",
         "Perl": "pl pm",
-        "Fortran": "f f90 f95",
+        "Fortran": "f f77 f90 f95",
+        "COBOL": "cob cbl",
         "Shell": "sh bash zsh fish",
         "PowerShell": "ps1",
         "Objective-C": "m mm",
@@ -132,6 +133,7 @@ class InventoryParams(StepParams):
 @register_step
 class Inventory(RepositoryStep):
     id = "repository.inventory"
+    version = "1.0.1"
     scope = Scope.SNAPSHOT
     provides = ("inventory.files",)
     Params = InventoryParams

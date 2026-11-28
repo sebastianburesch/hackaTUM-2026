@@ -4,7 +4,7 @@ import json
 import re
 import tomllib
 from collections import Counter
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from app.contracts.stages import Scope
@@ -21,6 +21,7 @@ from app.domain.models.inventory import (
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import StepParams, StepResult
+from app.ports.tools import ToolError, ToolInvocation, ToolName
 from app.steps.repository.history import RepositoryStep, git_for
 
 BUILD = {
@@ -93,6 +94,8 @@ TEST_FRAMEWORKS = {
 @register_step
 class Profile(RepositoryStep):
     id = "repository.profile"
+    version = "1.0.1"
+    tools = (ToolName.SCC,)
     scope = Scope.SNAPSHOT
     requires = ("inventory.files",)
     provides = ("repo.profile",)
@@ -112,6 +115,10 @@ class Profile(RepositoryStep):
         types: set[RepoType] = set()
         has_lock = False
         workspaces = False
+        source_dir = ctx.scratch / "profile-sources"
+        source_files: dict[str, tuple[str, int]] = {}
+        if ctx.tools.version(ToolName.SCC):
+            source_dir.mkdir(exist_ok=True)
 
         for entry in inventory.files:
             path = entry.path
@@ -169,8 +176,15 @@ class Profile(RepositoryStep):
                 continue
             language_files[entry.language] += 1
             if not entry.too_large:
-                source = git.read_blob(entry.blob, max(entry.size, 1)).decode(errors="replace")
-                code_lines[entry.language] += source_line_count(source)
+                blob = git.read_blob(entry.blob, max(entry.size, 1))
+                source = blob.decode(errors="replace")
+                lines = source_line_count(source)
+                code_lines[entry.language] += lines
+                suffix = PurePosixPath(path).suffix.lower()
+                if source_dir.is_dir() and suffix.removeprefix(".").isalnum() and len(suffix) <= 20:
+                    name_for_tool = f"{len(source_files)}{suffix}"
+                    (source_dir / name_for_tool).write_bytes(blob)
+                    source_files[name_for_tool] = (entry.language, lines)
                 if entry.language.casefold() == "go" and re.search(
                     r"^package\s+main\b", source, re.MULTILINE
                 ):
@@ -182,6 +196,8 @@ class Profile(RepositoryStep):
                 if root:
                     subsystem_roots.setdefault(root, Counter())[entry.language] += 1
 
+        for language, difference in scc_corrections(ctx, source_files):
+            code_lines[language] += difference
         code_total = sum(code_lines.values())
         file_total = sum(language_files.values())
         languages = tuple(
@@ -226,6 +242,30 @@ class Profile(RepositoryStep):
                 )
             }
         )
+
+
+def scc_corrections(ctx: StepContext, names: dict[str, tuple[str, int]]) -> tuple[tuple[str, int], ...]:
+    if not names:
+        return ()
+    try:
+        result = ctx.tools.run(
+            ToolInvocation(
+                tool=ToolName.SCC,
+                args=("--by-file", "--format", "json", "profile-sources"),
+                cwd=ctx.scratch,
+                timeout_s=120,
+            )
+        )
+        if result.exit_code:
+            return ()
+        return tuple(
+            (names[name][0], int(row["Code"]) - names[name][1])
+            for language in json.loads(result.stdout)
+            for row in language["Files"] or ()
+            if (name := Path(row["Location"]).name) in names
+        )
+    except (ToolError, ValueError, TypeError, KeyError):
+        return ()
 
 
 def source_line_count(source: str) -> int:
