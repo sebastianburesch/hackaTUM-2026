@@ -53,55 +53,6 @@
   },
   {
    "estimatedCostEur": 0.0,
-   "estimatedInputTokens": 206,
-   "estimatedOutputTokens": 350,
-   "fingerprint": "499603eeacf044de",
-   "model": null,
-   "purpose": "finding_judgement",
-   "request": {
-    "packet": {
-     "concerns": [],
-     "entities": [
-      "file:src/main/java/de/example/shop/payment/PaymentService.java"
-     ],
-     "facts": [
-      {
-       "context": {},
-       "fact_id": "3b9c39cd6de0",
-       "label": "2 Änderungen",
-       "ref": "F1",
-       "value": 2
-      },
-      {
-       "context": {},
-       "fact_id": "92a62f8d8b7a",
-       "label": "Hotspot-Score 1,0 (Top 1)",
-       "ref": "F2",
-       "value": 1.0
-      }
-     ],
-     "fingerprint": "499603eeacf044de",
-     "lcom4_components": [],
-     "neighbours": [],
-     "responsibilities": [],
-     "rule_id": "EVO-001",
-     "snippets": [
-      {
-       "code": "1: package de.example.shop.payment;\n2: \n3: import de.example.shop.order.Order;\n4: import de.example.shop.order.OrderRepository;\n5: import org.springframework.beans.factory.annotation.Autowired;\n6: import org.springframework.stereotype.Service;",
-       "end_line": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "ref": "S1",
-       "start_line": 1
-      }
-     ],
-     "title": "Hotspot: oft geändert und komplex"
-    }
-   },
-   "templateId": "finding_judgement",
-   "templateVersion": "3"
-  },
-  {
-   "estimatedCostEur": 0.0,
    "estimatedInputTokens": 140,
    "estimatedOutputTokens": 350,
    "fingerprint": "810aef7b0bdd7d0b",
@@ -224,6 +175,58 @@
       }
      ],
      "title": "Datenmodell sickert in die API"
+    }
+   },
+   "templateId": "finding_judgement",
+   "templateVersion": "3"
+  },
+  {
+   "estimatedCostEur": 0.0,
+   "estimatedInputTokens": 251,
+   "estimatedOutputTokens": 350,
+   "fingerprint": "911189547338edda",
+   "model": null,
+   "purpose": "finding_judgement",
+   "request": {
+    "packet": {
+     "concerns": [],
+     "entities": [
+      "file:src/main/java/de/example/shop/customer/CustomerController.java",
+      "file:src/main/java/de/example/shop/customer/CustomerService.java",
+      "file:src/main/java/de/example/shop/order/OrderController.java",
+      "file:src/main/java/de/example/shop/order/OrderRepository.java"
+     ],
+     "facts": [
+      {
+       "context": {},
+       "fact_id": "44c268321c28",
+       "label": "2 Importe gegen die Schichtrichtung",
+       "ref": "F1",
+       "value": 2
+      }
+     ],
+     "fingerprint": "911189547338edda",
+     "lcom4_components": [],
+     "neighbours": [],
+     "responsibilities": [],
+     "rule_id": "ARCH-003",
+     "snippets": [
+      {
+       "code": "29:         return CustomerController.class.getSimpleName() + \":\" + newsletterAddress;",
+       "end_line": 29,
+       "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+       "ref": "S1",
+       "start_line": 29
+      },
+      {
+       "code": "14:         return OrderController.class.getSimpleName() + \"/\" + id;",
+       "end_line": 14,
+       "path": "src/main/java/de/example/shop/order/OrderRepository.java",
+       "ref": "S2",
+       "start_line": 14
+      }
+     ],
+     "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung"
     }
    },
    "templateId": "finding_judgement",

@@ -80,11 +80,11 @@
  ],
  "severities": [
   {
-   "count": 3,
+   "count": 2,
    "value": "high"
   },
   {
-   "count": 8,
+   "count": 9,
    "value": "medium"
   }
  ],

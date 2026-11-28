@@ -1,23 +1,23 @@
 {
  "archived": false,
- "createdAt": "2026-11-28T13:35:13.355012Z",
+ "createdAt": "2026-11-28T15:24:48.319728Z",
  "id": "demo-project",
  "latestAnalyses": [
   {
    "commitDate": "2025-05-05T16:45:00Z",
    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-   "createdAt": "2026-11-28T13:35:13.355012Z",
+   "createdAt": "2026-11-28T15:24:48.319770Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T13:35:16.795792Z",
+   "finishedAt": "2026-11-28T15:24:49.829930Z",
    "id": "demo-analysis",
    "jobId": "demo-job-1",
    "kind": "repo",
    "projectId": "demo-project",
    "ref": null,
    "repoKey": "layered-java",
-   "repositoryId": "demo-id-13",
-   "startedAt": "2026-11-28T13:35:15.282877Z",
+   "repositoryId": "demo-id-11",
+   "startedAt": "2026-11-28T15:24:48.319999Z",
    "status": "succeeded",
    "summary": {
     "capped": false,
@@ -36,10 +36,10 @@
     "stubbed": true,
     "top_findings": [
      "c9514daed081a9bc",
-     "499603eeacf044de",
      "810aef7b0bdd7d0b",
      "d0fa19357873cba6",
-     "7001492c1805684f"
+     "7001492c1805684f",
+     "911189547338edda"
     ],
     "trend": {
      "delta_score": null,
@@ -55,7 +55,7 @@
   {
    "defaultBranch": null,
    "host": "github.com",
-   "id": "demo-id-13",
+   "id": "demo-id-11",
    "key": "layered-java",
    "owner": "reposcope-fixtures",
    "repo": "layered-java",
@@ -64,5 +64,5 @@
   }
  ],
  "settings": {},
- "updatedAt": "2026-11-28T13:35:13.355012Z"
+ "updatedAt": "2026-11-28T15:24:48.319728Z"
 }

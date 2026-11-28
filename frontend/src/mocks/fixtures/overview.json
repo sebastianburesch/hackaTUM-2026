@@ -139,15 +139,15 @@
        "kind": "finding"
       },
       {
-       "id": "499603eeacf044de",
+       "id": "810aef7b0bdd7d0b",
        "kind": "finding"
       },
       {
-       "id": "810aef7b0bdd7d0b",
+       "id": "d0fa19357873cba6",
        "kind": "finding"
       }
      ],
-     "text": "Zuerst angehen: Module hängen im Kreis voneinander ab; Hotspot: oft geändert und komplex; Fehleranfälliges Code-Muster."
+     "text": "Zuerst angehen: Module hängen im Kreis voneinander ab; Fehleranfälliges Code-Muster; Fehleranfälliges Code-Muster."
     },
     {
      "refs": [
@@ -242,34 +242,6 @@
   {
    "bundled": [],
    "dimension": "modifiability",
-   "effort": "M",
-   "fingerprint": "499603eeacf044de",
-   "impact": {
-    "dimension": "overall",
-    "fromGrade": "C",
-    "fromScore": 51.0,
-    "toGrade": "C",
-    "toScore": 55.0
-   },
-   "isCandidate": false,
-   "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "rank": 2,
-   "ruleId": "EVO-001",
-   "severity": "high",
-   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-   "title": "Hotspot: oft geändert und komplex",
-   "verdict": null
-  },
-  {
-   "bundled": [],
-   "dimension": "modifiability",
    "effort": "S",
    "fingerprint": "810aef7b0bdd7d0b",
    "impact": {
@@ -288,7 +260,7 @@
     "repo": "",
     "startLine": 11
    },
-   "rank": 3,
+   "rank": 2,
    "ruleId": "PAT-001",
    "severity": "medium",
    "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
@@ -316,7 +288,7 @@
     "repo": "",
     "startLine": 39
    },
-   "rank": 4,
+   "rank": 3,
    "ruleId": "PAT-001",
    "severity": "medium",
    "summary": "Ein bekanntes, fehleranfälliges Muster wurde mehrfach gefunden.",
@@ -344,11 +316,39 @@
     "repo": "",
     "startLine": 18
    },
-   "rank": 5,
+   "rank": 4,
    "ruleId": "ARCH-009",
    "severity": "medium",
    "summary": "Persistenz-Entitäten in API-Signaturen koppeln Clients an das Datenbankschema.",
    "title": "Datenmodell sickert in die API",
+   "verdict": null
+  },
+  {
+   "bundled": [],
+   "dimension": "modularity",
+   "effort": "M",
+   "fingerprint": "911189547338edda",
+   "impact": {
+    "dimension": "overall",
+    "fromGrade": "C",
+    "fromScore": 51.0,
+    "toGrade": "C",
+    "toScore": 53.0
+   },
+   "isCandidate": false,
+   "primaryEntity": "file:src/main/java/de/example/shop/customer/CustomerController.java",
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 29,
+    "path": "src/main/java/de/example/shop/customer/CustomerService.java",
+    "repo": "",
+    "startLine": 29
+   },
+   "rank": 5,
+   "ruleId": "ARCH-003",
+   "severity": "medium",
+   "summary": "Abhängigkeiten gegen die Schichtrichtung untergraben die Trennung der Verantwortlichkeiten.",
+   "title": "Verstoß gegen die erkannte Architektur bzw. Schichtrichtung",
    "verdict": null
   }
  ]

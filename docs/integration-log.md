@@ -24,3 +24,16 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
 - Known leftover: the folder `web/` (previous prototype) could not be deleted because Windows locks native
   `node_modules` binaries in it. It is ignored by git and Docker; delete it manually.
 - The backbone is now frozen: changes only via CCR (`docs/contracts/`).
+
+## 2026-11-28 – BE-14 Evolution (agent 2)
+
+- Merged `mod/be-14`: all eleven BE-14 steps are real producers now (`history.cochange`, `evolution.hotspots`,
+  `evolution.calibration`, `evolution.survival`, `evolution.process`, `view.hotspots`, findings EVO-001…004,
+  EVO-006, TST-003). Inputs still come from fixtures where agent 1 has not delivered (`history.commits`,
+  `model.*`, `complexity.functions`, `metrics.loc`).
+- `make fixtures`: fixture findings EVO-001 got the refined templates (title, severity medium unless rank ≤ 2,
+  fix text) and `view.methodology` the BE-14 metric catalog; consumers unchanged, all tests green.
+- `make fixtures-frontend`: re-recorded; `version.json` now lists the BE-14 steps as real.
+- CCR-0001 (fixture builder passes template variables) – EVO-001 uses `default` guards until accepted.
+- CCR-0002 (frozenset serialization depends on `PYTHONHASHSEED`): `syntax.files.json` churn from `make fixtures`
+  was reverted by hand and is not part of this integration.

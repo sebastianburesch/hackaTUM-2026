@@ -1,16 +1,27 @@
 {
- "configHash": "9be36d66bbb844641e39fcbb3b536cb252b6fb0b10b7dbb297bfbeb139a4bc3b",
+ "configHash": "20f550b26fbf1fe5a9c9004662576cfe129b654d0b1da985397887550efba83b",
  "pipelineVersion": "2.0.0",
  "productName": "RepoScope",
  "realSteps": [
+  "analyze.calibration",
+  "analyze.change_amplification",
+  "analyze.change_coupling",
+  "analyze.change_entropy",
   "analyze.findings",
+  "analyze.hotspots",
+  "analyze.process",
+  "analyze.rework",
+  "analyze.survival",
+  "analyze.szz",
   "explain.metrics_export",
+  "explain.view.hotspots",
+  "model.cochange",
   "parse.imports",
   "parse.syntax"
  ],
- "rulesVersion": "35a9e759b97c13ede84708a2a75af4e24c8e27212bc4b520d0d4939145bc39e3",
+ "rulesVersion": "29546322f6d6291d918fd99d61a8594b5f46f80333d1b26bf69813918fe5131f",
  "stubFixture": "layered-java",
  "toolVersions": {
-  "git": "git version 2.56.0.windows.2"
+  "git": "git version 2.45.1"
  }
 }

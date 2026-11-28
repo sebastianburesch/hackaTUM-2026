@@ -134,125 +134,6 @@
    "title": "Module hängen im Kreis voneinander ab"
   },
   {
-   "category": "evolution",
-   "confidence": 1.0,
-   "dimension": "modifiability",
-   "edgeIds": [],
-   "effort": "M",
-   "entityIds": [
-    "file:src/main/java/de/example/shop/payment/PaymentService.java"
-   ],
-   "facts": [
-    {
-     "context": null,
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-     "id": "3b9c39cd6de0",
-     "label": "2 Änderungen",
-     "metricId": "revisions_12m",
-     "source": {
-      "moduleId": "be-14",
-      "stepId": "analyze.hotspots",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [],
-     "unit": null,
-     "value": 2
-    },
-    {
-     "context": {
-      "median": null,
-      "percentileBenchmark": null,
-      "percentileRepo": null,
-      "rank": 1,
-      "threshold": null,
-      "thresholdSource": null,
-      "total": 17
-     },
-     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
-     "id": "92a62f8d8b7a",
-     "label": "Hotspot-Score 1,0 (Top 1)",
-     "metricId": "hotspot_score",
-     "source": {
-      "moduleId": "be-14",
-      "stepId": "analyze.hotspots",
-      "stepVersion": "fixture-1",
-      "tool": null,
-      "toolVersion": null
-     },
-     "spans": [
-      {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 1
-      }
-     ],
-     "unit": null,
-     "value": 1.0
-    }
-   ],
-   "fingerprint": "499603eeacf044de",
-   "fix": null,
-   "impact": [
-    {
-     "dimension": "modifiability",
-     "fromGrade": "C",
-     "fromScore": 58.0,
-     "toGrade": "B",
-     "toScore": 66.0
-    },
-    {
-     "dimension": "overall",
-     "fromGrade": "C",
-     "fromScore": 51.0,
-     "toGrade": "C",
-     "toScore": 55.0
-    }
-   ],
-   "isCandidate": false,
-   "judgement": null,
-   "links": {
-    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84",
-    "spans": [
-     {
-      "span": {
-       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-       "endLine": 84,
-       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-       "repo": "",
-       "startLine": 1
-      },
-      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
-     }
-    ]
-   },
-   "literature": [
-    "tornhill2015",
-    "nagappan2005"
-   ],
-   "moduleId": "be-14",
-   "occurrences": [],
-   "primarySpan": {
-    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
-    "endLine": 84,
-    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-    "repo": "",
-    "startLine": 1
-   },
-   "priority": 0.28,
-   "productionWeight": 0.5,
-   "ruleId": "EVO-001",
-   "scope": "repo",
-   "severity": "high",
-   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-   "tags": [],
-   "title": "Hotspot: oft geändert und komplex"
-  },
-  {
    "category": "patterns",
    "confidence": 1.0,
    "dimension": "modifiability",
@@ -455,6 +336,129 @@
     "transactional-private"
    ],
    "title": "Fehleranfälliges Code-Muster"
+  },
+  {
+   "category": "evolution",
+   "confidence": 1.0,
+   "dimension": "modifiability",
+   "edgeIds": [],
+   "effort": "M",
+   "entityIds": [
+    "file:src/main/java/de/example/shop/payment/PaymentService.java"
+   ],
+   "facts": [
+    {
+     "context": null,
+     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+     "id": "3b9c39cd6de0",
+     "label": "2 Änderungen",
+     "metricId": "revisions_12m",
+     "source": {
+      "moduleId": "be-14",
+      "stepId": "analyze.hotspots",
+      "stepVersion": "fixture-1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [],
+     "unit": null,
+     "value": 2
+    },
+    {
+     "context": {
+      "median": null,
+      "percentileBenchmark": null,
+      "percentileRepo": null,
+      "rank": 1,
+      "threshold": null,
+      "thresholdSource": null,
+      "total": 17
+     },
+     "entityId": "file:src/main/java/de/example/shop/payment/PaymentService.java",
+     "id": "92a62f8d8b7a",
+     "label": "Hotspot-Score 1,0 (Top 1)",
+     "metricId": "hotspot_score",
+     "source": {
+      "moduleId": "be-14",
+      "stepId": "analyze.hotspots",
+      "stepVersion": "fixture-1",
+      "tool": null,
+      "toolVersion": null
+     },
+     "spans": [
+      {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 84,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      }
+     ],
+     "unit": null,
+     "value": 1.0
+    }
+   ],
+   "fingerprint": "499603eeacf044de",
+   "fix": {
+    "actions": [],
+    "pattern": "extract_class",
+    "text": "Zerlege die Datei entlang ihrer Verantwortlichkeiten und sichere die häufig geänderten Teile mit Tests ab."
+   },
+   "impact": [
+    {
+     "dimension": "modifiability",
+     "fromGrade": "C",
+     "fromScore": 58.0,
+     "toGrade": "B",
+     "toScore": 62.0
+    },
+    {
+     "dimension": "overall",
+     "fromGrade": "C",
+     "fromScore": 51.0,
+     "toGrade": "C",
+     "toScore": 53.0
+    }
+   ],
+   "isCandidate": false,
+   "judgement": null,
+   "links": {
+    "commit": "https://github.com/reposcope-fixtures/layered-java/commit/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "primary": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84",
+    "spans": [
+     {
+      "span": {
+       "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+       "endLine": 84,
+       "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+       "repo": "",
+       "startLine": 1
+      },
+      "url": "https://github.com/reposcope-fixtures/layered-java/blob/a8a0c37e9f7ea81af54e47aec1ce469b35bc214d/src/main/java/de/example/shop/payment/PaymentService.java#L1-L84"
+     }
+    ]
+   },
+   "literature": [
+    "tornhill2015",
+    "nagappan2005"
+   ],
+   "moduleId": "be-14",
+   "occurrences": [],
+   "primarySpan": {
+    "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
+    "endLine": 84,
+    "path": "src/main/java/de/example/shop/payment/PaymentService.java",
+    "repo": "",
+    "startLine": 1
+   },
+   "priority": 0.14,
+   "productionWeight": 0.5,
+   "ruleId": "EVO-001",
+   "scope": "repo",
+   "severity": "medium",
+   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
+   "tags": [],
+   "title": "Hotspot: Datei wird oft geändert und ist komplex"
   },
   {
    "category": "architecture",

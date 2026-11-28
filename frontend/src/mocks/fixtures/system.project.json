@@ -1,23 +1,23 @@
 {
  "archived": false,
- "createdAt": "2026-11-28T13:35:13.355012Z",
+ "createdAt": "2026-11-28T15:24:48.319839Z",
  "id": "demo-system-project",
  "latestAnalyses": [
   {
    "commitDate": "2024-09-10T11:00:00Z",
    "commitSha": "660f9972e9082a2694a3c4937ac73397183e9af5",
-   "createdAt": "2026-11-28T13:35:13.355012Z",
+   "createdAt": "2026-11-28T15:24:48.319862Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T13:35:15.218856Z",
+   "finishedAt": "2026-11-28T15:24:51.163390Z",
    "id": "demo-system-part-1",
    "jobId": "demo-job-2",
    "kind": "repo",
    "projectId": "demo-system-project",
    "ref": null,
    "repoKey": "backend",
-   "repositoryId": "demo-id-11",
-   "startedAt": "2026-11-28T13:35:13.355012Z",
+   "repositoryId": "demo-id-12",
+   "startedAt": "2026-11-28T15:24:49.862071Z",
    "status": "succeeded",
    "summary": {
     "capped": false,
@@ -36,10 +36,10 @@
     "stubbed": true,
     "top_findings": [
      "c9514daed081a9bc",
-     "499603eeacf044de",
      "810aef7b0bdd7d0b",
      "d0fa19357873cba6",
-     "7001492c1805684f"
+     "7001492c1805684f",
+     "911189547338edda"
     ],
     "trend": {
      "delta_score": null,
@@ -52,18 +52,18 @@
   {
    "commitDate": "2024-09-11T09:30:00Z",
    "commitSha": "0176639030cdda526e8f3a667710e4b3e405cba6",
-   "createdAt": "2026-11-28T13:35:13.355012Z",
+   "createdAt": "2026-11-28T15:24:48.319883Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T13:35:17.645196Z",
+   "finishedAt": "2026-11-28T15:24:52.431023Z",
    "id": "demo-system-part-2",
    "jobId": "demo-job-3",
    "kind": "repo",
    "projectId": "demo-system-project",
    "ref": null,
    "repoKey": "frontend",
-   "repositoryId": "demo-id-12",
-   "startedAt": "2026-11-28T13:35:16.885504Z",
+   "repositoryId": "demo-id-13",
+   "startedAt": "2026-11-28T15:24:51.190168Z",
    "status": "succeeded",
    "summary": {
     "capped": false,
@@ -82,10 +82,10 @@
     "stubbed": true,
     "top_findings": [
      "c9514daed081a9bc",
-     "499603eeacf044de",
      "810aef7b0bdd7d0b",
      "d0fa19357873cba6",
-     "7001492c1805684f"
+     "7001492c1805684f",
+     "911189547338edda"
     ],
     "trend": {
      "delta_score": null,
@@ -98,10 +98,10 @@
   {
    "commitDate": null,
    "commitSha": null,
-   "createdAt": "2026-11-28T13:35:13.355012Z",
+   "createdAt": "2026-11-28T15:24:48.319900Z",
    "deduplicatedTo": null,
    "error": null,
-   "finishedAt": "2026-11-28T13:35:18.370400Z",
+   "finishedAt": "2026-11-28T15:24:52.529104Z",
    "id": "demo-system-analysis",
    "jobId": "demo-job-4",
    "kind": "system",
@@ -109,7 +109,7 @@
    "ref": null,
    "repoKey": null,
    "repositoryId": null,
-   "startedAt": "2026-11-28T13:35:17.703855Z",
+   "startedAt": "2026-11-28T15:24:52.457706Z",
    "status": "succeeded",
    "summary": {
     "capped": false,
@@ -146,7 +146,7 @@
   {
    "defaultBranch": null,
    "host": "github.com",
-   "id": "demo-id-11",
+   "id": "demo-id-12",
    "key": "backend",
    "owner": "reposcope-fixtures",
    "repo": "fullstack-backend",
@@ -156,7 +156,7 @@
   {
    "defaultBranch": null,
    "host": "github.com",
-   "id": "demo-id-12",
+   "id": "demo-id-13",
    "key": "frontend",
    "owner": "reposcope-fixtures",
    "repo": "fullstack-frontend",
@@ -165,5 +165,5 @@
   }
  ],
  "settings": {},
- "updatedAt": "2026-11-28T13:35:13.355012Z"
+ "updatedAt": "2026-11-28T15:24:48.319839Z"
 }

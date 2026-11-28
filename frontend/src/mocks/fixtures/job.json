@@ -1,16 +1,16 @@
 {
  "attempts": 1,
- "createdAt": "2026-11-28T13:35:13.355012Z",
+ "createdAt": "2026-11-28T15:24:48.319784Z",
  "dependsOn": [],
  "error": null,
- "finishedAt": "2026-11-28T13:35:16.885504Z",
+ "finishedAt": "2026-11-28T15:24:49.861848Z",
  "id": "demo-job-1",
  "maxAttempts": 3,
  "parentId": null,
  "resultRef": {
   "analysis_id": "demo-analysis"
  },
- "startedAt": "2026-11-28T13:35:15.282513Z",
+ "startedAt": "2026-11-28T15:24:48.319932Z",
  "status": "succeeded",
  "type": "analyze"
 }

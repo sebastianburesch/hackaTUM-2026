@@ -10,7 +10,7 @@
     "fromGrade": "C",
     "fromScore": 51.0,
     "toGrade": "C",
-    "toScore": 55.0
+    "toScore": 53.0
    },
    "isCandidate": false,
    "primaryEntity": "file:src/main/java/de/example/shop/payment/PaymentService.java",
@@ -23,9 +23,9 @@
    },
    "rank": null,
    "ruleId": "EVO-001",
-   "severity": "high",
+   "severity": "medium",
    "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-   "title": "Hotspot: oft geändert und komplex",
+   "title": "Hotspot: Datei wird oft geändert und ist komplex",
    "verdict": null
   },
   {

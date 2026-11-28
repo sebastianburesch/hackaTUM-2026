@@ -1,5 +1,5 @@
 {
- "explain": null,
+ "explain": "Die Hotspot-Metrik ist am Repo selbst kalibriert (Bugfixes der letzten 6 Monate).",
  "finding": {
   "category": "evolution",
   "confidence": 1.0,
@@ -62,21 +62,25 @@
    }
   ],
   "fingerprint": "499603eeacf044de",
-  "fix": null,
+  "fix": {
+   "actions": [],
+   "pattern": "extract_class",
+   "text": "Zerlege die Datei entlang ihrer Verantwortlichkeiten und sichere die häufig geänderten Teile mit Tests ab."
+  },
   "impact": [
    {
     "dimension": "modifiability",
     "fromGrade": "C",
     "fromScore": 58.0,
     "toGrade": "B",
-    "toScore": 66.0
+    "toScore": 62.0
    },
    {
     "dimension": "overall",
     "fromGrade": "C",
     "fromScore": 51.0,
     "toGrade": "C",
-    "toScore": 55.0
+    "toScore": 53.0
    }
   ],
   "isCandidate": false,
@@ -110,65 +114,17 @@
    "repo": "",
    "startLine": 1
   },
-  "priority": 0.28,
+  "priority": 0.14,
   "productionWeight": 0.5,
   "ruleId": "EVO-001",
   "scope": "repo",
-  "severity": "high",
+  "severity": "medium",
   "summary": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
   "tags": [],
-  "title": "Hotspot: oft geändert und komplex"
+  "title": "Hotspot: Datei wird oft geändert und ist komplex"
  },
- "preview": {
-  "estimatedCostEur": 0.0,
-  "estimatedInputTokens": 206,
-  "estimatedOutputTokens": 350,
-  "fingerprint": "499603eeacf044de",
-  "model": null,
-  "purpose": "finding_judgement",
-  "request": {
-   "packet": {
-    "concerns": [],
-    "entities": [
-     "file:src/main/java/de/example/shop/payment/PaymentService.java"
-    ],
-    "facts": [
-     {
-      "context": {},
-      "fact_id": "3b9c39cd6de0",
-      "label": "2 Änderungen",
-      "ref": "F1",
-      "value": 2
-     },
-     {
-      "context": {},
-      "fact_id": "92a62f8d8b7a",
-      "label": "Hotspot-Score 1,0 (Top 1)",
-      "ref": "F2",
-      "value": 1.0
-     }
-    ],
-    "fingerprint": "499603eeacf044de",
-    "lcom4_components": [],
-    "neighbours": [],
-    "responsibilities": [],
-    "rule_id": "EVO-001",
-    "snippets": [
-     {
-      "code": "1: package de.example.shop.payment;\n2: \n3: import de.example.shop.order.Order;\n4: import de.example.shop.order.OrderRepository;\n5: import org.springframework.beans.factory.annotation.Autowired;\n6: import org.springframework.stereotype.Service;",
-      "end_line": 84,
-      "path": "src/main/java/de/example/shop/payment/PaymentService.java",
-      "ref": "S1",
-      "start_line": 1
-     }
-    ],
-    "title": "Hotspot: oft geändert und komplex"
-   }
-  },
-  "templateId": "finding_judgement",
-  "templateVersion": "3"
- },
- "rank": 2,
+ "preview": null,
+ "rank": 4,
  "related": [],
  "rule": {
   "dimension": "modifiability",
@@ -179,7 +135,7 @@
   ],
   "module": "be-14",
   "oneLiner": "Komplexer Code, der oft geändert wird, verursacht überproportional viele Fehler.",
-  "title": "Hotspot: oft geändert und komplex"
+  "title": "Hotspot: {{ name | default(\"Datei\") }} wird oft geändert und ist komplex"
  },
  "snippets": []
 }

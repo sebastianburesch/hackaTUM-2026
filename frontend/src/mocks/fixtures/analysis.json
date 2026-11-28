@@ -1,7 +1,7 @@
 {
  "commitDate": "2025-05-05T16:45:00Z",
  "commitSha": "a8a0c37e9f7ea81af54e47aec1ce469b35bc214d",
- "configHash": "9be36d66bbb844641e39fcbb3b536cb252b6fb0b10b7dbb297bfbeb139a4bc3b",
+ "configHash": "20f550b26fbf1fe5a9c9004662576cfe129b654d0b1da985397887550efba83b",
  "coverage": {
   "missing_steps": [],
   "notes": [
@@ -24,15 +24,9 @@
    "design.classes",
    "duplication.clones",
    "duplication.near",
-   "evolution.calibration",
-   "evolution.hotspots",
-   "evolution.process",
-   "evolution.survival",
    "findings.ranked_input",
    "findings/analyze.architecture_conformance",
    "findings/analyze.blast_radius",
-   "findings/analyze.change_amplification",
-   "findings/analyze.change_coupling",
    "findings/analyze.coding_standard",
    "findings/analyze.cohesion",
    "findings/analyze.complexity_findings",
@@ -47,7 +41,6 @@
    "findings/analyze.entity_leak",
    "findings/analyze.erosion",
    "findings/analyze.god_class",
-   "findings/analyze.hotspots",
    "findings/analyze.licenses",
    "findings/analyze.lint.biome",
    "findings/analyze.lint.checkstyle",
@@ -60,16 +53,13 @@
    "findings/analyze.module_api",
    "findings/analyze.outdated",
    "findings/analyze.ownership",
-   "findings/analyze.rework",
    "findings/analyze.security.config",
    "findings/analyze.security.deps",
    "findings/analyze.security.sast",
    "findings/analyze.security.secrets",
    "findings/analyze.style_consistency",
-   "findings/analyze.szz",
    "findings/analyze.tests",
    "history.authors",
-   "history.cochange",
    "history.commits",
    "history.ownership",
    "infra.services",
@@ -85,10 +75,6 @@
    "metrics.loc",
    "metrics/analyze.architecture_conformance",
    "metrics/analyze.blast_radius",
-   "metrics/analyze.calibration",
-   "metrics/analyze.change_amplification",
-   "metrics/analyze.change_coupling",
-   "metrics/analyze.change_entropy",
    "metrics/analyze.coding_standard",
    "metrics/analyze.cohesion",
    "metrics/analyze.complexity_profile",
@@ -103,7 +89,6 @@
    "metrics/analyze.entity_leak",
    "metrics/analyze.erosion",
    "metrics/analyze.god_class",
-   "metrics/analyze.hotspots",
    "metrics/analyze.lint.biome",
    "metrics/analyze.lint.checkstyle",
    "metrics/analyze.lint.editorconfig",
@@ -117,14 +102,11 @@
    "metrics/analyze.ownership",
    "metrics/analyze.propagation_cost",
    "metrics/analyze.responsibilities",
-   "metrics/analyze.rework",
    "metrics/analyze.security.config",
    "metrics/analyze.security.deps",
    "metrics/analyze.security.sast",
    "metrics/analyze.security.secrets",
    "metrics/analyze.style_consistency",
-   "metrics/analyze.survival",
-   "metrics/analyze.szz",
    "metrics/analyze.tests",
    "metrics/model.modules",
    "model.architecture",
@@ -159,7 +141,6 @@
    "view.filegraph",
    "view.findings_index",
    "view.graph.*",
-   "view.hotspots",
    "view.images",
    "view.images.*",
    "view.llm_usage",
@@ -176,11 +157,11 @@
    "view.treemap"
   ]
  },
- "createdAt": "2026-11-28T13:35:13.355012Z",
+ "createdAt": "2026-11-28T15:24:48.319770Z",
  "dataSnapshots": [],
  "deduplicatedTo": null,
  "error": null,
- "finishedAt": "2026-11-28T13:35:16.795792Z",
+ "finishedAt": "2026-11-28T15:24:49.829930Z",
  "id": "demo-analysis",
  "jobId": "demo-job-1",
  "kind": "repo",
@@ -188,7 +169,7 @@
  "projectId": "demo-project",
  "ref": null,
  "repoKey": "layered-java",
- "repositoryId": "demo-id-13",
+ "repositoryId": "demo-id-11",
  "robustness": null,
  "stages": [
   {
@@ -206,7 +187,8 @@
   },
   {
    "counts": {
-    "stubbed": 6
+    "stubbed": 5,
+    "succeeded": 1
    },
    "stage": 3
   },
@@ -219,8 +201,8 @@
   {
    "counts": {
     "skipped": 1,
-    "stubbed": 54,
-    "succeeded": 1
+    "stubbed": 46,
+    "succeeded": 9
    },
    "stage": 5
   },
@@ -232,13 +214,13 @@
   },
   {
    "counts": {
-    "stubbed": 23,
-    "succeeded": 1
+    "stubbed": 22,
+    "succeeded": 2
    },
    "stage": 7
   }
  ],
- "startedAt": "2026-11-28T13:35:15.282877Z",
+ "startedAt": "2026-11-28T15:24:48.319999Z",
  "status": "succeeded",
  "summary": {
   "capped": false,
@@ -257,10 +239,10 @@
   "stubbed": true,
   "top_findings": [
    "c9514daed081a9bc",
-   "499603eeacf044de",
    "810aef7b0bdd7d0b",
    "d0fa19357873cba6",
-   "7001492c1805684f"
+   "7001492c1805684f",
+   "911189547338edda"
   ],
   "trend": {
    "delta_score": null,
