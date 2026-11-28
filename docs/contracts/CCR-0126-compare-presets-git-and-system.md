@@ -1,6 +1,6 @@
 # CCR-0126 – Resolve compare presets with the mirror; enable system comparisons
 
-**Requested by:** be-26 · **Status:** proposed · **Date:** 2026-11-28
+**Requested by:** be-26 · **Status:** partially accepted (integrator, 2026-11-28: preset resolution applied; system comparisons still open) · **Date:** 2026-11-28
 
 ## Motivation
 1. `POST /projects/{pid}/comparisons` resolves a preset side via `presets(None, head_sha)` (`_resolve_side` in

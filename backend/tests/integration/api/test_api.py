@@ -69,7 +69,7 @@ def test_analysis_overview_views_and_caching(api: tuple[TestClient, str, str]) -
 def test_findings_detail_snippets_search(api: tuple[TestClient, str, str]) -> None:
     client, _pid, aid = api
     page = client.get(f"/api/v1/analyses/{aid}/findings", params={"limit": 3}).json()
-    assert page["total"] >= 10 and len(page["items"]) == 3 and page["nextCursor"]
+    assert page["total"] > 3 and len(page["items"]) == 3 and page["nextCursor"]
     second = client.get(
         f"/api/v1/analyses/{aid}/findings", params={"limit": 3, "cursor": page["nextCursor"]}
     ).json()

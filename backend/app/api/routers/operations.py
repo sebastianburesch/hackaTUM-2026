@@ -50,7 +50,11 @@ def _resolve_side(
     """Find or enqueue the analysis for one side (SHA, ref or preset)."""
     sha, ref = side.sha, side.ref
     if side.preset:
-        resolved = next((p for p in presets(None, head_sha) if p.id == side.preset), None)
+        # same git resolution as GET /compare-presets, otherwise every preset is "unavailable" (CCR-0126)
+        repo = backend.metadata.projects.repository(pid, repo_key) if repo_key else None
+        mirror = backend.mirrors.path_for(backend.mirror_source(repo)) if repo is not None else None
+        git = backend.git(mirror) if mirror is not None and (mirror / "HEAD").exists() else None
+        resolved = next((p for p in presets(git, head_sha) if p.id == side.preset), None)
         if resolved is None or not resolved.available:
             raise Problem(422, "Unknown preset", f"preset {side.preset!r} is not available (BE-26)")
         sha = resolved.base_sha if which == "base" else resolved.head_sha
