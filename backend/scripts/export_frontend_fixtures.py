@@ -144,6 +144,10 @@ def main() -> None:
                         f"origin/{item['fingerprint']}",
                         f"/api/v1/analyses/{aid}/findings/{item['fingerprint']}/origin",
                     )
+            if not label:  # erosion forensics exist for repository analyses only (CCR-0142)
+                erosion = record("erosion", f"/api/v1/analyses/{aid}/erosion")
+                for obj in erosion["objects"]:
+                    record(f"erosion/{obj['fingerprint']}", f"/api/v1/analyses/{aid}/erosion/{obj['fingerprint']}")
         record("entity.module-order", f"/api/v1/analyses/{repo_run.analysis_ids[0]}/entities/module:order")
         record("job", f"/api/v1/jobs/{backend.metadata.analyses.get(repo_run.analysis_ids[0]).job_id}")
         record("llm-usage", "/api/v1/admin/llm-usage")

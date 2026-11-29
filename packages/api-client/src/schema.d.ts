@@ -136,6 +136,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analyses/{aid}/erosion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Erosion Report
+         * @description Erosion forensics: origin, growth and follow-up bug fixes of the erosion findings (on request, cached).
+         */
+        get: operations["erosion_report_api_v1_analyses__aid__erosion_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{aid}/erosion/{fingerprint}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Erosion Object
+         * @description One erosion object, also outside the top of the report; 422 if the finding is not an erosion rule.
+         */
+        get: operations["erosion_object_api_v1_analyses__aid__erosion__fingerprint__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/analyses/{aid}/events": {
         parameters: {
             query?: never;
@@ -958,6 +998,12 @@ export interface components {
             points: number;
             /** Upper */
             upper: number;
+        };
+        /** BoundaryFix */
+        BoundaryFix: {
+            /** Boundary */
+            boundary: boolean;
+            commit: components["schemas"]["OriginCommit"];
         };
         /**
          * Capability
@@ -2001,6 +2047,94 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** ErosionCost */
+        ErosionCost: {
+            /** Boundaryfixesafter */
+            boundaryFixesAfter: number;
+            /** Boundaryfixesbefore */
+            boundaryFixesBefore: number;
+            /** Boundaryshareafter */
+            boundaryShareAfter: number;
+            /** Controlfiles */
+            controlFiles: number;
+            /** Exposureafter */
+            exposureAfter: number;
+            /** Exposurebefore */
+            exposureBefore: number;
+            /** Fixesafter */
+            fixesAfter: number;
+            /** Fixesbefore */
+            fixesBefore: number;
+            /** Qbefore */
+            qBefore?: number | null;
+            /** Qcontrol */
+            qControl?: number | null;
+            /** Rateafter */
+            rateAfter: number;
+            /** Ratebefore */
+            rateBefore?: number | null;
+            /** Ratecontrol */
+            rateControl?: number | null;
+            /** Rrbefore */
+            rrBefore?: number | null;
+            /** Rrcontrol */
+            rrControl?: number | null;
+        };
+        /** ErosionObject */
+        ErosionObject: {
+            /**
+             * Claim
+             * @enum {string}
+             */
+            claim: "strong" | "moderate" | "descriptive" | "unknown";
+            /** Claimparams */
+            claimParams?: {
+                [key: string]: string | number;
+            };
+            cost?: components["schemas"]["ErosionCost"] | null;
+            currentForm: components["schemas"]["FindingOrigin"];
+            /** Fingerprint */
+            fingerprint: string;
+            /**
+             * Fixes
+             * @default []
+             */
+            fixes: components["schemas"]["BoundaryFix"][];
+            /**
+             * Growth
+             * @default []
+             */
+            growth: components["schemas"]["GrowthStep"][];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "module_cycle" | "file_cycle" | "layer_violation" | "api_bypass";
+            lineage?: components["schemas"]["FindingOrigin"] | null;
+            /** Nodes */
+            nodes: string[];
+            /** Ruleid */
+            ruleId: string;
+            /** Sides */
+            sides: string[][];
+        };
+        /** ErosionReport */
+        ErosionReport: {
+            /** Headline */
+            headline?: string | null;
+            /**
+             * Mirrormissing
+             * @default false
+             */
+            mirrorMissing: boolean;
+            /** Objects */
+            objects: components["schemas"]["ErosionObject"][];
+            /**
+             * Skipped
+             * @default 0
+             */
+            skipped: number;
+        };
         /** EventMarker */
         EventMarker: {
             /**
@@ -2830,6 +2964,14 @@ export interface components {
             target: string;
             /** Weight */
             weight: number;
+        };
+        /** GrowthStep */
+        GrowthStep: {
+            /** Nodesafter */
+            nodesAfter: number;
+            /** Nodesbefore */
+            nodesBefore: number;
+            snapshot: components["schemas"]["OriginCommit"];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -6397,6 +6539,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EntityDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    erosion_report_api_v1_analyses__aid__erosion_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErosionReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    erosion_object_api_v1_analyses__aid__erosion__fingerprint__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+                fingerprint: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErosionObject"];
                 };
             };
             /** @description Validation Error */

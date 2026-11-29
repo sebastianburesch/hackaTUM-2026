@@ -104,6 +104,8 @@ export const handlers = [
   ),
   http.get(`${API}/analyses/:aid/findings`, ({ params, request }) => filterFindings(String(params.aid), new URL(request.url))),
   http.get(`${API}/analyses/:aid/findings/:fp`, ({ params }) => analysisFixture(String(params.aid), `finding/${String(params.fp)}`)),
+  http.get(`${API}/analyses/:aid/erosion`, ({ params }) => (params.aid === "demo-analysis" ? serve("erosion") : problem(422, "Validation failed"))),
+  http.get(`${API}/analyses/:aid/erosion/:fp`, ({ params }) => (params.aid === "demo-analysis" ? serve(`erosion/${String(params.fp)}`) : problem(422, "Validation failed"))),
   http.get(`${API}/analyses/:aid/findings/:fp/origin`, ({ params }) =>
     params.aid === "demo-analysis" ? serve(`origin/${String(params.fp)}`) : problem(422, "Validation failed", "finding origins are available for repository analyses"),
   ),

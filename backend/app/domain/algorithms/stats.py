@@ -163,3 +163,28 @@ def jaccard(a: Iterable[Hashable], b: Iterable[Hashable]) -> float:
     set_a, set_b = set(a), set(b)
     union = set_a | set_b
     return 1.0 if not union else len(set_a & set_b) / len(union)
+
+
+MIN_RATE_EVENTS = 5
+
+
+def rate_test(k1: int, e1: float, k2: int, e2: float) -> float | None:
+    """One-sided exact conditional Poisson test that rate 1 (``k1`` events over exposure ``e1``) exceeds rate 2:
+    ``binomtest(k1, k1 + k2, e1 / (e1 + e2), alternative="greater")``. ``None`` below ``MIN_RATE_EVENTS`` events or
+    without exposure on both sides."""
+    if k1 < 0 or k2 < 0 or e1 <= 0 or e2 <= 0 or k1 + k2 < MIN_RATE_EVENTS:
+        return None
+    return float(sps.binomtest(k1, k1 + k2, e1 / (e1 + e2), alternative="greater").pvalue)
+
+
+def benjamini_hochberg(p_values: Sequence[float | None]) -> list[float | None]:
+    """Benjamini-Hochberg adjusted q-values in input order; ``None`` entries stay ``None`` and do not count."""
+    present = sorted((p, i) for i, p in enumerate(p_values) if p is not None)
+    q: list[float | None] = [None] * len(p_values)
+    m = len(present)
+    running = 1.0
+    for rank in range(m, 0, -1):
+        p, index = present[rank - 1]
+        running = min(running, p * m / rank)
+        q[index] = min(1.0, running)
+    return q

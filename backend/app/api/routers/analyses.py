@@ -30,6 +30,7 @@ from app.contracts.steps import STEP_SPECS
 from app.domain.models.common import BinaryArtifact
 from app.domain.models.comparison import CompareOptions, Comparison
 from app.domain.models.findings import Finding, FindingList
+from app.domain.models.forensics import ErosionObject, ErosionReport
 from app.domain.models.graph import CodeGraph
 from app.domain.models.history import CoChangeTable
 from app.domain.models.inventory import FileInventory
@@ -306,6 +307,18 @@ def finding_detail(aid: str, fingerprint: str, backend: BackendDep) -> FindingDe
 def finding_origin(aid: str, fingerprint: str, backend: BackendDep) -> FindingOrigin:
     """When, in which commit and through which PR the finding appeared (computed on request, cached)."""
     return backend.origins.origin(_ready(backend, aid), fingerprint)
+
+
+@router.get("/analyses/{aid}/erosion", response_model=ErosionReport)
+def erosion_report(aid: str, backend: BackendDep) -> ErosionReport:
+    """Erosion forensics: origin, growth and follow-up bug fixes of the erosion findings (on request, cached)."""
+    return backend.forensics.report(_ready(backend, aid))
+
+
+@router.get("/analyses/{aid}/erosion/{fingerprint}", response_model=ErosionObject)
+def erosion_object(aid: str, fingerprint: str, backend: BackendDep) -> ErosionObject:
+    """One erosion object, also outside the top of the report; 422 if the finding is not an erosion rule."""
+    return backend.forensics.object(_ready(backend, aid), fingerprint)
 
 
 @router.get("/analyses/{aid}/compare/options", response_model=CompareOptions, tags=["comparisons"])

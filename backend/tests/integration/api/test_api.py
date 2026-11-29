@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.main import create_app
+from app.domain.models.forensics import ErosionReport
 from app.domain.models.origins import FindingOrigin
 from tests.conftest import BackendFactory, drain
 
@@ -111,6 +112,26 @@ def test_finding_origin(api: tuple[TestClient, str, str]) -> None:
     assert client.get(url).json() == first.json()
     missing = client.get(f"/api/v1/analyses/{aid}/findings/{'0' * 16}/origin")
     assert missing.status_code == 404
+
+
+def test_erosion_forensics(api: tuple[TestClient, str, str]) -> None:
+    client, _pid, aid = api
+    first = client.get(f"/api/v1/analyses/{aid}/erosion")
+    assert first.status_code == 200, first.text
+    report = ErosionReport.model_validate(first.json())
+    assert report.objects and {o.rule_id for o in report.objects} <= {
+        "ARCH-001",
+        "ARCH-002",
+        "ARCH-003",
+        "ARCH-007",
+    }
+    assert client.get(f"/api/v1/analyses/{aid}/erosion").json() == first.json()
+    fp = report.objects[0].fingerprint
+    single = client.get(f"/api/v1/analyses/{aid}/erosion/{fp}")
+    assert single.status_code == 200 and single.json() == first.json()["objects"][0]
+    assert client.get(f"/api/v1/analyses/{aid}/erosion/{'0' * 16}").status_code == 404
+    other = client.get(f"/api/v1/analyses/{aid}/findings", params={"rule": "DES-002"}).json()["items"][0]
+    assert client.get(f"/api/v1/analyses/{aid}/erosion/{other['fingerprint']}").status_code == 422
 
 
 def test_jobs_health_version_openapi(api: tuple[TestClient, str, str]) -> None:

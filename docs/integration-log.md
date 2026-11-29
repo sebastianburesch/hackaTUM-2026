@@ -123,3 +123,12 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
   `--no-ff` merge (`Commit.branch`/`merge`, existing repos unchanged).
 - Finding drawer: section "Birth certificate" after "Code" with commit/PR links and a snapshot timeline; MSW fixtures
   `origin/<fp>` recorded offline.
+
+## 2026-11-29 – Erosion forensics
+
+- `GET /api/v1/analyses/{aid}/erosion` and `…/erosion/{fp}` (CCR-0142): first appearance (lineage) and current shape
+  of cycles, layer violations and API bypasses, growth steps, boundary bug fixes since the birth versus before and a
+  control group; on request, cached, no pipeline cost. `OriginService.context_for` extracted (behaviour unchanged).
+- Frontend feature `erosion`: page with headline and ranking, object detail with both certificates, a line in the
+  finding drawer for erosion findings.
+- Runtime on Artemis not measured yet (target ≤ 10 s per report; fallback `MAX_OBJECTS = 8`).

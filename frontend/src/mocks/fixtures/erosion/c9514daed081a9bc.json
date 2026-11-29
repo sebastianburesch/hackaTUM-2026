@@ -1,0 +1,104 @@
+{
+ "claim": "descriptive",
+ "claimParams": {
+  "date": "2024-06-03",
+  "file": "src/main/java/de/example/shop/order/OrderService.java",
+  "fixes": 1,
+  "line": 4,
+  "n": 0,
+  "year": 2024
+ },
+ "cost": {
+  "boundaryFixesAfter": 0,
+  "boundaryFixesBefore": 0,
+  "boundaryShareAfter": 0.0,
+  "controlFiles": 0,
+  "exposureAfter": 66.25,
+  "exposureBefore": 31.3,
+  "fixesAfter": 1,
+  "fixesBefore": 0,
+  "qBefore": null,
+  "qControl": null,
+  "rateAfter": 0.0,
+  "rateBefore": 0.0,
+  "rateControl": null,
+  "rrBefore": null,
+  "rrControl": null
+ },
+ "currentForm": {
+  "candidates": [],
+  "commit": {
+   "authorId": "author:5ff860bf1190",
+   "date": "2024-06-03T14:30:00Z",
+   "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+   "subject": "feat: payments and order service",
+   "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+  },
+  "confidence": "high",
+  "fingerprint": "c9514daed081a9bc",
+  "mergeCommit": {
+   "authorId": "author:5ff860bf1190",
+   "date": "2024-06-03T14:30:00Z",
+   "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+   "subject": "feat: payments and order service",
+   "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+  },
+  "method": "snapshot_blame",
+  "notes": [],
+  "pr": null,
+  "status": "exact",
+  "window": [
+   {
+    "authorId": "author:ff8d9819fc0e",
+    "date": "2024-01-15T09:00:00Z",
+    "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+    "subject": "feat: initial shop skeleton",
+    "url": "https://github.com/reposcope-fixtures/layered-java/commit/119a28a3b63d055eac6fe50701863deeb56acf56"
+   },
+   {
+    "authorId": "author:5ff860bf1190",
+    "date": "2024-06-03T14:30:00Z",
+    "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+    "subject": "feat: payments and order service",
+    "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+   }
+  ]
+ },
+ "fingerprint": "c9514daed081a9bc",
+ "fixes": [
+  {
+   "boundary": false,
+   "commit": {
+    "authorId": "author:5ff860bf1190",
+    "date": "2025-02-10T08:00:00Z",
+    "sha": "f3260865f22e9ccd4d68baf745d20d278b397274",
+    "subject": "fix: handle missing orders in payment",
+    "url": "https://github.com/reposcope-fixtures/layered-java/commit/f3260865f22e9ccd4d68baf745d20d278b397274"
+   }
+  }
+ ],
+ "growth": [],
+ "kind": "module_cycle",
+ "lineage": null,
+ "nodes": [
+  "module:order",
+  "module:payment"
+ ],
+ "ruleId": "ARCH-001",
+ "sides": [
+  [
+   "src/main/java/de/example/shop/order"
+  ],
+  [
+   "src/main/java/de/example/shop/payment"
+  ],
+  [
+   "src/main/java/de/example/shop/order/Order.java",
+   "src/main/java/de/example/shop/order/OrderRepository.java",
+   "src/main/java/de/example/shop/order/OrderService.java"
+  ],
+  [
+   "src/main/java/de/example/shop/payment/PaymentService.java"
+  ]
+ ]
+}
