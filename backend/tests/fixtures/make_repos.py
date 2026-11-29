@@ -97,6 +97,7 @@ def build_repo(spec: RepoSpec, target: Path) -> Path:
         git = _Git(repo, empty, Path(tmp) / "index")
         git.run("init", "--bare", "--quiet", "--initial-branch", spec.branch, str(repo))
         parent: str | None = None
+        side_tip: str | None = None
         for commit in spec.commits:
             for path, content in sorted(commit.changes.items()):
                 if content is None:
@@ -131,7 +132,17 @@ def build_repo(spec: RepoSpec, target: Path) -> Path:
                 "GIT_COMMITTER_EMAIL": committer.email,
                 "GIT_COMMITTER_DATE": commit.date,
             }
-            args = ["commit-tree", tree, *(["-p", parent] if parent else []), "-F", "-"]
+            if commit.branch:  # side branch: forked from the main tip, main does not move
+                base = side_tip or parent
+                args = ["commit-tree", tree, *(["-p", base] if base else []), "-F", "-"]
+                side_tip = git.run(*args, stdin=(message + "\n").encode("utf-8"), extra=env)
+                git.run("update-ref", f"refs/heads/{commit.branch}", side_tip)
+                continue
+            parents = [parent] if parent else []
+            if commit.merge and side_tip:
+                parents.append(side_tip)
+                side_tip = None
+            args = ["commit-tree", tree, *(arg for p in parents for arg in ("-p", p)), "-F", "-"]
             parent = git.run(*args, stdin=(message + "\n").encode("utf-8"), extra=env)
             git.run("update-ref", f"refs/heads/{spec.branch}", parent)
             if commit.tag:

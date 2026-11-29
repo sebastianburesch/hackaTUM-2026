@@ -182,9 +182,9 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
-name = "comparison and renderers import only domain, contracts and ports"
+name = "comparison, origins and renderers import only domain, contracts and ports"
 type = "forbidden"
-source_modules = ["app.comparison", "app.renderers"]
+source_modules = ["app.comparison", "app.origins", "app.renderers"]
 forbidden_modules = [
     "app.pipeline", "app.steps", "app.adapters", "app.api", "app.worker", "app.bootstrap",
 ]

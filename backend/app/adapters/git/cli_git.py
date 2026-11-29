@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from app.domain.repo_url import is_sha
+from app.domain.repo_url import is_sha, validate_sha
 from app.ports.git import (
     BlameLine,
     BlameOpts,
@@ -177,6 +177,8 @@ class CliGit:
             args.append("-C")
         if opts.line_range is not None:
             args.append(f"-L{opts.line_range[0]},{opts.line_range[1]}")
+        for rev in opts.ignore_revs:
+            args += ["--ignore-rev", validate_sha(rev)]
         args += [validate_ref(sha), "--", validate_path(path)]
         return _parse_blame(self._text(*args))
 
@@ -251,6 +253,22 @@ class CliGit:
             if name and is_sha(sha):
                 result.append((name, sha))
         return sorted(result)
+
+    def merged_by(self, head: str, sha: str) -> str | None:
+        text = self._text(
+            "rev-list",
+            "--first-parent",
+            "--ancestry-path",
+            "--end-of-options",
+            f"{validate_sha(sha)}..{validate_ref(head)}",
+        )
+        chain = [line for line in text.split() if is_sha(line)]
+        if not chain:
+            return None
+        oldest = chain[-1]
+        parents = self.commit_meta(oldest).parents
+        # ``sha`` is the first parent of the oldest descendant: it lies on the first-parent chain itself.
+        return None if not parents or parents[0] == sha else oldest
 
 
 def _parse_numstat(fields: list[str]) -> tuple[NumstatEntry, ...]:

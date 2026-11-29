@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.main import create_app
+from app.domain.models.origins import FindingOrigin
 from tests.conftest import BackendFactory, drain
 
 URL = "https://github.com/reposcope-fixtures/layered-java"
@@ -95,6 +96,21 @@ def test_findings_detail_snippets(api: tuple[TestClient, str, str]) -> None:
     assert whole.status_code == 200 and whole.json()["content"].startswith("package")
     entity = client.get(f"/api/v1/analyses/{aid}/entities/module:order").json()
     assert entity["entity"]["kind"] == "module" and entity["findingFingerprints"]
+
+
+def test_finding_origin(api: tuple[TestClient, str, str]) -> None:
+    client, _pid, aid = api
+    top = client.get(f"/api/v1/analyses/{aid}/findings", params={"limit": 1}).json()["items"][0]
+    url = f"/api/v1/analyses/{aid}/findings/{top['fingerprint']}/origin"
+    first = client.get(url)
+    assert first.status_code == 200, first.text
+    origin = FindingOrigin.model_validate(first.json())
+    assert origin.fingerprint == top["fingerprint"]
+    assert origin.status in ("exact", "window", "predates_history", "not_applicable", "unknown")
+    assert "@" not in first.text
+    assert client.get(url).json() == first.json()
+    missing = client.get(f"/api/v1/analyses/{aid}/findings/{'0' * 16}/origin")
+    assert missing.status_code == 404
 
 
 def test_jobs_health_version_openapi(api: tuple[TestClient, str, str]) -> None:

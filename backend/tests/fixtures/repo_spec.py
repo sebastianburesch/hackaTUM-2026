@@ -31,6 +31,10 @@ class Commit:
     trailers: tuple[tuple[str, str], ...] = ()
     tag: str | None = None
     committer: Author | None = None
+    branch: str | None = None
+    """Commit on this side branch (forked from the main tip) instead of the main branch."""
+    merge: bool = False
+    """Merge commit: first parent = main tip, second parent = tip of the open side branch (``--no-ff``)."""
 
 
 @dataclass(frozen=True)
