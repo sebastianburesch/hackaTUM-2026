@@ -89,7 +89,7 @@ export function CodeViewer({
             </Button>
           ))
         ) : (
-          <Link to={settingsHref} className="text-fg-secondary underline-offset-2 hover:underline" title="Set the local clone path to open files in your IDE">
+          <Link to={settingsHref} className="text-fg-secondary link-action" title="Set the local clone path to open files in your IDE">
             Set up IDE links
           </Link>
         )}

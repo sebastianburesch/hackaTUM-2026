@@ -112,7 +112,7 @@ function DuplicationSection({ data, openCode }: { data: Complexity; openCode: Op
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">
                     {c.instances.map((s) => (
                       <li key={spanLabel(s)}>
-                        <button type="button" onClick={() => openCode({ path: s.path, repo: s.repo, start: s.startLine, end: s.endLine })} className="font-mono text-caption text-link hover:underline">
+                        <button type="button" onClick={() => openCode({ path: s.path, repo: s.repo, start: s.startLine, end: s.endLine })} className="font-mono text-caption text-link link-action">
                           {spanLabel(s)}
                         </button>
                       </li>

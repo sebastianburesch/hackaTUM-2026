@@ -94,7 +94,7 @@ function TeamSection({ analysisId }: { analysisId: string }) {
             <ul className="space-y-1 text-small">
               {data.knowledgeIslands.map((r) => (
                 <li key={r.entityId}>
-                  <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="truncate font-mono text-caption text-link hover:underline">
+                  <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="truncate font-mono text-caption text-link link-action">
                     {r.label}
                   </button>
                 </li>

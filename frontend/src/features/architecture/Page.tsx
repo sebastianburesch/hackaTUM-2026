@@ -167,7 +167,7 @@ function GraphSection({
               {i === crumbs.length - 1 ? (
                 <span className="font-semibold text-fg">{c.label}</span>
               ) : (
-                <button type="button" className="text-link hover:underline" onClick={() => set({ level: c.level === "module" ? null : c.level, scope: c.scope === rootScope ? null : c.scope })}>
+                <button type="button" className="text-link link-action" onClick={() => set({ level: c.level === "module" ? null : c.level, scope: c.scope === rootScope ? null : c.scope })}>
                   {c.label}
                 </button>
               )}
@@ -188,7 +188,7 @@ function GraphSection({
             </select>
           </label>
           {focusSet.size && focus ? (
-            <button type="button" onClick={() => set({ focus: null }, { replace: true })} className="text-small text-link hover:underline">
+            <button type="button" onClick={() => set({ focus: null }, { replace: true })} className="text-small text-link link-action">
               {t("graph.clearFocus")}
             </button>
           ) : null}
@@ -220,7 +220,7 @@ function GraphSection({
             .sort((a, b) => (findingCounts.get(b.id) ?? 0) - (findingCounts.get(a.id) ?? 0) || b.size - a.size)
             .map((n) => (
               <li key={n.id} className={`flex items-center gap-2 rounded-sm px-2 py-1 text-small ${drawer.entity === n.id ? "bg-surface-subtle" : ""}`}>
-                <button type="button" onClick={() => drawer.openEntity(n.id)} className="min-w-0 flex-1 truncate text-left text-fg hover:underline" title={n.id}>
+                <button type="button" onClick={() => drawer.openEntity(n.id)} className="min-w-0 flex-1 truncate text-left text-fg link-action" title={n.id}>
                   {n.label}
                 </button>
                 <span className="text-caption text-fg-secondary tabular-nums">{n.size}</span>

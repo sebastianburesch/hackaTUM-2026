@@ -154,7 +154,7 @@ export function GraphCanvas({
                 rx={6}
                 strokeWidth={selected === n.id || focus.has(n.id) ? 3 : 1}
                 className={cn(
-                  overlay ? "fill-accent-400" : "fill-surface",
+                  overlay ? "fill-chip" : "fill-surface",
                   step,
                   selected === n.id || focus.has(n.id) ? "stroke-accent-500" : "stroke-graph-node",
                 )}

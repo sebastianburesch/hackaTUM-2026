@@ -51,7 +51,7 @@ export default function EntityDrawer({ entityId, analysisId, sections }: { entit
         <h2 className="text-h2 text-fg">{data.entity.name}</h2>
         <code className="block truncate font-mono text-caption text-fg-secondary">{data.entity.qualifiedName ?? data.entity.id}</code>
         {data.entity.parentId ? (
-          <button type="button" onClick={() => drawer.openEntity(data.entity.parentId ?? "")} className="text-caption text-link hover:underline">
+          <button type="button" onClick={() => drawer.openEntity(data.entity.parentId ?? "")} className="text-caption text-link link-action">
             {t("parent", { name: short(data.entity.parentId) || t("repo") })}
           </button>
         ) : null}
@@ -87,7 +87,7 @@ export default function EntityDrawer({ entityId, analysisId, sections }: { entit
           <ul className="space-y-0.5 text-small">
             {data.cochangePartners.slice(0, 10).map(([id, p]) => (
               <li key={id} className="flex items-center gap-2">
-                <button type="button" onClick={() => drawer.openEntity(id)} className="min-w-0 flex-1 truncate text-left font-mono text-caption text-link hover:underline">
+                <button type="button" onClick={() => drawer.openEntity(id)} className="min-w-0 flex-1 truncate text-left font-mono text-caption text-link link-action">
                   {short(id)}
                 </button>
                 <span className="text-caption text-fg-secondary tabular-nums">{formatPercent(p)}</span>
@@ -102,7 +102,7 @@ export default function EntityDrawer({ entityId, analysisId, sections }: { entit
         <ul className="space-y-1">
           {data.findingFingerprints.map((fp) => (
             <li key={fp}>
-              <button type="button" className="text-left text-small text-link hover:underline" onClick={() => drawer.openFinding(fp)}>
+              <button type="button" className="text-left text-small text-link link-action" onClick={() => drawer.openFinding(fp)}>
                 {titles.get(fp)?.title ?? fp}
               </button>
               {titles.get(fp) ? <span className="ml-2 text-caption text-fg-secondary">{titles.get(fp)?.ruleId}</span> : null}
@@ -116,7 +116,7 @@ export default function EntityDrawer({ entityId, analysisId, sections }: { entit
           <h3 className="mb-2 text-overline uppercase text-fg-secondary">{t("children", { count: data.children.length })}</h3>
           <div className="flex flex-wrap gap-1.5">
             {data.children.slice(0, 40).map((c) => (
-              <button key={c.id} type="button" onClick={() => drawer.openEntity(c.id)} className="rounded-xs bg-chip px-2 py-0.5 text-caption text-fg hover:underline">
+              <button key={c.id} type="button" onClick={() => drawer.openEntity(c.id)} className="rounded-xs bg-chip px-2 py-0.5 text-caption text-fg transition-colors hover:bg-border">
                 {c.name}
               </button>
             ))}
@@ -179,7 +179,7 @@ function NeighbourList({ title, icon, items, pick }: { title: string; icon: Reac
             const evidence = n.edge.evidence?.[0];
             return (
               <li key={`${id}-${n.edge.id}`}>
-                <button type="button" onClick={() => drawer.openEntity(id)} className="truncate text-left font-mono text-caption text-link hover:underline">
+                <button type="button" onClick={() => drawer.openEntity(id)} className="truncate text-left font-mono text-caption text-link link-action">
                   {short(id)}
                 </button>
                 <span className="ml-1 text-caption text-fg-secondary">

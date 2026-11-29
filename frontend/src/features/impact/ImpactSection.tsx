@@ -17,7 +17,7 @@ export default function ImpactSection({ entityId, analysisId }: { entityId: stri
   const impact = impactOf(fg.data as unknown as CompactGraph, entityId.replace(/^file:/, ""));
   if (!impact) return null;
   const file = (p: string, suffix?: string) => (
-    <button type="button" onClick={() => drawer.openEntity(`file:${p}`)} className="truncate text-left font-mono text-caption text-link hover:underline" title={p}>
+    <button type="button" onClick={() => drawer.openEntity(`file:${p}`)} className="truncate text-left font-mono text-caption text-link link-action" title={p}>
       {p.split("/").slice(-1)[0]}
       {suffix ? <span className="ml-1 text-fg-secondary">{suffix}</span> : null}
     </button>

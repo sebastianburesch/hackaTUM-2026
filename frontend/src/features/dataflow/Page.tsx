@@ -108,7 +108,7 @@ function FlowView({ flow, modules }: { flow: Flow; modules: string[] }) {
                         type="button"
                         onClick={() => setCode({ path })}
                         title={path}
-                        className="flex w-full items-center gap-1 truncate rounded-xs px-1 text-left font-mono text-caption text-link hover:underline"
+                        className="flex w-full items-center gap-1 truncate rounded-xs px-1 text-left font-mono text-caption text-link transition-colors hover:bg-chip"
                       >
                         <span className="truncate">{path.split("/").slice(-1)[0]}</span>
                       </button>
