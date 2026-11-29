@@ -15,7 +15,7 @@ type ModuleKnowledge = Schemas["ModuleKnowledge"];
 
 const short = (id: string) => id.replace(/^[a-z]+:/, "");
 
-/** `/team` (FE-07): knowledge distribution, truck factor and Conway gaps (proxy). */
+/** `/team` (FE-07): knowledge distribution, key-developer dependency and team–architecture misalignment (proxy). */
 export default function TeamPage() {
   const { t } = useTranslation("team");
   const ctx = useAnalysisCtx();

@@ -3,7 +3,7 @@
 # steps always pass all variables.
 - id: KNO-001
   module: be-15
-  title_template: 'Orphaned hotspot: no active person knows {{ name | default("the file") }} any more'
+  title_template: 'Hotspot without active owner: no active developer knows {{ name | default("the file") }} any more'
   summary_template: '{% if path is defined %}{{ path }} is a hotspot (rank {{ rank }}, {{ revisions }} changes in the
     window), but all {{ authors }} knowledge holders have been inactive for more than {{ inactive_days }} days{% if days is not none %}
     (last {{ days }} days ago){% endif %}. {% endif %}Nobody who knows this frequently changed, complex area is
@@ -27,7 +27,7 @@
 - id: KNO-002
   module: be-15
   title_template: 'Module {{ name | default("") }} depends on a single person'
-  summary_template: '{% if files is defined %}Truck factor 1: without the most important person, {{ orphaned | pct(0) }} of
+  summary_template: '{% if files is defined %}Key-person dependency: without the most important developer, {{ orphaned | pct(0) }} of
     the {{ files }} files would have no knowledge holder.{% if inactive %} This person has not been active for more
     than {{ inactive_days }} days.{% endif %}{% if islands %} {{ islands }} hotspot(s) are knowledge islands (more
     than 80% of the changes by one person).{% endif %} {% endif %}If one person drops out, nobody knows this module
@@ -47,10 +47,10 @@
       person and small changes by further team members.'
   explain:
     one_liner: If one person drops out, nobody knows this module any more.
-    why_important: Truck factor after Avelino et al. 2016 (greedy, until more than 50% of the files are orphaned).
+    why_important: Key-developer count ("truck factor" after Avelino et al. 2016) (greedy, until more than 50% of the files are orphaned).
 - id: KNO-003
   module: be-15
-  title_template: 'Conway gap: {{ a_name | default("module") }} and {{ b_name | default("module") }} are coupled,
+  title_template: 'Team–architecture misalignment: {{ a_name | default("module") }} and {{ b_name | default("module") }} are coupled,
     the teams are separate'
   summary_template: '{% if a_authors is defined %}{% if dependencies is not none %}{{ dependencies }} code dependencies
     connect the modules{% else %}The modules are often changed together{% endif %}, but separate groups of people work
@@ -77,7 +77,7 @@
       derived from close-in-time changes to the same module.
 - id: KNO-004
   module: be-15
-  title_template: 'Many cooks: {{ name | default("the file") }} has many occasional authors'
+  title_template: 'Fragmented ownership: {{ name | default("the file") }} has many occasional authors'
   summary_template: '{% if minor is defined %}{{ path }}: {{ minor }} of {{ contributors }} authors each contributed less
     than 5% of the changes, with {{ revisions }} changes in the last {{ days }} days. {% endif %}Many occasional
     authors on the same file go along with more defects.'

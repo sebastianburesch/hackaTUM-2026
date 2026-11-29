@@ -1,4 +1,4 @@
-/** Settings (FE-11): local clone paths for the IDE links and the AI cost overview. */
+/** Settings (FE-11): per project the local code folders for the IDE links; globally the AI cost overview. */
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, Check, FolderOpen } from "lucide-react";
 import { useState } from "react";
@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useOptionalAnalysisCtx } from "../../app/analysis-context";
 import { apiGet, type Schemas } from "../../lib/api";
 import { formatDateTime, formatNumber } from "../../lib/format";
-import { readIdeSettings, writeIdeSettings } from "../../lib/ide";
+import { projectPaths, readIdeSettings, writeProjectPaths } from "../../lib/ide";
 import { Badge, Button, Card, CardHeader, ErrorState, LoadingState, PageHeader, ui } from "../../ui";
 import { isAbsolute, joinPath, parentOf, pickerSupported, pickFolder, readBase, repoSlug, writeBase } from "./folder-picker";
 
@@ -14,10 +14,14 @@ type Usage = Schemas["LlmUsageOut"];
 const eur = (v: number) => `${formatNumber(v, 4)} €`;
 
 export default function SettingsPage() {
+  const ctx = useOptionalAnalysisCtx();
   return (
     <div className="space-y-4">
-      <PageHeader title="Settings" subtitle="Stored in this browser; the AI cost is tracked by the server." />
-      <IdeSettingsCard />
+      <PageHeader
+        title={ctx ? "Project settings" : "Settings"}
+        subtitle={ctx ? `${ctx.project?.name ?? "Project"} · the code folders are stored in this browser` : "The code folders for the IDE links are set per project in the project settings."}
+      />
+      {ctx ? <IdeSettingsCard projectId={ctx.projectId} /> : null}
       <AiCostCard />
     </div>
   );
@@ -25,10 +29,10 @@ export default function SettingsPage() {
 
 type PickNote = { tone: "ok" | "warn"; text: string };
 
-function IdeSettingsCard() {
+function IdeSettingsCard({ projectId }: { projectId: string }) {
   const ctx = useOptionalAnalysisCtx();
   const keys = ctx?.repoKeys.length ? ctx.repoKeys : [""];
-  const [paths, setPaths] = useState<Record<string, string>>(() => readIdeSettings().paths);
+  const [paths, setPaths] = useState<Record<string, string>>(() => projectPaths(readIdeSettings(), projectId, keys));
   const [base, setBase] = useState(readBase);
   const [notes, setNotes] = useState<Record<string, PickNote | undefined>>({});
   const [saved, setSaved] = useState(false);
@@ -64,12 +68,15 @@ function IdeSettingsCard() {
 
   return (
     <Card>
-      <CardHeader title="IDE links" subtitle="Local clone path per repository – code views then offer “Open in VS Code / Cursor / IntelliJ”." />
+      <CardHeader
+        title="Local code folders"
+        subtitle="Choose the folder that holds the code of each repository of this project – findings and code views then open the file directly in VS Code, Cursor or IntelliJ."
+      />
       <form
         className="space-y-3"
         onSubmit={(e) => {
           e.preventDefault();
-          writeIdeSettings({ paths: Object.fromEntries(Object.entries(paths).filter(([, v]) => v.trim())) });
+          writeProjectPaths(projectId, paths);
           writeBase(base);
           setSaved(true);
         }}

@@ -17,6 +17,7 @@ export function AnalysisCodeDrawer({ target, onClose }: { target: CodeTarget | n
       analysisId={ctx.analysisId}
       locations={locations}
       repoKeys={ctx.repoKeys}
+      projectId={ctx.projectId}
       settingsHref={`/projects/${ctx.projectId}/a/${ctx.analysisId}/settings`}
     />
   );
