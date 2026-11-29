@@ -6,7 +6,6 @@ export { DrawerShell } from "./drawer";
 export { FactRow, FindingCard } from "./findings";
 export { MetricCatalogContext, WhyPopover, type MetricDef } from "./popovers";
 export { Badge, Button, Card, CardHeader, SegmentedControl, Skeleton, Toggle } from "./primitives";
-export { RepoFilter } from "./repo-filter";
 export {
   CandidateBadge,
   displayScore,

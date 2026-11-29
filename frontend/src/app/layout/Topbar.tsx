@@ -1,10 +1,11 @@
-/** Sticky top bar: project / analysis context, repo filter, commit and theme toggle. */
+/** Sticky top bar: project / analysis context, repository switcher, commit and theme toggle. */
 import { GitCommitHorizontal, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../lib/theme";
-import { Button, RepoFilter } from "../../ui";
+import { Button } from "../../ui";
 import { useOptionalAnalysisCtx } from "../analysis-context";
+import { AnalysisSwitcher } from "./AnalysisSwitcher";
 
 export function Topbar() {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ export function Topbar() {
           ) : null}
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          {ctx ? <RepoFilter repos={ctx.repoKeys} /> : null}
+          {ctx ? <AnalysisSwitcher ctx={ctx} /> : null}
           {sha ? (
             <span className="inline-flex items-center gap-1.5 text-small text-fg-secondary" title={sha}>
               <GitCommitHorizontal aria-hidden className="size-4" />

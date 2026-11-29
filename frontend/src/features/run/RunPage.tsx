@@ -243,7 +243,6 @@ function StepList({ steps, stage, counts }: { steps: ReturnType<typeof buildRunM
       {steps.map((s) => (
         <li key={s.step} className="flex items-center gap-3 px-3 py-1.5 text-small">
           <span className="min-w-0 flex-1 truncate font-mono text-fg">{s.step}</span>
-          <span className="w-16 text-caption text-fg-secondary">{s.module.toUpperCase()}</span>
           <span className="w-20 text-right tabular-nums text-caption text-fg-secondary">{s.durationMs !== null ? formatDuration(s.durationMs) : ""}</span>
           <Badge tone={stepTone[s.state] ?? "neutral"}>{t(`common:status.${s.state}`, { defaultValue: s.state })}</Badge>
         </li>
