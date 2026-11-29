@@ -1113,6 +1113,24 @@
         "title": "BaselineBand",
         "type": "object"
       },
+      "BoundaryFix": {
+        "additionalProperties": false,
+        "properties": {
+          "boundary": {
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "commit": {
+            "$ref": "#/components/schemas/OriginCommit"
+          }
+        },
+        "required": [
+          "commit",
+          "boundary"
+        ],
+        "title": "BoundaryFix",
+        "type": "object"
+      },
       "Capability": {
         "enum": [
           "types",
@@ -3795,6 +3813,294 @@
         "title": "EraSignal",
         "type": "object"
       },
+      "ErosionCost": {
+        "additionalProperties": false,
+        "properties": {
+          "boundaryFixesAfter": {
+            "minimum": 0.0,
+            "title": "Boundaryfixesafter",
+            "type": "integer"
+          },
+          "boundaryFixesBefore": {
+            "minimum": 0.0,
+            "title": "Boundaryfixesbefore",
+            "type": "integer"
+          },
+          "boundaryShareAfter": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Boundaryshareafter",
+            "type": "number"
+          },
+          "controlFiles": {
+            "minimum": 0.0,
+            "title": "Controlfiles",
+            "type": "integer"
+          },
+          "exposureAfter": {
+            "minimum": 0.0,
+            "title": "Exposureafter",
+            "type": "number"
+          },
+          "exposureBefore": {
+            "minimum": 0.0,
+            "title": "Exposurebefore",
+            "type": "number"
+          },
+          "fixesAfter": {
+            "minimum": 0.0,
+            "title": "Fixesafter",
+            "type": "integer"
+          },
+          "fixesBefore": {
+            "minimum": 0.0,
+            "title": "Fixesbefore",
+            "type": "integer"
+          },
+          "qBefore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qbefore"
+          },
+          "qControl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qcontrol"
+          },
+          "rateAfter": {
+            "minimum": 0.0,
+            "title": "Rateafter",
+            "type": "number"
+          },
+          "rateBefore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratebefore"
+          },
+          "rateControl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratecontrol"
+          },
+          "rrBefore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrbefore"
+          },
+          "rrControl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrcontrol"
+          }
+        },
+        "required": [
+          "boundaryFixesAfter",
+          "fixesAfter",
+          "boundaryFixesBefore",
+          "fixesBefore",
+          "exposureAfter",
+          "exposureBefore",
+          "rateAfter",
+          "boundaryShareAfter",
+          "controlFiles"
+        ],
+        "title": "ErosionCost",
+        "type": "object"
+      },
+      "ErosionObject": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "enum": [
+              "strong",
+              "moderate",
+              "descriptive",
+              "unknown"
+            ],
+            "title": "Claim",
+            "type": "string"
+          },
+          "claimParams": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "title": "Claimparams",
+            "type": "object"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErosionCost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "currentForm": {
+            "$ref": "#/components/schemas/FindingOrigin"
+          },
+          "fingerprint": {
+            "pattern": "^[0-9a-f]{16}$",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "fixes": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BoundaryFix"
+            },
+            "maxItems": 100,
+            "title": "Fixes",
+            "type": "array"
+          },
+          "growth": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GrowthStep"
+            },
+            "title": "Growth",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "module_cycle",
+              "file_cycle",
+              "layer_violation",
+              "api_bypass"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lineage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FindingOrigin"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "ruleId": {
+            "title": "Ruleid",
+            "type": "string"
+          },
+          "sides": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Sides",
+            "type": "array"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "ruleId",
+          "kind",
+          "nodes",
+          "currentForm",
+          "sides",
+          "claim"
+        ],
+        "title": "ErosionObject",
+        "type": "object"
+      },
+      "ErosionReport": {
+        "additionalProperties": false,
+        "properties": {
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "mirrorMissing": {
+            "default": false,
+            "title": "Mirrormissing",
+            "type": "boolean"
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/ErosionObject"
+            },
+            "title": "Objects",
+            "type": "array"
+          },
+          "skipped": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Skipped",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "objects"
+        ],
+        "title": "ErosionReport",
+        "type": "object"
+      },
       "EventMarker": {
         "additionalProperties": false,
         "properties": {
@@ -6062,6 +6368,31 @@
           "cssClass"
         ],
         "title": "GraphViewEdge",
+        "type": "object"
+      },
+      "GrowthStep": {
+        "additionalProperties": false,
+        "properties": {
+          "nodesAfter": {
+            "minimum": 0.0,
+            "title": "Nodesafter",
+            "type": "integer"
+          },
+          "nodesBefore": {
+            "minimum": 0.0,
+            "title": "Nodesbefore",
+            "type": "integer"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/OriginCommit"
+          }
+        },
+        "required": [
+          "snapshot",
+          "nodesBefore",
+          "nodesAfter"
+        ],
+        "title": "GrowthStep",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -14923,6 +15254,133 @@
           }
         },
         "summary": "Entity",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/{aid}/erosion": {
+      "get": {
+        "description": "Erosion forensics: origin, growth and follow-up bug fixes of the erosion findings (on request, cached).",
+        "operationId": "erosion_report_api_v1_analyses__aid__erosion_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aid",
+            "required": true,
+            "schema": {
+              "title": "Aid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErosionReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Erosion Report",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/{aid}/erosion/{fingerprint}": {
+      "get": {
+        "description": "One erosion object, also outside the top of the report; 422 if the finding is not an erosion rule.",
+        "operationId": "erosion_object_api_v1_analyses__aid__erosion__fingerprint__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aid",
+            "required": true,
+            "schema": {
+              "title": "Aid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fingerprint",
+            "required": true,
+            "schema": {
+              "title": "Fingerprint",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErosionObject"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Erosion Object",
         "tags": [
           "analyses"
         ]

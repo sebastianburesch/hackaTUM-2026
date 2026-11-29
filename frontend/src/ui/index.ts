@@ -18,6 +18,6 @@ export {
   SeverityIcon,
   TrendIndicator,
 } from "./scores";
-export { EmptyState, ErrorState, LiveDot, LoadingState, PageHeader, Spinner } from "./states";
+export { EmptyState, ErrorState, FeaturePlaceholder, LiveDot, LoadingState, PageHeader, Spinner } from "./states";
 export { DataTable, type Column } from "./table";
 export * as ui from "./shadcn";

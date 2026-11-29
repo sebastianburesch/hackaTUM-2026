@@ -41,6 +41,7 @@ from app.ports.services import DataSnapshotPort, LinkProvider, LlmClient, Progre
 from app.ports.tools import ToolName, ToolRunner
 from app.services.analyses import AnalysisService
 from app.services.compare import CompareService
+from app.services.forensics import ForensicsService
 from app.services.origins import OriginService
 from app.services.reads import AnalysisArtifacts
 from app.settings import Settings, load_settings
@@ -108,6 +109,11 @@ class Backend:
         return OriginService(
             self.metadata.artifacts, self.store, self.metadata.findings, self._git_of, self._links_of
         )
+
+    @cached_property
+    def forensics(self) -> ForensicsService:
+        """Erosion forensics on top of the finding origins (synchronous, cached in-process, CCR-0142)."""
+        return ForensicsService(self.origins, self.metadata.artifacts, self.store, self.metadata.findings)
 
     def _repository_of(self, analysis: AnalysisRecord) -> RepositoryRecord | None:
         if analysis.repository_id is None:

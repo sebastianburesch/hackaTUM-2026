@@ -1,0 +1,81 @@
+{
+  "nav": "Erosion",
+  "title": "Erosion forensics",
+  "subtitle": "When cycles and boundary violations first appeared – and how often bug fixes had to change code on both sides since",
+  "headline": "Headline",
+  "noHeadline": "No erosion shows a clearly higher rate of bug fixes across its boundary than before or than comparable files.",
+  "mirrorMissing": "The repository clone is no longer cached – birth commits and bug-fix numbers are not available.",
+  "skipped_one": "{{count}} more erosion finding is not listed here – open it from the findings list.",
+  "skipped_other": "{{count}} more erosion findings are not listed here – open them from the findings list.",
+  "empty": "No cycles, layer violations or API bypasses were found.",
+  "method": "Temporal association, not proof: bug fixes since the birth are compared with the period before and with comparable files outside every erosion (exact Poisson test, Benjamini-Hochberg).",
+  "column": {
+    "kind": "Type",
+    "nodes": "Involved",
+    "birth": "First appeared",
+    "fixes": "Boundary fixes",
+    "rrBefore": "vs. before",
+    "rrControl": "vs. comparable files",
+    "level": "Evidence"
+  },
+  "kind": {
+    "module_cycle": "module cycle",
+    "file_cycle": "file cycle",
+    "layer_violation": "layer violation",
+    "api_bypass": "API bypass"
+  },
+  "level": {
+    "strong": "strong",
+    "moderate": "moderate",
+    "descriptive": "descriptive",
+    "unknown": "no exact birth"
+  },
+  "claim": {
+    "strong": "This line from {{year}} ({{file}}:{{line}}) – since then {{n}} bug fixes had to change code on both sides of it: {{rrBefore}}× as often as before and {{rrControl}}× as often as in comparable files.",
+    "moderate": "Since {{date}}, {{n}} bug fixes had to change code on both sides of this {{kind}} – more often than before or than in comparable files.",
+    "descriptive": "Since {{date}}, {{n}} of {{fixes}} bug fixes on these files changed code on both sides of this {{kind}}.",
+    "unknown": "Exists since at least {{date}}."
+  },
+  "detail": {
+    "close": "Close",
+    "firstAppeared": "First appeared",
+    "currentShape": "Current shape since",
+    "sameShape": "Unchanged since it first appeared.",
+    "growth": "Growth",
+    "growthStep": "{{before}} → {{after}} nodes",
+    "rates": "Boundary bug fixes per 100 file-months",
+    "before": "Before",
+    "after": "Since birth",
+    "control": "Comparable files",
+    "exposure": "{{months}} file-months",
+    "notAvailable": "not available",
+    "fixes": "Bug fixes since the birth",
+    "noFixes": "No bug fix touched these files since the birth.",
+    "boundary": "both sides",
+    "sides": "Sides",
+    "openFinding": "Open finding"
+  },
+  "certificate": {
+    "status": {
+      "exact": "exact",
+      "window": "time window",
+      "predates_history": "older than the analysed history",
+      "not_applicable": "not applicable",
+      "unknown": "not determinable"
+    },
+    "confidence": {
+      "low": "low confidence",
+      "medium": "medium confidence",
+      "high": "high confidence"
+    },
+    "between": "between {{from}} and {{to}}",
+    "pr": "PR #{{number}}"
+  },
+  "drawer": {
+    "title": "Erosion",
+    "line_one": "{{count}} bug fix across this boundary since {{date}}",
+    "line_other": "{{count}} bug fixes across this boundary since {{date}}",
+    "since": "Exists since at least {{date}}",
+    "open": "Open in erosion forensics"
+  }
+}

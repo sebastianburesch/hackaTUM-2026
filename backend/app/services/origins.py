@@ -41,6 +41,27 @@ class OriginService:
         self._cache: OrderedDict[tuple[str, str], FindingOrigin] = OrderedDict()
         self._lock = Lock()
 
+    def context_for(self, analysis: AnalysisRecord, fingerprint: str) -> OriginContext:
+        """The trace inputs of one finding (shared with the erosion forensics, CCR-0142)."""
+        if analysis.kind != "repo":
+            raise ValidationFailed("finding origins are available for repository analyses", "analysisId")
+        found = self._findings.get(analysis.id, fingerprint)
+        if found is None:
+            raise NotFound(f"finding {fingerprint}")
+        _, finding = found
+        reader = StoredAnalysisReader(self._index, self._store, analysis.id, head_snapshot_of(analysis))
+        step_id = _producing_step(reader, fingerprint)
+        commits = reader.maybe("history.commits", CommitLog)
+        return OriginContext(
+            finding=finding,
+            step_id=step_id,
+            snapshots=_snapshots(reader, commits),
+            finding_at=_finding_lookup(reader, step_id, fingerprint),
+            commits=commits,
+            git=self._git_for(analysis),
+            links=self._links_for(analysis),
+        )
+
     def origin(self, analysis: AnalysisRecord, fingerprint: str) -> FindingOrigin:
         if analysis.kind != "repo":
             raise ValidationFailed("finding origins are available for repository analyses", "analysisId")
@@ -49,24 +70,7 @@ class OriginService:
             if key in self._cache:
                 self._cache.move_to_end(key)
                 return self._cache[key]
-        found = self._findings.get(analysis.id, fingerprint)
-        if found is None:
-            raise NotFound(f"finding {fingerprint}")
-        _, finding = found
-        reader = StoredAnalysisReader(self._index, self._store, analysis.id, head_snapshot_of(analysis))
-        step_id = _producing_step(reader, fingerprint)
-        commits = reader.maybe("history.commits", CommitLog)
-        result = trace(
-            OriginContext(
-                finding=finding,
-                step_id=step_id,
-                snapshots=_snapshots(reader, commits),
-                finding_at=_finding_lookup(reader, step_id, fingerprint),
-                commits=commits,
-                git=self._git_for(analysis),
-                links=self._links_for(analysis),
-            )
-        )
+        result = trace(self.context_for(analysis, fingerprint))
         with self._lock:
             self._cache[key] = result
             while len(self._cache) > CACHE_SIZE:

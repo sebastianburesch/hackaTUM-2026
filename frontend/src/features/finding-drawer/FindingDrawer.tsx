@@ -97,7 +97,7 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
         {!first ? <p className="text-small text-fg-secondary">{t("noCode")}</p> : null}
         <div className="space-y-3">
           {visible.map((snippet) => (
-            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [])} settingsHref={base ? `${base}/settings` : "/settings"} />
+            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [], ctx?.projectId)} settingsHref={base ? `${base}/settings` : "/settings"} />
           ))}
         </div>
         {extraOccurrences > 0 ? (

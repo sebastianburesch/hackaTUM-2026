@@ -159,9 +159,9 @@
   source: "heuristic:be-21"
 - id: grading.truck_factor
   module: be-21
-  name: Truck factor
+  name: Key developers
   one_liner: How many people could drop out before knowledge is lost?
-  definition: Truck factor after Avelino et al. 2016 (knowledge.summary).
+  definition: Key-developer count ("truck factor" after Avelino et al. 2016, knowledge.summary).
   unit: authors
   direction: higher_is_better
   levels:

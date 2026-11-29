@@ -15,7 +15,7 @@ import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 // --- Button ------------------------------------------------------------------------------------------------
-const buttonVariants = cva(
+export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none",
   {
     variants: {
@@ -41,8 +41,25 @@ export function Button({ className, variant, size, asChild = false, type = "butt
   return <Comp type={asChild ? undefined : type} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
 
+// --- Card --------------------------------------------------------------------------------------------------
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("rounded-lg border border-border bg-surface shadow-xs", className)} {...props} />;
+}
+export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("flex flex-col gap-1 p-5 pb-3", className)} {...props} />;
+}
+export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
+  return <h3 className={cn("text-h3 text-fg", className)} {...props} />;
+}
+export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={cn("text-small text-fg-secondary", className)} {...props} />;
+}
+export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("p-5 pt-0", className)} {...props} />;
+}
+
 // --- Badge -------------------------------------------------------------------------------------------------
-const badgeVariants = cva(
+export const badgeVariants = cva(
   "inline-flex h-6 items-center gap-1 rounded-md border px-2 text-caption font-medium whitespace-nowrap [&_svg]:size-3.5",
   {
     variants: {
@@ -79,9 +96,12 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
     />
   );
 }
+export function TabsContent({ className, ...props }: ComponentProps<typeof TabsPrimitive.Content>) {
+  return <TabsPrimitive.Content className={cn("mt-4 focus-visible:outline-none", className)} {...props} />;
+}
 
 // --- Select ------------------------------------------------------------------------------------------------
-interface SelectOption {
+export interface SelectOption {
   value: string;
   label: ReactNode;
 }
@@ -120,7 +140,7 @@ export function Select({ value, onValueChange, options, label, className }: { va
   );
 }
 
-// --- Progress, Switch, Input -------------------------------------------------------------------------------
+// --- Progress, Switch, Input, Skeleton ---------------------------------------------------------
 export function Progress({ value, className, indicatorClassName, label }: { value: number; className?: string; indicatorClassName?: string; label?: string }) {
   const clamped = Math.max(0, Math.min(100, value));
   return (
@@ -144,6 +164,7 @@ export function Switch({ checked, onCheckedChange, label, className }: { checked
     </label>
   );
 }
+
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn("h-9 w-full rounded-md border border-border bg-surface px-3 text-small text-fg shadow-xs placeholder:text-fg-secondary", className)} {...props} />;

@@ -9,7 +9,7 @@ import { cn } from "../../lib/cn";
 import { useAnalysisEvents } from "../../lib/events";
 import { formatDuration, formatPercent, shortSha } from "../../lib/format";
 import { useAnalysis, useProjects } from "../../lib/queries";
-import { Badge, Button, Card, ErrorState, LiveDot, LoadingState, PageHeader, ScoreBadge, Skeleton, Spinner, ui } from "../../ui";
+import { Badge, Button, Card, ErrorState, LiveDot, LoadingState, PageHeader, Skeleton, Spinner, ui } from "../../ui";
 import { buildRunModel, type RunModel, type StageState, type StepState } from "./progress";
 
 type Job = Schemas["JobOut"];
@@ -120,15 +120,13 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
 
       <StepList steps={model.steps.filter((s) => s.stage === shown)} stage={shown} counts={model.stages[shown - 1]?.counts ?? {}} />
 
-      {(model.partialStage > 0 || status === "succeeded") && primary ? <Preview summary={analysis.data?.summary ?? null} ready={status === "succeeded"} /> : null}
-
       {error ? <ErrorDetails error={error} /> : null}
       {finished === "failed" && !error ? <p className="text-small text-danger-text">{t("failedGeneric")}</p> : null}
     </Card>
   );
 }
 
-const FINISHED_STEP = new Set(["succeeded", "cached", "skipped", "not_applicable", "failed"]);
+const FINISHED_STEP = new Set(["succeeded", "cached", "stubbed", "skipped", "not_applicable", "failed"]);
 /** Status next to the run title: live dot while running, plain icon once finished. */
 function RunStatus({ status }: { status: string }) {
   const { t } = useTranslation("run");
@@ -251,30 +249,6 @@ function StepList({ steps, stage, counts }: { steps: ReturnType<typeof buildRunM
         </li>
       ))}
     </ul>
-  );
-}
-
-function Preview({ summary, ready }: { summary: Record<string, unknown> | null; ready: boolean }) {
-  const { t } = useTranslation("run");
-  const score = (summary?.score as number | undefined) ?? null;
-  const dims = (summary?.dimensionScores ?? summary?.dimension_scores ?? {}) as Record<string, number | null>;
-  return (
-    <section aria-label={t("preview")} className="rounded-md border border-dashed border-border p-4">
-      <p className="mb-3 text-overline uppercase text-fg-secondary">{t("preview")}</p>
-      <div className="flex items-center gap-4">
-        {ready && score !== null ? <ScoreBadge score={score} size="lg" /> : <Skeleton className="size-14" />}
-        <div className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-6">
-          {ready && Object.keys(dims).length
-            ? Object.entries(dims).map(([dim, g]) => (
-                <div key={dim} className="flex items-center gap-2 text-caption text-fg-secondary">
-                  <ScoreBadge score={g} size="sm" />
-                  {t(`common:dimension.${dim}`)}
-                </div>
-              ))
-            : Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-7" />)}
-        </div>
-      </div>
-    </section>
   );
 }
 

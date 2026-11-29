@@ -16,7 +16,6 @@
   "snapshot": "Snapshot {{index}}/{{total}}",
   "cacheHit": "Cache hit rate {{rate}}",
   "noSteps": "No steps in stage {{stage}} yet.",
-  "preview": "Overview preview",
   "details": "Technical details",
   "failedGeneric": "The analysis failed.",
   "currentStage": "Stage {{stage}} of {{total}} · {{name}}",

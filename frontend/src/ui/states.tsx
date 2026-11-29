@@ -1,11 +1,11 @@
 /** Empty, loading and error states – every view has them, never an empty area (Abschnitt 28.13). */
-import { AlertTriangle, Inbox } from "lucide-react";
+import { AlertTriangle, Hammer, Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../lib/api";
 import { cn } from "../lib/cn";
-import { Button, Skeleton } from "./primitives";
+import { Button, Card, Skeleton } from "./primitives";
 
 export function EmptyState({ title, body, action, icon }: { title?: ReactNode; body?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   const { t } = useTranslation();
@@ -44,6 +44,20 @@ export function LoadingState({ rows = 3 }: { rows?: number }) {
       {Array.from({ length: rows }, (_, i) => (
         <Skeleton key={i} className="h-16 w-full" />
       ))}
+    </div>
+  );
+}
+
+/** Placeholder every feature shows until its module delivers the real page ("Wird gebaut", Abschnitt 17.3). */
+export function FeaturePlaceholder({ module, title, children }: { module: string; title: ReactNode; children?: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-4">
+      <PageHeader title={title} />
+      <Card>
+        <EmptyState icon={<Hammer aria-hidden className="size-6" />} title={t("placeholder.title")} body={t("placeholder.body", { module: module.toUpperCase() })} />
+        {children}
+      </Card>
     </div>
   );
 }

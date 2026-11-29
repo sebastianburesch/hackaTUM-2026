@@ -83,10 +83,9 @@ export function buildRunModel(
   const raw = [1, 2, 3, 4, 5, 6, 7].map((stage) => {
     const persisted = stageCounts.find((s) => s.stage === stage)?.counts ?? {};
     const live = [...steps.values()].filter((s) => s.stage === stage);
-    const counts: Record<string, number> = { ...persisted };
     // Persisted counts sum up every snapshot run; prefer the HEAD steps seen live.
+    const counts: Record<string, number> = steps.size > 0 ? {} : { ...persisted };
     if (steps.size > 0) {
-      for (const k of Object.keys(counts)) delete counts[k];
       for (const s of live) counts[s.state] = (counts[s.state] ?? 0) + 1;
     }
     const started = live.length > 0 || Object.values(counts).some((n) => n > 0);

@@ -1,41 +1,45 @@
 {
-  "title": "Team & care",
-  "subtitle": "Knowledge distribution, truck factor and the state of care of the codebase",
+  "title": "Team & Knowledge",
+  "subtitle": "How knowledge of the code is distributed across the developers and where it depends on single people",
   "none": "Nothing found.",
   "kpi": {
-    "truckFactor": "Truck factor",
-    "truckFactorHint": "How many people would have to leave before knowledge is lost",
-    "risky": "Modules with truck factor 1",
+    "truckFactor": "Key developers",
+    "truckFactorHint": "Minimum number of developers whose departure would leave more than half of the files without an active expert",
+    "risky": "Modules depending on one developer",
     "riskyHint": "of {{total}} modules",
+    "orphaned": "Hotspots without active owner",
+    "orphanedHint": "Frequently changed files whose experts are no longer active",
     "congruence": "Socio-technical congruence",
-    "congruenceHint": "Proxy – see note below"
+    "congruenceHint": "How well collaboration matches code dependencies (proxy – see note below)"
   },
   "map": {
-    "subtitle": "Red = truck factor 1, yellow = 2, green = higher"
+    "title": "Knowledge distribution",
+    "subtitle": "Key developers per module – 1 means the module depends on a single developer",
+    "tf": "{{tf}} key developers"
   },
   "islands": {
-    "title": "Knowledge islands",
-    "hint": "Code only one person knows"
+    "title": "Single-owner code",
+    "hint": "Files that only one developer knows"
   },
   "modules": {
     "title": "Knowledge per module",
     "module": "Module",
-    "truckFactor": "Truck factor",
+    "truckFactor": "Key developers",
     "authors": "Authors",
     "topShare": "Main author share",
     "loss": "Knowledge loss"
   },
   "orphaned": {
-    "title": "Orphaned hotspots",
-    "hint": "Changed often, main authors no longer active"
+    "title": "Hotspots without active owner",
+    "hint": "Changed often, but the main authors are no longer active"
   },
   "cooks": {
-    "title": "Many cooks",
-    "hint": "Files with very many authors"
+    "title": "Fragmented ownership",
+    "hint": "Files with very many occasional authors (each below 5% of the changes)"
   },
   "conway": {
-    "title": "Conway gaps",
-    "hint": "Dependent modules whose teams rarely work together (proxy)"
+    "title": "Team–architecture misalignment",
+    "hint": "Dependent modules whose developers rarely work together (proxy)"
   },
   "privacy": "Authors are only analysed pseudonymised, never with an e-mail address."
 }
