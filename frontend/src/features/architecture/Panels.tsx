@@ -27,7 +27,7 @@ export function LayersPanel({ layers }: { layers: LayersView }) {
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {band.modules.map((m) => (
-                <button key={m} type="button" onClick={() => drawer.openEntity(m)} className="rounded-xs bg-chip px-2 py-0.5 text-caption text-fg hover:underline">
+                <button key={m} type="button" onClick={() => drawer.openEntity(m)} className="rounded-xs bg-chip px-2 py-0.5 text-caption text-fg transition-colors hover:bg-border">
                   {shortLabel(m)}
                 </button>
               ))}
@@ -38,7 +38,7 @@ export function LayersPanel({ layers }: { layers: LayersView }) {
       {layers.violationFindingFingerprints.length ? (
         <div className="mt-3 flex flex-wrap gap-2">
           {layers.violationFindingFingerprints.map((fp, i) => (
-            <button key={fp} type="button" onClick={() => drawer.openFinding(fp)} className="text-caption text-link hover:underline">
+            <button key={fp} type="button" onClick={() => drawer.openFinding(fp)} className="text-caption text-link link-action">
               {t("layers.violationLink", { n: i + 1 })}
             </button>
           ))}

@@ -26,9 +26,9 @@ function NavItem({ label, href, icon: Icon, active }: { label: string; href: str
         active ? "bg-nav-active font-medium text-fg" : "text-nav-fg hover:bg-nav-hover hover:text-fg",
       )}
     >
-      <Icon aria-hidden strokeWidth={1.75} className={cn("size-[18px] shrink-0", active ? "text-fg" : "text-nav-muted")} />
+      <Icon aria-hidden strokeWidth={1.75} className={cn("size-[18px] shrink-0", active ? "text-brand-700" : "text-nav-muted")} />
       <span className="flex-1">{label}</span>
-      {active ? <span aria-hidden className="size-1.5 rounded-full bg-fg" /> : null}
+      {active ? <span aria-hidden className="size-1.5 rounded-full bg-brand-700" /> : null}
     </Link>
   );
 }

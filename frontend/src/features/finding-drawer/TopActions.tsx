@@ -91,7 +91,7 @@ export function TopActions({ analysisId, findings }: { analysisId: string; findi
                           const f = byFp.get(fp);
                           return (
                             <li key={fp}>
-                              <button type="button" onClick={() => drawer.openFinding(fp)} className="text-left text-small text-link hover:underline">
+                              <button type="button" onClick={() => drawer.openFinding(fp)} className="text-left text-small text-link link-action">
                                 {f ? `${f.ruleId} · ${f.title}` : fp}
                               </button>
                               {f?.primarySpan ? <span className="ml-2 font-mono text-caption text-fg-secondary">{f.primarySpan.path}</span> : null}

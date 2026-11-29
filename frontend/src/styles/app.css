@@ -70,6 +70,41 @@
     background: var(--code-highlight);
   }
 
+  /* Moving highlight over a running progress fill. */
+  .progress-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    animation: progress-shimmer 1.6s ease-in-out infinite;
+  }
+
+  @keyframes progress-shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Inline text action (open entity, finding, commit…): button-style hover instead of an underline. */
+  .link-action {
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 150ms, color 150ms;
+  }
+
+  .link-action:hover:not(:disabled) {
+    background: var(--chip);
+  }
+
   .card {
     background: var(--surface);
     border: 1px solid var(--border);

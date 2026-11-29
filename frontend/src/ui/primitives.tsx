@@ -4,7 +4,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { cn } from "../lib/cn";
 import { Badge as ShadBadge, Button as ShadButton, Switch, type ButtonProps as ShadButtonProps } from "./shadcn";
 
-const VARIANT = { primary: "primary", brand: "brand", secondary: "secondary", ghost: "link", outline: "outline", plain: "ghost" } as const;
+const VARIANT = { primary: "primary", brand: "brand", secondary: "secondary", ghost: "ghost", outline: "outline", plain: "ghost" } as const;
 
 export interface ButtonProps extends Omit<ShadButtonProps, "variant" | "size"> {
   variant?: keyof typeof VARIANT;

@@ -163,7 +163,7 @@ function VerdictCard({ data }: { data: Comparison }) {
           ) : null}
           {!data.verdict.significant ? <Badge tone="neutral">within noise</Badge> : null}
           {data.compareUrl ? (
-            <a href={data.compareUrl} target="_blank" rel="noreferrer noopener" className="text-small text-link hover:underline">
+            <a href={data.compareUrl} target="_blank" rel="noreferrer noopener" className="text-small text-link link-action">
               View diff on the hosting provider
             </a>
           ) : null}
@@ -223,7 +223,7 @@ function FindingsCard({ data }: { data: Comparison }) {
             <ul className="divide-y divide-border">
               {items.slice(current * 8, (current + 1) * 8).map((f) => (
                 <li key={`${f.status}:${f.fingerprint}`} className="py-1.5">
-                  <button type="button" disabled={f.status === "resolved"} onClick={() => drawer.openFinding(f.fingerprint)} className="w-full text-left text-small enabled:hover:underline">
+                  <button type="button" disabled={f.status === "resolved"} onClick={() => drawer.openFinding(f.fingerprint)} className="link-action w-full text-left text-small">
                     <span className="font-mono text-caption text-fg-secondary">{f.ruleId}</span> <span className={f.status === "resolved" ? "text-fg line-through" : "text-link"}>{f.title}</span>
                     {f.severity ? <span className="ml-2 text-caption text-fg-secondary">{f.severity}</span> : null}
                   </button>
