@@ -6,9 +6,9 @@ version: 1
 pipeline_version: "2.0.0"
 snapshots:
   strategy: adaptive_first_parent    # whole history, adaptive grid, at most max_snapshots points [POC]
-  max_snapshots: 12                  # fewer historic snapshots: phase B dominates the run time
-  baseline_months: 12                # baseline = quarterly points in the year before the cutoff [POC]
-  baseline_step_months: 3
+  max_snapshots: 6                   # historic snapshots besides HEAD: per-snapshot steps dominate the run time
+  baseline_months: 12                # baseline = half-yearly points in the year before the cutoff [POC]
+  baseline_step_months: 6            # 2 baselines + the cutoff commit ≥ drift's min_baseline_points (2)
   include_tags: true
   pinned_dates: ["2025-03-01"]       # the last commit BEFORE this date is always included (bonus)
 history:

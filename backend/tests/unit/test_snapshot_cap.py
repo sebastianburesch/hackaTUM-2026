@@ -21,4 +21,5 @@ def test_cap_keeps_pinned_and_spreads_the_rest() -> None:
 def test_global_snapshot_config_reaches_the_step() -> None:
     config = load_pipeline_config(Path(__file__).parents[2] / "pipeline.yaml")
     params = config.step_params("repository.snapshots")
-    assert params["max_snapshots"] == config.snapshots.max_snapshots == 12
+    assert params["max_snapshots"] == config.snapshots.max_snapshots == 6
+    assert params["baseline_step_months"] == 6
