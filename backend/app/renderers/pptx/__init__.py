@@ -4,10 +4,7 @@
 natively editable PPTX. Layouts are looked up by name in ``template.pptx`` (``make pptx-template``); colours come
 only from ``pptx-theme.json``. python-pptx is imported lazily (worker image only, ``analysis`` extra)."""
 
-from app.contracts.plugins import Renderer
 from app.renderers.pptx.context import DeckContext
 from app.renderers.pptx.renderer import PptxRenderer
 
-RENDERERS: tuple[Renderer, ...] = (PptxRenderer(),)
-
-__all__ = ["RENDERERS", "DeckContext", "PptxRenderer"]
+__all__ = ["DeckContext", "PptxRenderer"]

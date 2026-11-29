@@ -8,7 +8,7 @@ import { Skeleton } from "../../ui";
 
 type EntityDetail = Schemas["EntityDetailOut"];
 
-export function useEntity(analysisId: string, entityId: string | null | undefined) {
+function useEntity(analysisId: string, entityId: string | null | undefined) {
   return useQuery({
     queryKey: ["entity", analysisId, entityId],
     queryFn: () => apiGet<EntityDetail>(`/analyses/${analysisId}/entities/${encodeURIComponent(entityId ?? "")}`),

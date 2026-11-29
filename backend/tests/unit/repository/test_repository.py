@@ -101,7 +101,7 @@ def test_inventory_does_not_follow_symlinks_or_gitlinks(git_factory, tmp_path):
 def test_profile_recognizes_layered_java(git_factory, tmp_path):
     result = run_step(Profile(), git_factory["layered-java"], tmp_path)["repo.profile"]
     assert isinstance(result, RepoProfile)
-    assert result.has_language("java")
+    assert any(entry.language == "java" and entry.files > 0 for entry in result.languages)
     assert result.build_systems == ("maven",)
     assert "src/main/java" in {subsystem.root for subsystem in result.subsystems}
 

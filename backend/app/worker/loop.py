@@ -13,6 +13,7 @@ import structlog
 
 from app.bootstrap import Backend
 from app.ports.metadata import JobRecord
+from app.ports.services import ProgressEvent
 from app.worker.context import (
     HandlerEnv,
     HandlerResult,
@@ -21,7 +22,6 @@ from app.worker.context import (
     PermanentJobError,
     ShutdownRequested,
 )
-from app.worker.handlers.common import event
 
 log = structlog.get_logger("worker")
 
@@ -149,7 +149,7 @@ class Worker:
                 "job_id": job_id,
             }
             meta.analyses.set_status(analysis.id, "failed", detail)
-            self.backend.progress.emit(event(analysis.id, "failed", detail))
+            self.backend.progress.emit(ProgressEvent(analysis.id, "failed", dict(detail)))
             log.warning("analysis_failed", analysis_id=analysis.id, job_id=job_id, reason=detail["reason"])
         except Exception:
             log.exception("finalize_failed", job_id=job_id)

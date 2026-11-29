@@ -4,7 +4,7 @@ import dataclasses
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from app.contracts.steps import SYSTEM_MERGED_KEYS
+from app.contracts.artifacts import SYSTEM_MERGED_KEYS
 from app.domain.ids import endpoint_id, topic_id
 from app.domain.models.common import CodeSpan
 from app.domain.models.contracts import (

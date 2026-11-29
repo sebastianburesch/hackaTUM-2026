@@ -13,6 +13,7 @@ not listed in ``keys`` raises ``UndeclaredInput`` exactly like in the pipeline. 
 import tempfile
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
 import structlog
@@ -20,10 +21,10 @@ from pydantic import BaseModel
 
 from app.adapters.filesystem.cas import FilesystemArtifactStore, FilesystemBlobCache
 from app.adapters.links.providers import RepoLinkProvider, RepoLocation
-from app.adapters.llm.null import NullLlmClient
+from app.adapters.llm.client import NullLlmClient
 from app.adapters.memory.metadata import memory_metadata
 from app.adapters.progress import BroadcastProgress
-from app.contracts.artifacts import Key, producer_of
+from app.contracts.artifacts import Key
 from app.domain.determinism import HeadClock, step_seed
 from app.domain.models.history import RepoHead
 from app.domain.models.timeline import SnapshotRef
@@ -31,16 +32,29 @@ from app.pipeline.artifacts import RunArtifacts, ScopedReader
 from app.pipeline.context import AnalysisRef, RunInfo, StepContext
 from app.pipeline.findings import FindingBuilderFactory
 from app.pipeline.language import LanguageRegistry
+from app.pipeline.registry import StepRegistry
 from app.pipeline.rules import load_non_production_filter, load_rule_catalog
 from app.pipeline.step import PipelineStep
-from app.pipeline.stubs import FixtureSource
 from app.ports.services import DataSnapshot, DataUnavailable
 from app.ports.tools import ToolInvocation, ToolName, ToolNotAvailable, ToolOutput, ToolRunner
+from app.steps import all_steps
+from tests.fixtures.artifact_source import FixtureSource
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 FIXTURE_ARTIFACTS = BACKEND_DIR / "tests" / "fixtures" / "artifacts"
 RULES_DIR = BACKEND_DIR / "rules"
 FIXTURE_SETS = ("layered-java", "fullstack-backend", "fullstack-frontend", "fullstack-system")
+
+
+@cache
+def step_registry() -> StepRegistry:
+    """The registry of all real steps (validated once per test session)."""
+    return StepRegistry(all_steps())
+
+
+def producer_of(key: str, kind: str) -> str:
+    """Step ID that produces ``key`` in analyses of ``kind`` (derived from the step classes)."""
+    return step_registry().producer_of(key, kind)
 
 
 class NoTools:
@@ -137,7 +151,6 @@ def make_context(
         log=structlog.get_logger("test"),
         run=RunInfo(
             coverage_notes=(),
-            stubbed_keys=(),
             tool_versions={},
             pipeline_version="2.0.0",
             product_name="RepoMonitor",

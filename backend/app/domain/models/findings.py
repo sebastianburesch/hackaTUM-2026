@@ -9,8 +9,6 @@ from app.domain.models.facts import Fact
 from app.domain.models.measures import MeasureAction
 from app.domain.models.scores import GradeImpact
 
-FINGERPRINT_LEN = 16
-
 
 class FixSuggestion(Model):
     pattern: NonEmptyStr

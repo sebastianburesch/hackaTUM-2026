@@ -1,2 +1,0 @@
-# The worker uses the Java grammar bundled in the hash-locked analysis extra.
-RUN uv sync --frozen --no-dev --extra analysis

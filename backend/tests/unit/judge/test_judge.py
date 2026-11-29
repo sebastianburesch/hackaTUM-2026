@@ -12,10 +12,8 @@ from typing import Any
 from pydantic import BaseModel
 
 from app.adapters.llm.anthropic import AnthropicClient
-from app.adapters.llm.factory import create_llm_client
-from app.adapters.llm.governed import GovernedLlmClient
+from app.adapters.llm.client import GovernedLlmClient, NullLlmClient, create_llm_client
 from app.adapters.llm.mock import MockLlmClient, default_response
-from app.adapters.llm.null import NullLlmClient
 from app.adapters.memory.metadata import memory_metadata
 from app.domain.models.common import Provenance
 from app.domain.models.llm import (
@@ -29,6 +27,7 @@ from app.domain.models.llm import (
 from app.domain.models.views import LlmUsageView
 from app.pipeline.step import NoParams, PipelineStep, StepParams
 from app.ports.services import LlmClient
+from app.settings import Settings
 from app.steps.judge.llm import JudgeLlmParams, JudgeLlmStep
 from app.steps.judge.module_labels import JudgeModuleLabelsStep, ModuleLabelParams
 from app.steps.judge.packets import JudgePacketsStep, PacketParams
@@ -61,9 +60,7 @@ def chain(
 
 
 def test_without_key_text_blocks_and_previews(tmp_path: Path) -> None:
-    assert isinstance(
-        create_llm_client("anthropic", {"model": None, "base_url": None, "api_key": ""}), NullLlmClient
-    )
+    assert isinstance(create_llm_client(Settings(llm_provider="anthropic", llm_api_key="")), NullLlmClient)
     out = chain(tmp_path, NullLlmClient())
     candidates = out["judge.candidates"]
     packets = out["judge.packets"]
@@ -82,7 +79,10 @@ def test_without_key_text_blocks_and_previews(tmp_path: Path) -> None:
     assert [p.fingerprint for p in previews.previews] == list(candidates.fingerprints)
     first = previews.previews[0]
     assert first.model == "claude-opus-5-5" and first.estimated_cost_eur > 0
-    assert first.request["system"].startswith("You are a software architecture reviewer") and "packet" in first.request["data"]
+    assert (
+        first.request["system"].startswith("You are a software architecture reviewer")
+        and "packet" in first.request["data"]
+    )
     assert not usage.usage.enabled and usage.usage.calls == 0
     assert usage.usage.preview_estimated_cost_eur > 0
 
@@ -151,7 +151,9 @@ def test_anthropic_adapter_with_recorded_response() -> None:
         sent.update(url=url, headers=dict(headers), body=json.loads(body))
         return 200, json.dumps(recorded).encode()
 
-    client = create_llm_client("anthropic", {"api_key": "test-key", "transport": transport, "model": None})
+    client = create_llm_client(
+        Settings(llm_provider="anthropic", llm_api_key="test-key"), transport=transport
+    )
     assert (
         isinstance(client, GovernedLlmClient) and client.model_for("finding_judgement") == "claude-opus-5-5"
     )

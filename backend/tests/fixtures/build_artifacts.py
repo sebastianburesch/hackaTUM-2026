@@ -26,8 +26,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from app.adapters.links.providers import RepoLinkProvider, RepoLocation
-from app.contracts.artifacts import Key
-from app.contracts.steps import STEP_SPEC_BY_ID, STEP_SPECS, SYSTEM_MERGED_KEYS
+from app.contracts.artifacts import SYSTEM_MERGED_KEYS, Key
 from app.domain.algorithms import community, ownership, stats
 from app.domain.algorithms import graph as galg
 from app.domain.algorithms.ranks import RankItem, bundle_by_node, diversify
@@ -219,8 +218,9 @@ from app.domain.priority import PriorityInput, finding_priority
 from app.pipeline.config import load_pipeline_config
 from app.pipeline.findings import FindingBuilderFactory, production_weight_for
 from app.pipeline.rules import load_non_production_filter, load_rule_catalog
-from app.pipeline.stubs import key_to_filename
+from app.steps import all_steps
 from app.steps.parse_core.text import tokenize
+from tests.fixtures.artifact_source import key_to_filename
 from tests.fixtures.fixture_facts import FileFacts, RepoFacts, load_repo
 from tests.fixtures.make_repos import all_specs as all_repo_specs
 from tests.fixtures.make_repos import build_repo
@@ -232,6 +232,8 @@ CUTOFF = datetime(2025, 3, 1, tzinfo=UTC)
 CATALOG = load_rule_catalog(BACKEND / "rules")
 FILTER = load_non_production_filter(BACKEND / "rules")
 CONFIG = load_pipeline_config(BACKEND / "pipeline.yaml")
+STEPS = all_steps()
+STEP_BY_ID = {step.id: step for step in STEPS}
 
 SETS: dict[str, tuple[tuple[str, str], ...]] = {
     "layered-java": (("", "layered-java"),),
@@ -284,14 +286,14 @@ GRADE_LABELS = {
 
 def source(step_id: str, tool: str | None = None) -> SourceRef:
     return SourceRef(
-        step_id=step_id, step_version=FIXTURE_VERSION, module_id=STEP_SPEC_BY_ID[step_id].module_id, tool=tool
+        step_id=step_id, step_version=FIXTURE_VERSION, module_id=STEP_BY_ID[step_id].module_id, tool=tool
     )
 
 
 class _Step:
     def __init__(self, step_id: str) -> None:
         self.id = step_id
-        self.module_id = STEP_SPEC_BY_ID[step_id].module_id
+        self.module_id = STEP_BY_ID[step_id].module_id
 
 
 def tiny_png(width: int = 2, height: int = 2) -> bytes:
@@ -1938,7 +1940,7 @@ class SetBuilder:
         if self.system:
             self.out = {k: m for k, m in self.out.items()}
         per_step = self.findings()
-        for spec in STEP_SPECS:
+        for spec in STEPS:
             if self.kind not in spec.analysis_kinds:
                 continue
             for key in spec.provides:
@@ -1986,7 +1988,7 @@ class SetBuilder:
             rows["analyze.cohesion"] = [
                 ("lcom4", symbol_id("java", "de.example.shop.customer.CustomerService"), 2.0)
             ]
-        for spec in STEP_SPECS:
+        for spec in STEPS:
             if self.kind not in spec.analysis_kinds:
                 continue
             for key in spec.provides:
@@ -2987,7 +2989,7 @@ class SetBuilder:
 def expected_keys(kind: str) -> set[str]:
     """Exact catalog keys a fixture set must contain (patterns excluded)."""
     keys = set()
-    for spec in STEP_SPECS:
+    for spec in STEPS:
         if kind not in spec.analysis_kinds:
             continue
         keys.update(k for k in spec.provides if "*" not in k)

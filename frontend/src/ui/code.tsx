@@ -10,7 +10,7 @@ import { cn } from "../lib/cn";
 
 const LANGUAGES: Record<string, string> = { java: "java", typescript: "typescript", javascript: "javascript", python: "python", go: "go", kotlin: "kotlin", yaml: "yaml", json: "json", xml: "xml" };
 
-export interface CodeExcerptProps {
+interface CodeExcerptProps {
   path: string;
   content: string;
   firstLine: number;

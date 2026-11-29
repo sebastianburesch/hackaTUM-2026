@@ -25,14 +25,14 @@ export interface RepoLocation {
 }
 
 /** Permalink to the file at the analysed commit (GitHub/GitLab style URLs). */
-export function permalink(location: RepoLocation | undefined, sha: string, path: string, start?: number, end?: number): string | null {
+function permalink(location: RepoLocation | undefined, sha: string, path: string, start?: number, end?: number): string | null {
   if (!location) return null;
   const lines = start ? (location.host.includes("gitlab") ? `#L${start}${end ? `-${end}` : ""}` : `#L${start}${end && end !== start ? `-L${end}` : ""}`) : "";
   const blob = location.host.includes("gitlab") ? "-/blob" : "blob";
   return `https://${location.host}/${location.owner}/${location.repo}/${blob}/${sha}/${path}${lines}`;
 }
 
-export function CodeViewer({
+function CodeViewer({
   analysisId,
   path,
   repo = "",

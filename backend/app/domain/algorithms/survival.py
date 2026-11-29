@@ -1,5 +1,5 @@
-"""Survival analysis (Abschnitt 15, BE-14/BE-26): Kaplan-Meier with right censoring (Kaplan & Meier 1958),
-life table and the log-rank test (Mantel 1966)."""
+"""Survival analysis (Abschnitt 15, BE-14/BE-26): Kaplan-Meier with right censoring (Kaplan & Meier 1958)
+and the log-rank test (Mantel 1966)."""
 
 import math
 from collections.abc import Sequence
@@ -57,41 +57,6 @@ def median_survival(curve: Sequence[KmPoint]) -> float | None:
         if point.survival <= 0.5:
             return point.time
     return None
-
-
-@dataclass(frozen=True)
-class LifeTableRow:
-    start: float
-    end: float
-    at_risk: int
-    events: int
-    censored: int
-    survival: float
-
-
-def life_table(durations: Sequence[float], events: Sequence[bool], interval: float) -> list[LifeTableRow]:
-    """Actuarial life table with the usual half-interval adjustment for censored observations."""
-    _validate(durations, events)
-    if interval <= 0:
-        raise ValueError("interval must be > 0")
-    if not durations:
-        return []
-    rows: list[LifeTableRow] = []
-    survival = 1.0
-    remaining = list(zip(durations, events, strict=True))
-    start = 0.0
-    while remaining:
-        end = start + interval
-        died = sum(1 for d, e in remaining if d < end and e)
-        censored = sum(1 for d, e in remaining if d < end and not e)
-        at_risk = len(remaining)
-        effective = at_risk - censored / 2
-        if effective > 0:
-            survival *= 1 - died / effective
-        rows.append(LifeTableRow(start, end, at_risk, died, censored, survival))
-        remaining = [(d, e) for d, e in remaining if d >= end]
-        start = end
-    return rows
 
 
 @dataclass(frozen=True)

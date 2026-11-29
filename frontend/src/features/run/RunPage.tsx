@@ -75,7 +75,6 @@ const stepTone: Record<StepState, "info" | "success" | "neutral" | "warning" | "
   running: "info",
   succeeded: "success",
   cached: "neutral",
-  stubbed: "warning",
   skipped: "neutral",
   not_applicable: "neutral",
   failed: "danger",

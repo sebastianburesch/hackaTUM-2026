@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from fastapi import APIRouter, status
 from fastapi.responses import Response
 
-from app.api.deps import BackendDep
+from app.api.deps import BackendDep, Problem
 from app.api.dto import (
     CompareExportIn,
     ExportIn,
@@ -15,7 +15,6 @@ from app.api.dto import (
     LlmUsageOut,
     VersionOut,
 )
-from app.api.problems import Problem
 from app.domain.models.common import PRODUCT_NAME
 from app.ports.tools import ToolName
 
@@ -127,6 +126,5 @@ def version(backend: BackendDep) -> VersionOut:
         config_hash=backend.config_hash,
         rules_version=backend.rules.version,
         real_steps=list(backend.registry.real_step_ids),
-        stub_fixture=backend.config.stub_fixture,
         tool_versions={t.value: v for t in ToolName if (v := backend.tools.version(t)) is not None},
     )

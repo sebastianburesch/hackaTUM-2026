@@ -25,7 +25,6 @@
     "subtitle": "Nodes = repositories (size = lines of code), edges = connections by kind",
     "pick": "Click a connection to see the individual contracts with code lines.",
     "noConnections": "No connections between the repositories.",
-    "grade": "Grade {{grade}}",
     "dashed": "dashed = at least one broken contract"
   },
   "repos": {

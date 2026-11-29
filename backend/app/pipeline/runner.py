@@ -107,7 +107,6 @@ class RunnerDeps:
 class RunOutcome:
     artifacts: RunArtifacts
     coverage_notes: tuple[CoverageNote, ...]
-    stubbed_keys: tuple[str, ...]
     tool_versions: dict[str, str]
     statuses: dict[tuple[str | None, str], StepStatus]
     """(snapshot SHA or None for HEAD, step ID) → status."""
@@ -132,22 +131,14 @@ class PipelineRunner:
         self._deps = deps
         self._analysis = analysis
         self._head = head
-        self._artifacts = RunArtifacts(analysis.id, analysis.kind, deps.store, deps.artifact_index)
+        self._artifacts = RunArtifacts(
+            analysis.id, analysis.kind, deps.store, deps.artifact_index, producer_of=plan.producer_of
+        )
         self._notes: dict[str, CoverageNote] = {}
         self._statuses: dict[tuple[str | None, str], StepStatus] = {}
         self._clock = HeadClock(head.date)
         self._findings = FindingBuilderFactory(deps.rules, deps.non_production, analysis.kind)
         self._tool_versions = self._collect_tool_versions()
-        for step_id in plan.missing:
-            spec_owner = next((s.spec.module_id for s in plan.steps if s.id == step_id), None)
-            self._note(
-                CoverageNote(
-                    step_id=step_id,
-                    module_id=spec_owner or "unknown",
-                    status="skipped",
-                    reason="step not implemented yet and stubs disabled",
-                )
-            )
 
     # ------------------------------------------------------------------ public
     def run(self) -> RunOutcome:
@@ -169,11 +160,11 @@ class PipelineRunner:
             for planned in self._plan.steps:
                 if planned.phase == "A":
                     continue
-                if current_stage is not None and planned.spec.stage != current_stage:
+                if current_stage is not None and planned.step.stage != current_stage:
                     self._stage_done(current_stage)
-                current_stage = planned.spec.stage
-                scope_dir = None if planned.spec.scope is Scope.HISTORY else workdir
-                store_at = None if planned.spec.scope is Scope.HISTORY else self._head.sha
+                current_stage = planned.step.stage
+                scope_dir = None if planned.step.scope is Scope.HISTORY else workdir
+                store_at = None if planned.step.scope is Scope.HISTORY else self._head.sha
                 self._execute(planned, self._head, workdir=scope_dir, store_at=store_at, final=True)
             if current_stage is not None:
                 self._stage_done(current_stage)
@@ -181,7 +172,6 @@ class PipelineRunner:
         return RunOutcome(
             artifacts=self._artifacts,
             coverage_notes=self._sorted_notes(),
-            stubbed_keys=self._plan.stubbed_keys,
             tool_versions=dict(sorted(self._tool_versions.items())),
             statuses=dict(self._statuses),
         )
@@ -250,16 +240,16 @@ class PipelineRunner:
         final: bool,
     ) -> None:
         self._check_limits()
-        spec, step = planned.spec, planned.step
-        status_key = (None if snapshot.is_head else snapshot.sha, spec.id)
+        step = planned.step
+        status_key = (None if snapshot.is_head else snapshot.sha, step.id)
         started = _now()
         t0 = time.monotonic()
         self._emit(
             "step_started",
             {
-                "step": spec.id,
-                "stage": int(spec.stage),
-                "module": spec.module_id,
+                "step": step.id,
+                "stage": int(step.stage),
+                "module": step.module_id,
                 "snapshot": snapshot.sha,
                 "head": snapshot.is_head,
             },
@@ -278,9 +268,9 @@ class PipelineRunner:
                 StepRunRecord(
                     analysis_id=self._analysis.id,
                     snapshot_sha=snapshot.sha,
-                    step_id=spec.id,
-                    stage=int(spec.stage),
-                    module_id=spec.module_id,
+                    step_id=step.id,
+                    stage=int(step.stage),
+                    module_id=step.module_id,
                     status=status,
                     cache_key=cache_key,
                     input_hash=input_hash,
@@ -299,9 +289,9 @@ class PipelineRunner:
             self._emit(
                 "step_finished",
                 {
-                    "step": spec.id,
-                    "stage": int(spec.stage),
-                    "module": spec.module_id,
+                    "step": step.id,
+                    "stage": int(step.stage),
+                    "module": step.module_id,
                     "snapshot": snapshot.sha,
                     "head": snapshot.is_head,
                     "status": status,
@@ -310,16 +300,16 @@ class PipelineRunner:
             )
 
         try:
-            params = step.Params.model_validate(self._config.step_params(spec.id))
+            params = step.Params.model_validate(self._config.step_params(step.id))
         except ValidationError as exc:
-            raise PipelineError(f"invalid parameters for {spec.id} in pipeline.yaml: {exc}") from exc
+            raise PipelineError(f"invalid parameters for {step.id} in pipeline.yaml: {exc}") from exc
 
         missing = self._missing_inputs(step.requires, store_at)
         if missing:
             reason = f"missing input: {', '.join(missing)}"
             if final:
                 self._note(
-                    CoverageNote(step_id=spec.id, module_id=spec.module_id, status="skipped", reason=reason)
+                    CoverageNote(step_id=step.id, module_id=step.module_id, status="skipped", reason=reason)
                 )
             finish("skipped", reason)
             return
@@ -330,8 +320,8 @@ class PipelineRunner:
             if final:
                 self._note(
                     CoverageNote(
-                        step_id=spec.id,
-                        module_id=spec.module_id,
+                        step_id=step.id,
+                        module_id=step.module_id,
                         status="not_applicable",
                         reason=applicability.reason,
                     )
@@ -344,7 +334,7 @@ class PipelineRunner:
         )
         input_hash = canonical_hash(input_hashes)
         cache_key = step_cache_key(
-            step_id=spec.id,
+            step_id=step.id,
             step_version=step.version,
             params=params.model_dump(mode="json"),
             input_hashes=input_hashes,
@@ -353,9 +343,9 @@ class PipelineRunner:
             rules_version=self._deps.rules.version,
             plugin_fingerprint=self._deps.languages.fingerprint(),
         )
-        location = None if spec.scope is Scope.HISTORY else store_at
+        location = None if step.scope is Scope.HISTORY else store_at
         if self._try_cache(cache_key, location, final):
-            finish("stubbed" if planned.is_stub else "cached", "cache hit", cache_key, input_hash)
+            finish("cached", "cache hit", cache_key, input_hash)
             return
 
         ctx = self._context(planned, snapshot, workdir, store_at)
@@ -365,7 +355,7 @@ class PipelineRunner:
             if final:
                 self._note(
                     CoverageNote(
-                        step_id=spec.id, module_id=spec.module_id, status="not_applicable", reason=str(exc)
+                        step_id=step.id, module_id=step.module_id, status="not_applicable", reason=str(exc)
                     )
                 )
             finish("not_applicable", str(exc))
@@ -374,7 +364,7 @@ class PipelineRunner:
             reason = f"missing input at runtime: {exc}"
             if final:
                 self._note(
-                    CoverageNote(step_id=spec.id, module_id=spec.module_id, status="skipped", reason=reason)
+                    CoverageNote(step_id=step.id, module_id=step.module_id, status="skipped", reason=reason)
                 )
             finish("skipped", reason)
             return
@@ -382,17 +372,17 @@ class PipelineRunner:
             raise
         except Exception as exc:
             message = f"{type(exc).__name__}: {exc}"
-            if spec.optional and not isinstance(exc, (UndeclaredInput, ArtifactContractError)):
+            if step.optional and not isinstance(exc, (UndeclaredInput, ArtifactContractError)):
                 if final:
                     self._note(
                         CoverageNote(
-                            step_id=spec.id, module_id=spec.module_id, status="failed", reason=message[:500]
+                            step_id=step.id, module_id=step.module_id, status="failed", reason=message[:500]
                         )
                     )
                 finish("failed", message, cache_key, input_hash)
                 return
             finish("failed", message, cache_key, input_hash)
-            raise StepFailed(spec.id, message) from exc
+            raise StepFailed(step.id, message) from exc
 
         outputs = self._write_outputs(planned, result, store_at)
         if result.coverage is not None:
@@ -400,11 +390,9 @@ class PipelineRunner:
             outputs[COVERAGE_CACHE_KEY] = blob.content_hash
             if final:
                 self._note(result.coverage)
-        self._deps.step_cache.put(cache_key, spec.id, step.version, outputs)
+        self._deps.step_cache.put(cache_key, step.id, step.version, outputs)
         output_hash = canonical_hash(outputs)
-        finish(
-            "stubbed" if planned.is_stub else "succeeded", result.message, cache_key, input_hash, output_hash
-        )
+        finish("succeeded", result.message, cache_key, input_hash, output_hash)
 
     # ------------------------------------------------------------------ helpers
     def _check_limits(self) -> None:
@@ -484,10 +472,10 @@ class PipelineRunner:
             store_at,
             tuple(step.requires) + tuple(step.optional_requires),
             tuple(step.snapshot_requires),
-            planned.spec.id,
+            planned.step.id,
         )
         scratch = (
-            self._deps.worktrees.scratch(f"{planned.spec.id}-{snapshot.sha[:12]}")
+            self._deps.worktrees.scratch(f"{planned.step.id}-{snapshot.sha[:12]}")
             if self._deps.worktrees is not None
             else Path.cwd()
         )
@@ -509,18 +497,17 @@ class PipelineRunner:
             findings=self._findings,
             progress=self._deps.progress,
             clock=self._clock,
-            seed=step_seed(planned.spec.id),
+            seed=step_seed(planned.step.id),
             log=self._deps.log.bind(
-                step_id=planned.spec.id, module_id=planned.spec.module_id, snapshot=snapshot.sha[:12]
+                step_id=planned.step.id, module_id=planned.step.module_id, snapshot=snapshot.sha[:12]
             ),
             run=RunInfo(
                 coverage_notes=self._sorted_notes(),
-                stubbed_keys=self._plan.stubbed_keys,
                 tool_versions=dict(sorted(self._tool_versions.items())),
                 pipeline_version=self._config.pipeline_version,
                 product_name=PRODUCT_NAME,
             ),
-            step_id=planned.spec.id,
+            step_id=planned.step.id,
             extra_env=self._deps.extra_env,
             system_inputs=self._deps.system_inputs,
         )
@@ -528,33 +515,33 @@ class PipelineRunner:
     def _write_outputs(
         self, planned: PlannedStep, result: StepResult, store_at: str | None
     ) -> dict[str, str]:
-        spec = planned.spec
+        step = planned.step
         artifacts: dict[str, BaseModel] = dict(result.artifacts)
-        findings_key, metrics_key = Key.findings(spec.id), Key.metrics(spec.id)
+        findings_key, metrics_key = Key.findings(step.id), Key.metrics(step.id)
         if result.findings:
             if findings_key in artifacts:
                 raise ArtifactContractError(
-                    f"{spec.id}: findings given twice (result.findings and artifacts)"
+                    f"{step.id}: findings given twice (result.findings and artifacts)"
                 )
             artifacts[findings_key] = FindingList(
                 findings=tuple(sorted(result.findings, key=lambda f: f.fingerprint))
             )
         if result.metrics is not None:
             artifacts[metrics_key] = result.metrics
-        if findings_key in spec.provides and findings_key not in artifacts:
+        if findings_key in step.provides and findings_key not in artifacts:
             artifacts[findings_key] = FindingList(findings=())
-        if metrics_key in spec.provides and metrics_key not in artifacts:
-            artifacts[metrics_key] = MetricTable(step_id=spec.id, rows=())
+        if metrics_key in step.provides and metrics_key not in artifacts:
+            artifacts[metrics_key] = MetricTable(step_id=step.id, rows=())
         for key in artifacts:
-            if not any(_provides_match(p, key) for p in spec.provides):
-                raise ArtifactContractError(f"{spec.id} wrote {key!r} which it does not declare in provides")
-        exact_missing = [k for k in spec.provides if "*" not in k and k not in artifacts]
+            if not any(_provides_match(p, key) for p in step.provides):
+                raise ArtifactContractError(f"{step.id} wrote {key!r} which it does not declare in provides")
+        exact_missing = [k for k in step.provides if "*" not in k and k not in artifacts]
         if exact_missing:
-            raise ArtifactContractError(f"{spec.id} did not produce declared artifacts: {exact_missing}")
+            raise ArtifactContractError(f"{step.id} did not produce declared artifacts: {exact_missing}")
         outputs: dict[str, str] = {}
         for key in sorted(artifacts):
-            location = None if spec.scope is Scope.HISTORY else store_at
-            record = self._artifacts.write(location, key, artifacts[key], spec.id)
+            location = None if step.scope is Scope.HISTORY else store_at
+            record = self._artifacts.write(location, key, artifacts[key], step.id)
             outputs[key] = record.content_hash
         return outputs
 

@@ -37,7 +37,6 @@ _TEXTS: dict[str, str] = {
     "ai_off": "AI off (text templates)",
     "coverage": "Coverage",
     "no_code_run": "No code of the analysed repository was executed.",
-    "stubbed": "Development mode: {count} artefacts from fixtures – not a real analysis.",
     "appendix": "Appendix",
     "fix_first": "Full fix-first list",
     "bundled": "bundled",

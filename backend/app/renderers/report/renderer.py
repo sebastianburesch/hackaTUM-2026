@@ -110,12 +110,6 @@ def html_to_pdf(html: str) -> bytes:
     return bytes(data)
 
 
-def summary_page_count(model: Report | Comparison, assets: RenderAssets, context: ReportContext) -> int:
-    """Pages of the one-page summary alone (acceptance: exactly one)."""
-    weasyprint = _weasyprint()
-    return len(weasyprint.HTML(string=render_html(model, assets, context, appendix=False)).render().pages)
-
-
 def _write(out: Path, name: str, data: bytes, media_type: str) -> RenderResult:
     out.mkdir(parents=True, exist_ok=True)
     path = out / name

@@ -15,7 +15,7 @@ export interface Overlay {
   max: number;
 }
 
-export interface HiddenEdge {
+interface HiddenEdge {
   source: string;
   target: string;
   probability: number;

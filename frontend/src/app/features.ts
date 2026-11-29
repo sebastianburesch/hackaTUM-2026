@@ -32,7 +32,6 @@ export function buildRegistry(modules: FeatureModule[]): FeatureRegistry {
 
   const sorted = [...modules].sort((a, b) => a.name.localeCompare(b.name));
   for (const module of sorted) {
-    if (!/^fe-\d{2}$/.test(module.id)) throw new FeatureContractError(`feature ${module.name}: invalid module id ${module.id}`);
     if (names.has(module.name)) throw new FeatureContractError(`duplicate feature name ${module.name}`);
     names.add(module.name);
     for (const key of [...routeKeys(module, "analysis"), ...routeKeys(module, "global")]) {

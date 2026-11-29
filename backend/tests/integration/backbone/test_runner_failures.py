@@ -4,19 +4,18 @@ clear error, undeclared inputs are contract violations."""
 from pathlib import Path
 from typing import ClassVar
 
-from app.contracts.steps import STEP_SPEC_BY_ID
 from app.domain.models.graph import CodeGraph
 from app.pipeline.context import StepContext
 from app.pipeline.registry import StepRegistry, register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult
-from app.pipeline.stubs import FixtureSource, StubParams
 from app.services.analyses import RepoInput
 from app.steps import all_steps
+from app.steps.quality.lint import RuffLint
 from tests.conftest import BackendFactory, drain
-from tests.support import FIXTURE_ARTIFACTS
 
-RUFF = STEP_SPEC_BY_ID["analyze.lint.ruff"]
-CYCLES = STEP_SPEC_BY_ID["analyze.cycles"]
+STEP_BY_ID = {step.id: step for step in all_steps()}
+RUFF = STEP_BY_ID["analyze.lint.ruff"]
+CYCLES = STEP_BY_ID["analyze.cycles"]
 
 
 @register_step
@@ -29,7 +28,7 @@ class FailingRuff(PipelineStep):
     requires: ClassVar[tuple[str, ...]] = RUFF.requires
     provides: ClassVar[tuple[str, ...]] = RUFF.provides
     optional: ClassVar[bool] = True
-    Params = StubParams
+    Params = RuffLint.Params
 
     def run(self, ctx: StepContext, params: StepParams) -> StepResult:
         raise RuntimeError("ruff crashed")
@@ -54,11 +53,7 @@ def _run(backend_factory: BackendFactory, repo: Path, extra: list[type[PipelineS
     backend = backend_factory()
     overrides = {step.id: step for step in extra}
     steps = [step for step in all_steps() if step.id not in overrides]
-    backend.registry = StepRegistry(
-        [*steps, *overrides.values()],
-        stub_source=FixtureSource(FIXTURE_ARTIFACTS, "layered-java"),
-        system_stub_source=FixtureSource(FIXTURE_ARTIFACTS, "fullstack-system"),
-    )
+    backend.registry = StepRegistry([*steps, *overrides.values()])
     project, _ = backend.service.create_project(
         "x", [RepoInput(url="https://github.com/reposcope-fixtures/layered-java", key="layered-java")]
     )

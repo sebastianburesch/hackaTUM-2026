@@ -204,10 +204,6 @@ class JobOut(Model):
         )
 
 
-class JobAccepted(Model):
-    job_id: str
-
-
 class ActionsIn(Model):
     limit: int | None = Field(default=100, ge=1)
     """Findings handed to the LLM, most relevant first; ``null`` = all findings."""
@@ -310,5 +306,4 @@ class VersionOut(Model):
     config_hash: str
     rules_version: str
     real_steps: list[str]
-    stub_fixture: str | None
     tool_versions: dict[str, str]

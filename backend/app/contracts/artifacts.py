@@ -1,8 +1,8 @@
 """Artifact catalog – the central contract between producer and consumer modules (Abschnitt 14).
 
-Every key has exactly ONE producer step (per analysis kind) and ONE Pydantic type. Both are checked when an
-artifact is written (``app/pipeline/artifacts.py``). The producer is derived from ``STEP_SPECS`` and the
-mapping is verified at import time, so the catalog and the step manifest can never drift apart.
+Every key has ONE Pydantic type (checked when an artifact is written, ``app/pipeline/artifacts.py``) and
+exactly ONE producer step per analysis kind. The producer is whichever registered step class lists the key
+in ``provides``; ``app/pipeline/registry.py`` derives and validates that mapping from the step classes.
 
 Pattern keys (``*``):
 - ``findings/<step_id>`` → ``FindingList``, ``metrics/<step_id>`` → ``MetricTable`` (unique per step)
@@ -16,8 +16,6 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel
 
-from app.contracts.stages import Scope
-from app.contracts.steps import STEP_SPECS, SYSTEM_MERGED_KEYS, StepSpec
 from app.domain.models.analysis import (
     ClassDesignTable,
     CloneIndex,
@@ -267,16 +265,34 @@ PER_STEP_PATTERNS = ("findings/*", "metrics/*")
 BINARY_KEYS = frozenset({"view.images.*"})
 
 
+SYSTEM_MERGED_KEYS: tuple[str, ...] = (
+    "repo.head",
+    "history.commits",
+    "history.authors",
+    "inventory.files",
+    "repo.profile",
+    "metrics.loc",
+    "universal.files",
+    "complexity.functions",
+    "syntax.files",
+    "coverage.parse",
+    "deps.internal",
+    "deps.external_usage",
+    "coverage.imports",
+    "deps.inventory",
+    "deps.manifests",
+    "tests.inventory",
+    "contracts.specs",
+    "infra.services",
+)
+"""Stage-1/2 keys that ``system.merge`` (BE-27) produces in system analyses (with repo prefix)."""
+
+
 @dataclass(frozen=True)
 class ArtifactSpec:
     key: str
     """Exact key or pattern."""
     type: type[BaseModel]
-    producer: str | None
-    """Producing step in repo analyses (``None`` for per-step patterns)."""
-    system_producer: str | None
-    """Producing step in system analyses (``system.merge`` for merged keys, else same as ``producer``)."""
-    scope: Scope | None
     is_pattern: bool
 
     @property
@@ -284,57 +300,9 @@ class ArtifactSpec:
         return self.key in BINARY_KEYS
 
 
-def _producers() -> dict[str, list[StepSpec]]:
-    result: dict[str, list[StepSpec]] = {}
-    for spec in STEP_SPECS:
-        for key in spec.provides:
-            result.setdefault(key, []).append(spec)
-    return result
-
-
-def _build_catalog() -> dict[str, ArtifactSpec]:
-    producers = _producers()
-    catalog: dict[str, ArtifactSpec] = {}
-    for key, model in ARTIFACT_TYPES.items():
-        if key in PER_STEP_PATTERNS:
-            catalog[key] = ArtifactSpec(key, model, None, None, None, True)
-            continue
-        steps = producers.get(key, [])
-        repo_steps = [s for s in steps if "repo" in s.analysis_kinds]
-        system_steps = [s for s in steps if "system" in s.analysis_kinds]
-        if len(repo_steps) > 1 or len(system_steps) > 1:
-            raise RuntimeError(f"artifact {key!r} has more than one producer per analysis kind")
-        if not repo_steps and not system_steps:
-            raise RuntimeError(f"artifact {key!r} has no producer in STEP_SPECS")
-        repo = repo_steps[0] if repo_steps else None
-        system = system_steps[0] if system_steps else None
-        producer = repo or system
-        scope = producer.scope if producer is not None else None
-        catalog[key] = ArtifactSpec(
-            key,
-            model,
-            repo.id if repo else None,
-            system.id if system else None,
-            scope,
-            "*" in key,
-        )
-    for key, steps in producers.items():
-        if key.startswith(("findings/", "metrics/")):
-            owner = key.split("/", 1)[1]
-            if [s.id for s in steps] != [owner]:
-                raise RuntimeError(f"{key!r} must be provided by step {owner!r} only")
-            continue
-        if key not in catalog:
-            raise RuntimeError(
-                f"step(s) {[s.id for s in steps]} provide {key!r} which is not in ARTIFACT_TYPES"
-            )
-    for key in SYSTEM_MERGED_KEYS:
-        if catalog[key].system_producer != "system.merge":
-            raise RuntimeError(f"{key!r} must be produced by system.merge in system analyses")
-    return catalog
-
-
-ARTIFACT_CATALOG: dict[str, ArtifactSpec] = _build_catalog()
+ARTIFACT_CATALOG: dict[str, ArtifactSpec] = {
+    key: ArtifactSpec(key, model, "*" in key) for key, model in ARTIFACT_TYPES.items()
+}
 
 
 def spec_for(key: str) -> ArtifactSpec:
@@ -348,21 +316,6 @@ def spec_for(key: str) -> ArtifactSpec:
     raise KeyError(f"unknown artifact key {key!r} (not in the artifact catalog, Abschnitt 14)")
 
 
-def type_for(key: str) -> type[BaseModel]:
-    return spec_for(key).type
-
-
 def matches(key: str, pattern: str) -> bool:
     """Glob match for ``requires`` such as ``findings/*`` or ``metrics/analyze.lint.*``."""
     return fnmatch.fnmatchcase(key, pattern)
-
-
-def producer_of(key: str, analysis_kind: str) -> str:
-    """Step ID that must produce ``key`` for the given analysis kind."""
-    spec = spec_for(key)
-    if spec.key in PER_STEP_PATTERNS:
-        return key.split("/", 1)[1]
-    producer = spec.system_producer if analysis_kind == "system" else spec.producer
-    if producer is None:
-        raise KeyError(f"{key!r} has no producer in {analysis_kind} analyses")
-    return producer

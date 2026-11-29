@@ -150,12 +150,6 @@ class MemoryProjects:
             record = self.repository(project_id, key)
             del self._s.repos[record.id]
 
-    def set_default_branch(self, repository_id: str, branch: str | None) -> None:
-        with self._s.lock:
-            self._s.repos[repository_id] = replace(
-                self.repository_by_id(repository_id), default_branch=branch
-            )
-
 
 class MemoryAnalyses:
     def __init__(self, store: _Store) -> None:
@@ -553,11 +547,6 @@ class MemoryArtifactIndex:
                 if a == analysis_id and (snapshot_sha is None or s == snapshot_sha)
             ]
             return sorted(items, key=lambda r: (r.snapshot_sha or "", r.key))
-
-    def delete_for_analysis(self, analysis_id: str) -> None:
-        with self._s.lock:
-            for key in [k for k in self._s.artifacts if k[0] == analysis_id]:
-                del self._s.artifacts[key]
 
 
 def _matches(finding: Finding, flt: FindingFilter) -> bool:

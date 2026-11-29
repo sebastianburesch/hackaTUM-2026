@@ -10,8 +10,7 @@ from pathlib import Path
 
 from app.adapters.git.cli_git import CliGit
 from app.adapters.git.hardening import install_hardening
-from app.adapters.tools.registry import ToolRegistry
-from app.adapters.tools.subprocess_runner import SubprocessToolRunner
+from app.adapters.tools.subprocess_runner import SubprocessToolRunner, ToolRegistry
 from app.ports.git import CommitRecord, LogSpec
 from app.ports.tools import ToolName
 

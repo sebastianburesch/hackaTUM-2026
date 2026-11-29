@@ -1,5 +1,5 @@
 /**
- * Score, trend, severity, impact, effort, provenance, candidate and coverage indicators.
+ * Score, trend, severity, impact, effort, provenance and candidate indicators.
  * Never colour alone: grades always show the letter, severities an icon and text (Abschnitt 28.8).
  */
 import { AlertOctagon, AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, FileText, Info, Minus, ShieldAlert, Sparkles } from "lucide-react";
@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Effort, GradeImpact, Severity } from "../lib/api";
 import { cn } from "../lib/cn";
-import { formatPercent, formatSigned } from "../lib/format";
+import { formatSigned } from "../lib/format";
 import { Badge } from "./primitives";
 
 /** Score on the 1–100 scale as shown everywhere (rounded, never below 1). */
@@ -120,16 +120,5 @@ export function CandidateBadge() {
     <Badge tone="warning" title={t("candidateHint")}>
       {t("candidate")}
     </Badge>
-  );
-}
-
-export function CoverageChip({ importRate, gaps }: { importRate: number | null | undefined; gaps: number }) {
-  const { t } = useTranslation();
-  return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-chip px-2.5 text-caption whitespace-nowrap text-fg" title={t("coverage.label")}>
-      <span aria-hidden className={cn("size-1.5 rounded-full", gaps ? "bg-warning" : "bg-success")} />
-      {t("coverage.imports", { rate: formatPercent(importRate) })}
-      {gaps ? ` · ${t("coverage.gaps", { count: gaps })}` : ""}
-    </span>
   );
 }

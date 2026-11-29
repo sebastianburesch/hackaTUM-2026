@@ -14,10 +14,9 @@ from typing import ClassVar
 from pydantic import Field
 
 from app.contracts.stages import Scope, Stage
-from app.domain.contracts import route_segments
 from app.domain.fingerprint import contract_anchor, grouped_anchor
 from app.domain.ids import file_id
-from app.domain.models.contracts import PARAM, ContractCall, ContractEndpoint, ContractIndex
+from app.domain.models.contracts import PARAM, ContractCall, ContractEndpoint, ContractIndex, route_segments
 from app.pipeline.context import StepContext
 from app.pipeline.registry import register_step
 from app.pipeline.step import PipelineStep, StepParams, StepResult

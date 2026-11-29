@@ -8,8 +8,8 @@ COMPOSE := docker compose
 N       ?= 2
 M       ?=
 
-.PHONY: help up down scale logs migrate check test-fast test test-backend test-frontend test-module e2e lint typecheck contracts \
-        api-client tokens dockerfile ownership pptx-template fixtures fixtures-frontend canary determinism \
+.PHONY: help up down scale logs migrate check test-fast test test-backend test-frontend test-module lint typecheck contracts \
+        api-client tokens pptx-template fixtures canary determinism \
         benchmark precompute self-analyze install ci
 
 help: ## Show all targets
@@ -60,13 +60,10 @@ test-backend: ## Backend tests (Postgres tests run when DATABASE_URL is set)
 test-frontend: ## Frontend unit tests (vitest)
 	$(NPM) run test
 
-test-module: ## Tests of one module: make test-module M=be-14
-	@test -n "$(M)" || (echo "usage: make test-module M=<module id>" && exit 2)
-	$(UV) python -c "from app.contracts.modules import MODULES; import sys; m={x.id: x for x in MODULES}['$(M)']; print(m.package.rsplit('.',1)[-1] if m.package else '')" \
-	  | xargs -I{} sh -c 'cd backend && uv run pytest -q tests/unit/{} tests/integration/{}'
-
-e2e: ## Playwright smoke test (against MSW fixtures; BASE_URL=… for the real stack)
-	cd frontend && npx playwright test
+test-module: ## Tests of one module: make test-module M=be-14 (or M=evolution)
+	@test -n "$(M)" || (echo "usage: make test-module M=<module id or step package>" && exit 2)
+	cd backend && pkg=$$(uv run python -c "from app.steps import all_steps; print({s.module_id: s.__module__.split('.')[2] for s in all_steps()}.get('$(M)', '$(M)'))") \
+	  && uv run pytest -q $$(ls -d tests/unit/$$pkg tests/integration/$$pkg 2>/dev/null)
 
 contracts: ## Contract tests (catalog, manifest, plugins, OpenAPI snapshot)
 	$(UV) pytest -q tests/contract
@@ -85,17 +82,8 @@ api-client: ## Export OpenAPI and regenerate packages/api-client
 tokens: ## Build design tokens (CSS, Tailwind, PPTX, VS Code) and run the contrast check
 	$(NPM) run tokens
 
-dockerfile: ## Render backend/Dockerfile from the template and the module tool fragments
-	$(UV) python -m scripts.build_dockerfile
-
-ownership: ## Regenerate docs/ownership.yaml
-	$(UV) python -m scripts.ownership
-
 fixtures: ## Regenerate the hand-built fixture artefacts (later: real producers, Abschnitt 18)
 	$(UV) python -m tests.fixtures.build_artifacts
-
-fixtures-frontend: ## Record real API responses as MSW fixtures (+ rounding parity vectors)
-	$(UV) python -m scripts.export_frontend_fixtures
 
 pptx-template: ## Generic PPTX template (EX-01, Abschnitt 32)
 	$(UV) python -m app.renderers.pptx ../packages/design-tokens/dist/pptx-theme.json
@@ -110,8 +98,6 @@ self-analyze: ## Dogfooding: analyse this repository, fails on ARCH-* findings (
 	$(UV) python ../tools/benchmark/cli.py self-analyze $(ARGS)
 
 # --- CI aggregate ----------------------------------------------------------------------------------------------------
-ci: lint typecheck test contracts canary determinism ## Everything the PR pipeline runs (except Docker/e2e)
-	$(UV) python -m scripts.build_dockerfile --check
-	$(UV) python -m scripts.ownership --check
+ci: lint typecheck test contracts canary determinism ## Everything the PR pipeline runs (except Docker)
 	$(UV) python -m tests.fixtures.build_artifacts --check
 	$(NPM) run check -w @reposcope/design-tokens

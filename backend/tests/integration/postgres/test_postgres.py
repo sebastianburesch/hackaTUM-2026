@@ -17,7 +17,7 @@ from app.bootstrap import build_backend
 from app.services.analyses import RepoInput
 from app.settings import Settings
 from tests.conftest import drain
-from tests.support import BACKEND_DIR, FIXTURE_ARTIFACTS
+from tests.support import BACKEND_DIR
 
 URL = os.environ.get("DATABASE_URL")
 pytestmark = [pytest.mark.postgres, pytest.mark.skipif(not URL, reason="DATABASE_URL not set")]
@@ -128,12 +128,9 @@ def test_skeleton_run_on_postgres(fixture_repos: dict[str, Path], tmp_path: Path
             data_dir=tmp_path / "data",
             rules_dir=BACKEND_DIR / "rules",
             pipeline_config=BACKEND_DIR / "pipeline.yaml",
-            fixtures_dir=FIXTURE_ARTIFACTS,
             git_hardening_dir=tmp_path / "hardening",
             allow_local_sources=True,
             local_source_roots=(fixture_repos["layered-java"].parent,),
-            pipeline_stub_fixture="layered-java",
-            pipeline_stub_fixture_system="fullstack-system",
             worker_id="pg-worker",
         )
     )

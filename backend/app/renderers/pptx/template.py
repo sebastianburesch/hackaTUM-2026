@@ -11,10 +11,10 @@ time, so the template carries no colour decisions of its own.
 import io
 import json
 from datetime import UTC, datetime
+from importlib import import_module
 from pathlib import Path
 from typing import Any
 
-from app.renderers.pptx.lazy import pptx_module
 from app.renderers.pptx.ooxml import normalize_package, theme_xml
 from app.renderers.pptx.theme import DeckTheme
 
@@ -54,7 +54,7 @@ _FIXED_STAMP = datetime(2025, 1, 1, tzinfo=UTC)
 
 def build_template(theme: DeckTheme | None = None) -> Any:
 
-    prs = pptx_module("pptx").Presentation()
+    prs = import_module("pptx").Presentation()
     prs.slide_width = SLIDE_WIDTH
     prs.slide_height = SLIDE_HEIGHT
     scale = SLIDE_WIDTH / _DEFAULT_WIDTH
@@ -87,7 +87,7 @@ def build_template(theme: DeckTheme | None = None) -> Any:
     for name in LAYOUT_NAMES:
         id_list.append(entries[name])
     if theme is not None:
-        theme_part = master.part.part_related_by(pptx_module("pptx.opc.constants").RELATIONSHIP_TYPE.THEME)
+        theme_part = master.part.part_related_by(import_module("pptx.opc.constants").RELATIONSHIP_TYPE.THEME)
         theme_part._blob = theme_xml(theme_part.blob, theme)
     core = prs.core_properties
     core.title = "RepoMonitor template"
@@ -105,9 +105,9 @@ def load_template(theme: DeckTheme) -> Any:
 
     if not TEMPLATE_PATH.exists():
         return build_template(theme)
-    prs = pptx_module("pptx").Presentation(str(TEMPLATE_PATH))
+    prs = import_module("pptx").Presentation(str(TEMPLATE_PATH))
     theme_part = prs.slide_master.part.part_related_by(
-        pptx_module("pptx.opc.constants").RELATIONSHIP_TYPE.THEME
+        import_module("pptx.opc.constants").RELATIONSHIP_TYPE.THEME
     )
     theme_part._blob = theme_xml(theme_part.blob, theme)
     return prs

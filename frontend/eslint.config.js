@@ -6,7 +6,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "public", "src/mocks/fixtures", "playwright-report", "test-results"] },
+  { ignores: ["dist", "public"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -18,7 +18,6 @@ export default tseslint.config(
         { type: "feature", pattern: "src/features/*", capture: ["feature"] },
         { type: "ui", pattern: "src/ui/*" },
         { type: "lib", pattern: "src/lib/*" },
-        { type: "mocks", pattern: "src/mocks/*" },
       ],
       "import/resolver": { node: { extensions: [".ts", ".tsx", ".js", ".json"] } },
     },

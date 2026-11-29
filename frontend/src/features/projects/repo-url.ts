@@ -5,9 +5,9 @@
 const SEGMENT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 export const REPO_KEY_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 
-export type RepoUrlError = "empty" | "notUrl" | "https" | "credentials" | "port" | "query" | "ownerRepo" | "segment";
+type RepoUrlError = "empty" | "notUrl" | "https" | "credentials" | "port" | "query" | "ownerRepo" | "segment";
 
-export type ParsedRepoUrl = { ok: true; host: string; owner: string; repo: string; slug: string } | { ok: false; error: RepoUrlError };
+type ParsedRepoUrl = { ok: true; host: string; owner: string; repo: string; slug: string } | { ok: false; error: RepoUrlError };
 
 export function parseRepoUrl(raw: string): ParsedRepoUrl {
   const text = raw.trim();

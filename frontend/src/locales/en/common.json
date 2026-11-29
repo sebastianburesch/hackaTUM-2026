@@ -23,9 +23,6 @@
       "dark": "Dark",
       "label": "Appearance"
     },
-    "export": "Export",
-    "stubbed": "Stub data",
-    "stubbedHint": "This analysis was produced by fixture stubs (development mode) and is not a real assessment.",
     "commit": "Commit"
   },
   "trend": {
@@ -66,25 +63,16 @@
   },
   "candidate": "Candidate",
   "candidateHint": "Heuristic finding with reduced confidence – please verify.",
-  "coverage": {
-    "label": "Coverage",
-    "imports": "Import resolution {{rate}}",
-    "gaps": "{{count}} coverage gaps",
-    "none": "complete"
-  },
   "why": {
     "title": "Why?",
     "formula": "Formula",
     "source": "Source",
-    "threshold": "Threshold",
     "important": "Why it matters"
   },
   "code": {
     "lines": "L. {{start}}–{{end}}",
     "line": "L. {{start}}",
-    "permalink": "Open on {{host}}",
-    "noPermalink": "No permalink available",
-    "loading": "Loading code …"
+    "permalink": "Open on {{host}}"
   },
   "drawer": {
     "close": "Close",
@@ -98,10 +86,6 @@
     "retry": "Retry",
     "notReady": "The analysis is not finished yet ({{status}}).",
     "notFound": "Not found"
-  },
-  "placeholder": {
-    "title": "Under construction",
-    "body": "This area is built by module {{module}}. The data is already available through the API."
   },
   "table": {
     "rows": "{{count}} entries",
@@ -125,7 +109,6 @@
     "failed": "Failed",
     "cancelled": "Cancelled",
     "cached": "Cached",
-    "stubbed": "Stub",
     "skipped": "Skipped",
     "not_applicable": "Not applicable"
   },

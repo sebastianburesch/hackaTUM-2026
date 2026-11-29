@@ -71,17 +71,6 @@
     "findings_one": "{{count}} finding",
     "findings_other": "{{count}} findings"
   },
-  "dsm": {
-    "title": "Dependency structure matrix (DSM)",
-    "legend": "Row depends on column. Entries below the diagonal run backwards against the layering.",
-    "empty": "No matrix available.",
-    "ordering": "Ordering: {{ordering}}",
-    "kind": {
-      "forward": "forward",
-      "backward": "backward",
-      "cycle": "cycle"
-    }
-  },
   "layers": {
     "title": "Layers",
     "subtitle": "{{count}} findings on layer violations",
@@ -92,22 +81,6 @@
     "violations_one": "{{count}} violation",
     "violations_other": "{{count}} violations",
     "violationLink": "View violation {{n}}"
-  },
-  "insights": {
-    "attention": "Needs attention",
-    "attentionHint": "The most important architecture findings",
-    "none": "Nothing found.",
-    "cycles": "Cycles",
-    "cyclesHint": "Modules that need each other",
-    "runtime": "runtime",
-    "typeOnly": "types only",
-    "details": "Details",
-    "noCycles": "No cycles.",
-    "heaviest": "Heaviest modules",
-    "module": "Module",
-    "findings": "Findings",
-    "areas": "Area matrix",
-    "areasHint": "Who depends on whom (row → column)"
   },
   "metric": {
     "loc_code": "Lines of code",

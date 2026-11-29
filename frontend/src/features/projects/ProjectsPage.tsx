@@ -119,7 +119,6 @@ function ProjectCard({ project }: { project: ProjectOut }) {
           {active ? <ActiveStatus analysisId={active.id} status={active.status} /> : null}
           {failed ? <Badge tone="danger">{t("common:status.failed")}</Badge> : null}
           {latest && !active && !failed ? <Badge tone="success">{t("common:status.succeeded")}</Badge> : null}
-          {latest?.summary?.stubbed ? <Badge tone="warning">{t("common:topbar.stubbed")}</Badge> : null}
         </div>
         <div className="relative z-10 mt-3 flex flex-wrap items-center gap-2">
           {active?.jobId ? (

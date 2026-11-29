@@ -2,12 +2,12 @@
 
 import fnmatch
 from collections import OrderedDict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import TypeVar
 
 from pydantic import BaseModel
 
-from app.contracts.artifacts import producer_of, spec_for
+from app.contracts.artifacts import spec_for
 from app.domain.canonical import canonical_json
 from app.domain.models.common import BinaryArtifact
 from app.ports.artifacts import MEDIA_JSON, ArtifactStore, MissingArtifact, UndeclaredInput
@@ -44,10 +44,19 @@ class RunArtifacts:
     """Artifacts of one analysis run: CAS-backed, indexed in the DB, plus an in-memory map and model cache."""
 
     def __init__(
-        self, analysis_id: str, analysis_kind: str, store: ArtifactStore, index: ArtifactIndex
+        self,
+        analysis_id: str,
+        analysis_kind: str,
+        store: ArtifactStore,
+        index: ArtifactIndex,
+        *,
+        producer_of: Callable[[str], str] | None = None,
     ) -> None:
+        """``producer_of`` maps a key to the step that must write it (``ExecutionPlan.producer_of``); without
+        it the producer is not checked (test helpers that seed fixture artifacts)."""
         self._analysis_id = analysis_id
         self._kind = analysis_kind
+        self._producer_of = producer_of
         self._store = store
         self._index = index
         self._records: dict[tuple[str | None, str], ArtifactRecord] = {}
@@ -69,7 +78,7 @@ class RunArtifacts:
     def write(
         self, snapshot_sha: str | None, key: str, model: BaseModel, producer_step: str
     ) -> ArtifactRecord:
-        expected = producer_of(key, self._kind)
+        expected = self._producer_of(key) if self._producer_of is not None else producer_step
         if expected != producer_step:
             raise ArtifactContractError(f"{producer_step!r} may not write {key!r} (producer is {expected!r})")
         data, media_type = serialize_artifact(key, model)

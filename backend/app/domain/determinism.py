@@ -3,7 +3,7 @@
 import hashlib
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 
 ANALYSIS_SEED = 42
 
@@ -22,9 +22,6 @@ class HeadClock:
     def now(self) -> datetime:
         return self.head_date
 
-    def days_ago(self, days: int) -> datetime:
-        return self.head_date - timedelta(days=days)
-
 
 def step_seed(step_id: str, analysis_seed: int = ANALYSIS_SEED) -> int:
     """``int(sha256(f"{analysis_seed}:{step_id}").hexdigest()[:8], 16)``."""
@@ -41,10 +38,3 @@ def hash_sample(items: Iterable[str], n: int) -> tuple[str, ...]:
         raise ValueError("n must be >= 0")
     unique = sorted(set(items), key=lambda item: (hash_rank(item), item))
     return tuple(sorted(unique[:n]))
-
-
-def hash_bucket(value: str, k: int) -> int:
-    """``sha256(value) mod k``."""
-    if k <= 0:
-        raise ValueError("k must be > 0")
-    return int(hash_rank(value), 16) % k

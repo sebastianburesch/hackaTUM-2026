@@ -1,7 +1,7 @@
 /** Folds the SSE progress events and the persisted stage counts into a stepper model (FE-01, pure). */
 import type { ProgressEvent } from "../../lib/events";
 
-export type StepState = "running" | "succeeded" | "cached" | "stubbed" | "skipped" | "not_applicable" | "failed";
+export type StepState = "running" | "succeeded" | "cached" | "skipped" | "not_applicable" | "failed";
 export type StageState = "pending" | "running" | "done" | "failed";
 
 export interface StepRow {
@@ -23,7 +23,7 @@ export interface RunModel {
   partialStage: number;
 }
 
-const DONE = new Set(["succeeded", "cached", "stubbed", "skipped", "not_applicable"]);
+const DONE = new Set(["succeeded", "cached", "skipped", "not_applicable"]);
 
 /** Step events of historic snapshots carry their snapshot sha (or `head: false`); only HEAD events drive the stepper. */
 function isHead(data: Record<string, unknown>, headSha: string | null | undefined): boolean {
@@ -83,10 +83,9 @@ export function buildRunModel(
   const raw = [1, 2, 3, 4, 5, 6, 7].map((stage) => {
     const persisted = stageCounts.find((s) => s.stage === stage)?.counts ?? {};
     const live = [...steps.values()].filter((s) => s.stage === stage);
-    const counts: Record<string, number> = { ...persisted };
     // Persisted counts sum up every snapshot run; prefer the HEAD steps seen live.
+    const counts: Record<string, number> = steps.size > 0 ? {} : { ...persisted };
     if (steps.size > 0) {
-      for (const k of Object.keys(counts)) delete counts[k];
       for (const s of live) counts[s.state] = (counts[s.state] ?? 0) + 1;
     }
     const started = live.length > 0 || Object.values(counts).some((n) => n > 0);

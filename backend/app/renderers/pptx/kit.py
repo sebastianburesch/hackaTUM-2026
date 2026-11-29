@@ -6,9 +6,9 @@ Every text goes through ``clip`` (cut to the box size with "…"), every colour 
 import io
 from collections.abc import Sequence
 from dataclasses import dataclass
+from importlib import import_module
 from typing import Any
 
-from app.renderers.pptx.lazy import pptx_module
 from app.renderers.pptx.texts import Texts
 from app.renderers.pptx.theme import DeckTheme
 
@@ -144,7 +144,7 @@ class Deck:
         frame = shape.text_frame
         frame.word_wrap = True
         if anchor_middle:
-            frame.vertical_anchor = pptx_module("pptx.enum.text").MSO_ANCHOR.MIDDLE
+            frame.vertical_anchor = import_module("pptx.enum.text").MSO_ANCHOR.MIDDLE
         if fill is not None:
             self._fill(shape.fill, fill)
         self._write(frame, paragraphs)
@@ -190,7 +190,9 @@ class Deck:
                     font.name = name
                 color = spec.color or ("link" if spec.link else None)
                 if color and self.theme.hex(color):
-                    font.color.rgb = pptx_module("pptx.dml.color").RGBColor.from_string(self.theme.hex(color))
+                    font.color.rgb = import_module("pptx.dml.color").RGBColor.from_string(
+                        self.theme.hex(color)
+                    )
                 if spec.link:
                     run.hyperlink.address = spec.link
 
@@ -203,7 +205,7 @@ class Deck:
                 run.font.name = self.theme.font_sans
             hex_value = self.theme.hex(color) if color else None
             if hex_value:
-                run.font.color.rgb = pptx_module("pptx.dml.color").RGBColor.from_string(hex_value)
+                run.font.color.rgb = import_module("pptx.dml.color").RGBColor.from_string(hex_value)
 
     # --- tables -----------------------------------------------------------------------------------------
     def table(
@@ -222,8 +224,8 @@ class Deck:
         if widths is not None:
             total = sum(widths)
             for index, weight in enumerate(widths):
-                table.columns[index].width = pptx_module("pptx.util").Emu(round(box.w * weight / total))
-        row_height = pptx_module("pptx.util").Emu(min(box.h // (len(rows) + 1), inches(0.45)))
+                table.columns[index].width = import_module("pptx.util").Emu(round(box.w * weight / total))
+        row_height = import_module("pptx.util").Emu(min(box.h // (len(rows) + 1), inches(0.45)))
         for row in table.rows:
             row.height = row_height
         for col, label in enumerate(header):
@@ -258,16 +260,16 @@ class Deck:
         smooth: bool = False,
     ) -> None:
 
-        data = pptx_module("pptx.chart.data").CategoryChartData(number_format=number_format)
+        data = import_module("pptx.chart.data").CategoryChartData(number_format=number_format)
         data.categories = list(categories)
         for name, values, _ in series:
             data.add_series(name, list(values))
         chart = slide.shapes.add_chart(
-            pptx_module("pptx.enum.chart").XL_CHART_TYPE.LINE_MARKERS, box.x, box.y, box.w, box.h, data
+            import_module("pptx.enum.chart").XL_CHART_TYPE.LINE_MARKERS, box.x, box.y, box.w, box.h, data
         ).chart
         chart.has_legend = len(series) > 1
         if chart.has_legend:
-            chart.legend.position = pptx_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
+            chart.legend.position = import_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
             chart.legend.include_in_layout = False
         for plot_series, (_, _, token) in zip(chart.plots[0].series, series, strict=True):
             plot_series.smooth = smooth
@@ -291,12 +293,12 @@ class Deck:
         """Native bar chart. A series with token ``None`` is invisible (waterfall base series)."""
 
         kinds = {
-            (False, False): pptx_module("pptx.enum.chart").XL_CHART_TYPE.COLUMN_CLUSTERED,
-            (False, True): pptx_module("pptx.enum.chart").XL_CHART_TYPE.COLUMN_STACKED,
-            (True, False): pptx_module("pptx.enum.chart").XL_CHART_TYPE.BAR_CLUSTERED,
-            (True, True): pptx_module("pptx.enum.chart").XL_CHART_TYPE.BAR_STACKED,
+            (False, False): import_module("pptx.enum.chart").XL_CHART_TYPE.COLUMN_CLUSTERED,
+            (False, True): import_module("pptx.enum.chart").XL_CHART_TYPE.COLUMN_STACKED,
+            (True, False): import_module("pptx.enum.chart").XL_CHART_TYPE.BAR_CLUSTERED,
+            (True, True): import_module("pptx.enum.chart").XL_CHART_TYPE.BAR_STACKED,
         }
-        data = pptx_module("pptx.chart.data").CategoryChartData(number_format=number_format)
+        data = import_module("pptx.chart.data").CategoryChartData(number_format=number_format)
         data.categories = list(categories)
         for name, values, _ in series:
             data.add_series(name, list(values))
@@ -304,7 +306,7 @@ class Deck:
         visible = [s for s in series if s[2] is not None]
         chart.has_legend = len(visible) > 1
         if chart.has_legend:
-            chart.legend.position = pptx_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
+            chart.legend.position = import_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
             chart.legend.include_in_layout = False
         plot = chart.plots[0]
         plot.gap_width = 60
@@ -334,13 +336,13 @@ class Deck:
         series: Sequence[tuple[str, Sequence[tuple[float, float]], str]],
     ) -> None:
 
-        data = pptx_module("pptx.chart.data").XyChartData()
+        data = import_module("pptx.chart.data").XyChartData()
         for name, points, _ in series:
             target = data.add_series(name)
             for x, y in points:
                 target.add_data_point(x, y)
         chart = slide.shapes.add_chart(
-            pptx_module("pptx.enum.chart").XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS,
+            import_module("pptx.enum.chart").XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS,
             box.x,
             box.y,
             box.w,
@@ -349,7 +351,7 @@ class Deck:
         )
         chart = chart.chart
         chart.has_legend = True
-        chart.legend.position = pptx_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
+        chart.legend.position = import_module("pptx.enum.chart").XL_LEGEND_POSITION.BOTTOM
         chart.legend.include_in_layout = False
         for plot_series, (_, _, token) in zip(chart.plots[0].series, series, strict=True):
             self._line(plot_series.format.line, token)
@@ -373,7 +375,7 @@ class Deck:
         """Fit an image into ``box`` keeping its aspect ratio. ``False`` if the bytes are not an image."""
 
         try:
-            width_px, height_px = pptx_module("pptx.parts.image").Image.from_blob(blob).size
+            width_px, height_px = import_module("pptx.parts.image").Image.from_blob(blob).size
         except Exception:
             return False
         if width_px <= 0 or height_px <= 0:
@@ -389,7 +391,7 @@ class Deck:
     def card(self, slide: Any, box: Box, fill: str) -> None:
 
         shape = slide.shapes.add_shape(
-            pptx_module("pptx.enum.shapes").MSO_SHAPE.ROUNDED_RECTANGLE, box.x, box.y, box.w, box.h
+            import_module("pptx.enum.shapes").MSO_SHAPE.ROUNDED_RECTANGLE, box.x, box.y, box.w, box.h
         )
         shape.adjustments[0] = 0.08
         self._fill(shape.fill, fill)
@@ -407,19 +409,19 @@ class Deck:
         if hex_value is None:
             return
 
-        line.color.rgb = pptx_module("pptx.dml.color").RGBColor.from_string(hex_value)
+        line.color.rgb = import_module("pptx.dml.color").RGBColor.from_string(hex_value)
 
     def _color(self, color: Any, token: str) -> None:
         hex_value = self.theme.hex(token)
         if hex_value is None:
             return
 
-        color.rgb = pptx_module("pptx.dml.color").RGBColor.from_string(hex_value)
+        color.rgb = import_module("pptx.dml.color").RGBColor.from_string(hex_value)
 
     @staticmethod
     def _pt(value: float) -> Any:
 
-        return pptx_module("pptx.util").Pt(value)
+        return import_module("pptx.util").Pt(value)
 
 
 def _hero_size(hero: float, title: str) -> float:

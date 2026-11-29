@@ -20,6 +20,7 @@ touching each other's code (Abschnitt 0.4, 6, 7).
   Features are discovered from `src/features/*/index.ts` (`FeatureModule`) and validated at start-up.
 
 ## Consequences
-Modules only add files they own (`docs/ownership.yaml`); contract changes go through CCRs (`docs/contracts/`).
+During the parallel build, modules only added files they owned and contract changes went through change requests;
+that process has since been retired (only [the finding-origin contract](../finding-origin-contract.md) is kept).
 The in-memory metadata adapter makes the whole pipeline testable without Postgres; Postgres-specific behaviour has
 its own test suite (`tests/integration/postgres`, runs when `DATABASE_URL` is set).

@@ -6,7 +6,7 @@ from app.contracts.plugins import BaseLanguagePlugin, LanguagePlugin, RepoIndex
 from app.domain.models.common import Layer, Tier
 from app.domain.models.syntax import SyntaxFile
 from app.pipeline.step import PipelineStep
-from app.steps.lang_java.resolver import JavaResolver, source_root
+from app.steps.lang_java.resolver import JavaResolver
 from app.steps.lang_java.syntax import extract
 
 
@@ -24,11 +24,6 @@ class JavaPlugin(BaseLanguagePlugin):
 
     def resolver(self, index: RepoIndex) -> JavaResolver:
         return JavaResolver(index)
-
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]:
-        return tuple(
-            sorted({root for file in index.syntax_files("java") if (root := source_root(file)) is not None})
-        )
 
     def module_key(self, path: str, parsed: SyntaxFile) -> tuple[str, ...] | None:
         if parsed.package:

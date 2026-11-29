@@ -23,7 +23,7 @@ const KIND_STROKE: Record<string, string> = {
   cochange: "stroke-chart-6",
 };
 
-export const connectionId = (c: Connection) => `${c.kind}:${c.sourceRepo}>${c.targetRepo}`;
+const connectionId = (c: Connection) => `${c.kind}:${c.sourceRepo}>${c.targetRepo}`;
 
 /** `/system` (FE-15): repos (or subsystems) as nodes, connections by kind, contracts with lines, system findings. */
 export default function SystemPage() {

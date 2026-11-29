@@ -4,7 +4,6 @@ All functions are pure and deterministic: time windows are relative to the HEAD 
 (``ctx.clock``), never to the wall clock.
 """
 
-import calendar
 import math
 import re
 from collections.abc import Callable, Iterable, Sequence
@@ -109,14 +108,6 @@ def month_of(date: datetime) -> str:
 
 def quarter_of(date: datetime) -> str:
     return f"{date.year:04d}-Q{(date.month - 1) // 3 + 1}"
-
-
-def sub_months(date: datetime, months: int) -> datetime:
-    """Calendar month arithmetic (day clamped to the target month's length)."""
-    total = date.year * 12 + (date.month - 1) - months
-    year, month = divmod(total, 12)
-    month += 1
-    return date.replace(year=year, month=month, day=min(date.day, calendar.monthrange(year, month)[1]))
 
 
 def quantile(values: Sequence[float], q: float) -> float | None:

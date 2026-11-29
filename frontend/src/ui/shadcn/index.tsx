@@ -5,7 +5,6 @@
  */
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import { Slot } from "@radix-ui/react-slot";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
@@ -141,7 +140,7 @@ export function Select({ value, onValueChange, options, label, className }: { va
   );
 }
 
-// --- Progress, Switch, Separator, Input, Skeleton ---------------------------------------------------------
+// --- Progress, Switch, Input, Skeleton ---------------------------------------------------------
 export function Progress({ value, className, indicatorClassName, label }: { value: number; className?: string; indicatorClassName?: string; label?: string }) {
   const clamped = Math.max(0, Math.min(100, value));
   return (
@@ -166,9 +165,6 @@ export function Switch({ checked, onCheckedChange, label, className }: { checked
   );
 }
 
-export function Separator({ className, ...props }: ComponentProps<typeof SeparatorPrimitive.Root>) {
-  return <SeparatorPrimitive.Root className={cn("shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px", className)} {...props} />;
-}
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn("h-9 w-full rounded-md border border-border bg-surface px-3 text-small text-fg shadow-xs placeholder:text-fg-secondary", className)} {...props} />;

@@ -24,7 +24,6 @@ def persist_outcome(
     head_snapshot: str,
     outcome: RunOutcome,
     data: DataSnapshotPort,
-    missing_steps: tuple[str, ...],
 ) -> dict[str, Any]:
     artifacts = outcome.artifacts
     findings = _load(artifacts, head_snapshot, Key.FINDINGS_RANKED_INPUT) or _load(
@@ -59,7 +58,6 @@ def persist_outcome(
 
     summary: dict[str, Any] = {
         "head_snapshot": head_snapshot,
-        "stubbed": bool(outcome.stubbed_keys),
         "findings": len(ranked),
     }
     if isinstance(report, Report):
@@ -76,8 +74,6 @@ def persist_outcome(
         summary.update(grade=scores.overall.grade.value, score=scores.overall.score)
     coverage = {
         "notes": [n.model_dump(mode="json") for n in outcome.coverage_notes],
-        "stubbed_keys": list(outcome.stubbed_keys),
-        "missing_steps": list(missing_steps),
     }
     snapshots = [
         {

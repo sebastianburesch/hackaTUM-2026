@@ -3,7 +3,7 @@
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any
 
 from structlog.typing import FilteringBoundLogger
 
@@ -51,5 +51,4 @@ class HandlerResult:
     result_ref: dict[str, Any] = field(default_factory=dict)
 
 
-class JobHandler(Protocol):
-    def __call__(self, job: JobRecord, env: HandlerEnv) -> HandlerResult: ...
+JobHandler = Callable[[JobRecord, HandlerEnv], HandlerResult]

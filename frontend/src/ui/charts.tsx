@@ -12,11 +12,11 @@ import { cn } from "../lib/cn";
 import { token, useTheme } from "../lib/theme";
 import { Card, CardHeader } from "./primitives";
 
-export function chartPalette(): string[] {
+function chartPalette(): string[] {
   return [1, 2, 3, 4, 5, 6].map((i) => token(`chart-${i}`));
 }
 
-export function ChartFrame({ title, subtitle, option, summary, explanation, height = 280, actions }: {
+function ChartFrame({ title, subtitle, option, summary, explanation, height = 280, actions }: {
   title: ReactNode;
   subtitle?: ReactNode;
   option: EChartsOption;

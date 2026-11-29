@@ -12,8 +12,8 @@ from typing import ClassVar, TypeVar
 
 from pydantic import BaseModel
 
+from app.contracts.artifacts import SYSTEM_MERGED_KEYS
 from app.contracts.stages import Scope, Stage
-from app.contracts.steps import SYSTEM_MERGED_KEYS
 from app.domain.canonical import round_half_up
 from app.domain.models.common import CodeSpan, Tier
 from app.domain.models.contracts import InfraIndex, SpecEndpoints

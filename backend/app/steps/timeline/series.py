@@ -9,12 +9,12 @@ function). Module values come from the module rows of the snapshot metric tables
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import datetime
+from functools import cache
 from typing import ClassVar
 
 from pydantic import Field
 
 from app.contracts.stages import Scope, Stage
-from app.contracts.steps import STEP_SPEC_BY_ID
 from app.domain.algorithms.stats import jaccard
 from app.domain.ids import file_id
 from app.domain.models.analysis import ProcessMetrics, StructureSummary
@@ -53,10 +53,16 @@ SeriesKey = tuple[str, str, str | None]
 """(metric_id, entity_id, normalization)."""
 
 
+@cache
+def _snapshot_step_ids() -> frozenset[str]:
+    from app.steps import all_steps
+
+    return frozenset(cls.id for cls in all_steps() if cls.scope is Scope.SNAPSHOT)
+
+
 def snapshot_step(key: str) -> bool:
     """``metrics/<step>`` / ``findings/<step>`` of a snapshot-scope step (present at every snapshot)."""
-    spec = STEP_SPEC_BY_ID.get(key.split("/", 1)[1])
-    return spec is not None and spec.scope is Scope.SNAPSHOT
+    return key.split("/", 1)[1] in _snapshot_step_ids()
 
 
 def match_cycle(reference: tuple[str, ...], cycles: Iterable[tuple[str, ...]]) -> tuple[str, ...] | None:

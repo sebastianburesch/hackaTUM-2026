@@ -1,16 +1,15 @@
-/** Sticky top bar: project / analysis context, repo filter, stub marker, commit and theme toggle. */
-import { FlaskConical, GitCommitHorizontal, Moon, Sun } from "lucide-react";
+/** Sticky top bar: project / analysis context, repo filter, commit and theme toggle. */
+import { GitCommitHorizontal, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../lib/theme";
-import { Badge, Button, RepoFilter } from "../../ui";
+import { Button, RepoFilter } from "../../ui";
 import { useOptionalAnalysisCtx } from "../analysis-context";
 
 export function Topbar() {
   const { t } = useTranslation();
   const [theme, setTheme] = useTheme();
   const ctx = useOptionalAnalysisCtx();
-  const summary = ctx?.analysis.summary as { stubbed?: boolean } | null | undefined;
   const sha = ctx?.analysis.commitSha;
 
   return (
@@ -26,12 +25,6 @@ export function Topbar() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {ctx ? <RepoFilter repos={ctx.repoKeys} /> : null}
-          {summary?.stubbed ? (
-            <Badge tone="warning" title={t("topbar.stubbedHint")}>
-              <FlaskConical aria-hidden />
-              {t("topbar.stubbed")}
-            </Badge>
-          ) : null}
           {sha ? (
             <span className="inline-flex items-center gap-1.5 text-small text-fg-secondary" title={sha}>
               <GitCommitHorizontal aria-hidden className="size-4" />

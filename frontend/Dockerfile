@@ -18,6 +18,4 @@ RUN npm run build -w @reposcope/design-tokens && npm run build -w @reposcope/fro
 FROM ${NGINX_IMAGE}
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/frontend/dist /usr/share/nginx/html
-# The MSW worker is only for `npm run dev:mock`; never ship it.
-RUN rm -f /usr/share/nginx/html/mockServiceWorker.js
 EXPOSE 80

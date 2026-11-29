@@ -170,10 +170,3 @@ def minimum_feedback_arc_set(
         cut = _exact(comp_nodes, sub, cost) if len(sub) <= exact_limit else _eades(comp_nodes, sub, cost)
         result |= _prune(comp_nodes, sub, cut, cost)
     return sorted(result)
-
-
-def feedback_cost(
-    arcs: Iterable[Arc], edges: Iterable[Edge], costs: Mapping[Arc, float] | None = None
-) -> float:
-    merged = _merged(edges)
-    return sum(costs[a] if costs is not None and a in costs else merged[a] for a in arcs)

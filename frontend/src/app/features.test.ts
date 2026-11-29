@@ -32,10 +32,9 @@ describe("feature registry", () => {
     expect(() => buildRegistry([{ id: "fe-13", name: "a", slots: slot }, { id: "fe-13", name: "b", slots: slot }])).toThrow(/slot findingDrawer/);
   });
 
-  it("rejects duplicate nav keys and bad module ids", () => {
+  it("rejects duplicate nav keys", () => {
     const nav = { key: "k", labelKey: "common:nav.overview", icon: Boxes, order: 1, to: "k" };
     expect(() => buildRegistry([{ id: "fe-01", name: "a", nav }, { id: "fe-02", name: "b", nav }])).toThrow(/nav key k/);
-    expect(() => buildRegistry([{ id: "be-01", name: "a" }])).toThrow(/invalid module id/);
   });
 
   it("resolves nav targets", () => {

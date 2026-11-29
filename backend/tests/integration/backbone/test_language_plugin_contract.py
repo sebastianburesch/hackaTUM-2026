@@ -100,7 +100,6 @@ def _analyze(backend_factory: BackendFactory, repo: Path, *, fanout: bool) -> tu
         backend.config = backend.config.model_copy(
             update={"parse": ParseConfig(blob_fanout_threshold=1, blob_batch_size=3)}
         )
-    backend.config = backend.config.model_copy(update={"stubs": ()})
     project, _ = backend.service.create_project(
         "x", [RepoInput(url="https://github.com/reposcope-fixtures/layered-java", key="layered-java")]
     )

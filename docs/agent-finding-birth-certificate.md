@@ -46,7 +46,7 @@ scores or actions.
 
 | Layer | File | |
 |---|---|---|
-| Contract record | `docs/contracts/CCR-0141-finding-origin.md` | create – one CCR for all contract changes below, status `proposed` |
+| Contract record | `docs/finding-origin-contract.md` | create – one CCR for all contract changes below, status `proposed` |
 | Model | `backend/app/domain/models/origins.py` | create |
 | Logic (pure, no I/O except the passed GitPort) | `backend/app/origins/__init__.py` (`OriginContext`, `trace`), `classify.py`, `window.py`, `pinpoint.py`, `pulls.py` | create – package mirrors `backend/app/comparison/` |
 | Service | `backend/app/services/origins.py` | create – `OriginService`, copy the structure and LRU cache of `CompareService` |

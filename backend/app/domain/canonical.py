@@ -1,6 +1,6 @@
 """Canonical serialization (Abschnitt 9.4/9.5): same input → byte-identical output.
 
-- floats are rounded *half up* to 6 decimals (identical to ``frontend/src/lib/rounding.ts``)
+- floats are rounded *half up* to 6 decimals
 - keys sorted, UTF-8, no NaN/Infinity
 - gzip with fixed ``mtime=0``
 """

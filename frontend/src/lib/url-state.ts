@@ -6,7 +6,7 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router";
 
-export type UrlStateUpdate = Record<string, string | null | undefined>;
+type UrlStateUpdate = Record<string, string | null | undefined>;
 
 export function useUrlState<K extends string>(keys: readonly K[]): [Record<K, string | null>, (update: UrlStateUpdate, options?: { replace?: boolean }) => void] {
   const [params, setParams] = useSearchParams();

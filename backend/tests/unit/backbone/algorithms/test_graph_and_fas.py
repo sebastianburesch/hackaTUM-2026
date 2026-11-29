@@ -20,6 +20,17 @@ def digraphs(draw: st.DrawFn, max_nodes: int = 7, max_edges: int = 14) -> tuple[
     return nodes, [(s, t, float(w)) for (s, t), w in zip(pairs, weights, strict=True)]
 
 
+def _is_acyclic(nodes: list[str], edges: list[graph.Edge]) -> bool:
+    return not graph.cyclic_components(nodes, edges)
+
+
+def _cost(arcs: list[tuple[str, str]], edges: list[graph.Edge]) -> float:
+    merged: dict[tuple[str, str], float] = {}
+    for s, t, w in edges:
+        merged[(s, t)] = merged.get((s, t), 0.0) + w
+    return sum(merged[a] for a in arcs)
+
+
 def brute_force_fas_cost(nodes: list[str], edges: list[graph.Edge]) -> float:
     merged: dict[tuple[str, str], float] = {}
     for s, t, w in edges:
@@ -29,7 +40,7 @@ def brute_force_fas_cost(nodes: list[str], edges: list[graph.Edge]) -> float:
     for r in range(len(arcs) + 1):
         for subset in itertools.combinations(arcs, r):
             remaining = [(s, t, merged[(s, t)]) for (s, t) in arcs if (s, t) not in subset]
-            if graph.is_acyclic(nodes, remaining):
+            if _is_acyclic(nodes, remaining):
                 best = min(best, sum(merged[a] for a in subset))
     return best
 
@@ -82,11 +93,6 @@ def test_longest_path_layering() -> None:
         graph.longest_path_layering("ab", [("a", "b", 1.0), ("b", "a", 1.0)])
 
 
-def test_reachability_counts() -> None:
-    counts = graph.reachability_counts("abc", [("a", "b", 1.0), ("b", "c", 1.0)])
-    assert counts == {"a": (0, 2), "b": (1, 1), "c": (2, 0)}
-
-
 def test_condensation_and_shortest_cycle() -> None:
     edges = [("a", "b", 1.0), ("b", "c", 1.0), ("c", "a", 1.0), ("c", "d", 1.0)]
     comp_of, components, dag = graph.condensation("abcd", edges)
@@ -116,8 +122,8 @@ def test_fas_is_acyclic_and_optimal_for_small_graphs(g: tuple[list[str], list[gr
     nodes, edges = g
     cut = fas.minimum_feedback_arc_set(nodes, edges)
     remaining = [(s, t, w) for s, t, w in edges if (s, t) not in set(cut)]
-    assert graph.is_acyclic(nodes, remaining)
-    assert fas.feedback_cost(cut, edges) == pytest.approx(brute_force_fas_cost(nodes, edges))
+    assert _is_acyclic(nodes, remaining)
+    assert _cost(cut, edges) == pytest.approx(brute_force_fas_cost(nodes, edges))
 
 
 @settings(max_examples=60, deadline=None)
@@ -128,7 +134,7 @@ def test_heuristic_path_is_acyclic_and_deterministic(g: tuple[list[str], list[gr
     second = fas.minimum_feedback_arc_set(list(reversed(nodes)), list(reversed(edges)), exact_limit=0)
     assert first == second
     remaining = [(s, t, w) for s, t, w in edges if (s, t) not in set(first)]
-    assert graph.is_acyclic(nodes, remaining)
+    assert _is_acyclic(nodes, remaining)
 
 
 def test_heuristic_on_large_cycle_does_not_recurse_too_deep() -> None:

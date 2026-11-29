@@ -16,10 +16,10 @@ type Flow = Schemas["DataflowEntry"];
 type FileGraph = Schemas["CompactFileGraph"];
 
 /** Layer order of "follow the data" (BE-19 `analyze.dataflow`). */
-export const LAYERS = ["entity", "repository", "service", "resource", "client", "ui"] as const;
+const LAYERS = ["entity", "repository", "service", "resource", "client", "ui"] as const;
 
 /** Modules touched by a flow (for "show on module map"). */
-export function modulesOfFlow(flow: Flow, fg: FileGraph | undefined): string[] {
+function modulesOfFlow(flow: Flow, fg: FileGraph | undefined): string[] {
   if (!fg) return [];
   const index = new Map(fg.paths.map((p, i) => [p, i]));
   const files = Object.values(flow.layers).flat();

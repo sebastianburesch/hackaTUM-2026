@@ -53,15 +53,6 @@ class FindingCardData(Model):
     """Other fingerprints at the same node (Fix-First bundle)."""
 
 
-class LabeledValue(Model):
-    label: NonEmptyStr
-    value: float | None
-    unit: str | None = None
-    metric_id: str | None = None
-    percentile: float | None = Field(default=None, ge=0.0, le=1.0)
-    reason_if_null: str | None = None
-
-
 class EntityRow(Model):
     entity_id: NonEmptyStr
     label: NonEmptyStr

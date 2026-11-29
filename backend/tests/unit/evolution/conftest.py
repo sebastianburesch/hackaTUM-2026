@@ -12,7 +12,6 @@ from pydantic import BaseModel
 from app.adapters.filesystem.cas import FilesystemArtifactStore
 from app.adapters.git.cli_git import CliGit
 from app.adapters.memory.metadata import memory_metadata
-from app.contracts.artifacts import producer_of
 from app.domain.determinism import HeadClock
 from app.domain.ids import author_id, file_id
 from app.domain.models.history import CommitLog, CommitRecord, FileChange, Trailer
@@ -24,7 +23,7 @@ from app.ports.git import LogSpec
 from tests.fixtures.fixture_facts import tool_runner
 from tests.fixtures.make_repos import build_repo
 from tests.fixtures.repos.history_hotspot import SPEC
-from tests.support import make_context
+from tests.support import make_context, producer_of
 
 
 @dataclasses.dataclass(frozen=True)

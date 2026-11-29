@@ -9,8 +9,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.openapi.utils import get_openapi
 from pydantic.json_schema import models_json_schema
 
-from app.api.deps import require_auth
-from app.api.problems import install_problem_handlers
+from app.api.deps import install_problem_handlers, require_auth
 from app.api.routers import analyses, operations, projects
 from app.bootstrap import Backend, build_backend
 from app.contracts.artifacts import ARTIFACT_TYPES

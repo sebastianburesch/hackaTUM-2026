@@ -12,7 +12,7 @@ import { useOptionalAnalysisCtx } from "../analysis-context";
 import type { FeatureNav } from "../contracts";
 import { navHref, registry } from "../features";
 
-export function BrandMark({ className }: { className?: string }) {
+function BrandMark({ className }: { className?: string }) {
   return <img src="/android-chrome-192x192.png" alt="" aria-hidden className={cn("size-8 shrink-0 rounded-md", className)} />;
 }
 
