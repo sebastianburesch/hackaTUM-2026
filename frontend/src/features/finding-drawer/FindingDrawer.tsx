@@ -97,11 +97,11 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
         {!first ? <p className="text-small text-fg-secondary">{t("noCode")}</p> : null}
         <div className="space-y-3">
           {visible.map((snippet) => (
-            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [])} settingsHref={base ? `${base}/settings` : "/settings"} />
+            <SnippetBlock key={spanKey(snippet.span)} snippet={snippet} links={finding.links?.spans ?? []} root={clonePath(ide, snippet.span.repo, ctx?.repoKeys ?? [], ctx?.projectId)} settingsHref={base ? `${base}/settings` : "/settings"} />
           ))}
         </div>
         {extraOccurrences > 0 ? (
-          <button type="button" onClick={() => setShowMore(!showMore)} aria-expanded={showMore} className="mt-2 inline-flex items-center gap-1 text-small text-link hover:underline">
+          <button type="button" onClick={() => setShowMore(!showMore)} aria-expanded={showMore} className="mt-2 inline-flex items-center gap-1 text-small text-link link-action">
             {showMore ? <ChevronDown aria-hidden className="size-4" /> : <ChevronRight aria-hidden className="size-4" />}
             {t("moreOccurrences", { count: extraOccurrences })}
           </button>
@@ -140,7 +140,7 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
                     </span>
                   ))}
                   {claim.spans.map((s, j) => (
-                    <button key={j} type="button" onClick={() => openSpan(s.path, s.startLine)} className="ml-1 text-caption text-link hover:underline">
+                    <button key={j} type="button" onClick={() => openSpan(s.path, s.startLine)} className="ml-1 text-caption text-link link-action">
                       [{s.path.split("/").slice(-1)[0]}:{s.startLine}]
                     </button>
                   ))}
@@ -297,12 +297,12 @@ function SnippetBlock({ snippet, links, root, settingsHref }: { snippet: Snippet
         <PermalinkButton url={url} />
         {root ? (
           IDES.map((ide) => (
-            <a key={ide} href={ideUrl(ide, root, path, snippet.span.startLine)} className="font-semibold text-link hover:underline">
+            <a key={ide} href={ideUrl(ide, root, path, snippet.span.startLine)} className="font-semibold text-link link-action">
               {t(`ide.${ide}`)}
             </a>
           ))
         ) : (
-          <Link to={settingsHref} className="text-fg-secondary hover:underline" title={t("ide.setupHint")}>
+          <Link to={settingsHref} className="text-fg-secondary link-action" title={t("ide.setupHint")}>
             {t("ide.setup")}
           </Link>
         )}

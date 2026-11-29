@@ -1,4 +1,4 @@
-/** FE-07 acceptance against the recorded API: truck factor and module knowledge, no care tab. */
+/** FE-07 acceptance against the recorded API: key developers and module knowledge, no care tab. */
 import { screen } from "@testing-library/react";
 
 import { A, renderAt, withMockServer } from "../../mocks/render";

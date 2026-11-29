@@ -23,12 +23,12 @@ function NavItem({ label, href, icon: Icon, active }: { label: string; href: str
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex h-10 items-center gap-3 rounded-md px-3 text-body whitespace-nowrap transition-colors",
-        active ? "bg-nav-active font-semibold text-white" : "text-nav-fg hover:bg-nav-hover hover:text-white",
+        active ? "bg-nav-active font-medium text-fg" : "text-nav-fg hover:bg-nav-hover hover:text-fg",
       )}
     >
-      <Icon aria-hidden strokeWidth={1.75} className={cn("size-[18px] shrink-0", active ? "text-accent-400" : "text-nav-muted")} />
+      <Icon aria-hidden strokeWidth={1.75} className={cn("size-[18px] shrink-0", active ? "text-brand-700" : "text-nav-muted")} />
       <span className="flex-1">{label}</span>
-      {active ? <span aria-hidden className="size-1.5 rounded-full bg-accent-400" /> : null}
+      {active ? <span aria-hidden className="size-1.5 rounded-full bg-brand-700" /> : null}
     </Link>
   );
 }
@@ -54,11 +54,11 @@ export function Sidebar() {
   const footer = entries.filter((e) => e.nav.footer);
 
   return (
-    <aside className="flex w-full shrink-0 flex-col bg-nav text-nav-fg lg:sticky lg:top-0 lg:h-screen lg:w-60">
+    <aside className="flex w-full shrink-0 flex-col border-border bg-nav text-nav-fg lg:sticky lg:border-r lg:top-0 lg:h-screen lg:w-60">
       <Link to="/" className="flex h-16 items-center gap-3 px-5">
         <BrandMark />
         <div className="leading-tight">
-          <div className="text-body font-semibold text-white">{t("product")}</div>
+          <div className="text-body font-semibold text-fg">{t("product")}</div>
           <div className="text-caption font-normal text-nav-muted">{ctx?.project?.name ?? t("tagline")}</div>
         </div>
       </Link>
@@ -77,7 +77,7 @@ export function Sidebar() {
           ))}
         </ul>
       </nav>
-      <div className="border-t border-white/10 px-3 py-4">
+      <div className="border-t border-border px-3 py-4">
         <ul className="flex gap-1 lg:flex-col">
           {footer.length ? (
             footer.map(({ nav, href }) => (

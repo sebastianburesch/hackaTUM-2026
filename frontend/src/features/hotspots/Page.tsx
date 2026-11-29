@@ -51,7 +51,7 @@ export default function HotspotsPage() {
 
 function Statement({ text }: { text: string | null | undefined }) {
   if (!text) return null;
-  return <p className="mb-3 rounded-md border-l-4 border-accent-400 bg-surface-subtle px-4 py-3 text-h3 text-fg">{text}</p>;
+  return <p className="mb-3 rounded-md border-l-4 border-brand-700 bg-surface-subtle px-4 py-3 text-h3 text-fg">{text}</p>;
 }
 
 function Treemap({ root, values, metric }: { root: TreeNode; values: [string, number | null][]; metric: Metric }) {

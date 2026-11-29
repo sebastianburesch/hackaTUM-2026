@@ -84,7 +84,7 @@ function Hero({ data }: { data: Overview }) {
 
 function LastCommit({ commit }: { commit: Overview["lastCommit"] }) {
   const rows: [string, React.ReactNode][] = [
-    ["Commit", commit.url ? <a href={commit.url} target="_blank" rel="noreferrer noopener" className="font-mono text-link hover:underline">{commit.sha.slice(0, 10)}</a> : <code className="font-mono">{commit.sha.slice(0, 10)}</code>],
+    ["Commit", commit.url ? <a href={commit.url} target="_blank" rel="noreferrer noopener" className="font-mono text-link link-action">{commit.sha.slice(0, 10)}</a> : <code className="font-mono">{commit.sha.slice(0, 10)}</code>],
     ["Date", formatDateTime(commit.date)],
     ["Author", commit.author ?? "–"],
     ["Branch", commit.ref ?? "–"],

@@ -1,7 +1,7 @@
 # Metric catalog of BE-15 (Abschnitt 13.6). Owned by BE-15.
 - id: truck_factor
   module: be-15
-  name: Truck factor
+  name: Key developers
   one_liner: How many people could drop out before the knowledge of the code is lost?
   definition: "Greedy: the person who is author (DOA) of the most files is removed until more than 50% of the files have no\
     \ author left. Counted are the removed people (per repository and module)."
@@ -147,7 +147,7 @@
   - bird2011
 - id: many_cooks_files
   module: be-15
-  name: Files with many cooks
+  name: Files with fragmented ownership
   one_liner: How many frequently changed files have many occasional authors?
   definition: Files with at least three minor authors (below a 5% share) and at least ten changes in the last 365 days.
   unit: files

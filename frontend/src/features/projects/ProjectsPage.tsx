@@ -1,4 +1,4 @@
-import { FolderGit2, Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { FolderGit2, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router";
 import type { ProjectOut } from "../../lib/api";
 import { formatDate, shortSha } from "../../lib/format";
 import { useAnalysis, useProjects } from "../../lib/queries";
-import { Badge, Button, Card, EmptyState, ErrorState, ScoreBadge, LoadingState, PageHeader, Sparkline, TrendIndicator } from "../../ui";
+import { Badge, Button, Card, EmptyState, ErrorState, LiveDot, ScoreBadge, LoadingState, PageHeader, Sparkline, TrendIndicator } from "../../ui";
 import { headline, runUrl, runUrlFor, useDeleteProject, useProjectAnalyses, useStartAnalysis, type AnalysisSummary } from "./api";
 import { EXAMPLES } from "./examples";
 
@@ -91,11 +91,11 @@ function ProjectCard({ project }: { project: ProjectOut }) {
     });
 
   return (
-    <Card className="flex items-start gap-4">
+    <Card className="group relative flex items-start gap-4 transition-[border-color,box-shadow,background-color] duration-150 hover:border-brand-700/50 hover:bg-surface-subtle/40 hover:shadow-md has-[a:focus-visible]:border-brand-700">
       <ScoreBadge score={score} size="lg" />
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <Link to={latest ? `/projects/${project.id}/a/${latest.id}` : `/projects/${project.id}`} className="text-h3 text-fg hover:underline">
+          <Link to={latest ? `/projects/${project.id}/a/${latest.id}` : `/projects/${project.id}`} className="text-h3 text-fg transition-colors group-hover:text-brand-700 after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none">
             {project.name}
           </Link>
           <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ function ProjectCard({ project }: { project: ProjectOut }) {
           {latest && !active && !failed ? <Badge tone="success">{t("common:status.succeeded")}</Badge> : null}
           {latest?.summary?.stubbed ? <Badge tone="warning">{t("common:topbar.stubbed")}</Badge> : null}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="relative z-10 mt-3 flex flex-wrap items-center gap-2">
           {active?.jobId ? (
             <Link to={runUrl(active.jobId, [[active.jobId, active.id]])}>
               <Button size="sm">{t("progress")}</Button>
@@ -163,8 +163,8 @@ function ActiveStatus({ analysisId, status }: { analysisId: string; status: stri
   const stages = analysis.data?.stages ?? [];
   const current = stages.reduce((max, s) => (Object.values(s.counts).some((n) => n > 0) ? Math.max(max, s.stage) : max), 0);
   return (
-    <Badge tone="info">
-      <Loader2 aria-hidden className="animate-spin" />
+    <Badge tone="outline">
+      <LiveDot className="mr-0.5" />
       {t(`common:status.${status}`)}
       {current ? ` · ${t("stageOf", { stage: current, name: t(`common:stage.${current}`) })}` : ""}
     </Badge>

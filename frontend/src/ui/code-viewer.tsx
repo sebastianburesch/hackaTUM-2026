@@ -41,6 +41,7 @@ export function CodeViewer({
   location,
   repoKeys,
   settingsHref,
+  projectId,
 }: {
   analysisId: string;
   path: string;
@@ -50,6 +51,7 @@ export function CodeViewer({
   location?: RepoLocation;
   repoKeys: string[];
   settingsHref: string;
+  projectId?: string;
 }) {
   const ranged = start !== undefined && end !== undefined;
   const { data, isLoading, error } = useQuery<FileOut | SnippetOut>({
@@ -61,7 +63,7 @@ export function CodeViewer({
     staleTime: Number.POSITIVE_INFINITY,
     retry: false,
   });
-  const root = clonePath(readIdeSettings(), repo, repoKeys);
+  const root = clonePath(readIdeSettings(), repo, repoKeys, projectId);
   const url = data ? permalink(location, data.commitSha, path, start, end) : null;
   const firstLine = ranged && data && "startLine" in data ? (data as SnippetOut).startLine : 1;
   return (
@@ -87,7 +89,7 @@ export function CodeViewer({
             </Button>
           ))
         ) : (
-          <Link to={settingsHref} className="text-fg-secondary underline-offset-2 hover:underline" title="Set the local clone path to open files in your IDE">
+          <Link to={settingsHref} className="text-fg-secondary link-action" title="Set the local clone path to open files in your IDE">
             Set up IDE links
           </Link>
         )}
@@ -112,12 +114,12 @@ export interface CodeTarget {
 }
 
 /** Side panel showing the code of `target` (null = closed). */
-export function CodeDrawer({ target, onClose, analysisId, locations, repoKeys, settingsHref }: { target: CodeTarget | null; onClose: () => void; analysisId: string; locations: Record<string, RepoLocation>; repoKeys: string[]; settingsHref: string }) {
+export function CodeDrawer({ target, onClose, analysisId, locations, repoKeys, settingsHref, projectId }: { target: CodeTarget | null; onClose: () => void; analysisId: string; locations: Record<string, RepoLocation>; repoKeys: string[]; settingsHref: string; projectId?: string }) {
   const repo = target?.repo ?? "";
   const location = locations[repo] ?? (repoKeys.length <= 1 ? Object.values(locations)[0] : undefined);
   return (
     <DrawerShell open={target !== null} onClose={onClose} title={target?.title ?? target?.path.split("/").slice(-1)[0] ?? ""}>
-      {target ? <CodeViewer analysisId={analysisId} path={target.path} repo={repo} start={target.start} end={target.end} location={location} repoKeys={repoKeys} settingsHref={settingsHref} /> : null}
+      {target ? <CodeViewer analysisId={analysisId} path={target.path} repo={repo} start={target.start} end={target.end} location={location} repoKeys={repoKeys} settingsHref={settingsHref} projectId={projectId} /> : null}
     </DrawerShell>
   );
 }

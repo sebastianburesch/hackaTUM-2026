@@ -47,7 +47,7 @@ export function FactRow({ fact, onOpenSpan }: { fact: Fact; onOpenSpan?: (path: 
         {fact.label}
         {percentile !== null && percentile !== undefined ? <span className="text-fg-secondary"> ({formatTopPercent(percentile)})</span> : null}
         {span && onOpenSpan ? (
-          <button type="button" className="ml-2 text-caption text-link hover:underline" onClick={() => onOpenSpan(span.path, span.startLine)}>
+          <button type="button" className="ml-2 text-caption text-link link-action" onClick={() => onOpenSpan(span.path, span.startLine)}>
             {span.path.split("/").slice(-1)[0]}:{span.startLine}
           </button>
         ) : null}

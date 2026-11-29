@@ -13,6 +13,6 @@ describe("FE-11 settings", () => {
     expect(screen.getByRole("link", { name: /Overview/ })).toBeInTheDocument();
     fireEvent.change(screen.getAllByRole("textbox")[0] as HTMLElement, { target: { value: "/home/me/shop" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    expect(localStorage.getItem(IDE_STORAGE_KEY)).toContain("/home/me/shop");
+    expect(JSON.parse(localStorage.getItem(IDE_STORAGE_KEY) ?? "{}").projects["demo-project"]).toEqual({ "layered-java": "/home/me/shop" });
   }, 20_000);
 });

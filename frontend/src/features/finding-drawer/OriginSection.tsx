@@ -97,7 +97,7 @@ function CommitRow({ icon, label, commit }: { icon: React.ReactNode; label: stri
 function ShaLink({ commit }: { commit: Commit }) {
   const sha = <code className="font-mono text-small">{shortSha(commit.sha)}</code>;
   return commit.url ? (
-    <a href={commit.url} target="_blank" rel="noreferrer noopener" className="text-link hover:underline">
+    <a href={commit.url} target="_blank" rel="noreferrer noopener" className="text-link link-action">
       {sha}
     </a>
   ) : (
@@ -114,7 +114,7 @@ function PrLink({ pr }: { pr: NonNullable<FindingOrigin["pr"]> }) {
     </>
   );
   return pr.url ? (
-    <a href={pr.url} target="_blank" rel="noreferrer noopener" className="hover:underline">
+    <a href={pr.url} target="_blank" rel="noreferrer noopener" className="link-action">
       <Badge tone="info">{label}</Badge>
     </a>
   ) : (

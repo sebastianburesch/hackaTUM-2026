@@ -15,7 +15,7 @@ type ModuleKnowledge = Schemas["ModuleKnowledge"];
 
 const short = (id: string) => id.replace(/^[a-z]+:/, "");
 
-/** `/team` (FE-07): knowledge distribution, truck factor and Conway gaps (proxy). */
+/** `/team` (FE-07): knowledge distribution, key-developer dependency and team–architecture misalignment (proxy). */
 export default function TeamPage() {
   const { t } = useTranslation("team");
   const ctx = useAnalysisCtx();
@@ -94,7 +94,7 @@ function TeamSection({ analysisId }: { analysisId: string }) {
             <ul className="space-y-1 text-small">
               {data.knowledgeIslands.map((r) => (
                 <li key={r.entityId}>
-                  <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="truncate font-mono text-caption text-link hover:underline">
+                  <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="truncate font-mono text-caption text-link link-action">
                     {r.label}
                   </button>
                 </li>
