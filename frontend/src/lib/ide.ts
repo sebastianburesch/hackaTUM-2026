@@ -4,10 +4,10 @@
  */
 export const IDE_STORAGE_KEY = "repomonitor.ide.v1";
 
-export type IdeId = "vscode" | "cursor" | "idea";
+type IdeId = "vscode" | "cursor" | "idea";
 export const IDES: IdeId[] = ["vscode", "cursor", "idea"];
 
-export interface IdeSettings {
+interface IdeSettings {
   /** Local clone path per repository key ("" = the repository of a single-repo analysis). */
   paths: Record<string, string>;
 }

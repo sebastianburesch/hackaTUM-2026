@@ -17,12 +17,12 @@ export function useOptionalAnalysisCtx(): AnalysisCtx | null {
 }
 
 /** Repo keys of an analysis: the parts of a system analysis, otherwise its single repo. */
-export function repoKeysOf(analysis: AnalysisOut): string[] {
+function repoKeysOf(analysis: AnalysisOut): string[] {
   if (analysis.kind === "system") return (analysis.systemParts ?? []).map((part) => part.repositoryKey);
   return analysis.repoKey ? [analysis.repoKey] : [];
 }
 
-export function buildAnalysisCtx(pid: string, analysis: AnalysisOut, project: ProjectOut | undefined): AnalysisCtx {
+function buildAnalysisCtx(pid: string, analysis: AnalysisOut, project: ProjectOut | undefined): AnalysisCtx {
   return {
     projectId: pid,
     analysisId: analysis.id,

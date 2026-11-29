@@ -4,9 +4,9 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { cn } from "../lib/cn";
 import { Badge as ShadBadge, Button as ShadButton, Switch, type ButtonProps as ShadButtonProps } from "./shadcn";
 
-const VARIANT = { primary: "primary", brand: "brand", secondary: "secondary", ghost: "link", outline: "outline", plain: "ghost" } as const;
+const VARIANT = { primary: "primary", brand: "brand", secondary: "secondary", ghost: "ghost", outline: "outline", plain: "ghost" } as const;
 
-export interface ButtonProps extends Omit<ShadButtonProps, "variant" | "size"> {
+interface ButtonProps extends Omit<ShadButtonProps, "variant" | "size"> {
   variant?: keyof typeof VARIANT;
   size?: "md" | "sm" | "icon";
 }
@@ -47,7 +47,7 @@ export function Skeleton({ className, style }: { className?: string; style?: CSS
   return <div aria-hidden className={cn("animate-pulse rounded-sm bg-skeleton", className)} style={style} />;
 }
 
-export interface SegmentOption<T extends string> {
+interface SegmentOption<T extends string> {
   value: T;
   label: ReactNode;
   ariaLabel?: string;
@@ -69,7 +69,7 @@ export function SegmentedControl<T extends string>({ value, onChange, options, l
             className={cn(
               "inline-flex items-center gap-1.5 rounded-sm whitespace-nowrap transition-colors [&_svg]:size-4",
               size === "md" ? "px-3 text-small" : "px-2.5 text-caption",
-              active ? "bg-track-active font-semibold text-fg shadow-sm" : "text-fg-secondary hover:text-fg",
+              active ? "bg-track-active font-medium text-fg shadow-xs" : "text-fg-secondary hover:text-fg",
             )}
           >
             {option.label}
@@ -82,8 +82,4 @@ export function SegmentedControl<T extends string>({ value, onChange, options, l
 
 export function Toggle({ pressed, onChange, label, className }: { pressed: boolean; onChange: (value: boolean) => void; label: ReactNode; className?: string }) {
   return <Switch checked={pressed} onCheckedChange={onChange} label={label} className={className} />;
-}
-
-export function Overline({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-overline uppercase text-fg-secondary", className)}>{children}</p>;
 }

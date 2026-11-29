@@ -22,9 +22,6 @@ class GoPlugin(BaseLanguagePlugin):
     def resolver(self, index: RepoIndex) -> GoResolver:
         return GoResolver(index)
 
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]:
-        return tuple(sorted({root for _, root in GoResolver(index).modules}))
-
     def layer_hint(self, path: str, parsed: SyntaxFile) -> Layer | None:
         parts = set(path.split("/")[:-1])
         if {"api", "http", "handlers"} & parts:

@@ -188,7 +188,7 @@ class CoverageNote(Model):
 
     step_id: NonEmptyStr
     module_id: NonEmptyStr
-    status: Literal["reduced", "failed", "not_applicable", "skipped", "stubbed"]
+    status: Literal["reduced", "failed", "not_applicable", "skipped"]
     reason: str
     details: dict[str, str | int | float | bool] = Field(default_factory=dict)
 

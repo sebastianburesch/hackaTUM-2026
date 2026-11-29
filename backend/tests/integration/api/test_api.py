@@ -119,7 +119,7 @@ def test_jobs_health_version_openapi(api: tuple[TestClient, str, str]) -> None:
     assert client.get(f"/api/v1/jobs/{job_id}").json()["status"] == "succeeded"
     assert client.get("/api/v1/health").json() == {"status": "ok", "metadata": "memory"}
     version = client.get("/api/v1/version").json()
-    assert "parse.syntax" in version["realSteps"] and version["stubFixture"] == "layered-java"
+    assert "parse.syntax" in version["realSteps"]
     schema = client.get("/api/v1/openapi.json").json()
     assert "/api/v1/analyses/{aid}/overview" in schema["paths"]
     events = client.get(f"/api/v1/analyses/{aid}/events")

@@ -3,7 +3,7 @@
  * Hunks `@@ -a,b +c,d @@` shift every later line by (d − b); a line inside a changed hunk can no longer be mapped
  * (returns null → shown as "veraltet").
  */
-export interface Hunk {
+interface Hunk {
   oldStart: number;
   oldCount: number;
   newStart: number;

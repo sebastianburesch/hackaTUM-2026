@@ -4,13 +4,13 @@ from datetime import UTC, datetime
 
 import pytest
 
-from app.contracts.steps import STEP_SPECS
 from app.domain.models.common import CodeSpan, Dimension, Severity
 from app.domain.models.findings import Finding
 from app.domain.models.timeline import SnapshotRef
 from app.origins.classify import STEP_KINDS
 from app.origins.pulls import pr_number
 from app.origins.window import find_window
+from app.steps import all_steps
 
 
 def finding(
@@ -39,7 +39,7 @@ def snap(i: int) -> SnapshotRef:
 def test_every_findings_producer_is_classified() -> None:
     producers = {
         key.removeprefix("findings/")
-        for spec in STEP_SPECS
+        for spec in all_steps()
         for key in spec.provides
         if key.startswith("findings/") and key != "findings/*"
     }

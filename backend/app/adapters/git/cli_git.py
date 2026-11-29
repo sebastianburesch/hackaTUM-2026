@@ -209,28 +209,6 @@ class CliGit:
                 hunks.append(Hunk(int(old_start), int(old_count or 1), int(new_start), int(new_count or 1)))
         return hunks
 
-    def first_commit_with(self, sha: str, path: str) -> CommitMeta | None:
-        text = self._text(
-            "log",
-            "--diff-filter=A",
-            "--reverse",
-            f"--format={_META_FORMAT}%x1e",
-            validate_ref(sha),
-            "--",
-            validate_path(path),
-        )
-        first = text.split("\x1e", 1)[0].strip("\n")
-        return _parse_meta(first.split("\x00")) if first else None
-
-    def ls_remote_head(self, url: str) -> str:
-        if not url.startswith("https://"):
-            raise GitError("ls-remote only for https URLs")
-        text = self._text("ls-remote", "--end-of-options", url, "HEAD")
-        sha = text.split("\t", 1)[0].strip()
-        if not is_sha(sha):
-            raise GitError("remote HEAD not found")
-        return sha
-
     def first_parent_before(self, head: str, before: datetime) -> str | None:
         text = self._text(
             "rev-list",

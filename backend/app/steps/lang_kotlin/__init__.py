@@ -6,7 +6,7 @@ from app.contracts.plugins import BaseLanguagePlugin, LanguagePlugin, RepoIndex
 from app.domain.models.common import Layer, Tier
 from app.domain.models.syntax import SyntaxFile
 from app.pipeline.step import PipelineStep
-from app.steps.lang_kotlin.resolver import KotlinResolver, root_for
+from app.steps.lang_kotlin.resolver import KotlinResolver
 from app.steps.lang_kotlin.syntax import extract
 
 
@@ -24,11 +24,6 @@ class KotlinPlugin(BaseLanguagePlugin):
 
     def resolver(self, index: RepoIndex) -> KotlinResolver:
         return KotlinResolver(index)
-
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]:
-        return tuple(
-            sorted({root for file in index.syntax_files("kotlin") if (root := root_for(file)) is not None})
-        )
 
     def module_key(self, path: str, parsed: SyntaxFile) -> tuple[str, ...] | None:
         return tuple(parsed.package.split(".")) if parsed.package else super().module_key(path, parsed)

@@ -11,8 +11,14 @@ import json
 from collections.abc import Mapping
 from typing import Any, Literal
 
-from app.adapters.llm.base import Completion, ProviderError, parse_json_object
-from app.adapters.llm.http import Transport, post_json, urllib_transport
+from app.adapters.llm.base import (
+    Completion,
+    ProviderError,
+    Transport,
+    parse_json_object,
+    post_json,
+    urllib_transport,
+)
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 JsonMode = Literal["json_schema", "json_object"]

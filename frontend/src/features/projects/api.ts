@@ -5,16 +5,16 @@ import { apiGet, apiSend, type Schemas } from "../../lib/api";
 import { queryKeys } from "../../lib/queries";
 
 export type AnalysisSummary = Schemas["AnalysisSummaryOut"];
-export type AnalysisRequestOut = Schemas["AnalysisRequestOut"];
+type AnalysisRequestOut = Schemas["AnalysisRequestOut"];
 export type RepoIn = Schemas["RepoIn"];
-export type ProjectIn = Schemas["ProjectIn"];
+type ProjectIn = Schemas["ProjectIn"];
 
 export function useProjectAnalyses(pid: string) {
   return useQuery({ queryKey: ["project-analyses", pid], queryFn: () => apiGet<AnalysisSummary[]>(`/projects/${pid}/analyses`) });
 }
 
 /** The job to follow after starting analyses: the system job if there is one, otherwise the first repo job. */
-export function runTarget(out: AnalysisRequestOut): string | null {
+function runTarget(out: AnalysisRequestOut): string | null {
   return out.systemJobId ?? out.jobIds[0] ?? null;
 }
 

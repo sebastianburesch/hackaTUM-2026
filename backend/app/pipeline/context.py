@@ -45,7 +45,6 @@ class RunInfo:
 
     coverage_notes: tuple[CoverageNote, ...]
     """Coverage gaps recorded so far (sorted by step ID)."""
-    stubbed_keys: tuple[str, ...]
     tool_versions: Mapping[str, str]
     pipeline_version: str
     product_name: str

@@ -1,6 +1,6 @@
 # CI (Abschnitt 20, schlanker Modus 0.5).
-# Every PR: lint, typecheck, fast tests (contracts, OpenAPI snapshot, fixtures), Dockerfile/ownership checks, frontend unit
-# tests + build. Nightly and on main only: slow tests (canary, determinism), Playwright e2e, Docker image build.
+# Every PR: lint, typecheck, fast tests (contracts, OpenAPI snapshot, fixtures), frontend unit tests +
+# build. Nightly and on main only: slow tests (canary, determinism), Docker image build.
 name: ci
 
 on:
@@ -59,13 +59,6 @@ jobs:
         run: uv run pytest -q
       - name: Fixture artefacts are current and valid
         run: uv run python -m tests.fixtures.build_artifacts --check
-      - name: Dockerfile is current
-        run: uv run python -m scripts.build_dockerfile --check
-      - name: docs/ownership.yaml is current
-        run: uv run python -m scripts.ownership --check
-      - name: File ownership (module branches mod/<id>)
-        if: github.event_name == 'pull_request'
-        run: uv run python -m scripts.ownership --branch "${{ github.head_ref }}" --base "origin/${{ github.base_ref }}"
 
   frontend:
     runs-on: ubuntu-latest
@@ -82,10 +75,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run test
       - run: npm run build -w @reposcope/frontend
-      - name: E2E smoke test (MSW fixtures)
-        if: github.event_name != 'pull_request'
-        working-directory: frontend
-        run: npx playwright install --with-deps chromium && npx playwright test
 
   images:
     runs-on: ubuntu-latest

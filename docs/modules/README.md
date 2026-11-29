@@ -1,11 +1,11 @@
 # Module documentation
 
-Each module documents its implementation in `docs/modules/<module-id>.md` (owned by the module, see
-`docs/ownership.yaml`): implemented steps and keys, tools and versions, heuristics with their module ADRs, known
-limitations and test coverage. The profile (Steckbrief) in `IMPLEMENTATION_GUIDE_V2.md`, Teil II, is the
-specification; the `MODULE.md` in each step package points to it.
+`docs/modules/<module-id>.md` documents each module's implementation: implemented steps and keys, tools and
+versions, heuristics with their module ADRs, known limitations and test coverage. The profile (Steckbrief) in
+`IMPLEMENTATION_GUIDE_V2.md`, Teil II, is the specification; the step declarations live in
+`backend/app/contracts/steps.py`.
 
-## Where a module plugs in
+## Extension points
 
 | What | Where |
 |---|---|
@@ -13,10 +13,10 @@ specification; the `MODULE.md` in each step package points to it.
 | Step configuration | its pre-created block in `backend/pipeline.yaml` |
 | Finding rules, metrics, grading | `backend/rules/{catalog,metrics,grading}/<module>.yaml` |
 | Text templates | `backend/rules/templates/<package>/{de,en}/*.j2` |
-| Tools in the worker image | `backend/tools/<module-id>.dockerfile-fragment`, then `make dockerfile` |
-| Data sources | `backend/app/adapters/datasources/<source>.py` (`SOURCES`) |
-| Worker job handlers | `backend/app/worker/handlers/<handler>.py` (pre-created shells) |
-| Renderers | `backend/app/renderers/<format>/` (`RENDERERS`) |
+| Tools in the worker image | `worker` stage of `backend/Dockerfile` (pinned + `register-tool`) |
+| Data sources | `backend/app/adapters/datasources/sources.py` (`SOURCES`) |
+| Worker job handlers | `backend/app/worker/handlers.py` (`HANDLERS`), exports in `backend/app/worker/exports.py` |
+| Renderers | `backend/app/renderers/<format>/` |
 | Frontend feature | `frontend/src/features/<feature>/` (`FeatureModule` in `index.ts`), locales `frontend/src/locales/*/<feature>.json` |
 | Tests | `backend/tests/unit/<package>/`, `backend/tests/integration/<package>/`, `frontend/src/features/<feature>/*.test.tsx` |
 

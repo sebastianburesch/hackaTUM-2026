@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import BaseModel, ConfigDict
 
-from app.contracts.stages import Scope, Stage
+from app.contracts.stages import BOTH, Scope, Stage
 from app.domain.models.common import CoverageNote
 from app.domain.models.findings import Finding
 from app.domain.models.inventory import RepoProfile
@@ -65,11 +65,14 @@ class StepResult:
 
 
 class PipelineStep(ABC):
-    """A registered pipeline step. Class attributes must match the step's declaration in
-    ``app/contracts/steps.py`` (checked by the registry and ``tests/contract/test_registry.py``)."""
+    """A registered pipeline step. The class attributes ARE the step's contract (single source of truth): the
+    registry derives the execution plan and the artifact producer of every key from them and validates them
+    (``app/pipeline/registry.py``, ``tests/contract/test_contracts.py``)."""
 
     id: ClassVar[str]
     module_id: ClassVar[str]
+    """Owning module (``be-xx``/``backbone``): written into findings and coverage notes and checked against
+    the rule owners (``app/contracts/modules.py``)."""
     stage: ClassVar[Stage]
     scope: ClassVar[Scope]
     version: ClassVar[str]
@@ -77,9 +80,13 @@ class PipelineStep(ABC):
     requires: ClassVar[tuple[str, ...]] = ()
     optional_requires: ClassVar[tuple[str, ...]] = ()
     snapshot_requires: ClassVar[tuple[str, ...]] = ()
+    """Keys read from *other* snapshots (timeline steps, BE-25) via ``ctx.inputs.at(snapshot)``."""
     provides: ClassVar[tuple[str, ...]]
     optional: ClassVar[bool] = False
-    analysis_kinds: ClassVar[frozenset[str]] = frozenset({"repo", "system"})
+    """Failure → coverage gap instead of job failure."""
+    analysis_kinds: ClassVar[frozenset[str]] = BOTH
+    enabled_by_default: ClassVar[bool] = True
+    """Whether the step runs when ``pipeline.yaml`` has no ``enabled`` key for it."""
     Params: ClassVar[type[StepParams]] = NoParams
     tools: ClassVar[tuple[ToolName, ...]] = ()
     """Tools the step uses; their versions are part of the cache key."""

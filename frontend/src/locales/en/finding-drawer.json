@@ -67,10 +67,7 @@
     "showInGraph": "Show in graph",
     "copyLink": "Copy link",
     "copied": "Copied",
-    "permalink": "Permalink",
-    "judge": "Request AI assessment",
-    "judgeQueued": "AI assessment requested",
-    "judgeCost": "Estimated {{tokens}} tokens"
+    "permalink": "Permalink"
   },
   "filter": {
     "search": "Search findings …",

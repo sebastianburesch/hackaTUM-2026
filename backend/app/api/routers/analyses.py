@@ -9,7 +9,7 @@ from collections.abc import AsyncIterator
 from fastapi import APIRouter, Query, Request, Response
 from sse_starlette.sse import EventSourceResponse
 
-from app.api.deps import BackendDep, artifact_response, require_succeeded
+from app.api.deps import BackendDep, Problem, artifact_response, require_succeeded
 from app.api.dto import (
     ActionsIn,
     AnalysisOut,
@@ -23,7 +23,6 @@ from app.api.dto import (
     StageProgress,
     SystemPartOut,
 )
-from app.api.problems import Problem
 from app.bootstrap import Backend
 from app.contracts.artifacts import Key, spec_for
 from app.contracts.steps import STEP_SPECS

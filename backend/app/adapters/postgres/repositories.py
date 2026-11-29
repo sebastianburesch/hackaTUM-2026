@@ -286,14 +286,6 @@ class PgProjects(PgBase):
         if deleted == 0:
             raise NotFound(f"repository {key} in project {project_id}")
 
-    def set_default_branch(self, repository_id: str, branch: str | None) -> None:
-        with self._tx() as c:
-            c.execute(
-                update(t.repositories)
-                .where(t.repositories.c.id == repository_id)
-                .values(default_branch=branch)
-            )
-
 
 class PgAnalyses(PgBase):
     def create(
@@ -838,10 +830,6 @@ class PgArtifactIndex(PgBase):
                 query.order_by(t.artifacts.c.snapshot_sha.nullsfirst(), t.artifacts.c.key)
             ).mappings()
             return [ArtifactRecord(**{k: v for k, v in _row_dict(r).items() if k != "id"}) for r in rows]
-
-    def delete_for_analysis(self, analysis_id: str) -> None:
-        with self._tx() as c:
-            c.execute(delete(t.artifacts).where(t.artifacts.c.analysis_id == analysis_id))
 
 
 class PgFindings(PgBase):

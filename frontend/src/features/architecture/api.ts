@@ -4,18 +4,17 @@ import { useView } from "../../lib/queries";
 
 export type Graph = Schemas["GraphView"];
 export type GraphNode = Schemas["GraphNode"];
-export type GraphEdge = Schemas["GraphViewEdge"];
 export type StyleView = Schemas["ArchitectureStyleView"];
 export type LayersView = Schemas["ArchitectureLayersView"];
-export type FileGraph = Schemas["CompactFileGraph"];
-export type FindingsIndex = Schemas["FindingsIndexView"];
+type FileGraph = Schemas["CompactFileGraph"];
+type FindingsIndex = Schemas["FindingsIndexView"];
 
 export type Level = "subsystem" | "module" | "dir" | "file";
 
 export const NEXT_LEVEL: Partial<Record<Level, Level>> = { subsystem: "module", module: "dir", dir: "file" };
 
 /** `view.graph.<level>.<scope>`; the repo scope is `repo:` (or `repo:<key>` in system analyses). */
-export function graphKey(level: Level, scope: string): string {
+function graphKey(level: Level, scope: string): string {
   return `view.graph.${level}.${scope}`;
 }
 

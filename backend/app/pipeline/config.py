@@ -54,11 +54,6 @@ class PipelineConfig(_Cfg):
     parse: ParseConfig = ParseConfig()
     steps: dict[str, dict[str, Any]] = Field(default_factory=dict)
     """One block per step; ``enabled: false`` disables it, other keys override the step's ``Params``."""
-    stubs: tuple[str, ...] = ()
-    """Artifact keys whose producer is forced to the fixture stub (isolated module tests)."""
-    stub_fixture: str | None = None
-    """Fixture set the stubs read (``layered-java``); ``None`` disables stubs. Set via ``PIPELINE_STUB_FIXTURE``."""
-    stub_fixture_system: str | None = None
     grading: GradingConfig
     ranking: RankingConfig = RankingConfig()
     system: SystemConfig = SystemConfig()
@@ -77,14 +72,9 @@ class PipelineConfig(_Cfg):
             block = {**defaults, **block}
         return block
 
-    def stub_set(self, kind: str) -> str | None:
-        return self.stub_fixture_system if kind == "system" else self.stub_fixture
 
-
-def load_pipeline_config(path: Path, overrides: dict[str, Any] | None = None) -> PipelineConfig:
+def load_pipeline_config(path: Path) -> PipelineConfig:
     raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    if overrides:
-        raw.update({k: v for k, v in overrides.items() if v is not None})
     return PipelineConfig.model_validate(raw)
 
 

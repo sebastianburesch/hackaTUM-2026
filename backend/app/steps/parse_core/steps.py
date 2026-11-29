@@ -12,8 +12,7 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-from app.contracts.stages import Scope, Stage
-from app.contracts.steps import REPO_ONLY
+from app.contracts.stages import REPO_ONLY, Scope, Stage
 from app.domain.models.common import CoverageNote, LineSpan
 from app.domain.models.inventory import FileInventory, InventoryFile
 from app.domain.models.parse import (

@@ -35,9 +35,6 @@
 ---
 
 <sub>{{ p.footer.promise | md }} · {{ t('commit') }} {% for c in p.commits %}`{{ c.sha }}`{{ ', ' if not loop.last }}{% endfor %} · {{ t('tools') }}: {{ p.footer.tools | md }} · {{ t('data') }}: {{ p.footer.data | md }} · {{ t('ai_cost') }}: {{ p.footer.ai | md }} · {{ t('coverage') }}: {{ p.footer.coverage | md }} · {{ p.footer.generated | md }}</sub>
-{% if p.footer.stubbed %}
-> **{{ p.footer.stubbed | md }}**
-{% endif %}
 {% if appendix %}
 ## {{ t('appendix') }}
 

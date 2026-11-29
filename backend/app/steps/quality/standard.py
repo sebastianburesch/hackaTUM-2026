@@ -1,7 +1,7 @@
 """``analyze.coding_standard`` (BE-16): declared standard, derived standard and commit convention → ``STD-002``.
 
 - **declared**: inventory of style/lint configurations from ``repo.profile``, introduction date (first commit that
-  touched the file, ``first_commit_with``) and the conformance in ``repo_config`` mode (from the lint steps);
+  touched the file, from ``history.commits``) and the conformance in ``repo_config`` mode (from the lint steps);
 - **derived**: distribution of identifier styles per (language, kind), dominant style, conformance rate, normalised
   Shannon entropy ("Konventions-Entropie"), dominant indentation and the p95 line length;
 - **commit convention**: share of Conventional Commits 1.0.0 subjects per month (``convcommits``).

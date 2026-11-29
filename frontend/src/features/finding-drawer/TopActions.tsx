@@ -73,7 +73,7 @@ export function TopActions({ analysisId, findings }: { analysisId: string; findi
                 return (
                   <li key={action.id} className="rounded-md border border-border">
                     <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : action.id)} className="flex w-full items-start gap-3 p-3 text-left hover:bg-surface-subtle">
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-700 text-caption font-semibold text-white">{i + 1}</span>
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-700 text-caption font-semibold text-brand-50">{i + 1}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-body font-semibold text-fg">{action.title}</span>
                         <span className="block text-small text-fg-secondary">{action.description}</span>
@@ -91,7 +91,7 @@ export function TopActions({ analysisId, findings }: { analysisId: string; findi
                           const f = byFp.get(fp);
                           return (
                             <li key={fp}>
-                              <button type="button" onClick={() => drawer.openFinding(fp)} className="text-left text-small text-link hover:underline">
+                              <button type="button" onClick={() => drawer.openFinding(fp)} className="text-left text-small text-link link-action">
                                 {f ? `${f.ruleId} · ${f.title}` : fp}
                               </button>
                               {f?.primarySpan ? <span className="ml-2 font-mono text-caption text-fg-secondary">{f.primarySpan.path}</span> : null}

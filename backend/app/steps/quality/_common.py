@@ -65,7 +65,7 @@ def metric_table(step_id: str, rows: Iterable[tuple[str, str, float | None]]) ->
     )
 
 
-NoteStatus = Literal["reduced", "failed", "not_applicable", "skipped", "stubbed"]
+NoteStatus = Literal["reduced", "failed", "not_applicable", "skipped"]
 
 
 def note(step: PipelineStep, status: NoteStatus, reason: str) -> CoverageNote:

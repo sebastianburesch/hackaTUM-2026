@@ -1,5 +1,5 @@
-"""Statistics shared by several modules (Abschnitt 15): percentile ranks, log normalization, Mann-Kendall,
-Mann-Whitney U, bootstrap CI of the median shift, Spearman ρ, Shannon entropy, median/MAD band, Jaccard.
+"""Statistics shared by several modules (Abschnitt 15): percentile ranks, Mann-Kendall, Mann-Whitney U,
+bootstrap CI of the median shift, Shannon entropy, median/MAD band, Jaccard.
 
 Seeded where random; ``None`` where a value is not determinable (Abschnitt 2.5: null is not 0).
 """
@@ -31,17 +31,6 @@ def percentile_rank(values: Sequence[float], value: float) -> float | None:
         return None
     ordered = sorted(values)
     return (bisect.bisect_left(ordered, value) + 1) / len(ordered)
-
-
-def log1p_normalize(values: Sequence[float]) -> list[float]:
-    """``log1p(v) / log1p(max)`` in [0, 1]; all zeros stay zero."""
-    if any(v < 0 for v in values):
-        raise ValueError("log1p normalization needs non-negative values")
-    top = max(values, default=0.0)
-    if top == 0:
-        return [0.0 for _ in values]
-    denominator = math.log1p(top)
-    return [math.log1p(v) / denominator for v in values]
 
 
 @dataclass(frozen=True)
@@ -104,16 +93,6 @@ def bootstrap_median_shift(
     shifts = np.median(arr_b[idx_b], axis=1) - np.median(arr_a[idx_a], axis=1)
     low, high = np.quantile(shifts, [alpha / 2, 1 - alpha / 2])
     return float(np.median(arr_b) - np.median(arr_a)), float(low), float(high)
-
-
-def spearman(x: Sequence[float], y: Sequence[float]) -> tuple[float, float] | None:
-    """Spearman ρ and p-value (Spearman 1904); ``None`` for n < 3 or constant input."""
-    if len(x) != len(y):
-        raise ValueError("x and y must have the same length")
-    if len(x) < 3 or len(set(x)) < 2 or len(set(y)) < 2:
-        return None
-    result = sps.spearmanr(list(x), list(y))
-    return float(result.statistic), float(result.pvalue)
 
 
 def shannon_entropy(counts: Iterable[float], normalized: bool = True) -> float | None:

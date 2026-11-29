@@ -1,6 +1,6 @@
 /** Shared model of the extension: findings reduced to what the editor needs (no vscode import – unit-testable). */
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
-export const SEVERITIES: Severity[] = ["info", "low", "medium", "high", "critical"];
+const SEVERITIES: Severity[] = ["info", "low", "medium", "high", "critical"];
 
 export interface Span {
   path: string;

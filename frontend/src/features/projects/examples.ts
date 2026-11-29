@@ -1,7 +1,7 @@
 /** Example projects for the empty state (Abschnitt 29, FE-01) [POC]. */
 import type { RepoIn } from "./api";
 
-export interface ExampleProject {
+interface ExampleProject {
   id: "artemis" | "petclinic";
   name: string;
   repos: RepoIn[];

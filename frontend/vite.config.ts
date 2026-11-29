@@ -2,7 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-// `npm run dev` proxies /api to the real backend; `npm run dev:mock` serves MSW fixtures (Abschnitt 17.1).
+// `npm run dev` proxies /api to the real backend.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {

@@ -13,7 +13,7 @@ export interface CompactGraph {
   cochange?: Record<string, { index: number; probability: number }[]>;
 }
 
-export interface Impact {
+interface Impact {
   dependents: { path: string; distance: number }[];
   cochange: { path: string; probability: number }[];
   modules: string[];

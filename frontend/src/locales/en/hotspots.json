@@ -5,40 +5,5 @@
     "hotspotScore": "Hotspot score",
     "complexity": "Complexity",
     "revisions": "Changes"
-  },
-  "complexityMetric": {
-    "ccn_sum": "CCN",
-    "nloc": "NLOC",
-    "indent_complexity": "indentation"
-  },
-  "treemap": {
-    "title": "Hotspot map",
-    "subtitle": "Area = lines of code, colour = selected metric",
-    "color": "Colour",
-    "empty": "No map available.",
-    "loc": "{{loc}} lines of code",
-    "summary": "Treemap of files by module. Largest hotspots: {{files}}",
-    "whatDoISee": "What do I see? Each rectangle is a file, grouped by module. The larger, the more code; the stronger the colour, the higher the {{metric}}. Click opens details."
-  },
-  "table": {
-    "title": "Ranking",
-    "subtitle": "{{count}} files by hotspot score",
-    "rank": "Rank",
-    "file": "File",
-    "churn": "Rel. churn",
-    "tests": "Tests",
-    "yes": "yes",
-    "no": "no"
-  },
-  "calibration": {
-    "title": "Calibration",
-    "subtitle": "Do the hotspots actually predict bugs?",
-    "none": "No calibration available.",
-    "precision": "Precision@10",
-    "lift": "Lift",
-    "rho": "Spearman ρ",
-    "insufficient": "Too few bug-fix commits in the test window ({{count}}) for a reliable statement.",
-    "explain": "Hotspots were computed in the training window ({{train}}) and compared with {{fixes}} bug-fix commits in the test window ({{test}}), across {{files}} files.",
-    "p": "p-value {{p}}"
   }
 }

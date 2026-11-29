@@ -1537,11 +1537,6 @@ export interface components {
              * @default []
              */
             missingRepos: string[];
-            /**
-             * Stubbedkeys
-             * @default []
-             */
-            stubbedKeys: string[];
         };
         /** CycleSummary */
         CycleSummary: {
@@ -5155,7 +5150,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "failed" | "not_applicable" | "skipped" | "stubbed" | "reduced";
+            status: "failed" | "not_applicable" | "skipped" | "reduced";
             /** Stepid */
             stepId: string;
         };
@@ -6055,8 +6050,6 @@ export interface components {
             realSteps: string[];
             /** Rulesversion */
             rulesVersion: string;
-            /** Stubfixture */
-            stubFixture: string | null;
             /** Toolversions */
             toolVersions: {
                 [key: string]: string;

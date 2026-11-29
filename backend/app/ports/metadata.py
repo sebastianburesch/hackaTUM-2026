@@ -12,7 +12,7 @@ AnalysisStatus = Literal["queued", "running", "succeeded", "failed", "cancelled"
 JobStatus = Literal[
     "queued", "running", "succeeded", "failed", "cancel_requested", "cancelled", "deduplicated"
 ]
-StepStatus = Literal["succeeded", "failed", "skipped", "cached", "not_applicable", "stubbed"]
+StepStatus = Literal["succeeded", "failed", "skipped", "cached", "not_applicable"]
 RepoRole = Literal["frontend", "backend", "library", "service", "monorepo", "other"]
 JobType = Literal[
     "analyze",
@@ -225,7 +225,6 @@ class ProjectRepository(Protocol):
     def repository(self, project_id: str, key: str) -> RepositoryRecord: ...
     def repository_by_id(self, repository_id: str) -> RepositoryRecord: ...
     def remove_repository(self, project_id: str, key: str) -> None: ...
-    def set_default_branch(self, repository_id: str, branch: str | None) -> None: ...
 
 
 class AnalysisRepository(Protocol):
@@ -349,7 +348,6 @@ class ArtifactIndex(Protocol):
     def list_for_analysis(
         self, analysis_id: str, snapshot_sha: str | None = None
     ) -> Sequence[ArtifactRecord]: ...
-    def delete_for_analysis(self, analysis_id: str) -> None: ...
 
 
 class FindingRepository(Protocol):

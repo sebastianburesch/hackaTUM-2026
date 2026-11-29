@@ -6,20 +6,6 @@ Every module builds IDs through these helpers so that the same thing gets the sa
 import hashlib
 import re
 
-_ENTITY_PREFIXES = (
-    "repo",
-    "subsystem",
-    "module",
-    "dir",
-    "file",
-    "sym",
-    "endpoint",
-    "topic",
-    "dep",
-    "author",
-)
-ENTITY_ID_RE = re.compile(r"^(repo|subsystem|module|dir|file|sym|endpoint|topic|dep|author)(:.*)?$")
-
 
 def sha256_hex(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -85,15 +71,7 @@ def fact_id(metric_id: str, entity_id: str) -> str:
     return sha256_hex(f"{metric_id}|{entity_id}")[:12]
 
 
-def entity_kind_prefix(entity_id: str) -> str:
-    return entity_id.split(":", 1)[0]
-
-
 def path_of(entity_id: str) -> str | None:
     """Path for ``file:`` and ``dir:`` IDs, else ``None``."""
     prefix, _, rest = entity_id.partition(":")
     return rest if prefix in ("file", "dir") and rest else None
-
-
-def is_entity_id(value: str) -> bool:
-    return bool(ENTITY_ID_RE.match(value))

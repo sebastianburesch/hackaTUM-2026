@@ -38,7 +38,7 @@ class LanguageCoverage(Model):
 class StepGap(Model):
     step_id: NonEmptyStr
     module_id: NonEmptyStr
-    status: Literal["failed", "not_applicable", "skipped", "stubbed", "reduced"]
+    status: Literal["failed", "not_applicable", "skipped", "reduced"]
     reason: str
 
 
@@ -46,8 +46,6 @@ class CoverageSummary(Model):
     languages: tuple[LanguageCoverage, ...] = ()
     import_resolution_rate: float | None = Field(default=None, ge=0.0, le=1.0)
     gaps: tuple[StepGap, ...] = ()
-    stubbed_keys: tuple[str, ...] = ()
-    """Artifact keys produced by fixture stubs (development mode). Non-empty = NOT a real analysis."""
     missing_repos: tuple[str, ...] = ()
 
 

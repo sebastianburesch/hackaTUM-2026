@@ -6,8 +6,7 @@ from collections import defaultdict
 
 from pydantic import BaseModel, Field
 
-from app.contracts.stages import Scope, Stage
-from app.contracts.steps import REPO_ONLY
+from app.contracts.stages import REPO_ONLY, Scope, Stage
 from app.domain.ids import dependency_id, file_id, repo_id
 from app.domain.models.common import CoverageNote, LineSpan, SourceRef
 from app.domain.models.dependencies import DependencyInventory, ManifestIndex, Package

@@ -12,8 +12,7 @@ from pydantic import Field
 
 from app.contracts.artifacts import Key
 from app.contracts.plugins import CONFIG_FILE_PATTERNS, ImportResolver, RepoIndex
-from app.contracts.stages import Scope, Stage
-from app.contracts.steps import REPO_ONLY
+from app.contracts.stages import REPO_ONLY, Scope, Stage
 from app.domain.models.common import CodeSpan
 from app.domain.models.inventory import FileInventory
 from app.domain.models.parse import (

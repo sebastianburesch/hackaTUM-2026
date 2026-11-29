@@ -130,10 +130,6 @@ class CodeGraph(Model):
     def entity_index(self) -> dict[str, Entity]:
         return {e.id: e for e in self.entities}
 
-    @cached_property
-    def edge_index(self) -> dict[str, Edge]:
-        return {e.id: e for e in self.edges}
-
     def entities_of_kind(self, kind: EntityKind) -> tuple[Entity, ...]:
         return tuple(e for e in self.entities if e.kind is kind)
 

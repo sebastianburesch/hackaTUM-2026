@@ -19,7 +19,7 @@ from app.renderers.report import (
     RendererUnavailable,
     ReportContext,
 )
-from app.renderers.report.renderer import summary_page_count
+from app.renderers.report.renderer import _weasyprint, render_html
 from tests.support import BACKEND_DIR, FIXTURE_ARTIFACTS, load_fixture_artifacts
 
 FIXTURE = "layered-java"
@@ -74,7 +74,8 @@ def test_fixture_report_renders_html_markdown_and_one_page_pdf(tmp_path: Path) -
     assert HtmlReportRenderer(context).render(report, assets, tmp_path / "h2").path.read_text("utf-8") == html
 
     try:
-        pages = summary_page_count(report, assets, context)
+        html_summary = render_html(report, assets, context, appendix=False)
+        pages = len(_weasyprint().HTML(string=html_summary).render().pages)
     except RendererUnavailable:
         with pytest.raises(RendererUnavailable):  # graceful: clear error, handler → export "unavailable"
             PdfReportRenderer(context).render(report, assets, tmp_path / "pdf")

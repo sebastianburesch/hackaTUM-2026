@@ -4,9 +4,9 @@
  * folder that is entered once and remembered in localStorage. When the picked folder is a Git repository, its
  * `origin` remote is read from `.git/config` so the settings can confirm it matches the analysed repository.
  */
-export const BASE_STORAGE_KEY = "repomonitor.ide.base.v1";
+const BASE_STORAGE_KEY = "repomonitor.ide.base.v1";
 
-export interface PickedFolder {
+interface PickedFolder {
   name: string;
   /** `null`: no `.git` folder found (or not readable through the fallback picker). */
   remote: string | null;

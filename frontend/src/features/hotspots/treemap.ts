@@ -1,12 +1,12 @@
 /** Squarified treemap layout (Bruls, Huizing & van Wijk 2000) – pure, deterministic (sorted by value, then id). */
-export interface Rect {
+interface Rect {
   x: number;
   y: number;
   w: number;
   h: number;
 }
 
-export interface Item {
+interface Item {
   id: string;
   value: number;
 }

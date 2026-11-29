@@ -96,7 +96,7 @@ export default function FindingsPage() {
         {Object.keys(params).length ? (
           <button
             type="button"
-            className="text-small text-link hover:underline"
+            className="text-small text-link link-action"
             onClick={() => {
               setQ("");
               setFilters({ dimension: null, severity: null, rule: null, module: null, q: null, candidate: null }, { replace: true });

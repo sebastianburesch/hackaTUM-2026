@@ -1,6 +1,6 @@
 """``AnthropicClient`` (Steckbrief BE-23): Messages API with structured JSON output and a cached system prompt.
 
-Plain HTTPS via :mod:`app.adapters.llm.http` because the ``anthropic`` SDK is not a backend dependency (adding one
+Plain HTTPS via :mod:`app.adapters.llm.base` because the ``anthropic`` SDK is not a backend dependency (adding one
 needs a CCR, Abschnitt 4). Request shape per the Messages API (``anthropic-version: 2026-10-21``):
 
 - ``system`` as one text block with ``cache_control: ephemeral`` (cached system prompt; prompts below the model's
@@ -17,8 +17,14 @@ needs a CCR, Abschnitt 4). Request shape per the Messages API (``anthropic-versi
 from collections.abc import Mapping
 from typing import Any
 
-from app.adapters.llm.base import Completion, ProviderError, parse_json_object
-from app.adapters.llm.http import Transport, post_json, urllib_transport
+from app.adapters.llm.base import (
+    Completion,
+    ProviderError,
+    Transport,
+    parse_json_object,
+    post_json,
+    urllib_transport,
+)
 
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_BASE_URL = "https://api.anthropic.com"

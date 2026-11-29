@@ -3,10 +3,15 @@
 import json
 from collections.abc import Mapping
 
-from app.adapters.llm.factory import CHECK24_BASE_URL, CHECK24_DEFAULT_MODEL, create_llm_client
-from app.adapters.llm.governed import GovernedLlmClient
-from app.adapters.llm.null import NullLlmClient
+from app.adapters.llm.client import (
+    CHECK24_BASE_URL,
+    CHECK24_DEFAULT_MODEL,
+    GovernedLlmClient,
+    NullLlmClient,
+    create_llm_client,
+)
 from app.adapters.llm.openai_compatible import OpenAICompatibleClient
+from app.settings import Settings
 
 SCHEMA = {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}
 
@@ -45,5 +50,5 @@ def test_check24_request_and_response() -> None:
 
 
 def test_check24_factory_needs_a_key() -> None:
-    assert isinstance(create_llm_client("check24", {"api_key": ""}), NullLlmClient)
-    assert isinstance(create_llm_client("check24", {"api_key": "k"}), GovernedLlmClient)
+    assert isinstance(create_llm_client(Settings(llm_provider="check24", llm_api_key="")), NullLlmClient)
+    assert isinstance(create_llm_client(Settings(llm_provider="check24", llm_api_key="k")), GovernedLlmClient)

@@ -8,15 +8,19 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from app.adapters.links.providers import RepoLinkProvider, RepoLocation
-from app.adapters.tools.registry import ToolEntry, ToolRegistry
-from app.adapters.tools.subprocess_runner import SubprocessToolRunner, sanitized_environment
+from app.adapters.tools.subprocess_runner import (
+    SubprocessToolRunner,
+    ToolEntry,
+    ToolRegistry,
+    sanitized_environment,
+)
 from app.domain.canonical import canonical_json, gzip_deterministic, round_half_up
-from app.domain.contracts import UNKNOWN_BASE, normalize_route
 from app.domain.determinism import HeadClock, hash_sample, step_seed
 from app.domain.fingerprint import code_anchor, fingerprint, normalize_code_line, structural_anchor
 from app.domain.grading import score
 from app.domain.ids import author_id, edge_id, normalize_email
 from app.domain.models.common import CodeSpan, Dimension, Grade, Severity
+from app.domain.models.contracts import UNKNOWN_BASE, normalize_route
 from app.domain.models.scores import GradingConfig, ScoringInput
 from app.domain.repo_url import InvalidRepoUrl, parse_repo_url
 from app.pipeline.config import load_pipeline_config

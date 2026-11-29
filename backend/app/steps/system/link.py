@@ -23,7 +23,6 @@ from typing import ClassVar
 from pydantic import Field
 
 from app.contracts.stages import Scope, Stage
-from app.domain.contracts import route_segments
 from app.domain.ids import repo_id
 from app.domain.models.common import CodeSpan, LineSpan
 from app.domain.models.contracts import (
@@ -33,6 +32,7 @@ from app.domain.models.contracts import (
     ContractIndex,
     InfraIndex,
     InfraService,
+    route_segments,
 )
 from app.domain.models.dependencies import Manifest, ManifestIndex
 from app.domain.models.history import CommitLog

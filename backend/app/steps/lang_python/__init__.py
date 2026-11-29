@@ -25,9 +25,6 @@ class PythonPlugin(BaseLanguagePlugin):
     def resolver(self, index: RepoIndex) -> PythonResolver:
         return PythonResolver(index)
 
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]:
-        return tuple(root for root in PythonResolver(index).roots if not root or index.is_dir(root))
-
     def layer_hint(self, path: str, parsed: SyntaxFile) -> Layer | None:
         loc = PurePosixPath(path)
         if loc.stem in {"views", "urls", "routers"} or {"api", "routers", "views"} & set(loc.parts):

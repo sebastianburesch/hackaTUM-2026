@@ -80,7 +80,6 @@ _TEXTS: dict[str, str] = {
     "trust.coverage_value": "{languages}; import resolution {rate}",
     "trust.no_snapshots": "no external data queried",
     "trust.promise": "No code of the analysed repository was executed.",
-    "trust.stubbed": "WARNING: development mode – {count} artefacts come from fixtures.",
     "cmp.verdict": "Verdict: {kind}",
     "cmp.significant": "statistically significant",
     "cmp.not_significant": "not significant",

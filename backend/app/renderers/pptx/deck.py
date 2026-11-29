@@ -646,14 +646,5 @@ class RepoDeck:
             [2.2, 7.8],
         )
         footer = [Para.of(promise, "subtitle", bold=True, color="success-text")]
-        if coverage.stubbed_keys:
-            footer.append(
-                Para.of(
-                    self.t("trust.stubbed", count=len(coverage.stubbed_keys)),
-                    "body",
-                    bold=True,
-                    color="danger-text",
-                )
-            )
         self.d.text(slide, Box(box.x, box.y + box.h - inches(0.9), box.w, inches(0.9)), footer)
         self.d.finish(slide)

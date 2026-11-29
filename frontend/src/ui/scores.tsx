@@ -1,5 +1,5 @@
 /**
- * Score, trend, severity, impact, effort, provenance, candidate and coverage indicators.
+ * Score, trend, severity, impact, effort, provenance and candidate indicators.
  * Never colour alone: grades always show the letter, severities an icon and text (Abschnitt 28.8).
  */
 import { AlertOctagon, AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, FileText, Info, Minus, ShieldAlert, Sparkles } from "lucide-react";
@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Effort, GradeImpact, Severity } from "../lib/api";
 import { cn } from "../lib/cn";
-import { formatPercent, formatSigned } from "../lib/format";
+import { formatSigned } from "../lib/format";
 import { Badge } from "./primitives";
 
 /** Score on the 1–100 scale as shown everywhere (rounded, never below 1). */
@@ -23,9 +23,9 @@ export function scoreTone(score: number | null | undefined): "good" | "fair" | "
 }
 
 const toneClass = {
-  good: "bg-grade-a-bg text-grade-a border-grade-a",
-  fair: "bg-grade-c-bg text-grade-c border-grade-c",
-  poor: "bg-grade-e-bg text-grade-e border-grade-e",
+  good: "bg-surface text-grade-a border-border",
+  fair: "bg-surface text-grade-c border-border",
+  poor: "bg-surface text-grade-e border-border",
   none: "border-dashed border-border text-fg-secondary",
 } as const;
 
@@ -36,7 +36,7 @@ export function ScoreBadge({ score, size = "md" }: { score: number | null | unde
     <span
       role="img"
       aria-label={value === null ? "No score" : `Score ${value} of 100`}
-      className={cn("inline-flex items-center justify-center rounded-md border-2 px-2 font-semibold tabular-nums", dimensions, toneClass[scoreTone(score)])}
+      className={cn("inline-flex items-center justify-center rounded-md border px-2 font-semibold tabular-nums", dimensions, toneClass[scoreTone(score)])}
     >
       {value ?? "–"}
     </span>
@@ -50,7 +50,7 @@ export function TrendIndicator({ delta, direction, withinNoise = true }: { delta
   }
   const flat = withinNoise || direction === "flat";
   const Icon = flat ? ArrowRight : direction === "up" ? ArrowUpRight : ArrowDownRight;
-  const tone = flat ? "bg-chip text-fg-secondary" : direction === "up" ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text";
+  const tone = flat ? "bg-chip text-fg-secondary" : direction === "up" ? "bg-chip text-success-text" : "bg-chip text-danger-text";
   return (
     <span className={cn("inline-flex h-6 items-center gap-1 rounded-sm px-1.5 text-caption whitespace-nowrap", tone)}>
       <Icon aria-hidden className="size-3.5" />
@@ -120,16 +120,5 @@ export function CandidateBadge() {
     <Badge tone="warning" title={t("candidateHint")}>
       {t("candidate")}
     </Badge>
-  );
-}
-
-export function CoverageChip({ importRate, gaps }: { importRate: number | null | undefined; gaps: number }) {
-  const { t } = useTranslation();
-  return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-chip px-2.5 text-caption whitespace-nowrap text-fg" title={t("coverage.label")}>
-      <span aria-hidden className={cn("size-1.5 rounded-full", gaps ? "bg-warning" : "bg-success")} />
-      {t("coverage.imports", { rate: formatPercent(importRate) })}
-      {gaps ? ` · ${t("coverage.gaps", { count: gaps })}` : ""}
-    </span>
   );
 }

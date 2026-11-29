@@ -7,8 +7,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from app.contracts.artifacts import Key
-from app.contracts.stages import Scope, Stage
-from app.contracts.steps import REPO_ONLY
+from app.contracts.stages import REPO_ONLY, Scope, Stage
 from app.domain.models.common import Tier
 from app.domain.models.inventory import ANALYZED_CLASSES, FileClass, FileInventory, InventoryFile
 from app.domain.models.parse import LocTable, ParseCoverage, TierCoverage

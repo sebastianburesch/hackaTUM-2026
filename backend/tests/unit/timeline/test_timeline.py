@@ -9,7 +9,6 @@ import pytest
 
 from app.adapters.filesystem.cas import FilesystemArtifactStore
 from app.adapters.memory.metadata import memory_metadata
-from app.contracts.artifacts import producer_of
 from app.domain.determinism import HeadClock
 from app.domain.ids import module_id
 from app.domain.models.analysis import CycleSummary, StructureSummary
@@ -23,7 +22,7 @@ from app.pipeline.artifacts import RunArtifacts, ScopedReader
 from app.pipeline.context import StepContext
 from app.pipeline.step import PipelineStep
 from app.steps.timeline.series import TimelineParams, TimelineStep
-from tests.support import make_context
+from tests.support import make_context, producer_of
 
 CORE, UI, LEGACY, NEW = (module_id(m) for m in ("core", "ui", "legacy", "new"))
 # (date, total code lines, module cycles, modularity Q, import resolution rate, endpoints)
@@ -149,5 +148,3 @@ def test_timeline_normalizes_counts_and_tracks_the_growing_cycle(series: Timelin
     # the new module has no value before it existed (null, not 0)
     assert _values(series, "loc_code", NEW)[:5] == [None] * 5
     assert [(e.kind, e.label) for e in series.events] == [("cutoff", "01.03.2025")]
-
-

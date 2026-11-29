@@ -1,7 +1,7 @@
 """Composition root (Abschnitt 6, 20): the ONLY module that knows the concrete adapters.
 
 ``build_backend`` wires settings, metadata (Postgres or in-memory), CAS, blob cache, ToolRunner, git
-hardening, rule catalog, language plugins, step registry (+ fixture stubs), LLM client and data sources.
+hardening, rule catalog, language plugins, step registry, LLM client and data sources.
 API and worker get everything from here.
 """
 
@@ -16,35 +16,25 @@ from typing import Any, Protocol
 import structlog
 from sqlalchemy import create_engine
 
-from app.adapters.datasources import (
-    epss,
-    kev,
-    osv,
-    registry_go,
-    registry_maven,
-    registry_npm,
-    registry_pypi,
-)
 from app.adapters.datasources.snapshots import SnapshottingDataPort
+from app.adapters.datasources.sources import SOURCES
 from app.adapters.filesystem.cas import FilesystemArtifactStore, FilesystemBlobCache
 from app.adapters.git.cli_git import CliGit
 from app.adapters.git.hardening import GitHardening, install_hardening
 from app.adapters.git.mirror import MirrorManager, MirrorSource
 from app.adapters.git.workspace import Workspace, janitor
 from app.adapters.links.providers import RepoLinkProvider, RepoLocation
-from app.adapters.llm.factory import create_llm_client
+from app.adapters.llm.client import create_llm_client
 from app.adapters.memory.metadata import memory_metadata
 from app.adapters.postgres.repositories import PgAdvisoryLocks, PgJobs, PgNotifier, postgres_metadata
 from app.adapters.progress import BroadcastProgress, PgProgress, PgProgressFeed
-from app.adapters.tools.registry import ToolRegistry
-from app.adapters.tools.subprocess_runner import SubprocessToolRunner
+from app.adapters.tools.subprocess_runner import SubprocessToolRunner, ToolRegistry
 from app.contracts.plugins import DataSource
 from app.domain.models.rules import RuleCatalog
 from app.pipeline.config import PipelineConfig, config_hash, load_pipeline_config
 from app.pipeline.language import LanguageRegistry
 from app.pipeline.registry import StepRegistry
 from app.pipeline.rules import NonProductionFilter, load_non_production_filter, load_rule_catalog
-from app.pipeline.stubs import FixtureSource
 from app.ports.git import GitPort
 from app.ports.metadata import AnalysisRecord, Metadata, NotFound, RepositoryRecord
 from app.ports.services import DataSnapshotPort, LinkProvider, LlmClient, ProgressReporter
@@ -65,11 +55,10 @@ class ProgressFeed(Protocol):
 
 def collect_data_sources() -> dict[str, DataSource]:
     sources: dict[str, DataSource] = {}
-    for module in (osv, epss, kev, registry_npm, registry_pypi, registry_maven, registry_go):
-        for source in module.SOURCES:
-            if source.id in sources:
-                raise ValueError(f"duplicate data source id {source.id!r}")
-            sources[source.id] = source
+    for source in SOURCES:
+        if source.id in sources:
+            raise ValueError(f"duplicate data source id {source.id!r}")
+        sources[source.id] = source
     return sources
 
 
@@ -227,21 +216,9 @@ def build_backend(
         )
 
     rules = load_rule_catalog(settings.rules_dir)
-    overrides = {
-        "stub_fixture": settings.pipeline_stub_fixture,
-        "stub_fixture_system": settings.pipeline_stub_fixture_system,
-    }
-    config = load_pipeline_config(settings.pipeline_config, overrides)
+    config = load_pipeline_config(settings.pipeline_config)
     languages = LanguageRegistry(all_language_plugins())
-    stub = FixtureSource(settings.fixtures_dir, config.stub_fixture) if config.stub_fixture else None
-    system_stub = (
-        FixtureSource(settings.fixtures_dir, config.stub_fixture_system)
-        if config.stub_fixture_system
-        else None
-    )
-    registry = StepRegistry(
-        all_steps(), stub_source=stub, system_stub_source=system_stub, forced_stub_keys=config.stubs
-    )
+    registry = StepRegistry(all_steps())
     tool_versions = {t.value: v for t in ToolName if (v := tools.version(t)) is not None}
     digest = config_hash(
         config,
@@ -256,19 +233,7 @@ def build_backend(
     mirrors = MirrorManager(
         tools, settings.repo_cache_dir, max_size_bytes=int(settings.max_repo_size_gb * 1024**3), lock=lock
     )
-    llm = create_llm_client(
-        settings.llm_provider,
-        {
-            "model": settings.llm_model,
-            "model_cheap": settings.llm_model_cheap,
-            "api_key": settings.llm_api_key,
-            "base_url": settings.llm_base_url,
-            "price_input_per_mtok_eur": settings.llm_price_input_per_mtok_eur,
-            "price_output_per_mtok_eur": settings.llm_price_output_per_mtok_eur,
-            "daily_budget_eur": settings.llm_daily_budget_eur,
-            "llm_calls": metadata.llm_calls,
-        },
-    )
+    llm = create_llm_client(settings, metadata.llm_calls)
     service = AnalysisService(
         metadata,
         allowed_hosts=settings.allowed_git_hosts,
@@ -280,7 +245,6 @@ def build_backend(
     log.info(
         "backend_ready",
         metadata="postgres" if settings.database_url else "memory",
-        stubs=config.stub_fixture,
         steps=len(registry.real_step_ids),
         plugins=len(languages.plugins),
     )

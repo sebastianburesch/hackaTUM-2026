@@ -2,13 +2,8 @@
   "title": "Compare",
   "subtitle": "Two states side by side: has it got better or worse?",
   "repo": "Repository",
-  "presets": "Presets",
-  "noPresets": "No presets available.",
   "base": "Before (base)",
   "head": "After (head)",
-  "fewSnapshots": "A free comparison needs at least two analysed states.",
-  "pick": "What should be compared?",
-  "pickBody": "Pick a preset like “Before/after AI (March 2025)” or two states on the timeline.",
   "running": "Computing comparison ({{status}}) …",
   "failed": "The comparison failed.",
   "verdict": {
@@ -17,56 +12,7 @@
     "mixed": "Mixed",
     "unchanged": "Unchanged"
   },
-  "significant": "statistically significant",
-  "notSignificant": "not significant",
-  "wf": {
-    "title": "Waterfall of dimension contributions",
-    "subtitle": "How much each dimension contributes to the change of the overall rating",
-    "base": "Before",
-    "head": "After",
-    "summary": "Rating {{from}} → {{to}}. Largest contributions: {{top}}",
-    "explain": "The contributions (weight × change of the sub-rating) add up exactly to the change of the overall rating."
-  },
-  "arch": {
-    "title": "Architecture diff",
-    "pc": "Propagation cost {{delta}} percentage points",
-    "jaccard": "Edge change (Jaccard) {{value}}",
-    "added_one": "{{count}} new dependency",
-    "added_other": "{{count}} new dependencies",
-    "removed_one": "{{count}} removed dependency",
-    "removed_other": "{{count}} removed dependencies",
-    "newCycles_one": "{{count}} new cycle",
-    "newCycles_other": "{{count}} new cycles",
-    "newViolations_one": "{{count}} new violation",
-    "newViolations_other": "{{count}} new violations",
-    "resolvedCycles_one": "{{count}} resolved cycle",
-    "resolvedCycles_other": "{{count}} resolved cycles"
-  },
-  "drift": {
-    "refactoring": "Drift class: refactoring",
-    "erosion": "Drift class: erosion",
-    "restructuring": "Drift class: restructuring",
-    "stable": "Drift class: stable"
-  },
-  "deltas": "Changes per dimension",
-  "noise": "within noise",
   "findings": {
-    "label": "Findings",
-    "new": "New",
-    "resolved": "Resolved",
-    "changed": "Changed",
     "none": "No entries."
-  },
-  "era": {
-    "title": "AI-era indicators",
-    "subtitle": "Before {{before}} · after {{after}}",
-    "indication": "Indication",
-    "dir": {
-      "better": "better",
-      "worse": "worse",
-      "neutral": "neutral"
-    },
-    "note": "These signals are indications, not proof of AI-generated code. They show changes in development behaviour."
-  },
-  "github": "Compare on GitHub"
+  }
 }

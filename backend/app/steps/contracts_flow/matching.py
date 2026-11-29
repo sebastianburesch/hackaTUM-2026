@@ -21,7 +21,6 @@ from dataclasses import dataclass
 from typing import ClassVar, Literal
 
 from app.contracts.stages import Scope, Stage
-from app.domain.contracts import has_unknown_base, route_segments
 from app.domain.ids import endpoint_id, file_id, sha256_hex, topic_id
 from app.domain.models.common import CodeSpan, LineSpan
 from app.domain.models.contracts import (
@@ -32,6 +31,8 @@ from app.domain.models.contracts import (
     ContractMatch,
     SpecEndpoints,
     TopicInfo,
+    has_unknown_base,
+    route_segments,
 )
 from app.domain.models.graph import MAX_EDGE_EVIDENCE, CodeGraph, Edge, EdgeKind
 from app.domain.models.syntax import SyntaxIndex

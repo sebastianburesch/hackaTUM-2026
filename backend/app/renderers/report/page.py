@@ -253,7 +253,6 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
             "coverage": ", ".join(f"{c.language} ({c.tier.value})" for c in coverage.languages)
             + f" · Imports {t.percent(coverage.import_resolution_rate)}",
             "promise": t("no_code_run"),
-            "stubbed": t("stubbed", count=len(coverage.stubbed_keys)) if coverage.stubbed_keys else None,
             "generated": t(
                 "generated",
                 product=meta.product_name,

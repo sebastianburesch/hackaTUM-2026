@@ -6,7 +6,6 @@ from typing import ClassVar
 from urllib.parse import urlparse
 
 from app.contracts.stages import Scope, Stage
-from app.contracts.steps import STEP_SPECS
 from app.domain.models.architecture import ArchitectureModel
 from app.domain.models.common import Dimension
 from app.domain.models.findings import RankedFingerprints
@@ -66,15 +65,16 @@ def coverage_summary(ctx: StepContext) -> CoverageSummary:
             StepGap(step_id=n.step_id, module_id=n.module_id, status=n.status, reason=n.reason)
             for n in ctx.run.coverage_notes
         ),
-        stubbed_keys=tuple(sorted(ctx.run.stubbed_keys)),
     )
 
 
 def view_keys(kind: str) -> tuple[str, ...]:
     """Concrete view keys the pipeline produces for this analysis kind (wildcard views are listed by the API)."""
+    from app.steps import all_steps
+
     keys = {
         key
-        for spec in STEP_SPECS
+        for spec in all_steps()
         if kind in spec.analysis_kinds and spec.enabled_by_default
         for key in spec.provides
         if key.startswith("view.") and "*" not in key
@@ -89,7 +89,7 @@ class ReportStep(PipelineStep):
     module_id: ClassVar[str] = "be-24"
     stage = Stage.EXPLAIN
     scope = Scope.HEAD
-    version: ClassVar[str] = "2"
+    version: ClassVar[str] = "3"
     requires: ClassVar[tuple[str, ...]] = (
         "scores",
         "report.top_findings",

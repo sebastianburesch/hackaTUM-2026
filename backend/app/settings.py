@@ -38,7 +38,6 @@ class Settings:
     data_dir: Path = Path("/data")
     rules_dir: Path = BACKEND_DIR / "rules"
     pipeline_config: Path = BACKEND_DIR / "pipeline.yaml"
-    fixtures_dir: Path = BACKEND_DIR / "tests" / "fixtures" / "artifacts"
     tool_registry: Path | None = None
     tool_scratch_dir: Path | None = None
     """HOME/TMPDIR of tool processes; must be writable (``/tmp`` tmpfs in the read-only worker container)."""
@@ -70,8 +69,6 @@ class Settings:
     """Tests only: jobs may clone from a local fixture path (file protocol enabled for that clone only)."""
     local_source_roots: tuple[Path, ...] = ()
     """Directories local sources may come from (added to the ToolRunner roots only with ``allow_local_sources``)."""
-    pipeline_stub_fixture: str | None = None
-    pipeline_stub_fixture_system: str | None = None
     worker_id: str | None = None
     heartbeat_interval_s: int = 10
     reaper_interval_s: int = 30
@@ -126,7 +123,6 @@ def load_settings() -> Settings:
         data_dir=Path(_str("DATA_DIR", "/data") or "/data"),
         rules_dir=Path(_str("RULES_DIR", str(BACKEND_DIR / "rules")) or ""),
         pipeline_config=Path(_str("PIPELINE_CONFIG", str(BACKEND_DIR / "pipeline.yaml")) or ""),
-        fixtures_dir=Path(_str("FIXTURES_DIR", str(BACKEND_DIR / "tests" / "fixtures" / "artifacts")) or ""),
         tool_registry=Path(registry) if registry else None,
         tool_scratch_dir=Path(scratch) if scratch else None,
         git_hardening_dir=Path(hardening) if hardening else None,
@@ -154,8 +150,6 @@ def load_settings() -> Settings:
         public_base_url=_str("PUBLIC_BASE_URL"),
         allow_local_sources=_bool("ALLOW_LOCAL_SOURCES", False),
         local_source_roots=tuple(Path(x) for x in (_str("LOCAL_SOURCE_ROOTS", "") or "").split(",") if x),
-        pipeline_stub_fixture=_str("PIPELINE_STUB_FIXTURE"),
-        pipeline_stub_fixture_system=_str("PIPELINE_STUB_FIXTURE_SYSTEM"),
         worker_id=_str("WORKER_ID"),
         log_level=_str("LOG_LEVEL", "INFO") or "INFO",
         http_proxy=proxies,

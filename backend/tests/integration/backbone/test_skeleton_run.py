@@ -1,6 +1,5 @@
-"""Backbone acceptance B2 (Abschnitt 21): skeleton run on ``layered-java`` through all 7 stages with stub steps
-(real backbone steps where they exist), typed report, determinism (two runs with empty caches → identical report
-hash), system analysis of the ``fullstack-*`` pair."""
+"""Backbone acceptance B2 (Abschnitt 21): determinism (two runs with empty caches → identical report hash),
+step-cache dedupe, system analysis of the ``fullstack-*`` pair."""
 
 from pathlib import Path
 
@@ -8,83 +7,21 @@ import pytest
 
 from app.bootstrap import Backend
 from app.contracts.artifacts import Key
-from app.domain.models.findings import FindingList
 from app.domain.models.report import Report
-from app.domain.models.scores import ScoreSet
-from app.domain.models.syntax import SyntaxIndex
-from app.pipeline.language import LanguageRegistry
-from app.pipeline.registry import StepRegistry
-from app.pipeline.stubs import FixtureSource
 from app.services.analyses import RepoInput
-from app.steps import all_steps
 from tests.conftest import BackendFactory, drain
-from tests.support import FIXTURE_ARTIFACTS
 
 FIXTURE_URL = "https://github.com/reposcope-fixtures/{}"
 
 
-def analyze(
-    backend_factory: BackendFactory, repo: Path, name: str = "layered-java", *, skeleton: bool = False
-) -> tuple[Backend, str]:
+def analyze(backend_factory: BackendFactory, repo: Path, name: str = "layered-java") -> tuple[Backend, str]:
     backend = backend_factory()
-    if skeleton:
-        backend.languages = LanguageRegistry(())
-        backend.registry = StepRegistry(
-            (step for step in all_steps() if step.module_id == "backbone"),
-            stub_source=FixtureSource(FIXTURE_ARTIFACTS, name),
-        )
     project, _repos = backend.service.create_project(
         "Shop", [RepoInput(url=FIXTURE_URL.format(name), key=name)]
     )
     result = backend.service.request_analyses(project.id, local_paths={name: str(repo)})
     assert drain(backend) == 1
     return backend, result.analysis_ids[0]
-
-
-def test_skeleton_run_produces_typed_report(
-    backend_factory: BackendFactory, fixture_repos: dict[str, Path]
-) -> None:
-    backend, analysis_id = analyze(backend_factory, fixture_repos["layered-java"], skeleton=True)
-    analysis = backend.metadata.analyses.get(analysis_id)
-    assert analysis.status == "succeeded", analysis.error
-    report = backend.artifacts.get(analysis, Key.REPORT, Report)
-    # the grade is whatever the scoring (BE-21) computes from the inputs; the report must carry it unchanged
-    # (CCR-0004: was hard-coded "C" from the placeholder ratings of the fixture builder)
-    scores = backend.artifacts.get(analysis, Key.SCORES, ScoreSet)
-    assert report.overall.grade == scores.overall.grade
-    assert report.meta.kind == "repo"
-
-    runs = backend.metadata.step_runs.list_for_analysis(analysis_id)
-    stages = {r.stage for r in runs}
-    assert stages == {1, 2, 3, 4, 5, 6, 7}
-    by_step = {r.step_id: r.status for r in runs if r.snapshot_sha == analysis.commit_sha or r.stage in (1,)}
-    assert by_step["parse.syntax"] == "succeeded"  # real backbone step
-    assert by_step["analyze.findings"] == "succeeded"
-    assert by_step["model.graph"] == "stubbed"
-
-    syntax = backend.artifacts.get(analysis, Key.SYNTAX_FILES, SyntaxIndex)
-    assert {f.tier.value for f in syntax.files} == {"universal"}  # skeleton uses the empty test registry
-    consolidated = backend.artifacts.get(analysis, Key.FINDINGS_ALL, FindingList)
-    assert any(f.rule_id == "ARCH-001" for f in consolidated.findings)
-    page = backend.metadata.findings.query(
-        analysis_id,
-        __import__("app.ports.metadata", fromlist=["FindingFilter"]).FindingFilter(),
-        None,
-        3,
-    )
-    assert page.items[0][1].rule_id == "ARCH-001"  # the module cycle is the top finding
-    assert (
-        backend.metadata.snippets.find(
-            analysis_id,
-            "",
-            page.items[0][1].primary_span.path,
-            page.items[0][1].primary_span.start_line,
-            page.items[0][1].primary_span.end_line,
-        )
-        is not None
-    )
-    assert analysis.summary["stubbed"] is True
-    assert analysis.coverage["stubbed_keys"]
 
 
 @pytest.mark.slow  # nightly / on main and via `make determinism` (Abschnitt 0.5)
@@ -120,7 +57,7 @@ def test_second_run_hits_step_cache_and_dedupes(
 def test_system_analysis_of_fullstack_pair(
     backend_factory: BackendFactory, fixture_repos: dict[str, Path]
 ) -> None:
-    backend = backend_factory(stub="fullstack-backend")
+    backend = backend_factory()
     project, _ = backend.service.create_project(
         "Petshop",
         [

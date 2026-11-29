@@ -7,7 +7,7 @@ Parallel edges are merged (weights summed); self-loops are kept where they matte
 """
 
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
 
 import networkx as nx
 
@@ -136,24 +136,6 @@ def longest_path_layering(nodes: Iterable[str], edges: Iterable[Edge]) -> dict[s
         preds = list(graph.predecessors(node))
         layer[node] = 1 + max(layer[p] for p in preds) if preds else 0
     return {n: layer[n] for n in sorted(layer)}
-
-
-def reachability_counts(nodes: Iterable[str], edges: Iterable[Edge]) -> dict[str, tuple[int, int]]:
-    """Node → (number of nodes that reach it, number of nodes it reaches), both excluding itself [POC]."""
-    ordered, reach = transitive_closure_bitsets(nodes, edges)
-    outgoing = {n: reach[i].bit_count() - 1 for i, n in enumerate(ordered)}
-    incoming = dict.fromkeys(ordered, 0)
-    for i, _source in enumerate(ordered):
-        bits = reach[i] & ~(1 << i)
-        while bits:
-            low = bits & -bits
-            incoming[ordered[low.bit_length() - 1]] += 1
-            bits ^= low
-    return {n: (incoming[n], outgoing[n]) for n in ordered}
-
-
-def is_acyclic(nodes: Iterable[str], edges: Sequence[Edge]) -> bool:
-    return not cyclic_components(nodes, edges)
 
 
 def shortest_cycle_through(

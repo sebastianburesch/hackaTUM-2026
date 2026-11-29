@@ -6,7 +6,6 @@
   "entities": "Entities",
   "reach_one": "{{count}} file",
   "reach_other": "{{count}} files",
-  "flowSubtitle": "Reach {{reach}} files · {{endpoints}} endpoints · {{leaks}} entity leaks",
   "showOnMap": "Show path on the module map",
   "layersLabel": "Layers",
   "layer": {
@@ -17,13 +16,8 @@
     "client": "Client",
     "ui": "UI"
   },
-  "leak": "Entity leak",
   "whatDoISee": "What do I see? Each column is a layer; red marks places where the entity appears directly in an API signature (entity leak). Click opens the file.",
   "endpoints_one": "{{count}} endpoint",
   "endpoints_other": "{{count}} endpoints",
-  "leaks_one": "{{count}} entity leak",
-  "leaks_other": "{{count}} entity leaks",
-  "leaksHint": "Persistence classes in API signatures couple clients to the database model",
-  "noLeaks": "No leaks.",
   "none": "None."
 }

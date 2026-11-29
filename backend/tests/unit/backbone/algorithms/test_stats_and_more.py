@@ -6,7 +6,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from app.domain.algorithms import community, ownership, ranks, stats, survival
-from app.domain.algorithms.cognitive import Category, CognitiveCounter, NodeAdapter, cognitive_complexity
+from app.domain.algorithms.cognitive import CognitiveCounter
 
 floats = st.floats(min_value=-1e6, max_value=1e6, allow_nan=False, allow_infinity=False)
 
@@ -26,14 +26,6 @@ def test_percentile_rank_examples() -> None:
     assert stats.percentile_rank([], 1.0) is None
 
 
-def test_log1p_normalize() -> None:
-    assert stats.log1p_normalize([0, 0]) == [0.0, 0.0]
-    normalized = stats.log1p_normalize([0, 9, 99])
-    assert normalized[0] == 0.0 and normalized[-1] == 1.0
-    with pytest.raises(ValueError):
-        stats.log1p_normalize([-1])
-
-
 def test_mann_kendall_detects_trend() -> None:
     up = stats.mann_kendall([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     assert up is not None and up.trend == "increasing" and up.p < 0.05 and up.tau == 1.0
@@ -51,14 +43,6 @@ def test_mann_whitney_and_bootstrap_are_deterministic() -> None:
     assert first == stats.bootstrap_median_shift(a, b, seed=7)
     assert first is not None and first[0] == 5.0 and first[1] <= first[0] <= first[2]
     assert stats.bootstrap_median_shift([], b, seed=1) is None
-
-
-def test_spearman() -> None:
-    result = stats.spearman([1, 2, 3, 4], [10, 20, 30, 40])
-    assert result is not None and result[0] == pytest.approx(1.0)
-    assert stats.spearman([1, 1, 1], [1, 2, 3]) is None
-    with pytest.raises(ValueError):
-        stats.spearman([1], [1, 2])
 
 
 def test_entropy_band_jaccard() -> None:
@@ -96,13 +80,7 @@ def test_kaplan_meier_example_and_median() -> None:
         survival.kaplan_meier([1], [True, False])
 
 
-def test_life_table_and_logrank() -> None:
-    rows = survival.life_table([1, 3, 5, 7], [True, False, True, True], interval=4)
-    assert rows[0].at_risk == 4 and rows[0].events == 1 and rows[0].censored == 1
-    assert rows[-1].survival <= rows[0].survival
-    assert survival.life_table([], [], 1) == []
-    with pytest.raises(ValueError):
-        survival.life_table([1], [True], 0)
+def test_logrank() -> None:
     same = survival.logrank_test([1, 2, 3, 4], [True] * 4, [1, 2, 3, 4], [True] * 4)
     assert same is not None and same.chi2 == pytest.approx(0.0)
     different = survival.logrank_test([1, 1, 2, 2, 3], [True] * 5, [10, 11, 12, 13, 14], [True] * 5)
@@ -127,27 +105,6 @@ def test_community_louvain_modularity_and_agreement() -> None:
     assert community.ami([0, 0, 1, 1], [0, 1, 0, 1]) == pytest.approx(-0.5, abs=0.6)
     assert community.nmi([], []) is None and community.ami([], []) is None
     assert community.louvain([], [], seed=1) == {}
-
-
-def test_cognitive_complexity_whitepaper_examples() -> None:
-    # sumOfPrimes (Campbell 2018): for (+1) > for (+2) > if (+3) > continue OUTER (+1) = 7
-    tree = ("fn", [("for", [("for", [("if", [("jump", [])])])])])
-    categories = {"for": Category.STRUCTURAL, "if": Category.STRUCTURAL, "jump": Category.JUMP}
-    adapter = NodeAdapter(
-        category=lambda n: categories.get(n[0]),
-        children=lambda n: n[1],
-        operators=lambda n: (),
-    )
-    assert cognitive_complexity(tree, adapter) == (7, 3)
-    # getWords: switch = 1
-    assert cognitive_complexity(
-        ("fn", [("switch", [])]),
-        NodeAdapter(
-            category=lambda n: Category.STRUCTURAL if n[0] == "switch" else None,
-            children=lambda n: n[1],
-            operators=lambda n: (),
-        ),
-    ) == (1, 1)
 
 
 def test_cognitive_counter_logical_sequences_and_hybrid() -> None:
@@ -194,38 +151,3 @@ def test_ownership_doa_and_truck_factor() -> None:
         ownership.truck_factor({"f": {"a"}}, coverage=1.5)
     with pytest.raises(ValueError):
         ownership.degree_of_authorship(False, -1, 0)
-
-
-def test_cognitive_walker_hybrid_logical_and_nesting_children() -> None:
-    # if (a && b || c) {            +1 (if) +2 (two operator runs)
-    #   lambda -> { if (x) {} }      nesting +1 → inner if +1+2
-    # } else if (d) {} else {}      +1 (else if) +1 (else)
-    cond = ("logic", [("logic", [])], ("&&", "&&", "||"))
-    inner_if = ("if", [], ())
-    lam = ("lambda", [inner_if], ())
-    else_branch = ("else", [], ())
-    else_if = ("elseif", [else_branch], ())
-    outer = ("if", [cond, lam, else_if], ())
-    tree = ("fn", [outer], ())
-    categories = {
-        "if": Category.STRUCTURAL,
-        "elseif": Category.HYBRID,
-        "else": Category.HYBRID,
-        "lambda": Category.NESTING,
-        "logic": Category.LOGICAL_SEQUENCE,
-    }
-
-    def nesting_children(node: tuple) -> list:  # condition and else-chain are not nested
-        if node is outer:
-            return [lam]
-        return list(node[1])
-
-    adapter = NodeAdapter(
-        category=lambda n: categories.get(n[0]),
-        children=lambda n: n[1],
-        operators=lambda n: n[2],
-        nesting_children=nesting_children,
-    )
-    total, max_nesting = cognitive_complexity(tree, adapter)
-    assert total == 1 + 2 + 3 + 1 + 1
-    assert max_nesting == 3

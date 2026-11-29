@@ -11,7 +11,7 @@ from app.settings import Settings
 from app.worker.handlers import HANDLERS
 from app.worker.loop import Worker
 from tests.fixtures.make_repos import all_specs, build_repo
-from tests.support import BACKEND_DIR, FIXTURE_ARTIFACTS
+from tests.support import BACKEND_DIR
 
 os.environ.setdefault("CANARY_BIG_FILE_MB", "50")
 
@@ -31,7 +31,7 @@ BackendFactory = Callable[..., Backend]
 def backend_factory(tmp_path: Path, fixture_repos: dict[str, Path]) -> Iterator[BackendFactory]:
     counter = {"n": 0}
 
-    def make(stub: str | None = "layered-java", system_stub: str | None = "fullstack-system") -> Backend:
+    def make() -> Backend:
         counter["n"] += 1
         data = tmp_path / f"data-{counter['n']}"
         settings = Settings(
@@ -39,12 +39,9 @@ def backend_factory(tmp_path: Path, fixture_repos: dict[str, Path]) -> Iterator[
             data_dir=data,
             rules_dir=BACKEND_DIR / "rules",
             pipeline_config=BACKEND_DIR / "pipeline.yaml",
-            fixtures_dir=FIXTURE_ARTIFACTS,
             git_hardening_dir=data / "git-hardening",
             allow_local_sources=True,
             local_source_roots=(next(iter(fixture_repos.values())).parent,),
-            pipeline_stub_fixture=stub,
-            pipeline_stub_fixture_system=system_stub,
             worker_id=f"test-worker-{counter['n']}",
         )
         return build_backend(settings)

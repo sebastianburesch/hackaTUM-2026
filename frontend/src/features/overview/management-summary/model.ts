@@ -78,7 +78,7 @@ export interface ManagementSummary {
   history: { date: string; value: number }[];
 }
 
-export interface SummaryInput {
+interface SummaryInput {
   overview: OverviewView;
   findings: FindingOut[];
   ranks: number[];
@@ -90,7 +90,7 @@ export interface SummaryInput {
   today?: Date;
 }
 
-export const toneOf = (score: number | null | undefined): Tone =>
+const toneOf = (score: number | null | undefined): Tone =>
   score === null || score === undefined ? "none" : score >= 70 ? "good" : score >= 50 ? "fair" : "poor";
 
 export const toneColor = (tone: Tone) => ({ good: COLORS.good, fair: COLORS.fair, poor: COLORS.poor, none: COLORS.none })[tone];

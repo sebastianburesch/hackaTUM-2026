@@ -1,41 +1,35 @@
 """Contract tests (Abschnitt 18.3): registry, artifact types, producer uniqueness, rule catalog lint,
-fixture validity, pipeline.yaml blocks, module packages."""
+fixture validity, pipeline.yaml overrides, module packages."""
 
 import importlib
-from pathlib import Path
 
 import pytest
-import yaml
 
-from app.contracts.artifacts import ARTIFACT_CATALOG, PER_STEP_PATTERNS, producer_of, spec_for
-from app.contracts.modules import BINDING_RULE_IDS, MODULE_IDS, MODULES, RULE_OWNERS
-from app.contracts.steps import STEP_SPEC_BY_ID, STEP_SPECS
+from app.contracts.artifacts import ARTIFACT_CATALOG, PER_STEP_PATTERNS, spec_for
+from app.contracts.modules import RULE_OWNERS
 from app.domain.models.common import BinaryArtifact
 from app.domain.models.findings import FindingList
 from app.domain.models.metrics import MetricTable
+from app.pipeline.config import load_pipeline_config
 from app.pipeline.language import LanguageRegistry
 from app.pipeline.registry import RegistryError, StepRegistry, register_step
 from app.pipeline.rules import load_rule_catalog
 from app.pipeline.step import PipelineStep, StepResult
-from app.pipeline.stubs import FixtureSource, filename_to_key
 from app.steps import MODULE_PACKAGES, all_language_plugins, all_steps
+from tests.fixtures.artifact_source import FixtureSource, filename_to_key
 from tests.fixtures.build_artifacts import expected_keys
 from tests.support import BACKEND_DIR, FIXTURE_ARTIFACTS, FIXTURE_SETS, RULES_DIR
 
 CATALOG = load_rule_catalog(RULES_DIR)
 
 
-def test_every_step_module_and_package_exists() -> None:
-    for spec in STEP_SPECS:
-        assert spec.module_id in MODULE_IDS, spec.id
-    packages = {m.package for m in MODULES if m.package and m.package.startswith("app.steps.")}
-    assert set(MODULE_PACKAGES) == packages
+def test_every_module_package_exports_its_steps_and_owns_its_rules() -> None:
     for package in MODULE_PACKAGES:
         module = importlib.import_module(package)
         assert isinstance(module.STEPS, tuple)
-        assert (
-            Path(module.__file__).parent / ("MODULE.md" if package != "app.steps.core" else "__init__.py")
-        ).exists()
+        assert all(step.__module__.startswith(package) for step in module.STEPS), package
+    step_modules = {step.module_id for step in all_steps()}
+    assert set(RULE_OWNERS.values()) <= step_modules
 
 
 def test_real_steps_match_their_declaration_and_plans_validate() -> None:
@@ -45,14 +39,10 @@ def test_real_steps_match_their_declaration_and_plans_validate() -> None:
         "parse.imports",
         "analyze.findings",
     }
-    source = FixtureSource(FIXTURE_ARTIFACTS, "layered-java")
-    registry = StepRegistry(
-        steps, stub_source=source, system_stub_source=FixtureSource(FIXTURE_ARTIFACTS, "fullstack-system")
-    )
+    registry = StepRegistry(steps)
     for kind in ("repo", "system"):
-        plan = registry.plan(kind)  # raises on missing producers, ordering violations or cycles
-        assert not plan.missing
-        stages = [int(s.spec.stage) for s in plan.steps]
+        plan = registry.plan(kind)  # raises on missing producers, bad order or cycles
+        stages = [int(s.step.stage) for s in plan.steps]
         assert stages == sorted(stages)
     plugins = all_language_plugins()
     languages = LanguageRegistry(plugins)
@@ -62,48 +52,69 @@ def test_real_steps_match_their_declaration_and_plans_validate() -> None:
 
 
 def test_registry_rejects_wrong_declarations() -> None:
-    class Wrong(PipelineStep):
-        id = "analyze.cycles"
-        module_id = "be-12"
-        stage = STEP_SPEC_BY_ID["analyze.cycles"].stage
-        scope = STEP_SPEC_BY_ID["analyze.cycles"].scope
+    cycles = next(step for step in all_steps() if step.id == "analyze.cycles")
+
+    class Foreign(PipelineStep):
+        id = "analyze.not_cycles"
+        module_id = "be-11"
+        stage = cycles.stage
+        scope = cycles.scope
         version = "1"
-        provides = STEP_SPEC_BY_ID["analyze.cycles"].provides
+        provides = ("findings/analyze.cycles",)
 
         def run(self, ctx: object, params: object) -> StepResult:  # type: ignore[override]
             return StepResult()
 
-    with pytest.raises(RegistryError, match="module_id"):
-        register_step(Wrong)
+    with pytest.raises(RegistryError, match="may only be provided by step"):
+        register_step(Foreign)
 
-    class Unknown(Wrong):
-        id = "analyze.not_declared"
+    class Unknown(Foreign):
+        provides = ("does.not.exist",)
 
-    with pytest.raises(RegistryError, match="CCR"):
+    with pytest.raises(RegistryError, match="not in ARTIFACT_TYPES"):
         register_step(Unknown)
+
+    class Twin(Foreign):
+        provides = ("model.graph",)
+
+    with pytest.raises(RegistryError, match="more than one producer"):
+        StepRegistry([*all_steps(), register_step(Twin)])
 
 
 def test_catalog_types_and_producers() -> None:
-    for key, spec in ARTIFACT_CATALOG.items():
+    registry = StepRegistry(all_steps())
+    by_id = {step.id: step for step in registry.steps}
+    for key in ARTIFACT_CATALOG:
         if key in PER_STEP_PATTERNS:
             continue
-        assert spec.producer or spec.system_producer, key
-        for producer in filter(None, (spec.producer, spec.system_producer)):
-            assert key in STEP_SPEC_BY_ID[producer].provides
-    assert producer_of("findings/analyze.cycles", "repo") == "analyze.cycles"
+        producers = []
+        for kind in ("repo", "system"):
+            try:
+                producers.append(registry.producer_of(key, kind))
+            except KeyError:
+                continue
+        assert producers, key
+        for producer in producers:
+            assert key in by_id[producer].provides
+    assert registry.producer_of("findings/analyze.cycles", "repo") == "analyze.cycles"
+    assert registry.producer_of("model.graph", "system") == "model.graph"
     assert spec_for("view.graph.dir.module:order").key == "view.graph.*"
     with pytest.raises(KeyError):
         spec_for("does.not.exist")
 
 
 def test_rule_catalog_lints_clean_and_matches_binding_list() -> None:
-    assert CATALOG.lint(BINDING_RULE_IDS, RULE_OWNERS) == []
-    assert set(CATALOG.rules) == BINDING_RULE_IDS
+    binding_rule_ids = frozenset(RULE_OWNERS)
+    assert CATALOG.lint(binding_rule_ids, RULE_OWNERS) == []
+    assert set(CATALOG.rules) == binding_rule_ids
 
 
-def test_pipeline_yaml_has_exactly_one_block_per_step() -> None:
-    raw = yaml.safe_load((BACKEND_DIR / "pipeline.yaml").read_text(encoding="utf-8"))
-    assert set(raw["steps"]) == set(STEP_SPEC_BY_ID)
+def test_pipeline_yaml_overrides_only_real_steps_with_valid_params() -> None:
+    config = load_pipeline_config(BACKEND_DIR / "pipeline.yaml")
+    by_id = {step.id: step for step in all_steps()}
+    assert set(config.steps) <= set(by_id)
+    for step_id in config.steps:
+        by_id[step_id].Params.model_validate(config.step_params(step_id))
 
 
 @pytest.mark.parametrize("fixture_set", FIXTURE_SETS)

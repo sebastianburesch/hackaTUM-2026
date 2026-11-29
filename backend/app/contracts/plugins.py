@@ -104,34 +104,11 @@ class RepoIndex:
     def is_dir(self, path: str) -> bool:
         return path.strip("/") in self._dirs
 
-    def files_in_dir(self, directory: str) -> tuple[str, ...]:
-        prefix = directory.strip("/") + "/" if directory.strip("/") else ""
-        return tuple(p for p in self._paths if p.startswith(prefix) and "/" not in p[len(prefix) :])
-
     def paths_for_language(self, language: str) -> tuple[str, ...]:
         return tuple(p for p in self._paths if self._languages.get(p) == language)
 
     def language_of(self, path: str) -> str | None:
         return self._languages.get(path)
-
-    def resolve_with_extensions(
-        self, base: str, extensions: Iterable[str], index_names: Iterable[str] = ()
-    ) -> str | None:
-        """First existing of ``base``, ``base + ext`` and ``base/<index_name>``; ``base`` is normalized."""
-        normalized = posixpath.normpath(base).lstrip("/")
-        if normalized.startswith(".."):
-            return None
-        if self.exists(normalized):
-            return normalized
-        exts = tuple(extensions)
-        for ext in exts:
-            if self.exists(normalized + ext):
-                return normalized + ext
-        for index_name in index_names:
-            candidate = f"{normalized}/{index_name}" if normalized not in ("", ".") else index_name
-            if self.exists(candidate):
-                return candidate
-        return None
 
     # --- content ----------------------------------------------------------------------------------------
     def read_text(self, path: str) -> str | None:
@@ -139,14 +116,6 @@ class RepoIndex:
         if not _is_config_file(path):
             raise PermissionError(f"RepoIndex.read_text only serves configuration files, not {path!r}")
         return self._config.get(path)
-
-    def config_files(self, name_pattern: str) -> tuple[str, ...]:
-        return tuple(
-            sorted(p for p in self._config if fnmatch.fnmatchcase(posixpath.basename(p), name_pattern))
-        )
-
-    def syntax_file(self, path: str) -> SyntaxFile | None:
-        return self._syntax.get(path)
 
     def syntax_files(self, language: str | None = None) -> tuple[SyntaxFile, ...]:
         files = (self._syntax[p] for p in sorted(self._syntax))
@@ -161,9 +130,6 @@ class RepoIndex:
 
     def lookup_fqn(self, group: str, fqn: str) -> tuple[str, ...]:
         return tuple(self._fqn.get(group, {}).get(fqn, ()))
-
-    def has_fqn_group(self, group: str) -> bool:
-        return group in self._fqn
 
     # --- helpers ------------------------------------------------------------------------------------------
     def span(self, path: str, line_span: LineSpan) -> CodeSpan:
@@ -205,8 +171,6 @@ class LanguagePlugin(Protocol):
 
     def layer_hint(self, path: str, parsed: SyntaxFile) -> Layer | None: ...
 
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]: ...
-
     def test_framework(self, parsed: SyntaxFile) -> str | None: ...
 
 
@@ -245,9 +209,6 @@ class BaseLanguagePlugin:
 
     def layer_hint(self, path: str, parsed: SyntaxFile) -> Layer | None:
         return None
-
-    def source_roots(self, index: RepoIndex) -> tuple[str, ...]:
-        return ()
 
     def test_framework(self, parsed: SyntaxFile) -> str | None:
         return None

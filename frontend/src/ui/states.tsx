@@ -1,10 +1,11 @@
 /** Empty, loading and error states – every view has them, never an empty area (Abschnitt 28.13). */
-import { AlertTriangle, Hammer, Inbox } from "lucide-react";
+import { AlertTriangle, Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../lib/api";
-import { Button, Card, Skeleton } from "./primitives";
+import { cn } from "../lib/cn";
+import { Button, Skeleton } from "./primitives";
 
 export function EmptyState({ title, body, action, icon }: { title?: ReactNode; body?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   const { t } = useTranslation();
@@ -47,20 +48,6 @@ export function LoadingState({ rows = 3 }: { rows?: number }) {
   );
 }
 
-/** Placeholder every feature shows until its module delivers the real page ("Wird gebaut", Abschnitt 17.3). */
-export function FeaturePlaceholder({ module, title, children }: { module: string; title: ReactNode; children?: ReactNode }) {
-  const { t } = useTranslation();
-  return (
-    <div className="space-y-4">
-      <PageHeader title={title} />
-      <Card>
-        <EmptyState icon={<Hammer aria-hidden className="size-6" />} title={t("placeholder.title")} body={t("placeholder.body", { module: module.toUpperCase() })} />
-        {children}
-      </Card>
-    </div>
-  );
-}
-
 export function PageHeader({ title, subtitle, overline, actions }: { title: ReactNode; subtitle?: ReactNode; overline?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
@@ -71,5 +58,25 @@ export function PageHeader({ title, subtitle, overline, actions }: { title: Reac
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
+  );
+}
+
+/** Ring spinner: a quiet track plus a rotating arc in the accent colour. */
+export function Spinner({ className, label }: { className?: string; label?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cn("size-5 animate-spin", className)}>
+      <circle cx="12" cy="12" r="9.5" className="stroke-border" strokeWidth="3" />
+      <path d="M21.5 12a9.5 9.5 0 0 0-9.5-9.5" className="stroke-brand-700" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Small pulsing dot for "live / in progress" status labels. */
+export function LiveDot({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("relative flex size-2", className)}>
+      <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-700 opacity-50" />
+      <span className="relative inline-flex size-2 rounded-full bg-brand-700" />
+    </span>
   );
 }

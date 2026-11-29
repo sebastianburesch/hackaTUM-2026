@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, Check, Circle, Loader2, X } from "lucide-react";
+import { AlertTriangle, Check, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -8,8 +8,8 @@ import { apiGet, type Schemas } from "../../lib/api";
 import { cn } from "../../lib/cn";
 import { useAnalysisEvents } from "../../lib/events";
 import { formatDuration, formatPercent, shortSha } from "../../lib/format";
-import { useAnalysis } from "../../lib/queries";
-import { Badge, Button, Card, ErrorState, LoadingState, PageHeader, ScoreBadge, Skeleton, ui } from "../../ui";
+import { useAnalysis, useProjects } from "../../lib/queries";
+import { Badge, Button, Card, ErrorState, LiveDot, LoadingState, PageHeader, ScoreBadge, Skeleton, Spinner, ui } from "../../ui";
 import { buildRunModel, type RunModel, type StageState, type StepState } from "./progress";
 
 type Job = Schemas["JobOut"];
@@ -52,8 +52,12 @@ function JobRun({ jobId, job: given, known, primary = false }: { jobId: string; 
   const fetched = useJob(given ? undefined : jobId);
   const job = given ?? fetched.data;
   // While the job runs it has no result yet; the link carries the analysis id (`?analyses=job:analysis`).
-  const analysisId = (job?.resultRef?.analysis_id as string | undefined) ?? known;
-  if (!job) return <Skeleton className="h-40 w-full" />;
+  // Without it (bookmarked or shared link), find the analysis whose job this is in the project list.
+  const resolved = (job?.resultRef?.analysis_id as string | undefined) ?? known;
+  const projects = useProjects();
+  const analysisId =
+    resolved ?? projects.data?.flatMap((p) => p.latestAnalyses).find((a) => a.jobId === jobId)?.id;
+  if (!job || (!analysisId && projects.isLoading)) return <Skeleton className="h-40 w-full" />;
   if (!analysisId) {
     return (
       <Card>
@@ -67,12 +71,10 @@ function JobRun({ jobId, job: given, known, primary = false }: { jobId: string; 
   return <AnalysisRun analysisId={analysisId} job={job} primary={primary} />;
 }
 
-const stageIcon: Record<StageState, typeof Check> = { pending: Circle, running: Loader2, done: Check, failed: X };
 const stepTone: Record<StepState, "info" | "success" | "neutral" | "warning" | "danger"> = {
   running: "info",
   succeeded: "success",
   cached: "neutral",
-  stubbed: "warning",
   skipped: "neutral",
   not_applicable: "neutral",
   failed: "danger",
@@ -83,7 +85,7 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
   const analysis = useAnalysis(analysisId);
   const { events, finished } = useAnalysisEvents(analysisId, !TERMINAL.includes(analysis.data?.status ?? ""));
   const status = analysis.data?.status ?? job.status;
-  const model = useMemo(() => buildRunModel(events, analysis.data?.stages ?? [], status), [events, analysis.data?.stages, status]);
+  const model = useMemo(() => buildRunModel(events, analysis.data?.stages ?? [], status, analysis.data?.commitSha), [events, analysis.data?.stages, status, analysis.data?.commitSha]);
   const current = model.stages.find((s) => s.state === "running")?.stage ?? (status === "succeeded" ? 7 : 1);
   const [selected, setSelected] = useState<number | null>(null);
   const shown = selected ?? current;
@@ -96,10 +98,7 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <h2 className="text-h3 text-fg">{label}</h2>
-          <Badge tone={status === "succeeded" ? "success" : status === "failed" ? "danger" : "info"}>
-            {status === "running" || status === "queued" ? <Loader2 aria-hidden className="animate-spin" /> : null}
-            {t(`common:status.${status}`, { defaultValue: status })}
-          </Badge>
+          <RunStatus status={status} />
           {analysis.data?.commitSha ? <code className="font-mono text-caption text-fg-secondary">{shortSha(analysis.data.commitSha)}</code> : null}
         </div>
         {status === "succeeded" && analysis.data ? (
@@ -111,16 +110,10 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
         ) : null}
       </header>
 
-      <Pipeline stages={model.stages} planned={planned} shown={shown} onSelect={setSelected} status={status} />
+      <Pipeline stages={model.stages} planned={planned} shown={shown} onSelect={setSelected} status={status} history={model.historyActive ? model.snapshot : null} />
 
-      {model.snapshot || model.cacheHitRate !== null ? (
+      {model.cacheHitRate !== null ? (
         <div className="flex flex-wrap gap-4 text-small text-fg-secondary">
-          {model.snapshot ? (
-            <span>
-              {t("snapshot", { index: model.snapshot.index, total: model.snapshot.total })}
-              <progress className="ml-2 h-2 w-40 align-middle" value={model.snapshot.index} max={model.snapshot.total || 1} />
-            </span>
-          ) : null}
           {model.cacheHitRate !== null ? <span>{t("cacheHit", { rate: formatPercent(model.cacheHitRate) })}</span> : null}
         </div>
       ) : null}
@@ -135,17 +128,40 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
   );
 }
 
-const FINISHED_STEP = new Set(["succeeded", "cached", "stubbed", "skipped", "not_applicable", "failed"]);
-const stageBar: Record<StageState, string> = { pending: "bg-track", running: "bg-info-text", done: "bg-success-text", failed: "bg-danger-text" };
-const stageDot: Record<StageState, string> = {
-  pending: "border-border bg-surface text-fg-secondary",
-  running: "border-info-text bg-info-bg text-info-text",
-  done: "border-success-text bg-success-text text-white",
-  failed: "border-danger-text bg-danger-text text-white",
-};
+const FINISHED_STEP = new Set(["succeeded", "cached", "skipped", "not_applicable", "failed"]);
+/** Status next to the run title: live dot while running, plain icon once finished. */
+function RunStatus({ status }: { status: string }) {
+  const { t } = useTranslation("run");
+  const live = status === "running" || status === "queued";
+  return (
+    <span className={cn("inline-flex h-6 items-center gap-1.5 rounded-md border border-border px-2 text-caption font-medium", status === "failed" ? "text-danger-text" : "text-fg")}>
+      {live ? <LiveDot /> : status === "succeeded" ? <Check aria-hidden className="size-3.5 text-brand-700" /> : status === "failed" ? <X aria-hidden className="size-3.5" /> : null}
+      {t(`common:status.${status}`, { defaultValue: status })}
+    </span>
+  );
+}
 
-/** The seven stages as a connected pipeline: colour = state, bar = finished steps of the planned steps. */
-function Pipeline({ stages, planned, shown, onSelect, status }: { stages: RunModel["stages"]; planned: Map<number, number>; shown: number; onSelect: (stage: number) => void; status: string }) {
+function StageMarker({ state, index }: { state: StageState; index: number }) {
+  if (state === "running") return <Spinner className="size-6" />;
+  if (state === "done") {
+    return (
+      <span className="flex size-6 items-center justify-center rounded-full bg-brand-700 text-brand-50">
+        <Check aria-hidden className="size-3.5" strokeWidth={3} />
+      </span>
+    );
+  }
+  if (state === "failed") {
+    return (
+      <span className="flex size-6 items-center justify-center rounded-full bg-danger-text text-surface">
+        <X aria-hidden className="size-3.5" strokeWidth={3} />
+      </span>
+    );
+  }
+  return <span className="flex size-6 items-center justify-center rounded-full border border-border text-caption tabular-nums text-fg-secondary">{index}</span>;
+}
+
+/** The seven stages as a segmented pipeline: one card per stage with marker, name, fill bar and step count. */
+function Pipeline({ stages, planned, shown, onSelect, status, history }: { stages: RunModel["stages"]; planned: Map<number, number>; shown: number; onSelect: (stage: number) => void; status: string; history: RunModel["snapshot"] }) {
   const { t } = useTranslation("run");
   const rows = stages.map((s) => {
     const finished = Object.entries(s.counts).reduce((sum, [k, n]) => sum + (FINISHED_STEP.has(k) ? n : 0), 0);
@@ -154,42 +170,62 @@ function Pipeline({ stages, planned, shown, onSelect, status }: { stages: RunMod
     return { ...s, finished, total, share };
   });
   const totalPlanned = rows.reduce((sum, r) => sum + r.total, 0);
-  const overall = status === "succeeded" ? 1 : totalPlanned ? rows.reduce((sum, r) => sum + Math.min(r.finished, r.total), 0) / totalPlanned : 0;
+  const headOverall = status === "succeeded" ? 1 : totalPlanned ? rows.reduce((sum, r) => sum + (r.state === "done" ? r.total : Math.min(r.finished, r.total)), 0) / totalPlanned : 0;
+  // Phase B (historic snapshots) runs before the HEAD stages: the bar shows snapshot progress meanwhile.
+  const overall = history ? (history.total ? (history.index - 1) / history.total : 0) : headOverall;
+  const running = rows.find((r) => r.state === "running");
+  const live = status === "running" || status === "queued";
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <ui.Progress value={overall * 100} label={t("stages")} className="h-2.5" indicatorClassName={status === "failed" ? "bg-danger-text" : status === "succeeded" ? "bg-success-text" : "bg-info-text"} />
-        <span className="w-12 text-right text-small font-semibold tabular-nums text-fg">{formatPercent(overall)}</span>
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <div className="flex items-baseline justify-between gap-3 text-small">
+          <span className="flex items-center gap-2 text-fg-secondary">
+            {history ? <Spinner className="size-4" /> : null}
+            {history ? (
+              history.total ? t("historyProgress", { index: history.index, total: history.total }) : t("historyRunning")
+            ) : running ? t("currentStage", { stage: running.stage, total: rows.length, name: t(`common:stage.${running.stage}`) }) : t(`common:status.${status}`, { defaultValue: status })}
+          </span>
+          <span className="font-semibold tabular-nums text-fg">{formatPercent(overall)}</span>
+        </div>
+        <ui.Progress
+          value={overall * 100}
+          label={t("stages")}
+          className="h-1.5"
+          indicatorClassName={cn(status === "failed" ? "bg-danger-text" : "bg-brand-700", live && "progress-shimmer")}
+        />
       </div>
-      <ol className="flex items-stretch overflow-x-auto pb-1" aria-label={t("stages")}>
-        {rows.map((r, i) => {
-          const Icon = stageIcon[r.state];
-          return (
-            <li key={r.stage} className="flex min-w-28 flex-1 items-start">
+      <div className="overflow-x-auto pb-1">
+        <ol className="grid min-w-[720px] grid-cols-7 gap-2" aria-label={t("stages")}>
+          {rows.map((r) => (
+            <li key={r.stage}>
               <button
                 type="button"
                 onClick={() => onSelect(r.stage)}
                 aria-pressed={shown === r.stage}
                 aria-label={`${t(`common:stage.${r.stage}`)}: ${t(`stage.${r.state}`)}`}
-                className={cn("flex w-full flex-col items-center gap-1.5 rounded-md px-1 py-2 text-center", shown === r.stage && "bg-surface-subtle")}
+                className={cn(
+                  "flex h-full w-full flex-col gap-3 rounded-md border p-3 text-left transition-colors",
+                  shown === r.stage ? "border-brand-700 bg-surface-subtle" : "border-border hover:bg-surface-subtle",
+                )}
               >
-                <span className="flex w-full items-center">
-                  <span className={cn("h-0.5 flex-1", i === 0 ? "bg-transparent" : rows[i - 1]?.state === "done" ? "bg-success-text" : "bg-border")} />
-                  <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full border-2", stageDot[r.state])}>
-                    <Icon aria-hidden className={cn("size-4", r.state === "running" && "animate-spin")} />
+                <StageMarker state={r.state} index={r.stage} />
+                <span className={cn("text-small font-medium", r.state === "pending" ? "text-fg-secondary" : "text-fg")}>{t(`common:stage.${r.stage}`)}</span>
+                <span className="mt-auto space-y-1.5">
+                  <span className="block h-1 overflow-hidden rounded-full bg-track">
+                    <span
+                      className={cn("block h-full rounded-full transition-[width] duration-500", r.state === "failed" ? "bg-danger-text" : "bg-brand-700", r.state === "running" && "progress-shimmer")}
+                      style={{ width: `${Math.round(r.share * 100)}%` }}
+                    />
                   </span>
-                  <span className={cn("h-0.5 flex-1", i === rows.length - 1 ? "bg-transparent" : r.state === "done" ? "bg-success-text" : "bg-border")} />
+                  <span className="block text-caption tabular-nums text-fg-secondary">
+                    {r.state === "done" ? t("stageState.done") : r.state === "failed" ? t("stageState.failed") : r.total ? t("stepsOf", { done: Math.min(r.finished, r.total), total: r.total }) : t("stageState.pending")}
+                  </span>
                 </span>
-                <span className="text-small font-semibold text-fg">{t(`common:stage.${r.stage}`)}</span>
-                <span className="h-1.5 w-4/5 rounded-full bg-track">
-                  <span className={cn("block h-1.5 rounded-full transition-all", stageBar[r.state])} style={{ width: `${Math.round(r.share * 100)}%` }} />
-                </span>
-                <span className="text-caption tabular-nums text-fg-secondary">{r.total ? `${Math.min(r.finished, r.total)} / ${r.total} steps` : "–"}</span>
               </button>
             </li>
-          );
-        })}
-      </ol>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

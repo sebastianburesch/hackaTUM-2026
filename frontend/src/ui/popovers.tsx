@@ -1,10 +1,9 @@
 /**
  * WhyPopover – explanation card per metric (name, one sentence, formula, source, threshold, why important)
- * [POC: Info.tsx] – and GlossaryTerm (tooltip glossary from level 2 on, Abschnitt 28.6).
+ * [POC: Info.tsx].
  * The metric catalog comes from the analysis' methodology view (shared via MetricCatalogContext).
  */
 import * as Popover from "@radix-ui/react-popover";
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { createContext, useContext, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -53,23 +52,5 @@ export function WhyPopover({ metricId, trigger }: { metricId: string; trigger: R
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
-  );
-}
-
-export function GlossaryTerm({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <Tooltip.Provider delayDuration={200}>
-      <Tooltip.Root>
-        <Tooltip.Trigger asChild>
-          <span className="cursor-help underline decoration-dotted underline-offset-2">{children}</span>
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content sideOffset={4} className="z-50 max-w-xs rounded-md bg-tooltip-bg px-3 py-2 text-caption text-tooltip-fg shadow-md">
-            {term}
-            <Tooltip.Arrow className="fill-tooltip-bg" />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
-    </Tooltip.Provider>
   );
 }

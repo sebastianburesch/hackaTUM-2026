@@ -23,7 +23,7 @@ const KIND_STROKE: Record<string, string> = {
   cochange: "stroke-chart-6",
 };
 
-export const connectionId = (c: Connection) => `${c.kind}:${c.sourceRepo}>${c.targetRepo}`;
+const connectionId = (c: Connection) => `${c.kind}:${c.sourceRepo}>${c.targetRepo}`;
 
 /** `/system` (FE-15): repos (or subsystems) as nodes, connections by kind, contracts with lines, system findings. */
 export default function SystemPage() {
@@ -142,7 +142,7 @@ function RepoList({ repos }: { repos: Repo[] }) {
         {repos.map((r) => (
           <li key={r.key} className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="text-small font-semibold text-link hover:underline">
+              <button type="button" onClick={() => drawer.openEntity(r.entityId)} className="text-small font-semibold text-link link-action">
                 {r.key}
               </button>
               <p className="text-caption text-fg-secondary">
@@ -150,7 +150,7 @@ function RepoList({ repos }: { repos: Repo[] }) {
                 {r.isSubsystem ? ` · ${t("repos.subsystem")}` : ""}
               </p>
             </div>
-            <Link to={`/projects/${ctx.projectId}/a/${ctx.analysisId}?repo=${encodeURIComponent(r.key)}`} className="text-caption text-link hover:underline">
+            <Link to={`/projects/${ctx.projectId}/a/${ctx.analysisId}?repo=${encodeURIComponent(r.key)}`} className="text-caption text-link link-action">
               {t("repos.filter")}
             </Link>
           </li>
@@ -165,7 +165,7 @@ function ContractPanel({ connection, onClose }: { connection: Connection; onClos
   const drawer = useDrawerState();
   const span = (s: Schemas["CodeSpan"] | null) =>
     s ? (
-      <button type="button" onClick={() => drawer.openEntity(`file:${s.repo ? `${s.repo}/` : ""}${s.path.replace(new RegExp(`^${s.repo}/`), "")}`)} className="truncate font-mono text-caption text-link hover:underline" title={`${s.path}:${s.startLine}`}>
+      <button type="button" onClick={() => drawer.openEntity(`file:${s.repo ? `${s.repo}/` : ""}${s.path.replace(new RegExp(`^${s.repo}/`), "")}`)} className="truncate font-mono text-caption text-link link-action" title={`${s.path}:${s.startLine}`}>
         {s.repo ? `${s.repo} › ` : ""}
         {s.path.split("/").slice(-1)[0]}:{s.startLine}
       </button>
@@ -178,7 +178,7 @@ function ContractPanel({ connection, onClose }: { connection: Connection; onClos
         title={t("contracts.title", { kind: t(`kind.${connection.kind}`, { defaultValue: connection.kind }), source: connection.sourceRepo, target: connection.targetRepo })}
         subtitle={t("contracts.subtitle", { count: connection.count })}
         actions={
-          <button type="button" onClick={onClose} className="text-small text-link hover:underline">
+          <button type="button" onClick={onClose} className="text-small text-link link-action">
             {t("contracts.close")}
           </button>
         }

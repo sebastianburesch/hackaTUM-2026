@@ -1,5 +1,5 @@
-"""Pipeline stages and scopes (Abschnitt 12.1). Defined here (not in ``app.pipeline``) because the step and
-artifact catalogs in ``app.contracts`` need them; ``app.pipeline.stage`` re-exports them."""
+"""Pipeline stages and scopes (Abschnitt 12.1). Defined here (not in ``app.pipeline``) so that layers below the
+pipeline can use them; ``app.pipeline.stage`` re-exports them."""
 
 from enum import IntEnum, StrEnum
 
@@ -32,3 +32,9 @@ class Scope(StrEnum):
     """Runs for every timeline snapshot AND for HEAD (timeline-capable)."""
     HEAD = "head"
     """Runs only for the analyzed commit."""
+
+
+REPO_ONLY = frozenset({"repo"})
+SYSTEM_ONLY = frozenset({"system"})
+BOTH = frozenset({"repo", "system"})
+"""Values for a step's ``analysis_kinds``."""

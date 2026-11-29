@@ -2541,14 +2541,6 @@
             },
             "title": "Missingrepos",
             "type": "array"
-          },
-          "stubbedKeys": {
-            "default": [],
-            "items": {
-              "type": "string"
-            },
-            "title": "Stubbedkeys",
-            "type": "array"
           }
         },
         "title": "CoverageSummary",
@@ -12021,7 +12013,6 @@
               "failed",
               "not_applicable",
               "skipped",
-              "stubbed",
               "reduced"
             ],
             "title": "Status",
@@ -14219,17 +14210,6 @@
             "title": "Rulesversion",
             "type": "string"
           },
-          "stubFixture": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Stubfixture"
-          },
           "toolVersions": {
             "additionalProperties": {
               "type": "string"
@@ -14244,7 +14224,6 @@
           "configHash",
           "rulesVersion",
           "realSteps",
-          "stubFixture",
           "toolVersions"
         ],
         "title": "VersionOut",

@@ -110,9 +110,6 @@ class RepoProfile(Model):
     frameworks: tuple[str, ...] = ()
     """Detected frameworks from manifests (e.g. ``spring``, ``angular``, ``fastapi``) — used for relevance filters."""
 
-    def has_language(self, language: str) -> bool:
-        return any(entry.language == language and entry.files > 0 for entry in self.languages)
-
     @property
     def weights_profile(self) -> str:
         """Grading weights profile (``pipeline.yaml`` ``grading.weights``)."""

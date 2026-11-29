@@ -10,7 +10,7 @@ import { cn } from "../lib/cn";
 
 const LANGUAGES: Record<string, string> = { java: "java", typescript: "typescript", javascript: "javascript", python: "python", go: "go", kotlin: "kotlin", yaml: "yaml", json: "json", xml: "xml" };
 
-export interface CodeExcerptProps {
+interface CodeExcerptProps {
   path: string;
   content: string;
   firstLine: number;
@@ -81,7 +81,7 @@ export function PermalinkButton({ url }: { url: string | null | undefined }) {
   if (!url) return null;
   const host = new URL(url).hostname.replace(/^www\./, "");
   return (
-    <a href={url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-small font-semibold text-link hover:underline">
+    <a href={url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-small font-semibold text-link link-action">
       {t("code.permalink", { host })}
       <ExternalLink aria-hidden className="size-3.5" />
     </a>
