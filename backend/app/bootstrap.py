@@ -51,6 +51,7 @@ from app.ports.services import DataSnapshotPort, LinkProvider, LlmClient, Progre
 from app.ports.tools import ToolName, ToolRunner
 from app.services.analyses import AnalysisService
 from app.services.compare import CompareService
+from app.services.origins import OriginService
 from app.services.reads import AnalysisArtifacts
 from app.settings import Settings, load_settings
 from app.steps import all_language_plugins, all_steps
@@ -111,6 +112,13 @@ class Backend:
     def compare(self) -> CompareService:
         """Comparison of two snapshots of an analysis (synchronous, cached in-process)."""
         return CompareService(self.metadata.artifacts, self.store, self.rules, self._git_of, self._links_of)
+
+    @cached_property
+    def origins(self) -> OriginService:
+        """Finding birth certificates (synchronous, cached in-process, CCR-0141)."""
+        return OriginService(
+            self.metadata.artifacts, self.store, self.metadata.findings, self._git_of, self._links_of
+        )
 
     def _repository_of(self, analysis: AnalysisRecord) -> RepositoryRecord | None:
         if analysis.repository_id is None:

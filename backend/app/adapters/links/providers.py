@@ -86,3 +86,13 @@ class RepoLinkProvider:
             return None
         separator = "/compare/" if location.kind == "github" else "/-/compare/"
         return f"{location.base}{separator}{base}...{head}"
+
+    def pull_request_url(self, repo: str, number: int) -> str | None:
+        location = self._location(repo)
+        if location is None or location.kind == "generic" or number < 1:
+            return None
+        return (
+            f"{location.base}/pull/{number}"
+            if location.kind == "github"
+            else f"{location.base}/-/merge_requests/{number}"
+        )

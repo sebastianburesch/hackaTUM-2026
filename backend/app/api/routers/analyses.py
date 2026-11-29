@@ -35,6 +35,7 @@ from app.domain.models.history import CoChangeTable
 from app.domain.models.inventory import FileInventory
 from app.domain.models.llm import LlmPreviewSet
 from app.domain.models.metrics import MetricRow, MetricTable
+from app.domain.models.origins import FindingOrigin
 from app.domain.models.views import (
     ActionsView,
     FindingAction,
@@ -299,6 +300,12 @@ def finding_detail(aid: str, fingerprint: str, backend: BackendDep) -> FindingDe
         explain=rule.explain.why_important if rule else None,
         preview=preview,
     )
+
+
+@router.get("/analyses/{aid}/findings/{fingerprint}/origin", response_model=FindingOrigin)
+def finding_origin(aid: str, fingerprint: str, backend: BackendDep) -> FindingOrigin:
+    """When, in which commit and through which PR the finding appeared (computed on request, cached)."""
+    return backend.origins.origin(_ready(backend, aid), fingerprint)
 
 
 @router.get("/analyses/{aid}/compare/options", response_model=CompareOptions, tags=["comparisons"])

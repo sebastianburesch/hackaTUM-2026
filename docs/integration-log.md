@@ -114,3 +114,12 @@ resolved (bug in producer, consumer or fixture), accepted CCRs.
   Jaccard 1,0, 1,6 min Erst-, 0,7 min Folgeanalyse.
 - Benchmark-Lauf und Precompute auf den großen Repos noch nicht ausgeführt; `calibration.json` wird erst nach
   CCR-0140 (BE-21) gelesen.
+
+## 2026-11-29 – Finding birth certificate (feat/finding-origin)
+
+- `GET /api/v1/analyses/{aid}/findings/{fp}/origin` (CCR-0141): birth commit, snapshot window, merge commit and PR
+  per finding, computed on request (`OriginService`, LRU), no pipeline step and no artefact.
+- GitPort `BlameOpts.ignore_revs` + `merged_by`, LinkProvider `pull_request_url`; fixture repos can now model a
+  `--no-ff` merge (`Commit.branch`/`merge`, existing repos unchanged).
+- Finding drawer: section "Birth certificate" after "Code" with commit/PR links and a snapshot timeline; MSW fixtures
+  `origin/<fp>` recorded offline.

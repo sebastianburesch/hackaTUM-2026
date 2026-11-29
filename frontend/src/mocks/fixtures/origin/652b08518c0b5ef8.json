@@ -1,0 +1,26 @@
+{
+ "candidates": [],
+ "commit": {
+  "authorId": "author:5ff860bf1190",
+  "date": "2024-06-03T14:30:00Z",
+  "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+  "subject": "feat: payments and order service",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+ },
+ "confidence": "medium",
+ "fingerprint": "652b08518c0b5ef8",
+ "mergeCommit": {
+  "authorId": "author:5ff860bf1190",
+  "date": "2024-06-03T14:30:00Z",
+  "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+  "subject": "feat: payments and order service",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+ },
+ "method": "blame",
+ "notes": [
+  "last_worsened"
+ ],
+ "pr": null,
+ "status": "exact",
+ "window": null
+}

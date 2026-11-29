@@ -87,6 +87,9 @@ class NoLinks:
     def compare_url(self, repo: str, base: str, head: str) -> str | None:
         return None
 
+    def pull_request_url(self, repo: str, number: int) -> str | None:
+        return None
+
 
 def _with_cycle_state(
     art: dict[str, BaseModel], *, cycle: bool, extra_member: str | None = None

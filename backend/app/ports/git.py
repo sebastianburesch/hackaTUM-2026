@@ -78,6 +78,8 @@ class BlameOpts:
     ignore_whitespace: bool = True
     detect_copies: bool = True
     line_range: tuple[int, int] | None = None
+    ignore_revs: tuple[str, ...] = ()
+    """Commits blame looks through (``--ignore-rev``), e.g. mass reformatting commits."""
 
 
 @dataclass(frozen=True)
@@ -141,6 +143,11 @@ class GitPort(Protocol):
 
     def tags(self) -> list[tuple[str, str]]:
         """(tag name, peeled commit SHA), sorted by name."""
+        ...
+
+    def merged_by(self, head: str, sha: str) -> str | None:
+        """First-parent commit of ``head`` that brought ``sha`` into its line (a merge); ``None`` when ``sha`` itself
+        is on the first-parent chain (squash, rebase, direct push) or not an ancestor of ``head``."""
         ...
 
 

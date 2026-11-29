@@ -244,6 +244,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analyses/{aid}/findings/{fingerprint}/origin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Finding Origin
+         * @description When, in which commit and through which PR the finding appeared (computed on request, cached).
+         */
+        get: operations["finding_origin_api_v1_analyses__aid__findings__fingerprint__origin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/analyses/{aid}/graph": {
         parameters: {
             query?: never;
@@ -2511,6 +2531,38 @@ export interface components {
             /** Findings */
             findings: components["schemas"]["Finding"][];
         };
+        /** FindingOrigin */
+        FindingOrigin: {
+            /**
+             * Candidates
+             * @default []
+             */
+            candidates: components["schemas"]["OriginCommit"][];
+            commit?: components["schemas"]["OriginCommit"] | null;
+            /** Confidence */
+            confidence?: ("low" | "medium" | "high") | null;
+            /** Fingerprint */
+            fingerprint: string;
+            mergeCommit?: components["schemas"]["OriginCommit"] | null;
+            /** Method */
+            method?: ("snapshot_blame" | "blame" | "snapshot_window" | "tool") | null;
+            /**
+             * Notes
+             * @default []
+             */
+            notes: ("history_derived" | "mirror_missing" | "multiple_candidates" | "mass_change_only" | "renamed_in_window" | "last_worsened" | "reintroduced" | "no_pr_in_subject")[];
+            pr?: components["schemas"]["PullRef"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "exact" | "window" | "predates_history" | "not_applicable" | "unknown";
+            /** Window */
+            window?: [
+                components["schemas"]["OriginCommit"] | null,
+                components["schemas"]["OriginCommit"]
+            ] | null;
+        };
         /** FindingPageOut */
         FindingPageOut: {
             /** Items */
@@ -4096,6 +4148,22 @@ export interface components {
             direction: "in" | "out";
             edge: components["schemas"]["Edge"];
         };
+        /** OriginCommit */
+        OriginCommit: {
+            /** Authorid */
+            authorId: string;
+            /**
+             * Date
+             * Format: date-time
+             */
+            date: string;
+            /** Sha */
+            sha: string;
+            /** Subject */
+            subject: string;
+            /** Url */
+            url: string | null;
+        };
         /** OutdatedDependency */
         OutdatedDependency: {
             /** Entityid */
@@ -4325,6 +4393,13 @@ export interface components {
          * @enum {string}
          */
         Provenance: "template" | "llm";
+        /** PullRef */
+        PullRef: {
+            /** Number */
+            number: number;
+            /** Url */
+            url: string | null;
+        };
         /**
          * QualityComplexityView
          * @description ``view.quality.complexity`` (BE-13): duplication.
@@ -6540,6 +6615,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FindingAction"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finding_origin_api_v1_analyses__aid__findings__fingerprint__origin_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: string;
+                fingerprint: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FindingOrigin"];
                 };
             };
             /** @description Validation Error */

@@ -5262,6 +5262,151 @@
         "title": "FindingList",
         "type": "object"
       },
+      "FindingOrigin": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OriginCommit"
+            },
+            "maxItems": 5,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginCommit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "fingerprint": {
+            "pattern": "^[0-9a-f]{16}$",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "mergeCommit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginCommit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method": {
+            "anyOf": [
+              {
+                "enum": [
+                  "snapshot_blame",
+                  "blame",
+                  "snapshot_window",
+                  "tool"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "notes": {
+            "default": [],
+            "items": {
+              "enum": [
+                "history_derived",
+                "mirror_missing",
+                "multiple_candidates",
+                "mass_change_only",
+                "renamed_in_window",
+                "last_worsened",
+                "reintroduced",
+                "no_pr_in_subject"
+              ],
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "pr": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PullRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "exact",
+              "window",
+              "predates_history",
+              "not_applicable",
+              "unknown"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/OriginCommit"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/components/schemas/OriginCommit"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "status"
+        ],
+        "title": "FindingOrigin",
+        "type": "object"
+      },
       "FindingPageOut": {
         "additionalProperties": false,
         "properties": {
@@ -9490,6 +9635,50 @@
         "title": "NeighbourOut",
         "type": "object"
       },
+      "OriginCommit": {
+        "additionalProperties": false,
+        "properties": {
+          "authorId": {
+            "title": "Authorid",
+            "type": "string"
+          },
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "sha": {
+            "pattern": "^[0-9a-f]{40}$",
+            "title": "Sha",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 200,
+            "title": "Subject",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "sha",
+          "date",
+          "authorId",
+          "subject",
+          "url"
+        ],
+        "title": "OriginCommit",
+        "type": "object"
+      },
       "OutdatedDependency": {
         "additionalProperties": false,
         "properties": {
@@ -10043,6 +10232,33 @@
         ],
         "title": "Provenance",
         "type": "string"
+      },
+      "PullRef": {
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "minimum": 1.0,
+            "title": "Number",
+            "type": "integer"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "number",
+          "url"
+        ],
+        "title": "PullRef",
+        "type": "object"
       },
       "QualityComplexityView": {
         "additionalProperties": false,
@@ -15279,6 +15495,74 @@
           }
         },
         "summary": "Finding Action Endpoint",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/{aid}/findings/{fingerprint}/origin": {
+      "get": {
+        "description": "When, in which commit and through which PR the finding appeared (computed on request, cached).",
+        "operationId": "finding_origin_api_v1_analyses__aid__findings__fingerprint__origin_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aid",
+            "required": true,
+            "schema": {
+              "title": "Aid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fingerprint",
+            "required": true,
+            "schema": {
+              "title": "Fingerprint",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingOrigin"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finding Origin",
         "tags": [
           "analyses"
         ]

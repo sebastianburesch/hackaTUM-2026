@@ -139,6 +139,11 @@ def main() -> None:
                     f"{label}finding/{item['fingerprint']}",
                     f"/api/v1/analyses/{aid}/findings/{item['fingerprint']}",
                 )
+                if not label:  # finding origins exist for repository analyses only (CCR-0141)
+                    record(
+                        f"origin/{item['fingerprint']}",
+                        f"/api/v1/analyses/{aid}/findings/{item['fingerprint']}/origin",
+                    )
         record("entity.module-order", f"/api/v1/analyses/{repo_run.analysis_ids[0]}/entities/module:order")
         record("job", f"/api/v1/jobs/{backend.metadata.analyses.get(repo_run.analysis_ids[0]).job_id}")
         record("llm-usage", "/api/v1/admin/llm-usage")

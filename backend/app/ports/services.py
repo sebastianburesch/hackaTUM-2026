@@ -59,6 +59,10 @@ class LinkProvider(Protocol):
 
     def compare_url(self, repo: str, base: str, head: str) -> str | None: ...
 
+    def pull_request_url(self, repo: str, number: int) -> str | None:
+        """GitHub pull request / GitLab merge request ``number``; ``None`` for other hosts."""
+        ...
+
 
 # --- LLM (Abschnitt 13.5; adapters in BE-23) --------------------------------------------------------------
 
