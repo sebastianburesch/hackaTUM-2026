@@ -71,6 +71,10 @@ class PipelineConfig(_Cfg):
     def step_params(self, step_id: str) -> dict[str, Any]:
         block = dict(self.steps.get(step_id) or {})
         block.pop("enabled", None)
+        if step_id == "repository.snapshots":
+            # the global `snapshots:` section configures the snapshot selection; a step block may still override it
+            defaults = self.snapshots.model_dump(exclude={"strategy"})
+            block = {**defaults, **block}
         return block
 
     def stub_set(self, kind: str) -> str | None:

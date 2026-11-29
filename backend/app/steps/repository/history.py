@@ -95,7 +95,7 @@ def month_start(value: datetime, offset: int) -> datetime:
 @register_step
 class Snapshots(RepositoryStep):
     id = "repository.snapshots"
-    version = "1.0.1"
+    version = "1.1.0"
     scope = Scope.HISTORY
     requires = ("repo.head",)
     provides = ("repo.snapshots",)
@@ -147,6 +147,7 @@ class Snapshots(RepositoryStep):
             point = month_start(start, offset)
             if point <= end and all(abs(point - date) >= timedelta(days=step * 15) for date in fixed):
                 add(point, "grid")
+        keep = _cap(selected, dates, params.max_snapshots)
         snapshots = tuple(
             SnapshotRef(
                 sha=sha,
@@ -156,6 +157,7 @@ class Snapshots(RepositoryStep):
                 label=next((x for x in markers.values() if x), None),
             )
             for sha, markers in sorted(selected.items(), key=lambda x: (dates[x[0]], x[0] == head.sha, x[0]))
+            if sha in keep
         )
         return StepResult(
             artifacts={
@@ -166,6 +168,28 @@ class Snapshots(RepositoryStep):
                 )
             }
         )
+
+
+PINNED_MARKERS = frozenset({"head", "cutoff", "baseline"})
+
+
+def _cap(
+    selected: dict[str, dict[SnapshotMarker, str | None]], dates: dict[str, datetime], limit: int
+) -> set[str]:
+    """At most ``limit`` historic snapshots besides HEAD. HEAD, the cutoff and the baselines always stay; grid points
+    and tags fill the remaining budget evenly over time (a repository with hundreds of release tags would otherwise
+    analyse every tag)."""
+    pinned = {sha for sha, markers in selected.items() if PINNED_MARKERS & set(markers)}
+    rest = sorted((sha for sha in selected if sha not in pinned), key=lambda sha: (dates[sha], sha))
+    budget = max(0, limit + 1 - len(pinned))
+    if len(rest) <= budget:
+        return pinned | set(rest)
+    if budget == 0:
+        return pinned
+    if budget == 1:
+        return pinned | {rest[len(rest) // 2]}
+    picks = {rest[round(i * (len(rest) - 1) / (budget - 1))] for i in range(budget)}
+    return pinned | picks
 
 
 def is_bot(name: str, bot_names: frozenset[str]) -> bool:
