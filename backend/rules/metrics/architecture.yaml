@@ -1,0 +1,31 @@
+# Metric catalog of BE-10 (Abschnitt 13.6). Owned by BE-10. status: draft = pre-created by the backbone.
+- id: conformance
+  module: be-10
+  status: draft
+  name: Architecture conformance
+  one_liner: "Which share of the dependencies follows the recognized architecture?"
+  definition: "Weight of the allowed edges / weight of all edges between assigned roles."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:ADR-0013
+- id: layer_violation_imports
+  module: be-10
+  status: draft
+  name: Imports against the layer direction
+  one_liner: "How many imports run against the allowed direction?"
+  definition: "Number of import sites between two layers against the allowed direction."
+  unit: imports
+  direction: lower_is_better
+  levels: [module, repo]
+  literature: [martin2002]
+  source: martin2002
+- id: module_api_share
+  module: be-10
+  name: Share via the module API
+  one_liner: How often is the public interface used?
+  definition: Share of external module accesses through the recognized public interface.
+  unit: ratio
+  direction: higher_is_better
+  levels: [module]
+  source: heuristic:be-10

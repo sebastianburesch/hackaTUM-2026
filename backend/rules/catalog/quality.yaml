@@ -1,0 +1,109 @@
+# Finding rules of BE-16 (Abschnitt 13.6, 25). Owned by BE-16.
+# The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder, which emits
+# the rules without template variables; the real steps always pass all variables.
+- id: STD-001
+  module: be-16
+  title_template: '{{ count | default("Frequent") }} violations of {{ tool | default("the linter") }}{% if rule is defined %}/{{ rule }}{% endif %}{% if module is defined %} in {{ module }}{% endif %}'
+  summary_template: '{% if rule is defined %}The rule {{ tool }}/{{ rule }} fires {{ count }} times in {{ files }} files
+    (mode {{ mode }}){% if message %}, e.g. “{{ message }}”{% endif %}. {% endif %}Frequent violations of the coding
+    standard make reading and reviewing harder.'
+  dimension: analysability
+  category: standards
+  default_severity: low
+  severity_rules:
+    - { when: "lint_severity is defined and lint_severity in ('high', 'critical')", severity: medium }
+    - { when: "lint_severity is defined and lint_severity == 'info'", severity: info }
+  confidence: 1.0
+  literature: [sarif]
+  fix:
+    pattern: apply_linter_rule
+    template: '{% if rule is defined %}Fix the occurrences of {{ tool }}/{{ rule }} in one go (often auto-fixable) and
+      keep the rule active in CI.{% else %}Fix the violations in one go and enable the linter in CI.{% endif %}'
+  effort_model: lint_cleanup
+  explain:
+    one_liner: Frequent violations of the coding standard make reading and reviewing harder.
+    why_important: Counted in baseline mode with a fixed configuration so that repositories and points in time are comparable.
+- id: STD-002
+  module: be-16
+  title_template: 'Inconsistent naming conventions{% if language is defined %} in {{ language }}{% endif %}'
+  summary_template: '{% if language is defined %}For {{ language }} identifiers ({{ details }}) the convention entropy is
+    {{ entropy | num(2) }}; the dominant style for {{ kind }} is {{ dominant }}. {% endif %}Inconsistent naming increases
+    the reading effort.'
+  dimension: analysability
+  category: standards
+  default_severity: low
+  severity_rules:
+    - { when: "entropy is defined and entropy >= 0.75", severity: medium }
+  confidence: 1.0
+  literature: [shannon1948]
+  thresholds_ref: grading/quality.yaml#naming_entropy
+  fix:
+    pattern: naming_convention
+    template: '{% if dominant is defined %}Define {{ dominant }} as the convention for {{ kind }} (linter rule) and rename
+      deviating identifiers the next time you touch them.{% else %}Define a naming convention and check it with the linter.{% endif %}'
+  effort_model: naming_cleanup
+  explain:
+    one_liner: Inconsistent naming increases the reading effort.
+- id: STD-003
+  module: be-16
+  title_template: '{% if module is defined %}{{ module }} deviates{% else %}Module deviates{% endif %} from the style of the repository'
+  summary_template: '{% if module is defined %}Only {{ consistency | pct(0) }} of the code in {{ module }} follows the dominant
+    style (repository: {{ repo_consistency | pct(0) }}); {{ deviating_files }} of {{ files }} files deviate{% if reasons %},
+    mainly {{ reasons }}{% endif %}. {% endif %}A module with its own style is harder to read for the rest of the team.'
+  dimension: analysability
+  category: standards
+  default_severity: low
+  severity_rules:
+    - { when: "gap is defined and gap >= 0.6", severity: medium }
+  confidence: 1.0
+  literature: []
+  thresholds_ref: grading/quality.yaml#style_module_gap
+  fix:
+    pattern: apply_formatter
+    template: '{% if module is defined %}Format {{ module }} once with the formatter of the repository (separate commit) and
+      enforce it in CI afterwards.{% else %}Apply the formatter once and enforce it in CI.{% endif %}'
+  effort_model: reformat
+  explain:
+    one_liner: A module with its own style is harder to read for the rest of the team.
+- id: PAT-001
+  module: be-16
+  title_template: '{{ pattern | default("Error-prone code pattern") }}{% if count is defined %} ({{ count }}× in {{ module }}){% endif %}'
+  summary_template: '{% if rationale is defined %}{{ rationale }} {% endif %}A known, error-prone pattern was found
+    several times.'
+  dimension: per_rule
+  category: patterns
+  default_severity: medium
+  severity_rules:
+    - { when: "curated_severity is defined and curated_severity == 'high'", severity: high }
+    - { when: "curated_severity is defined and curated_severity == 'low'", severity: low }
+    - { when: "curated_severity is defined and curated_severity == 'info'", severity: info }
+  confidence: 0.9
+  literature: []
+  fix:
+    pattern: curated_fix
+    template: '{{ fix_example | default("Replace the pattern at all occurrences.") }}'
+  effort_model: pattern_fix
+  explain:
+    one_liner: A known, error-prone pattern was found several times.
+    why_important: The rules are curated (rules/curated/), cross-language and justified; the area comes from the rule.
+- id: MNT-001
+  module: be-16
+  title_template: 'Dead code candidate{% if module is defined %} in {{ module }}{% endif %}'
+  summary_template: '{% if count is defined %}{{ count }} files ({{ files }}{% if count > 5 %}, …{% endif %}) have no
+    incoming dependency, no endpoints and were not changed for {{ window_days }} days. {% endif %}These files seem
+    to be used nowhere (candidate, please verify).'
+  dimension: analysability
+  category: maintenance
+  default_severity: low
+  severity_rules:
+    - { when: "lines is defined and lines >= 1000", severity: medium }
+  confidence: 0.5
+  candidate: true
+  literature: []
+  fix:
+    pattern: remove_dead_code
+    template: Check reflection, configuration and external callers; if the file is really unused, remove it.
+  effort_model: dead_code_removal
+  explain:
+    one_liner: These files seem to be used nowhere (candidate, please verify).
+    why_important: A heuristic without runtime data – reflection, framework wiring and external callers are possible.

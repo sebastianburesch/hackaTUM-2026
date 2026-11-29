@@ -1,0 +1,17 @@
+# Build context is the repository root (backend and frontend images).
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/dist
+**/coverage
+**/test-results
+.git
+.cache
+web
+docs
+.env
+.env.*
+!.env.example

@@ -1,0 +1,42 @@
+# Owned by BE-01 (Abschnitt 23, [CA: measure.ts sourceRole]). Used by the backbone for production_weight (12.7)
+# and by BE-09 for the product projection. Patterns: "dir/" matches any path segment, others are globs on the
+# path or the file name.
+tooling:
+  - scripts/
+  - tools/
+  - tooling/
+  - buildSrc/
+  - dev-infra/
+  - schematics/
+  - migrations/
+  - preprocessor/
+  - .github/
+  - .ng-dev/
+  - "*.config.js"
+  - "*.config.cjs"
+  - "*.config.mjs"
+  - "*.config.ts"
+  - "*.config.cts"
+  - "*.config.mts"
+example:
+  - example/
+  - examples/
+  - sample/
+  - samples/
+  - benchmark/
+  - benchmarks/
+  - doc/
+  - docs/
+  - demo/
+  - demos/
+  - adev/
+test:
+  - test/
+  - tests/
+  - __tests__/
+  - spec/
+  - specs/
+  - testing/
+  - fixtures/
+  - testdata/
+  - test-fixtures/

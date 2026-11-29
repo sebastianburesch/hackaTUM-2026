@@ -1,0 +1,1 @@
+{"cutoff_date":"2025-03-01","snapshots":[{"date":"2024-03-01T09:00:00Z","is_head":false,"label":null,"markers":["grid"],"sha":"06c723961e0f28e9f059ee7802dac8d13c90308c"},{"date":"2024-09-10T11:00:00Z","is_head":true,"label":null,"markers":["head"],"sha":"660f9972e9082a2694a3c4937ac73397183e9af5"}],"strategy":"adaptive_first_parent"}

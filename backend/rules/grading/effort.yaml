@@ -1,0 +1,4 @@
+# BE-22 effort heuristic (S/M/L) and priority weights.
+module: be-22
+thresholds: {}
+sub_ratings: []

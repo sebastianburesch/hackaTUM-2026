@@ -1,0 +1,19 @@
+# Thresholds and rating support points of BE-16 (Abschnitt 13.6, BE-21). Every value needs a source:
+# a literature id, benchmark:<calibration_id> or heuristic:<adr-id>.
+# The quality sub-ratings (lint density, style consistency, convention entropy) live in rules/grading/model.yaml
+# (BE-21) and read quality.lint / quality.style.
+module: be-16
+thresholds:
+  style_module_gap:
+    value: 0.3
+    source: heuristic:be-16
+    description: STD-003 when the style consistency of a module (≥ 3 files) is at least 30 percentage points below that of the repository.
+  naming_entropy:
+    value: 0.5
+    source: shannon1948
+    description: STD-002 from a normalized convention entropy of 0.5 (over 4 styles) with at least 30 classifiable identifiers of a kind.
+  lint_min_occurrences:
+    value: 3
+    source: heuristic:be-16
+    description: STD-001 only from 3 violations of the same rule in a module; at most 8 findings per linter.
+sub_ratings: []

@@ -1,0 +1,195 @@
+# Metric catalog of BE-21 (Abschnitt 13.6): grading inputs derived from structured artifacts in analyze.scores.
+# Generated from one table together with rules/grading/model.yaml; keep both in sync.
+- id: grading.cycle_code_share
+  module: be-21
+  name: Code in module cycles
+  one_liner: How much code is in module cycles?
+  definition: Share of the code lines in modules that are part of a module cycle (structure.summary).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - maccormack2006
+  source: "heuristic:be-21"
+- id: grading.conformance
+  module: be-21
+  name: Architecture conformance
+  one_liner: Does the code follow the recognized architecture?
+  definition: Share of the module dependencies in the allowed direction (structure.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  literature:
+  - martin2002
+  source: "heuristic:be-21"
+- id: grading.propagation_cost
+  module: be-21
+  name: Propagation cost
+  one_liner: How far does a change spread on average?
+  definition: Propagation cost of the production files (alternatively of all files) from structure.summary.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - maccormack2006
+  source: "heuristic:be-21"
+- id: grading.cross_module_edge_share
+  module: be-21
+  name: Module coupling
+  one_liner: How many dependencies cross module boundaries?
+  definition: Share of the file dependencies between different modules (structure.summary).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - parnas1972
+  source: "heuristic:be-21"
+- id: grading.ami
+  module: be-21
+  name: Folders ↔ clusters (AMI)
+  one_liner: Does the folder structure match the actual dependencies?
+  definition: Adjusted mutual information between folder modules and dependency clusters (D3, structure.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  literature:
+  - vinh2010
+  source: "heuristic:be-21"
+- id: grading.broken_contract_share
+  module: be-21
+  name: Broken contracts
+  one_liner: How many HTTP calls hit no endpoint?
+  definition: Share of the client calls without a matching endpoint (D2, contracts.index).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.lint_density
+  module: be-21
+  name: Lint density
+  one_liner: How many lint findings are there per 1,000 lines?
+  definition: Sum of the lint findings per 1,000 lines of code over all severities (quality.lint, baseline mode).
+  unit: per_kloc
+  direction: lower_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.style_consistency
+  module: be-21
+  name: Style consistency
+  one_liner: Is the code formatted consistently?
+  definition: Share of the files in the dominant style, weighted by code lines (quality.style).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.convention_entropy
+  module: be-21
+  name: Convention entropy
+  one_liner: How inconsistent are naming and style?
+  definition: Normalized entropy of the conventions (quality.style).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - shannon1948
+  source: "heuristic:be-21"
+- id: grading.duplicated_line_share
+  module: be-21
+  name: Duplication
+  one_liner: How much code is copied?
+  definition: Share of duplicated code lines (duplication.clones). Support points after Heitlager et al. 2007.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - heitlager2007
+- id: grading.test_ratio
+  module: be-21
+  name: Test ratio
+  one_liner: How much test code is there per production code?
+  definition: Test code lines divided by production code lines (tests.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.test_coevolution
+  module: be-21
+  name: Tests changed together with the code
+  one_liner: Are tests changed together with the code?
+  definition: Share of the production commits that also change tests (tests.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.static_reference_share
+  module: be-21
+  name: Production code referenced by tests
+  one_liner: How many production files are mentioned by a test?
+  definition: Statically estimated share of the production files that a test references – not coverage (tests.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-21"
+- id: grading.vuln_exposure
+  module: be-21
+  name: Vulnerability exposure
+  one_liner: How strongly is the repository exposed to known vulnerabilities?
+  definition: Σ severity weight (critical 10, high 5, medium 2, low 1) × reachability (declared 0.3, imported 0.7, symbol
+    reached 1.0) × 2 for KEV (security.vulns); null without a data snapshot.
+  unit: index
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  - kev
+  source: "heuristic:be-21"
+- id: grading.truck_factor
+  module: be-21
+  name: Key developers
+  one_liner: How many people could drop out before knowledge is lost?
+  definition: Key-developer count ("truck factor" after Avelino et al. 2016, knowledge.summary).
+  unit: authors
+  direction: higher_is_better
+  levels:
+  - repo
+  literature:
+  - avelino2016
+  source: "heuristic:be-21"
+- id: grading.knowledge_loss_share
+  module: be-21
+  name: Knowledge loss
+  one_liner: How much code belongs to inactive authors?
+  definition: Share of the files whose main authors have been inactive for more than 180 days (knowledge.summary).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - fritz2014
+  source: "heuristic:be-21"
+- id: grading.congruence
+  module: be-21
+  name: Socio-technical congruence
+  one_liner: Do the right people work together?
+  definition: Proxy of the socio-technical congruence after Cataldo et al. 2008 (knowledge.summary).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  literature:
+  - cataldo2008
+  source: "heuristic:be-21"

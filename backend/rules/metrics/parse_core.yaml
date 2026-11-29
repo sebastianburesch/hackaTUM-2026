@@ -1,0 +1,12 @@
+# Metric catalog of BE-02 (Abschnitt 13.6). Owned by BE-02. status: draft = pre-created by the backbone.
+- id: loc_code
+  module: be-02
+  status: draft
+  name: Lines of code
+  one_liner: "How large is this part of the code?"
+  definition: "Number of code lines without comments and blank lines (scc)."
+  unit: lines
+  direction: neutral
+  levels: [file, module, repo]
+  tool: scc
+  fact_template: "{{ value | num }} lines of code"

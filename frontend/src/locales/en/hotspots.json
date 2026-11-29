@@ -1,0 +1,9 @@
+{
+  "title": "Hotspots",
+  "subtitle": "Where frequent changes meet high complexity",
+  "metric": {
+    "hotspotScore": "Hotspot score",
+    "complexity": "Complexity",
+    "revisions": "Changes"
+  }
+}

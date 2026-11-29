@@ -1,0 +1,47 @@
+# BE-22 effort heuristic (Abschnitt 26). Every value needs a source (heuristic:be-22 = project heuristic).
+# effort_points = base(type) + LOC / loc_per_point + files · w_files + fan_in · w_fan_in + refs · w_refs
+# S below effort_s_max, M below effort_m_max, otherwise L. Start values chosen so that a single-file change with a
+# few import sites is S, a cross-module refactoring of 2–5 files is M and anything touching many files is L.
+module: be-22
+thresholds:
+  effort_loc_per_point:
+    value: 150
+    source: heuristic:be-22
+    description: 150 affected lines of code make one effort point.
+  effort_w_files:
+    value: 0.5
+    source: heuristic:be-22
+    description: Effort points per affected file.
+  effort_w_fan_in:
+    value: 0.2
+    source: heuristic:be-22
+    description: Effort points per incoming dependency of the affected files (coordination effort).
+  effort_w_refs:
+    value: 0.5
+    source: heuristic:be-22
+    description: Effort points per reference site to change (import sites, clone instances).
+  effort_s_max:
+    value: 2
+    source: heuristic:be-22
+    description: Below 2 points effort S.
+  effort_m_max:
+    value: 6
+    source: heuristic:be-22
+    description: Below 6 points effort M, otherwise L.
+  effort_base_upgrade_dependency:
+    value: 1
+    source: heuristic:be-22
+    description: Base effort of an upgrade (check the changelog, regression risk).
+  effort_base_remove_secret:
+    value: 2
+    source: heuristic:be-22
+    description: Base effort for rotating the secret and cleaning the history.
+  effort_base_share_knowledge:
+    value: 2
+    source: heuristic:be-22
+    description: Base effort for pairing or reviews by a second person.
+  effort_base_split_class:
+    value: 1
+    source: heuristic:be-22
+    description: Base effort for Extract Class (new class, adapt the callers).
+sub_ratings: []

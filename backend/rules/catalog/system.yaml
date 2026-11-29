@@ -1,0 +1,85 @@
+# Finding rules of BE-27 (Abschnitt 13.6, 25). Owned by BE-27.
+# The `is defined` guards keep the templates renderable for the backbone fixture builder, which emits these rules
+# without template variables; the real steps always pass all of them.
+- id: SYS-001
+  module: be-27
+  title_template: 'Broken contract across repositories{% if label is defined %}: {{ label }}{% endif %}'
+  summary_template: '{% if label is defined %}{{ source_repo }} calls {{ label }} in {{ path }}, but
+    {{ target_repo }} offers no matching endpoint. {% endif %}A repository calls an endpoint of another
+    repository that does not exist there.'
+  dimension: modularity
+  category: system
+  default_severity: high
+  confidence: 0.9
+  literature: []
+  fix:
+    pattern: fix_contract
+    template: 'Align the call{% if label is defined %} {{ label }}{% endif %} with the API of the target repository or
+      remove it if the endpoint was retired.'
+  explain:
+    one_liner: A repository calls an endpoint of another repository that does not exist there.
+    why_important: Only reported when the target repository has endpoints at all; target = the repository with the
+      longest common route prefix.
+  scope: system
+- id: SYS-002
+  module: be-27
+  title_template: 'Diverging versions of a shared library{% if library is defined %}: {{ library }}{% endif %}'
+  summary_template: '{% if library is defined %}{{ library }} is published or used with different versions in
+    {{ repos | join(", ") }}. {% endif %}Repositories use different versions of the same shared library.'
+  dimension: modifiability
+  category: system
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  fix:
+    pattern: upgrade_dependency
+    template: 'Bring all users{% if library is defined %} of {{ library }}{% endif %} to the published version or
+      document deliberately diverging versions.'
+  explain:
+    one_liner: Repositories use different versions of the same shared library.
+  scope: system
+- id: SYS-003
+  module: be-27
+  title_template: 'Hidden coupling across repositories{% if a is defined %}: {{ a }} and {{ b }}{% endif %}'
+  summary_template: '{% if a is defined %}{{ a }} and {{ b }} were changed together {{ times }} times within 48 hours.
+    {% endif %}Both sides of a contract are regularly changed together – changes are only possible in a
+    coordinated way.'
+  dimension: modifiability
+  category: system
+  default_severity: medium
+  severity_rules:
+    - { when: "times is defined and times >= 6", severity: high }
+  confidence: 0.8
+  literature:
+  - zimmermann2005
+  explain:
+    one_liner: Both sides of a contract are regularly changed together within 48 hours.
+  scope: system
+- id: SYS-004
+  module: be-27
+  title_template: 'Diverging copies of the same .proto file{% if name is defined %}: {{ name }}{% endif %}'
+  summary_template: '{% if name is defined %}{{ name }} exists in different versions in {{ source_repo }} and
+    {{ target_repo }}. {% endif %}Several repositories have different copies of the same Protobuf contract.'
+  dimension: modularity
+  category: system
+  default_severity: medium
+  confidence: 1.0
+  literature: []
+  explain:
+    one_liner: Several repositories have different copies of the same Protobuf contract.
+  scope: system
+- id: SYS-005
+  module: be-27
+  title_template: 'Service no other service calls{% if repo is defined %}: {{ repo }}{% endif %}'
+  summary_template: '{% if repo is defined %}{{ repo }} offers {{ n }} endpoint(s) that no other repository
+    reaches. {% endif %}No caller of this service was found in the other repositories.'
+  dimension: modularity
+  category: system
+  default_severity: info
+  confidence: 0.6
+  candidate: true
+  literature: []
+  explain:
+    one_liner: No caller of this service was found in the other repositories.
+    why_important: External callers (browsers, partners) are invisible, hence a candidate.
+  scope: system

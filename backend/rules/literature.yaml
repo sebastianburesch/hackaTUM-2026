@@ -1,0 +1,112 @@
+# Literaturverzeichnis (IMPLEMENTATION_GUIDE_V2.md, Abschnitt 34). Backbone-owned; modules add entries in
+# rules/literature.d/<modul>.yaml. [VERIFIZIEREN] verified: false until checked against the primary source.
+- id: iso25010
+  citation: "ISO/IEC 25010:2023. Systems and software Quality Requirements and Evaluation (SQuaRE) – Product quality model."
+- id: mccabe1976
+  citation: "McCabe, T. J. (1976). A Complexity Measure. IEEE Transactions on Software Engineering, SE-2(4)."
+- id: campbell2018
+  citation: "Campbell, G. A. (2018). Cognitive Complexity: A new way of measuring understandability. SonarSource whitepaper."
+- id: munozbaron2020
+  citation: "Muñoz Barón, M., Wyrich, M., & Wagner, S. (2020). An Empirical Validation of Cognitive Complexity as a Measure of Source Code Understandability. ESEM 2020."
+- id: hindle2008
+  citation: "Hindle, A., Godfrey, M. W., & Holt, R. C. (2008). Reading Beside the Lines: Indentation as a Proxy for Complexity Metrics. ICPC 2008."
+- id: parnas1972
+  citation: "Parnas, D. L. (1972). On the Criteria to Be Used in Decomposing Systems into Modules. Communications of the ACM, 15(12)."
+- id: conway1968
+  citation: "Conway, M. E. (1968). How Do Committees Invent? Datamation, 14(4)."
+- id: lehman1980
+  citation: "Lehman, M. M. (1980). Programs, Life Cycles, and Laws of Software Evolution. Proceedings of the IEEE, 68(9)."
+- id: ck1994
+  citation: "Chidamber, S. R., & Kemerer, C. F. (1994). A Metrics Suite for Object Oriented Design. IEEE TSE, 20(6)."
+- id: hitz1995
+  citation: "Hitz, M., & Montazeri, B. (1995). Measuring Coupling and Cohesion in Object-Oriented Systems. Proc. Int. Symposium on Applied Corporate Computing."
+- id: bieman1995
+  citation: "Bieman, J. M., & Kang, B.-K. (1995). Cohesion and Reuse in an Object-Oriented System. ACM SIGSOFT Symposium on Software Reusability."
+- id: fowler1999
+  citation: "Fowler, M. (1999; 2nd ed. 2018). Refactoring: Improving the Design of Existing Code. Addison-Wesley."
+- id: lanza2006
+  citation: "Lanza, M., & Marinescu, R. (2006). Object-Oriented Metrics in Practice. Springer."
+- id: martin2002
+  citation: "Martin, R. C. (2002). Agile Software Development: Principles, Patterns, and Practices. Prentice Hall."
+- id: baldwin2000
+  citation: "Baldwin, C. Y., & Clark, K. B. (2000). Design Rules, Vol. 1: The Power of Modularity. MIT Press."
+- id: maccormack2006
+  citation: "MacCormack, A., Rusnak, J., & Baldwin, C. Y. (2006). Exploring the Structure of Complex Software Designs: An Empirical Study of Open Source and Proprietary Code. Management Science, 52(7)."
+- id: mo2016
+  citation: "Mo, R., Cai, Y., Kazman, R., Xiao, L., & Feng, Q. (2016). Decoupling Level: A New Metric for Architectural Maintenance Complexity. ICSE 2016."
+- id: newman2004
+  citation: "Newman, M. E. J., & Girvan, M. (2004). Finding and evaluating community structure in networks. Physical Review E, 69."
+- id: blondel2008
+  citation: "Blondel, V. D., Guillaume, J.-L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large networks. J. Stat. Mech."
+- id: vinh2010
+  citation: "Vinh, N. X., Epps, J., & Bailey, J. (2010). Information Theoretic Measures for Clusterings Comparison. JMLR, 11."
+- id: eades1993
+  citation: "Eades, P., Lin, X., & Smyth, W. F. (1993). A fast and effective heuristic for the feedback arc set problem. Information Processing Letters, 47(6)."
+- id: heitlager2007
+  citation: "Heitlager, I., Kuipers, T., & Visser, J. (2007). A Practical Model for Measuring Maintainability. QUATIC 2007."
+- id: alves2010
+  citation: "Alves, T. L., Ypma, C., & Visser, J. (2010). Deriving Metric Thresholds from Benchmark Data. ICSM 2010."
+- id: alves2011
+  citation: "Alves, T. L., Correia, J. P., & Visser, J. (2011). Benchmark-Based Aggregation of Metrics to Ratings. IWSM-Mensura 2011."
+- id: tornhill2015
+  citation: "Tornhill, A. (2015; 2nd ed. 2024). Your Code as a Crime Scene. Pragmatic Bookshelf."
+- id: nagappan2005
+  citation: "Nagappan, N., & Ball, T. (2005). Use of Relative Code Churn Measures to Predict System Defect Density. ICSE 2005."
+- id: gall1998
+  citation: "Gall, H., Hajek, K., & Jazayeri, M. (1998). Detection of Logical Coupling Based on Product Release History. ICSM 1998."
+- id: zimmermann2005
+  citation: "Zimmermann, T., Weißgerber, P., Diehl, S., & Zeller, A. (2005). Mining Version Histories to Guide Software Changes. IEEE TSE, 31(6)."
+- id: wong2011
+  citation: "Wong, S., Cai, Y., Kim, M., & Dalton, M. (2011). Detecting Software Modularity Violations. ICSE 2011."
+- id: sliwerski2005
+  citation: "Śliwerski, J., Zimmermann, T., & Zeller, A. (2005). When Do Changes Induce Fixes? MSR 2005."
+- id: kim2006
+  citation: "Kim, S., Zimmermann, T., Pan, K., & Whitehead, E. J. (2006). Automatic Identification of Bug-Introducing Changes. ASE 2006."
+- id: bird2011
+  citation: "Bird, C., Nagappan, N., Murphy, B., Gall, H., & Devanbu, P. (2011). Don't Touch My Code! Examining the Effects of Ownership on Software Quality. ESEC/FSE 2011."
+- id: fritz2014
+  citation: "Fritz, T., Murphy, G. C., Murphy-Hill, E., Ou, J., & Hill, E. (2014). Degree-of-Knowledge: Modeling a Developer's Knowledge of Code. ACM TOSEM, 23(2)."
+- id: avelino2016
+  citation: "Avelino, G., Passos, L., Hora, A., & Valente, M. T. (2016). A Novel Approach for Estimating Truck Factors. ICPC 2016."
+- id: hassan2009
+  citation: "Hassan, A. E. (2009). Predicting Faults Using the Complexity of Code Changes. ICSE 2009."
+- id: cataldo2008
+  citation: "Cataldo, M., Herbsleb, J. D., & Carley, K. M. (2008). Socio-Technical Congruence: A Framework for Assessing the Impact of Technical and Work Dependencies on Software Development Productivity. ESEM 2008."
+- id: kaplan1958
+  citation: "Kaplan, E. L., & Meier, P. (1958). Nonparametric Estimation from Incomplete Observations. JASA, 53(282)."
+- id: mantel1966
+  citation: "Mantel, N. (1966). Evaluation of survival data and two new rank order statistics arising in its consideration. Cancer Chemotherapy Reports, 50(3)."
+- id: mann1945
+  citation: "Mann, H. B. (1945). Nonparametric Tests Against Trend. Econometrica, 13(3)."
+- id: kendall1975
+  citation: "Kendall, M. G. (1975). Rank Correlation Methods. Griffin."
+- id: mannwhitney1947
+  citation: "Mann, H. B., & Whitney, D. R. (1947). On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other. Ann. Math. Statist., 18(1)."
+- id: spearman1904
+  citation: "Spearman, C. (1904). The Proof and Measurement of Association between Two Things. American Journal of Psychology, 15(1)."
+- id: efron1979
+  citation: "Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. Ann. Statist., 7(1)."
+- id: rousseeuw1993
+  citation: "Rousseeuw, P. J., & Croux, C. (1993). Alternatives to the Median Absolute Deviation. JASA, 88(424)."
+- id: broder1997
+  citation: "Broder, A. Z. (1997). On the Resemblance and Containment of Documents. Compression and Complexity of Sequences."
+- id: jaccard1912
+  citation: "Jaccard, P. (1912). The Distribution of the Flora in the Alpine Zone. New Phytologist, 11(2)."
+- id: shannon1948
+  citation: "Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal, 27."
+- id: shneiderman1996
+  citation: "Shneiderman, B. (1996). The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. IEEE Symposium on Visual Languages."
+- id: cvss
+  citation: "FIRST: Common Vulnerability Scoring System (v3.1/v4.0)."
+- id: epss
+  citation: "Jacobs, J., Romanosky, S., et al. (2021). Exploit Prediction Scoring System (EPSS). Digital Threats: Research and Practice, 2(3)."
+- id: kev
+  citation: "CISA: Known Exploited Vulnerabilities Catalog."
+- id: cwe
+  citation: "MITRE: CWE Top 25."
+- id: owasp
+  citation: "OWASP Top 10."
+- id: sarif
+  citation: "OASIS: Static Analysis Results Interchange Format (SARIF) Version 2.1.0."
+- id: convcommits
+  citation: "Conventional Commits 1.0.0."

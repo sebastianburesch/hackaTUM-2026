@@ -1,0 +1,127 @@
+# Finding rules of BE-18 (Abschnitt 13.6, 25). Owned by BE-18.
+# Severity comes only from severity_rules (first match wins); the template variables are set by the steps in
+# app/steps/security/. Bands for CVSS: >= 9 critical, >= 7 high, >= 4 medium [MVP: _severity].
+- id: SEC-001
+  module: be-18
+  status: stable
+  title_template: "Reachable vulnerability in {{ package }} {{ version }}{% if kev %} (actively exploited){% endif %}"
+  summary_template: >-
+    {{ package }} ({{ ecosystem }}) has {{ n }} known vulnerabilit{% if n != 1 %}ies{% else %}y{% endif %} ({{ ids }}) and is
+    used in the code (reachability: {{ reach }}){% if cvss is not none %}, CVSS up to {{ '%.1f' % cvss }}{% endif %}{% if epss is not none %},
+    EPSS {{ '%.1f' % (epss * 100) }}%{% endif %}.
+  dimension: security
+  category: security
+  default_severity: low
+  severity_rules:
+  - { when: "kev", severity: critical }
+  - { when: "band == 'critical'", severity: critical }
+  - { when: "band == 'high'", severity: high }
+  - { when: "band == 'medium'", severity: medium }
+  confidence: 0.9
+  literature:
+  - cvss
+  - epss
+  - kev
+  explain:
+    one_liner: A dependency with a known vulnerability is used in the code.
+    why_important: Reachable vulnerabilities are the shortest path from a public advisory to an incident.
+  fix:
+    pattern: upgrade_dependency
+    template: >-
+      {% if fixed %}Upgrade {{ package }} to at least {{ fixed }}.{% else %}No fixed version of {{ package }} is
+      known: replace the dependency or guard the affected call.{% endif %}
+  effort_model: dependency_upgrade
+- id: SEC-002
+  module: be-18
+  status: stable
+  title_template: "Known vulnerability in the unimported dependency {{ package }} {{ version }}"
+  summary_template: >-
+    {{ package }} ({{ ecosystem }}) is declared but not imported and has {{ n }} known
+    vulnerabilit{% if n != 1 %}ies{% else %}y{% endif %} ({{ ids }}). Check whether the dependency is still needed.
+  dimension: security
+  category: security
+  default_severity: info
+  severity_rules:
+  - { when: "kev", severity: medium }
+  - { when: "band in ('critical', 'high')", severity: low }
+  confidence: 0.7
+  literature:
+  - cvss
+  explain:
+    one_liner: A declared but unimported dependency has a known vulnerability.
+    why_important: Unused dependencies enlarge the attack surface without benefit; transitive use remains possible.
+  fix:
+    pattern: upgrade_dependency
+    template: >-
+      {% if fixed %}Remove {{ package }} or upgrade to at least {{ fixed }}.{% else %}Remove
+      {{ package }} if the dependency is not needed.{% endif %}
+  effort_model: dependency_upgrade
+- id: SEC-003
+  module: be-18
+  status: stable
+  title_template: >-
+    {% if kind == 'key_file' %}Key file {{ path }} in the Git history{% else %}Secret ({{ rule }}) in
+    {{ path }}{% if not in_head %} – only in the history{% endif %}{% endif %}
+  summary_template: >-
+    First in commit {{ commit }} ({{ n }} commit{% if n != 1 %}s{% endif %}). A secret in the history stays
+    retrievable even after deletion and must be rotated. The value is neither verified nor stored.
+  dimension: security
+  category: security
+  default_severity: critical
+  severity_rules:
+  - { when: "generic", severity: high }
+  confidence: 0.9
+  literature: []
+  explain:
+    one_liner: A secret in the history stays retrievable even after deletion and must be rotated.
+    why_important: Anyone with read access to the repository – even to old clones – can use the key.
+  fix:
+    pattern: rotate_secret
+    template: >-
+      Rotate or revoke the key immediately, load it from a secret store from now on and clean the history only
+      additionally (rotation is the actual remedy).
+  effort_model: secret_rotation
+- id: SEC-004
+  module: be-18
+  status: stable
+  title_template: "Insecure code pattern {{ rule }} in {{ path }}"
+  summary_template: >-
+    {{ n }} hits of the rule {{ rule_key }}{% if cwe %} ({{ cwe }}){% endif %}{% if owasp %}, OWASP {{ owasp }}{% endif %}.
+    {{ description }}
+  dimension: security
+  category: security
+  default_severity: low
+  severity_rules:
+  - { when: "level == 'error' and confidence_label == 'HIGH'", severity: high }
+  - { when: "level == 'error'", severity: medium }
+  - { when: "level == 'warning' and confidence_label == 'HIGH'", severity: medium }
+  confidence: 0.6
+  literature:
+  - cwe
+  - owasp
+  explain:
+    one_liner: A known insecure pattern (SAST) was found.
+    why_important: Patterns such as shell calls with user input or insecure deserialization are typical entry points.
+  fix:
+    pattern: secure_pattern
+    template: Replace the pattern with the secure variant from the rule description ({{ rule_key }}).
+- id: SEC-005
+  module: be-18
+  status: stable
+  title_template: "Insecure configuration in {{ path }}: {{ title }}"
+  summary_template: "Check {{ check }} fails {{ n }} times (trivy). {{ resolution }}"
+  dimension: security
+  category: security
+  default_severity: low
+  severity_rules:
+  - { when: "severity == 'critical'", severity: critical }
+  - { when: "severity == 'high'", severity: high }
+  - { when: "severity == 'medium'", severity: medium }
+  confidence: 0.9
+  literature: []
+  explain:
+    one_liner: Docker or IaC configuration contains an insecure setting.
+    why_important: Misconfigurations such as containers running as root or open network rules enlarge the damage of a breach.
+  fix:
+    pattern: harden_config
+    template: "Fix {{ check }}: {{ resolution }}"

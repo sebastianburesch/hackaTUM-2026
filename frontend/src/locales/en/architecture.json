@@ -1,0 +1,90 @@
+{
+  "title": "Architecture",
+  "subtitle": "Modules, dependencies and where the structure breaks",
+  "viewLabel": "View",
+  "view": {
+    "graph": "Graph",
+    "dsm": "DSM",
+    "layers": "Layers",
+    "insights": "Areas"
+  },
+  "style": {
+    "detected": "Detected style:",
+    "confidence": "confidence {{value}}",
+    "alternatives": "Alternatives:",
+    "configs": "Explicit architecture rules: {{files}}",
+    "name": {
+      "layered": "Layered",
+      "hexagonal": "Hexagonal",
+      "clean": "Clean Architecture",
+      "feature_sliced": "Feature-sliced",
+      "modular_monolith": "Modular monolith",
+      "microservices": "Microservices",
+      "mvc": "MVC",
+      "unknown": "not recognisable"
+    }
+  },
+  "crumb": {
+    "label": "Level",
+    "repo": "Repository"
+  },
+  "graph": {
+    "empty": "No nodes on this level.",
+    "summary": "{{nodes}} nodes, {{edges}} dependencies. Problem edges: {{problems}}",
+    "hiddenTitle": "Hidden coupling: {{a}} and {{b}} change together {{p}} % of the time without an import",
+    "weight": "weight {{w}}",
+    "size": "{{size}} lines of code",
+    "drillHint": "double click for details",
+    "problemsOnly": "Problems only",
+    "hidden": "Hidden coupling (dashed)",
+    "overlay": "Colour",
+    "overlayKind": {
+      "none": "none",
+      "size": "Size (LOC)",
+      "findings": "Number of findings"
+    },
+    "clearFocus": "Clear focus",
+    "noLevel": "No view for this level.",
+    "noLevelBody": "The detail level was not pre-computed for this analysis.",
+    "whatDoISee": "What do I see? Boxes are modules (size = lines of code), arrows dependencies (width = number of imports). Red: cycle or layer violation. Click opens details, double click goes one level deeper.",
+    "noHidden": "No hidden coupling across module boundaries found."
+  },
+  "edge": {
+    "normal": "normal",
+    "cycle": "cycle",
+    "violation": "violation",
+    "contract": "contract"
+  },
+  "layer": {
+    "presentation": "Presentation",
+    "application": "Application",
+    "domain": "Domain",
+    "persistence": "Persistence",
+    "infrastructure": "Infrastructure",
+    "shared": "Shared"
+  },
+  "list": {
+    "module": "Modules",
+    "dir": "Directories",
+    "file": "Files",
+    "subsystem": "Subsystems",
+    "findings_one": "{{count}} finding",
+    "findings_other": "{{count}} findings"
+  },
+  "layers": {
+    "title": "Layers",
+    "subtitle": "{{count}} findings on layer violations",
+    "empty": "No layers detected",
+    "emptyBody": "Layer rules only apply when the repo has enough files with layer names.",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "violations_one": "{{count}} violation",
+    "violations_other": "{{count}} violations",
+    "violationLink": "View violation {{n}}"
+  },
+  "metric": {
+    "loc_code": "Lines of code",
+    "fan_in": "Fan-in",
+    "fan_out": "Fan-out"
+  }
+}

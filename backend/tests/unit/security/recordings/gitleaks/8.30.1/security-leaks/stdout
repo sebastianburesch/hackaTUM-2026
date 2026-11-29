@@ -1,0 +1,42 @@
+[
+ {
+  "RuleID": "pkcs12-file",
+  "Description": "Found a PKCS #12 file, which commonly contain bundled private keys.",
+  "StartLine": 0,
+  "EndLine": 0,
+  "StartColumn": 0,
+  "EndColumn": 0,
+  "Match": "REDACTEDfREDACTEDiREDACTEDlREDACTEDeREDACTED REDACTEDdREDACTEDeREDACTEDtREDACTEDeREDACTEDcREDACTEDtREDACTEDeREDACTEDdREDACTED:REDACTED REDACTEDdREDACTEDeREDACTEDpREDACTEDlREDACTEDoREDACTEDyREDACTED/REDACTEDkREDACTEDeREDACTEDyREDACTEDsREDACTEDtREDACTEDoREDACTEDrREDACTEDeREDACTED.REDACTEDpREDACTED1REDACTED2REDACTED",
+  "Secret": "REDACTED",
+  "File": "deploy/keystore.p12",
+  "SymlinkFile": "",
+  "Commit": "9b4ca337313038735d998334527309f8f19c2c03",
+  "Entropy": 0,
+  "Author": "Sam Fixture",
+  "Email": "sam@example.com",
+  "Date": "2024-03-01T09:00:00Z",
+  "Message": "feat: service with settings",
+  "Tags": [],
+  "Fingerprint": "9b4ca337313038735d998334527309f8f19c2c03:deploy/keystore.p12:pkcs12-file:0"
+ },
+ {
+  "RuleID": "github-pat",
+  "Description": "Uncovered a GitHub Personal Access Token, potentially leading to unauthorized repository access and sensitive content exposure.",
+  "StartLine": 1,
+  "EndLine": 1,
+  "StartColumn": 17,
+  "EndColumn": 56,
+  "Match": "REDACTED",
+  "Secret": "REDACTED",
+  "File": "app/settings.py",
+  "SymlinkFile": "",
+  "Commit": "9b4ca337313038735d998334527309f8f19c2c03",
+  "Entropy": 5.171928,
+  "Author": "Sam Fixture",
+  "Email": "sam@example.com",
+  "Date": "2024-03-01T09:00:00Z",
+  "Message": "feat: service with settings",
+  "Tags": [],
+  "Fingerprint": "9b4ca337313038735d998334527309f8f19c2c03:app/settings.py:github-pat:1"
+ }
+]

@@ -1,0 +1,68 @@
+# Finding rules of BE-13 (Abschnitt 13.6, 25). Owned by BE-13.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: CPX-001
+  module: be-13
+  status: stable
+  title_template: Very high cyclomatic complexity
+  summary_template: Many execution paths make a function hard to test. A target of 10 paths simplifies testing.
+  dimension: analysability
+  category: complexity
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - mccabe1976
+  explain:
+    one_liner: Many execution paths make a function hard to test and error-prone.
+  fix:
+    pattern: extract_method
+    template: Break the function into smaller units (Extract Method).
+- id: CPX-002
+  module: be-13
+  status: stable
+  title_template: Hard-to-understand function
+  summary_template: Deeply nested control flow is hard to read.
+  dimension: analysability
+  category: complexity
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - campbell2018
+  - munozbaron2020
+  explain:
+    one_liner: Deeply nested control flow is hard to read.
+  fix:
+    pattern: extract_method
+    template: Break the function into smaller units (Extract Method).
+- id: CPX-003
+  module: be-13
+  status: stable
+  title_template: Very long function
+  summary_template: Long functions usually do several things at once.
+  dimension: analysability
+  category: complexity
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - heitlager2007
+  explain:
+    one_liner: Long functions usually do several things at once.
+  fix:
+    pattern: extract_method
+    template: Break the function into smaller units (Extract Method).
+- id: DUP-001
+  module: be-13
+  status: stable
+  title_template: Duplicated code block
+  summary_template: Copied code has to be adapted in several places with every change.
+  dimension: modifiability
+  category: duplication
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - fowler1999
+  explain:
+    one_liner: Copied code has to be adapted in several places with every change.
+  fix:
+    pattern: extract_function
+    template: Merge the copies into a shared function (Extract Function).

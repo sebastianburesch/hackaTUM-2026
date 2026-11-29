@@ -1,0 +1,321 @@
+"""Artifact catalog – the central contract between producer and consumer modules (Abschnitt 14).
+
+Every key has ONE Pydantic type (checked when an artifact is written, ``app/pipeline/artifacts.py``) and
+exactly ONE producer step per analysis kind. The producer is whichever registered step class lists the key
+in ``provides``; ``app/pipeline/registry.py`` derives and validates that mapping from the step classes.
+
+Pattern keys (``*``):
+- ``findings/<step_id>`` → ``FindingList``, ``metrics/<step_id>`` → ``MetricTable`` (unique per step)
+- ``view.graph.<level>.<scope_id>`` → ``GraphView``
+- ``view.dimension.<dimension>`` → ``DimensionView``
+- ``view.images.<image_id>`` → ``BinaryArtifact`` (PNG)
+"""
+
+import fnmatch
+from dataclasses import dataclass
+
+from pydantic import BaseModel
+
+from app.domain.models.analysis import (
+    ClassDesignTable,
+    CloneIndex,
+    DataFlowSet,
+    HotspotTable,
+    KnowledgeSummary,
+    LintSummary,
+    ProcessMetrics,
+    RiskProfiles,
+    StructureSummary,
+    StyleProfile,
+    SurvivalCurves,
+    VulnTable,
+)
+from app.domain.models.architecture import ArchitectureModel
+from app.domain.models.common import BinaryArtifact
+from app.domain.models.contracts import ContractIndex, InfraIndex, SpecEndpoints
+from app.domain.models.dependencies import DependencyInventory, ManifestIndex
+from app.domain.models.findings import FindingList, RankedFingerprints, SnippetSet
+from app.domain.models.graph import CodeGraph, ModulePartition
+from app.domain.models.history import AuthorTable, CoChangeTable, CommitLog, OwnershipTable, RepoHead
+from app.domain.models.inventory import FileInventory, RepoProfile
+from app.domain.models.llm import (
+    EvidencePacketSet,
+    JudgeCandidates,
+    JudgementSet,
+    LlmPreviewSet,
+    LlmRawSet,
+    ModuleLabels,
+)
+from app.domain.models.metrics import MetricTable
+from app.domain.models.parse import (
+    DependencyEdges,
+    ExternalUsage,
+    FunctionComplexityTable,
+    ImportCoverage,
+    LocTable,
+    ParseCoverage,
+    UniversalIndex,
+)
+from app.domain.models.report import NarrativeBundle, Report
+from app.domain.models.scores import ScoreSet
+from app.domain.models.syntax import SyntaxIndex
+from app.domain.models.system import SystemGraph
+from app.domain.models.testing import TestInventory, TestSummary
+from app.domain.models.timeline import DriftReport, SnapshotList, TimelineSeriesSet
+from app.domain.models.views import (
+    ActionsView,
+    ArchitectureLayersView,
+    ArchitectureStyleView,
+    DataflowView,
+    DependenciesView,
+    DimensionView,
+    FindingsIndexView,
+    HotspotsView,
+    LlmUsageView,
+    OverviewView,
+    QualityComplexityView,
+    QualityLintView,
+    QualityMaintenanceView,
+    QualityTestsView,
+    SecurityView,
+    SystemView,
+    TeamView,
+)
+from app.domain.models.visual import CompactFileGraph, GraphView, ImageSet, TreemapView
+
+
+class Key:
+    """Artifact key constants (use these instead of string literals)."""
+
+    REPO_HEAD = "repo.head"
+    REPO_SNAPSHOTS = "repo.snapshots"
+    HISTORY_COMMITS = "history.commits"
+    HISTORY_AUTHORS = "history.authors"
+    INVENTORY_FILES = "inventory.files"
+    REPO_PROFILE = "repo.profile"
+    METRICS_LOC = "metrics.loc"
+    UNIVERSAL_FILES = "universal.files"
+    COMPLEXITY_FUNCTIONS = "complexity.functions"
+    SYNTAX_FILES = "syntax.files"
+    COVERAGE_PARSE = "coverage.parse"
+    DEPS_INTERNAL = "deps.internal"
+    DEPS_EXTERNAL_USAGE = "deps.external_usage"
+    COVERAGE_IMPORTS = "coverage.imports"
+    DEPS_INVENTORY = "deps.inventory"
+    DEPS_MANIFESTS = "deps.manifests"
+    TESTS_INVENTORY = "tests.inventory"
+    CONTRACTS_SPECS = "contracts.specs"
+    INFRA_SERVICES = "infra.services"
+    MODEL_GRAPH = "model.graph"
+    MODEL_MODULES = "model.modules"
+    MODEL_ARCHITECTURE = "model.architecture"
+    CONTRACTS_INDEX = "contracts.index"
+    HISTORY_COCHANGE = "history.cochange"
+    HISTORY_OWNERSHIP = "history.ownership"
+    VIEW_TREEMAP = "view.treemap"
+    VIEW_FILEGRAPH = "view.filegraph"
+    VIEW_IMAGES = "view.images"
+    STRUCTURE_SUMMARY = "structure.summary"
+    DESIGN_CLASSES = "design.classes"
+    COMPLEXITY_PROFILE = "complexity.profile"
+    DUPLICATION_CLONES = "duplication.clones"
+    EVOLUTION_HOTSPOTS = "evolution.hotspots"
+    EVOLUTION_SURVIVAL = "evolution.survival"
+    EVOLUTION_PROCESS = "evolution.process"
+    KNOWLEDGE_SUMMARY = "knowledge.summary"
+    QUALITY_STYLE = "quality.style"
+    QUALITY_LINT = "quality.lint"
+    TESTS_SUMMARY = "tests.summary"
+    SECURITY_VULNS = "security.vulns"
+    CONTRACTS_DATAFLOW = "contracts.dataflow"
+    SCORES = "scores"
+    FINDINGS_ALL = "findings.all"
+    FINDINGS_SNIPPETS = "findings.snippets"
+    FINDINGS_RANKED_INPUT = "findings.ranked_input"
+    TIMELINE_SERIES = "timeline.series"
+    TIMELINE_DRIFT = "timeline.drift"
+    JUDGE_CANDIDATES = "judge.candidates"
+    JUDGE_PACKETS = "judge.packets"
+    JUDGE_RAW = "judge.raw"
+    JUDGE_JUDGEMENTS = "judge.judgements"
+    JUDGE_PREVIEWS = "judge.previews"
+    JUDGE_MODULE_LABELS = "judge.module_labels"
+    REPORT_TOP_FINDINGS = "report.top_findings"
+    REPORT_NARRATIVE = "report.narrative"
+    REPORT = "report"
+    SYSTEM_GRAPH = "system.graph"
+    VIEW_OVERVIEW = "view.overview"
+    VIEW_FINDINGS_INDEX = "view.findings_index"
+    VIEW_ARCHITECTURE_STYLE = "view.architecture.style"
+    VIEW_ARCHITECTURE_LAYERS = "view.architecture.layers"
+    VIEW_HOTSPOTS = "view.hotspots"
+    VIEW_QUALITY_COMPLEXITY = "view.quality.complexity"
+    VIEW_QUALITY_LINT = "view.quality.lint"
+    VIEW_QUALITY_TESTS = "view.quality.tests"
+    VIEW_QUALITY_MAINTENANCE = "view.quality.maintenance"
+    VIEW_SECURITY = "view.security"
+    VIEW_TEAM = "view.team"
+    VIEW_DEPENDENCIES = "view.dependencies"
+    VIEW_DATAFLOW = "view.dataflow"
+    VIEW_SYSTEM = "view.system"
+    VIEW_LLM_USAGE = "view.llm_usage"
+    VIEW_ACTIONS = "view.actions"
+
+    @staticmethod
+    def findings(step_id: str) -> str:
+        return f"findings/{step_id}"
+
+    @staticmethod
+    def metrics(step_id: str) -> str:
+        return f"metrics/{step_id}"
+
+    @staticmethod
+    def dimension_view(dimension: str) -> str:
+        return f"view.dimension.{dimension}"
+
+    @staticmethod
+    def image(image_id: str) -> str:
+        return f"view.images.{image_id}"
+
+
+ARTIFACT_TYPES: dict[str, type[BaseModel]] = {
+    Key.REPO_HEAD: RepoHead,
+    Key.REPO_SNAPSHOTS: SnapshotList,
+    Key.HISTORY_COMMITS: CommitLog,
+    Key.HISTORY_AUTHORS: AuthorTable,
+    Key.INVENTORY_FILES: FileInventory,
+    Key.REPO_PROFILE: RepoProfile,
+    Key.METRICS_LOC: LocTable,
+    Key.UNIVERSAL_FILES: UniversalIndex,
+    Key.COMPLEXITY_FUNCTIONS: FunctionComplexityTable,
+    Key.SYNTAX_FILES: SyntaxIndex,
+    Key.COVERAGE_PARSE: ParseCoverage,
+    Key.DEPS_INTERNAL: DependencyEdges,
+    Key.DEPS_EXTERNAL_USAGE: ExternalUsage,
+    Key.COVERAGE_IMPORTS: ImportCoverage,
+    Key.DEPS_INVENTORY: DependencyInventory,
+    Key.DEPS_MANIFESTS: ManifestIndex,
+    Key.TESTS_INVENTORY: TestInventory,
+    Key.CONTRACTS_SPECS: SpecEndpoints,
+    Key.INFRA_SERVICES: InfraIndex,
+    Key.MODEL_GRAPH: CodeGraph,
+    Key.MODEL_MODULES: ModulePartition,
+    Key.MODEL_ARCHITECTURE: ArchitectureModel,
+    Key.CONTRACTS_INDEX: ContractIndex,
+    Key.HISTORY_COCHANGE: CoChangeTable,
+    Key.HISTORY_OWNERSHIP: OwnershipTable,
+    "view.graph.*": GraphView,
+    Key.VIEW_TREEMAP: TreemapView,
+    Key.VIEW_FILEGRAPH: CompactFileGraph,
+    Key.VIEW_IMAGES: ImageSet,
+    "view.images.*": BinaryArtifact,
+    "metrics/*": MetricTable,
+    "findings/*": FindingList,
+    Key.STRUCTURE_SUMMARY: StructureSummary,
+    Key.DESIGN_CLASSES: ClassDesignTable,
+    Key.COMPLEXITY_PROFILE: RiskProfiles,
+    Key.DUPLICATION_CLONES: CloneIndex,
+    Key.EVOLUTION_HOTSPOTS: HotspotTable,
+    Key.EVOLUTION_SURVIVAL: SurvivalCurves,
+    Key.EVOLUTION_PROCESS: ProcessMetrics,
+    Key.KNOWLEDGE_SUMMARY: KnowledgeSummary,
+    Key.QUALITY_STYLE: StyleProfile,
+    Key.QUALITY_LINT: LintSummary,
+    Key.TESTS_SUMMARY: TestSummary,
+    Key.SECURITY_VULNS: VulnTable,
+    Key.CONTRACTS_DATAFLOW: DataFlowSet,
+    Key.SCORES: ScoreSet,
+    Key.FINDINGS_ALL: FindingList,
+    Key.FINDINGS_SNIPPETS: SnippetSet,
+    Key.FINDINGS_RANKED_INPUT: FindingList,
+    Key.TIMELINE_SERIES: TimelineSeriesSet,
+    Key.TIMELINE_DRIFT: DriftReport,
+    Key.JUDGE_CANDIDATES: JudgeCandidates,
+    Key.JUDGE_PACKETS: EvidencePacketSet,
+    Key.JUDGE_RAW: LlmRawSet,
+    Key.JUDGE_JUDGEMENTS: JudgementSet,
+    Key.JUDGE_PREVIEWS: LlmPreviewSet,
+    Key.JUDGE_MODULE_LABELS: ModuleLabels,
+    Key.REPORT_TOP_FINDINGS: RankedFingerprints,
+    Key.REPORT_NARRATIVE: NarrativeBundle,
+    Key.REPORT: Report,
+    Key.SYSTEM_GRAPH: SystemGraph,
+    Key.VIEW_OVERVIEW: OverviewView,
+    Key.VIEW_FINDINGS_INDEX: FindingsIndexView,
+    "view.dimension.*": DimensionView,
+    Key.VIEW_ARCHITECTURE_STYLE: ArchitectureStyleView,
+    Key.VIEW_ARCHITECTURE_LAYERS: ArchitectureLayersView,
+    Key.VIEW_HOTSPOTS: HotspotsView,
+    Key.VIEW_QUALITY_COMPLEXITY: QualityComplexityView,
+    Key.VIEW_QUALITY_LINT: QualityLintView,
+    Key.VIEW_QUALITY_TESTS: QualityTestsView,
+    Key.VIEW_QUALITY_MAINTENANCE: QualityMaintenanceView,
+    Key.VIEW_SECURITY: SecurityView,
+    Key.VIEW_TEAM: TeamView,
+    Key.VIEW_DEPENDENCIES: DependenciesView,
+    Key.VIEW_DATAFLOW: DataflowView,
+    Key.VIEW_SYSTEM: SystemView,
+    Key.VIEW_LLM_USAGE: LlmUsageView,
+    Key.VIEW_ACTIONS: ActionsView,
+}
+
+PER_STEP_PATTERNS = ("findings/*", "metrics/*")
+"""Patterns whose producer is the step named in the key itself."""
+
+BINARY_KEYS = frozenset({"view.images.*"})
+
+
+SYSTEM_MERGED_KEYS: tuple[str, ...] = (
+    "repo.head",
+    "history.commits",
+    "history.authors",
+    "inventory.files",
+    "repo.profile",
+    "metrics.loc",
+    "universal.files",
+    "complexity.functions",
+    "syntax.files",
+    "coverage.parse",
+    "deps.internal",
+    "deps.external_usage",
+    "coverage.imports",
+    "deps.inventory",
+    "deps.manifests",
+    "tests.inventory",
+    "contracts.specs",
+    "infra.services",
+)
+"""Stage-1/2 keys that ``system.merge`` (BE-27) produces in system analyses (with repo prefix)."""
+
+
+@dataclass(frozen=True)
+class ArtifactSpec:
+    key: str
+    """Exact key or pattern."""
+    type: type[BaseModel]
+    is_pattern: bool
+
+    @property
+    def is_binary(self) -> bool:
+        return self.key in BINARY_KEYS
+
+
+ARTIFACT_CATALOG: dict[str, ArtifactSpec] = {
+    key: ArtifactSpec(key, model, "*" in key) for key, model in ARTIFACT_TYPES.items()
+}
+
+
+def spec_for(key: str) -> ArtifactSpec:
+    """Catalog entry for an exact key, resolving patterns (``view.graph.module.repo:`` → ``view.graph.*``)."""
+    exact = ARTIFACT_CATALOG.get(key)
+    if exact is not None:
+        return exact
+    for pattern, spec in ARTIFACT_CATALOG.items():
+        if spec.is_pattern and fnmatch.fnmatchcase(key, pattern):
+            return spec
+    raise KeyError(f"unknown artifact key {key!r} (not in the artifact catalog, Abschnitt 14)")
+
+
+def matches(key: str, pattern: str) -> bool:
+    """Glob match for ``requires`` such as ``findings/*`` or ``metrics/analyze.lint.*``."""
+    return fnmatch.fnmatchcase(key, pattern)

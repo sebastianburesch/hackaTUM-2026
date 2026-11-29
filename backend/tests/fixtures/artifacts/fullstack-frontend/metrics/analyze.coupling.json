@@ -1,0 +1,1 @@
+{"rows":[{"entity_id":"module:environments","metric_id":"fan_in","value":1.0},{"entity_id":"module:owners","metric_id":"fan_in","value":0.0},{"entity_id":"module:environments","metric_id":"fan_out","value":0.0},{"entity_id":"module:owners","metric_id":"fan_out","value":1.0}],"step_id":"analyze.coupling"}

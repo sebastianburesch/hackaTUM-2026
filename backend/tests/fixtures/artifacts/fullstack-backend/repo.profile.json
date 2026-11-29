@@ -1,0 +1,1 @@
+{"build_systems":["maven","npm"],"ci_files":[],"declared_standards":[],"frameworks":["spring"],"has_lockfiles":false,"languages":[{"code_lines":72,"files":5,"language":"java","share":0.947368},{"code_lines":4,"files":1,"language":"typescript","share":0.052632}],"manifests":["pom.xml","shared-model/package.json"],"repo_type":"app","subsystems":[],"test_frameworks":[]}

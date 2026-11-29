@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outDir": "out-test", "types": ["node"], "rootDir": "." },
+  "include": ["src/remap.ts", "src/repoUrl.ts", "src/offline.ts", "src/model.ts", "test"]
+}

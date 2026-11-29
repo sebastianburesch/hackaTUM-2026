@@ -1,0 +1,10 @@
+# Owned by BE-01. Bot authors (matched case-insensitively on name; "[bot]" in the name is always a bot).
+names:
+  - dependabot
+  - renovate
+  - github-actions
+  - greenkeeper
+  - snyk-bot
+  - mergify
+  - pre-commit-ci
+  - codecov

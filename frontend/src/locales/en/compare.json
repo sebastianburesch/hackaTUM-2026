@@ -1,0 +1,18 @@
+{
+  "title": "Compare",
+  "subtitle": "Two states side by side: has it got better or worse?",
+  "repo": "Repository",
+  "base": "Before (base)",
+  "head": "After (head)",
+  "running": "Computing comparison ({{status}}) …",
+  "failed": "The comparison failed.",
+  "verdict": {
+    "improved": "Got better",
+    "worsened": "Got worse",
+    "mixed": "Mixed",
+    "unchanged": "Unchanged"
+  },
+  "findings": {
+    "none": "No entries."
+  }
+}

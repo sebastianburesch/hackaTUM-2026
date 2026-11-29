@@ -1,0 +1,1 @@
+{"manifests":[{"declared":[{"line":9,"name":"org.springframework.kafka:spring-kafka","scope":null,"version_spec":"3.1.0"}],"ecosystem":"maven","path":"pom.xml","published_name":"de.example:petshop-backend"},{"declared":[],"ecosystem":"npm","path":"shared-model/package.json","published_name":"@petshop/shared-model"}]}

@@ -1,0 +1,57 @@
+# {{ p.title }}: {{ p.subject }}
+
+**{{ t('score') }} {{ p.score }} / 100** · {{ t('commit') }} {% for c in p.commits %}`{{ c.short }}`{{ ', ' if not loop.last }}{% endfor %} · {{ t('date') }} {{ p.date }}
+
+> {{ p.verdict | md }}
+
+## {{ t('summary') }}
+
+{{ p.summary | md }}
+
+## {{ t('dimensions') }}
+
+| {{ t('dimension') }} | Score | Trend |
+|---|--:|---|
+{% for d in p.dimensions %}| {{ d.label | cell }}{% if d.not_iso %} ({{ t('not_iso') }}){% endif %} | {{ d.score }} | {{ d.trend | cell }} |
+{% endfor %}
+## {{ t('top') }}
+
+{% if p.top %}| {{ t('rank') }} | {{ t('finding') }} | {{ t('dimension') }} | {{ t('impact') }} | {{ t('effort') }} | {{ t('location') }} |
+|--:|---|---|---|:-:|---|
+{% for f in p.top %}| {{ f.rank }} | {% if f.link %}[{{ f.title | cell }}]({{ f.link }}){% else %}{{ f.title | cell }}{% endif %}{% if f.candidate %} ({{ t('candidate') }}){% endif %} | {{ f.dimension | cell }} | {{ f.impact | cell }} | {{ f.effort }} | `{{ f.location }}` |
+{% endfor %}{% else %}{{ t('no_findings') }}
+{% endif %}
+## {{ t('actions') }}
+
+{% if p.actions %}{% for a in p.actions %}{{ a.rank }}. **{{ a.title | md }}** ({{ a.findings }} · {{ t('effort') }} {{ a.effort }}) – {{ a.description | md }}
+{% endfor %}{% else %}{{ t('no_actions') }}
+{% endif %}
+## {{ t('drift') }}
+
+{{ p.drift | md if p.drift else t('drift_missing') }}
+
+**{{ t('map') }}:** {{ p.architecture | md }}
+
+---
+
+<sub>{{ p.footer.promise | md }} · {{ t('commit') }} {% for c in p.commits %}`{{ c.sha }}`{{ ', ' if not loop.last }}{% endfor %} · {{ t('tools') }}: {{ p.footer.tools | md }} · {{ t('data') }}: {{ p.footer.data | md }} · {{ t('ai_cost') }}: {{ p.footer.ai | md }} · {{ t('coverage') }}: {{ p.footer.coverage | md }} · {{ p.footer.generated | md }}</sub>
+{% if appendix %}
+## {{ t('appendix') }}
+
+### {{ t('fix_first') }}
+
+{% if p.fix_first %}| {{ t('rank') }} | {{ t('finding') }} | {{ t('rule') }} | {{ t('severity') }} | {{ t('bundled') }} | Prio |
+|--:|---|---|---|--:|--:|
+{% for f in p.fix_first %}| {{ f.rank }} | {% if f.link %}[{{ f.title | cell }}]({{ f.link }}){% else %}{{ f.title | cell }}{% endif %} | {{ f.rule }} | {{ f.severity }} | {{ f.bundled }} | {{ f.priority }} |
+{% endfor %}{% else %}–
+{% endif %}
+
+### {{ t('security') }}
+
+{% if p.vulns %}| {{ t('package') }} | {{ t('vuln_id') }} | {{ t('severity') }} | {{ t('reach') }} | {{ t('fixed_in') }} |
+|---|---|---|---|---|
+{% for v in p.vulns %}| {{ v.package | cell }} | {{ v.id }} | {{ v.severity }} | {{ v.reach | cell }} | {{ v.fixed | cell }} |
+{% endfor %}{% else %}{{ t('no_vulns') }}
+{% endif %}{% for n in p.security_notes %}
+_{{ n | md }}_
+{% endfor %}{% endif %}

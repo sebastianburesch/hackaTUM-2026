@@ -1,0 +1,45 @@
+{
+  "title": "Team & Knowledge",
+  "subtitle": "How knowledge of the code is distributed across the developers and where it depends on single people",
+  "none": "Nothing found.",
+  "kpi": {
+    "truckFactor": "Key developers",
+    "truckFactorHint": "Minimum number of developers whose departure would leave more than half of the files without an active expert",
+    "risky": "Modules depending on one developer",
+    "riskyHint": "of {{total}} modules",
+    "orphaned": "Hotspots without active owner",
+    "orphanedHint": "Frequently changed files whose experts are no longer active",
+    "congruence": "Socio-technical congruence",
+    "congruenceHint": "How well collaboration matches code dependencies (proxy – see note below)"
+  },
+  "map": {
+    "title": "Knowledge distribution",
+    "subtitle": "Key developers per module – 1 means the module depends on a single developer",
+    "tf": "{{tf}} key developers"
+  },
+  "islands": {
+    "title": "Single-owner code",
+    "hint": "Files that only one developer knows"
+  },
+  "modules": {
+    "title": "Knowledge per module",
+    "module": "Module",
+    "truckFactor": "Key developers",
+    "authors": "Authors",
+    "topShare": "Main author share",
+    "loss": "Knowledge loss"
+  },
+  "orphaned": {
+    "title": "Hotspots without active owner",
+    "hint": "Changed often, but the main authors are no longer active"
+  },
+  "cooks": {
+    "title": "Fragmented ownership",
+    "hint": "Files with very many occasional authors (each below 5% of the changes)"
+  },
+  "conway": {
+    "title": "Team–architecture misalignment",
+    "hint": "Dependent modules whose developers rarely work together (proxy)"
+  },
+  "privacy": "Authors are only analysed pseudonymised, never with an e-mail address."
+}

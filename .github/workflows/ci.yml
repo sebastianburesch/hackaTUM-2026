@@ -1,0 +1,92 @@
+# CI (Abschnitt 20, schlanker Modus 0.5).
+# Every PR: lint, typecheck, fast tests (contracts, OpenAPI snapshot, fixtures), frontend unit tests +
+# build. Nightly and on main only: slow tests (canary, determinism), Docker image build.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *" # nightly determinism
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: reposcope
+          POSTGRES_USER: reposcope
+          POSTGRES_PASSWORD: reposcope
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U reposcope -d reposcope" --health-interval 5s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://reposcope:reposcope@localhost:5432/reposcope
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v6
+        with: { version: "0.11.24", enable-cache: true }
+      - run: uv python install 3.12
+      - run: uv sync --frozen --all-extras
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run lint-imports
+      - name: Typecheck
+        run: uv run mypy app scripts
+      - name: Migrations are complete
+        run: uv run alembic upgrade head && uv run alembic check
+      - name: Tests (fast; PRs skip slow canary/determinism)
+        if: github.event_name == 'pull_request'
+        run: uv run pytest -q -m "not slow"
+      - name: Tests (all, incl. canary and determinism)
+        if: github.event_name != 'pull_request'
+        run: uv run pytest -q
+      - name: Fixture artefacts are current and valid
+        run: uv run python -m tests.fixtures.build_artifacts --check
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Design tokens + contrast check
+        run: npm run tokens && git diff --exit-code packages/design-tokens/dist
+      - name: API client is generated from the committed OpenAPI
+        run: npm run api-client && git diff --exit-code packages/api-client/src
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build -w @reposcope/frontend
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build api, worker and frontend images
+        run: |
+          docker build -f backend/Dockerfile --target api -t reposcope-api:ci .
+          docker build -f backend/Dockerfile --target worker -t reposcope-worker:ci .
+          docker build -f frontend/Dockerfile -t reposcope-frontend:ci .
+      - name: Compose file is valid
+        run: POSTGRES_PASSWORD=ci docker compose config --quiet

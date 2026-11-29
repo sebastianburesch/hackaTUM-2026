@@ -1,0 +1,55 @@
+# Rule folder selection of analyze.security.sast (BE-18) inside the pinned opengrep-rules pack
+# (backend/rules/security/opengrep-rules/, installed by backend/tools/be-18.dockerfile-fragment).
+# source: heuristic:be-18 – [MVP: RULE_DIRS, _relevant]
+#
+# languages: rule folder → file extensions that make it relevant; "always" sub-folders run whenever the language is
+#   present, every other sub-folder is a framework/library folder and only runs if the framework occurs in the
+#   manifests (relevance filter). "also" adds the sub-folders of another language folder (TypeScript code is matched
+#   by many JavaScript rules).
+# frameworks: <language>/<sub-folder> → tokens searched (case-insensitive substring) in declared dependency names;
+#   folders not listed use their own name as token. Tokens of letters/digits only must match a whole name segment
+#   (separators - _ . / : @), other tokens match as substring.
+# Docker/IaC folders are excluded on purpose: configuration is the job of analyze.security.config (trivy), and
+# generic/secrets is the job of analyze.security.secrets (gitleaks).
+languages:
+  python: { extensions: [.py], always: [lang] }
+  java: { extensions: [.java], always: [lang] }
+  javascript: { extensions: [.js, .jsx, .mjs, .cjs], always: [lang, browser, node-crypto] }
+  typescript: { extensions: [.ts, .tsx], always: [lang], also: [javascript] }
+  go: { extensions: [.go], always: [lang, template] }
+  kotlin: { extensions: [.kt, .kts], always: [lang] }
+  csharp: { extensions: [.cs], always: [lang] }
+  php: { extensions: [.php], always: [lang] }
+  ruby: { extensions: [.rb], always: [lang] }
+  scala: { extensions: [.scala], always: [lang] }
+  rust: { extensions: [.rs], always: [lang] }
+  c: { extensions: [.c, .h], always: [lang] }
+  swift: { extensions: [.swift], always: [] }
+frameworks:
+  java/spring: [springframework]
+  java/servlets: [servlet]
+  java/jax-rs: [jax-rs, jaxrs, jersey, resteasy, ws.rs]
+  java/java-jwt: [java-jwt, com.auth0]
+  java/jjwt: [jjwt]
+  java/android: [android]
+  java/mongodb: [mongodb]
+  java/aws-lambda: [aws-lambda]
+  python/aws-lambda: [aws-lambda, awslambdaric]
+  python/jwt: [pyjwt]
+  python/pycryptodome: [pycryptodome]
+  python/sh: ["sh"]
+  python/docker: [docker]
+  python/attr: [attrs]
+  javascript/aws-lambda: [aws-lambda, "@types/aws-lambda"]
+  javascript/express: [express]
+  javascript/jsonwebtoken: [jsonwebtoken]
+  javascript/sequelize: [sequelize]
+  javascript/angular: ["@angular/", angular]
+  typescript/angular: ["@angular/"]
+  typescript/nestjs: ["@nestjs/"]
+  typescript/aws-cdk: [aws-cdk]
+  go/gorilla: [gorilla]
+  go/gorm: [gorm]
+  go/grpc: [grpc]
+  go/jwt-go: [jwt-go, golang-jwt]
+  go/aws-lambda: [aws-lambda-go]

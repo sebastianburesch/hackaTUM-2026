@@ -1,0 +1,107 @@
+# Finding rules of BE-11 (Abschnitt 13.6, 25). Owned by BE-11.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-001
+  module: be-11
+  status: stable
+  title_template: '{% if pair_title | default("") %}{{ pair_title }} depend on each other{% else %}Modules depend on each other in a cycle{% endif %}'
+  summary_template: Modules that need each other cannot be changed, tested or extracted individually.
+  dimension: modularity
+  category: architecture
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - martin2002
+  - maccormack2006
+  explain:
+    one_liner: Modules that need each other cannot be changed, tested or extracted individually.
+  severity_rules:
+  - when: product_cycle is defined and not product_cycle
+    severity: medium
+  - when: n is defined and n >= 4
+    severity: critical
+  fix:
+    pattern: dependency_inversion
+    template: 'Invert dependencies through interfaces. {% if cut_plan | default("") %}Imports to cut: {{ cut_plan }}.{% endif %}'
+- id: ARCH-002
+  module: be-11
+  status: stable
+  title_template: Dependency cycle between central files
+  summary_template: Central files that import each other in a cycle couple large parts of the code.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Central files that import each other in a cycle couple large parts of the code.
+- id: ARCH-004
+  module: be-11
+  status: stable
+  title_template: Stable module depends on an unstable one
+  summary_template: When stable modules depend on unstable ones, frequent changes ripple widely (Stable
+    Dependencies Principle).
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: When stable modules depend on unstable ones, frequent changes ripple widely (Stable Dependencies
+      Principle).
+- id: ARCH-005
+  module: be-11
+  status: stable
+  title_template: Hub with very many incoming and outgoing dependencies
+  summary_template: Files with very many incoming and outgoing dependencies are bottlenecks for every change.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - ck1994
+  explain:
+    one_liner: Files with very many incoming and outgoing dependencies are bottlenecks for every change.
+- id: ARCH-006
+  module: be-11
+  status: stable
+  title_template: Rigid, hard-to-change module (zone of pain)
+  summary_template: Concrete modules that many others depend on are hard to change.
+  dimension: modularity
+  category: architecture
+  default_severity: low
+  confidence: 1.0
+  literature:
+  - martin2002
+  explain:
+    one_liner: Concrete modules that many others depend on are hard to change.
+- id: ARCH-008
+  module: be-11
+  status: stable
+  title_template: File probably lives in the wrong module
+  summary_template: A file that works almost only with another module probably belongs there.
+  dimension: modularity
+  category: architecture
+  default_severity: low
+  confidence: 0.5
+  literature:
+  - vinh2010
+  explain:
+    one_liner: A file that works almost only with another module probably belongs there.
+  candidate: true
+- id: EVO-005
+  module: be-11
+  status: stable
+  title_template: A change drags many files along
+  summary_template: Experience shows that a change to this file affects many further files.
+  dimension: modifiability
+  category: evolution
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - maccormack2006
+  - zimmermann2005
+  explain:
+    one_liner: Experience shows that a change to this file affects many further files.

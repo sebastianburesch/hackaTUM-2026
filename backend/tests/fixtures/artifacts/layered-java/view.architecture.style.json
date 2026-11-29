@@ -1,0 +1,1 @@
+{"banner":{"alternatives":[["hexagonal",0.31]],"confidence":0.736364,"rule_source":"template","style":"layered","why":"Fit = conformance of the dependencies × square root of the file-role coverage."},"explicit_configs":[],"history":[]}

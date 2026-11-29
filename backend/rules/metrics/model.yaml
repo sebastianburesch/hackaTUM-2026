@@ -1,0 +1,23 @@
+# Metric catalog of BE-09 (Abschnitt 13.6). Owned by BE-09. status: draft = pre-created by the backbone.
+- id: module_file_count
+  module: be-09
+  status: draft
+  name: Files in the module
+  one_liner: "How many files belong to this module?"
+  definition: "Number of analysed files that belong to the module according to the structural partition."
+  unit: files
+  direction: neutral
+  levels: [module]
+  source: heuristic:be-09
+- id: modularity_q
+  module: be-09
+  status: draft
+  name: Modularity Q
+  one_liner: "How well does the module structure separate files that belong together?"
+  definition: "Modularity of the structural partition on the undirected, weighted file graph."
+  formula: 'Q = \frac{1}{2m}\sum_{ij}\left(A_{ij} - \frac{k_i k_j}{2m}\right)\delta(c_i, c_j)'
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  literature: [newman2004]
+  source: newman2004

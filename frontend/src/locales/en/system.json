@@ -1,0 +1,59 @@
+{
+  "title": "System",
+  "subtitle": "{{repos}} repositories and {{connections}} connection kinds between them",
+  "subtitleMonorepo": "Subsystems of the monorepo and their connections",
+  "empty": "No system view",
+  "emptyBody": "The system view is created for projects with several repositories (or subsystems in a monorepo).",
+  "kind": {
+    "http": "REST",
+    "library": "Library",
+    "messaging": "Messaging",
+    "proto": "gRPC/Proto",
+    "infra": "Infrastructure",
+    "cochange": "Co-changes"
+  },
+  "role": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "library": "Library",
+    "service": "Service",
+    "monorepo": "Monorepo",
+    "other": "Other"
+  },
+  "graph": {
+    "title": "System map",
+    "subtitle": "Nodes = repositories (size = lines of code), edges = connections by kind",
+    "pick": "Click a connection to see the individual contracts with code lines.",
+    "noConnections": "No connections between the repositories.",
+    "dashed": "dashed = at least one broken contract"
+  },
+  "repos": {
+    "title": "Repositories",
+    "subtitle": "The repo filter applies to all pages",
+    "loc": "{{loc}} lines of code",
+    "subsystem": "subsystem",
+    "filter": "Only this repo"
+  },
+  "contracts": {
+    "title": "{{kind}}: {{source}} → {{target}}",
+    "subtitle_one": "{{count}} connection",
+    "subtitle_other": "{{count}} connections",
+    "close": "Close",
+    "label": "Contract",
+    "source": "Call site",
+    "target": "Target",
+    "status": "Status"
+  },
+  "status": {
+    "ok": "matches",
+    "broken": "broken",
+    "missing": "target missing",
+    "orphan": "orphaned",
+    "drift": "diverging"
+  },
+  "findings": {
+    "title": "System findings",
+    "subtitle": "Problems across repository boundaries",
+    "none": "No system findings."
+  }
+}

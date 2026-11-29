@@ -1,0 +1,14 @@
+# Thresholds and rating support points of BE-17 (Abschnitt 13.6, BE-21). Every value needs a source:
+# a literature id, benchmark:<calibration_id> or heuristic:<adr-id>.
+# The test sub-ratings (test ratio, co-evolution, static referencing) live in rules/grading/model.yaml (BE-21).
+module: be-17
+thresholds:
+  untested_module_min_files:
+    value: 3
+    source: heuristic:be-17
+    description: TST-001 only for modules with at least 3 production files of which no test references any.
+  coevolution_trend_alpha:
+    value: 0.05
+    source: mann1945
+    description: TST-002 for a significantly falling monthly test co-evolution (Mann-Kendall, p < 0.05, ≥ 6 months with ≥ 3 production commits).
+sub_ratings: []

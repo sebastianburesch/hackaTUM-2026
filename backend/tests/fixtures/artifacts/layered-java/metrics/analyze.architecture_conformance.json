@@ -1,0 +1,1 @@
+{"rows":[{"entity_id":"repo:","metric_id":"conformance","value":0.818182},{"entity_id":"repo:","metric_id":"layer_violation_imports","value":2.0}],"step_id":"analyze.architecture_conformance"}

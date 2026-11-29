@@ -1,0 +1,59 @@
+{
+  "title": "Projects",
+  "subtitle": "Analysed codebases and their latest rating",
+  "new": "New project",
+  "newSubtitle": "One or more Git repositories – several repos are additionally rated as one system.",
+  "empty": "No projects yet",
+  "emptyBody": "Create a project with one or more Git repositories to start the first analysis. Or start with an example:",
+  "examples": {
+    "artemis": "Example: Artemis",
+    "petclinic": "Example: Petclinic REST + Angular (multi-repo)"
+  },
+  "sparkline": "Overall grade over time",
+  "progress": "View progress",
+  "reanalyse": "Re-analyse",
+  "delete": "Delete",
+  "deleteConfirm": "Delete the project and all analyses?",
+  "deleteYes": "Yes, delete",
+  "cancel": "Cancel",
+  "stageOf": "Stage {{stage}}/7 {{name}}",
+  "role": {
+    "auto": "automatic",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "library": "Library",
+    "service": "Service",
+    "monorepo": "Monorepo",
+    "other": "Other"
+  },
+  "form": {
+    "name": "Project name",
+    "namePlaceholder": "e.g. Petclinic",
+    "nameRequired": "Please enter a name.",
+    "repos": "Repositories",
+    "reposHint": "Only https URLs of the form https://<host>/<owner>/<repo>. No code is executed.",
+    "addRepo": "Add repository",
+    "removeRepo": "Remove repository",
+    "url": "Repository URL",
+    "key": "Key",
+    "role": "Role",
+    "keyInvalid": "Key: lowercase letters, digits, - and _ (max. 32 characters).",
+    "keyDuplicate": "This key is already taken.",
+    "systemHint": "After the individual analyses a system analysis across all repositories is created.",
+    "options": "Options",
+    "cutoff": "Cut-off date for the before/after comparison",
+    "cutoffHint": "Default: 2025-03-01 (AI era)",
+    "llm": "Use AI assessments (LLM)",
+    "submit": "Create and analyse"
+  },
+  "urlError": {
+    "empty": "Please enter a URL.",
+    "notUrl": "This is not a valid URL.",
+    "https": "Only https:// is allowed.",
+    "credentials": "Credentials in the URL are not allowed.",
+    "port": "Ports are not allowed.",
+    "query": "Query strings and fragments are not allowed.",
+    "ownerRepo": "Expected: https://<host>/<owner>/<repo>",
+    "segment": "Invalid owner or repository name."
+  }
+}

@@ -1,0 +1,405 @@
+# BE-21 rating model (Abschnitt 26): sub-ratings with support points (x → rating in [0.5, 5.5]).
+# Weights, scale and the cap rule are in pipeline.yaml grading. Module-specific sub-ratings live in the module's own
+# rules/grading/<module>.yaml and are collected the same way.
+# heuristic:be-21 – start values until OPS-01 calibrates them on the benchmark (rules/grading/calibration.json):
+# chosen so that "typical" values of well-maintained open-source projects land in B and clear outliers in D/E.
+# Risk profiles (ccn, cognitive_complexity) use the table of Heitlager et al. 2007 (app/domain/grading/rating.py).
+module: be-21
+thresholds: {}
+sub_ratings:
+- id: cycle_code_share
+  metric_id: grading.cycle_code_share
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.05
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 0.5
+    source: heuristic:be-21
+- id: conformance
+  metric_id: grading.conformance
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0.2
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.7
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.85
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.95
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 1.0
+    rating: 5.5
+    source: heuristic:be-21
+- id: propagation_cost
+  metric_id: grading.propagation_cost
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0.02
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.05
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.1
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.2
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.35
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.6
+    rating: 0.5
+    source: heuristic:be-21
+- id: cross_module_edge_share
+  metric_id: grading.cross_module_edge_share
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0.1
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.2
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.45
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.6
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 0.5
+    source: heuristic:be-21
+- id: ami
+  metric_id: grading.ami
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.45
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.6
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 5.5
+    source: heuristic:be-21
+- id: broken_contract_share
+  metric_id: grading.broken_contract_share
+  dimension: modularity
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.02
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.05
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.1
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.2
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.4
+    rating: 0.5
+    source: heuristic:be-21
+- id: lint_density
+  metric_id: grading.lint_density
+  dimension: analysability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 2
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 5
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 10
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 20
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 40
+    rating: 0.5
+    source: heuristic:be-21
+- id: style_consistency
+  metric_id: grading.style_consistency
+  dimension: analysability
+  kind: piecewise_linear
+  points:
+  - x: 0.5
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.7
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.9
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.95
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 1.0
+    rating: 5.5
+    source: heuristic:be-21
+- id: convention_entropy
+  metric_id: grading.convention_entropy
+  dimension: analysability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.1
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.2
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.35
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 0.5
+    source: heuristic:be-21
+- id: duplicated_line_share
+  metric_id: grading.duplicated_line_share
+  dimension: modifiability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heitlager2007
+  - x: 0.03
+    rating: 4.5
+    source: heitlager2007
+  - x: 0.05
+    rating: 3.5
+    source: heitlager2007
+  - x: 0.1
+    rating: 2.5
+    source: heitlager2007
+  - x: 0.2
+    rating: 1.5
+    source: heitlager2007
+  - x: 1.0
+    rating: 0.5
+    source: heitlager2007
+- id: test_ratio
+  metric_id: grading.test_ratio
+  dimension: testability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.7
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 1.0
+    rating: 5.5
+    source: heuristic:be-21
+- id: test_coevolution
+  metric_id: grading.test_coevolution
+  dimension: testability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.05
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.25
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.35
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 5.5
+    source: heuristic:be-21
+- id: static_reference_share
+  metric_id: grading.static_reference_share
+  dimension: testability
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.2
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.4
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.6
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.75
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.9
+    rating: 5.5
+    source: heuristic:be-21
+- id: vuln_exposure
+  metric_id: grading.vuln_exposure
+  dimension: security
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 1
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 5
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 15
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 40
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 100
+    rating: 0.5
+    source: heuristic:be-21
+- id: truck_factor
+  metric_id: grading.truck_factor
+  dimension: knowledge
+  kind: piecewise_linear
+  points:
+  - x: 1
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 2
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 3
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 5
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 8
+    rating: 5.5
+    source: heuristic:be-21
+- id: knowledge_loss_share
+  metric_id: grading.knowledge_loss_share
+  dimension: knowledge
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 5.5
+    source: heuristic:be-21
+  - x: 0.05
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.5
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 0.5
+    source: heuristic:be-21
+- id: congruence
+  metric_id: grading.congruence
+  dimension: knowledge
+  kind: piecewise_linear
+  points:
+  - x: 0
+    rating: 0.5
+    source: heuristic:be-21
+  - x: 0.15
+    rating: 1.5
+    source: heuristic:be-21
+  - x: 0.3
+    rating: 2.5
+    source: heuristic:be-21
+  - x: 0.45
+    rating: 3.5
+    source: heuristic:be-21
+  - x: 0.6
+    rating: 4.5
+    source: heuristic:be-21
+  - x: 0.8
+    rating: 5.5
+    source: heuristic:be-21
+- id: ccn_risk_profile
+  metric_id: ccn
+  dimension: analysability
+  kind: risk_profile
+- id: cognitive_complexity_risk_profile
+  metric_id: cognitive_complexity
+  dimension: analysability
+  kind: risk_profile

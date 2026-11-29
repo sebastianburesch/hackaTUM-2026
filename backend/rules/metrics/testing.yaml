@@ -1,0 +1,54 @@
+# Metric catalog of BE-17 (Abschnitt 13.6). Owned by BE-17. Static test referencing is never called "coverage"
+# (Abschnitt 2.5).
+- id: test_ratio
+  module: be-17
+  name: Test-to-production code ratio
+  one_liner: "How much test code is there in relation to the production code?"
+  definition: "Code lines of the test files divided by code lines of the production files (metrics.loc), per repository and module."
+  formula: "\\frac{\\text{LOC}_{test}}{\\text{LOC}_{prod}}"
+  unit: ratio
+  direction: higher_is_better
+  levels: [module, repo]
+- id: test_file_share
+  module: be-17
+  name: Share of test files
+  one_liner: "Which share of the source files are tests?"
+  definition: "Test files divided by test plus production files."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+- id: test_files
+  module: be-17
+  name: Test files
+  one_liner: "How many test files were recognized?"
+  definition: "Files matching the patterns of rules/filters/tests.yaml or with file class test."
+  unit: files
+  direction: neutral
+  levels: [repo]
+- id: test_coevolution
+  module: be-17
+  name: Tests changed together with the code
+  one_liner: "Do commits that change production code also change tests?"
+  definition: "Share of the commits in the window (without merges, bots and mass changes) that change production code and tests at the same time."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  literature: [zaidman2011]
+- id: static_reference_share
+  module: be-17
+  name: Production code referenced by tests
+  one_liner: "Which share of the production files is referenced directly by a test?"
+  definition: "Production files that a test imports or that are matched by naming convention (FooTest ↔ Foo), divided by all production files. A static estimate without running tests – not a measured execution."
+  unit: ratio
+  direction: higher_is_better
+  levels: [module, repo]
+  source: heuristic:be-17
+- id: static_reference_2hop_share
+  module: be-17
+  name: Referenced by tests (2 hops)
+  one_liner: "Which share is referenced by tests directly or via one intermediate file?"
+  definition: "Like static_reference_share, plus files that a directly referenced production file imports (deps.internal)."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo]
+  source: heuristic:be-17

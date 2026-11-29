@@ -1,0 +1,1 @@
+{"candidates":1,"dimensions":[{"count":1,"value":"modifiability"},{"count":3,"value":"modularity"}],"modules":[],"rules":[{"count":1,"value":"CON-002"},{"count":2,"value":"SYS-001"},{"count":1,"value":"SYS-002"}],"severities":[{"count":2,"value":"high"},{"count":1,"value":"low"},{"count":1,"value":"medium"}],"total":4}

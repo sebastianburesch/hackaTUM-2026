@@ -1,0 +1,45 @@
+# BE-26 comparison thresholds (Abschnitt 26). Read by app/comparison/config.py; the relative noise band itself
+# comes from rules/grading/noise.yaml (relative_noise) when present.
+module: be-26
+thresholds:
+  growth_min_head_sites:
+    value: 8
+    source: heuristic:be-26
+    description: "[CA: qualifiesForGrowth] A module edge counts as clearly grown from 8 import sites in head …"
+  growth_min_added_sites:
+    value: 5
+    source: heuristic:be-26
+    description: "… with at least 5 new sites compared to base …"
+  growth_min_relative:
+    value: 0.25
+    source: heuristic:be-26
+    description: "… and at least 25% growth; both modules must exist in base (otherwise null)."
+  structural_change_distance:
+    value: 0.1
+    source: heuristic:be-26
+    description: A structural change counts as significant from a Jaccard distance of the module edge sets of 0.1 (or with growing edges or new/removed modules).
+  significance_alpha:
+    value: 0.05
+    source: mannwhitney1947
+    description: Significance level of the Mann-Whitney U test of the distributions (CC and size per function).
+  bootstrap_resamples:
+    value: 2000
+    source: efron1979
+    description: Bootstrap resamples for the confidence interval of the median shift (seeded).
+  window_days:
+    value: 365
+    source: heuristic:be-26
+    description: Default length of the comparison windows A (before base) and B (base to head).
+  hotspot_top_share:
+    value: 0.1
+    source: heuristic:be-26
+    description: Emerging hotspots = files that rise into the top 10% (P90).
+  hotspot_rank_jump:
+    value: 0.25
+    source: heuristic:be-26
+    description: … or whose rank percentile rises by more than 25 percentage points.
+  ai_cutoff:
+    value: "2025-03-01"
+    source: heuristic:be-26
+    description: Cutoff date of the AI-era preset (March 2025).
+sub_ratings: []

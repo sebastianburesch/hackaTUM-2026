@@ -1,0 +1,35 @@
+# Finding rules of BE-10 (Abschnitt 13.6, 25). Owned by BE-10.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-003
+  module: be-10
+  status: stable
+  title_template: Violation of the recognized architecture or layer direction
+  summary_template: Dependencies against the layer direction undermine the separation of responsibilities.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - martin2002
+  fix:
+    pattern: dependency_inversion
+    template: '{{ advice | default("Move the dependency to an allowed interface.") }}'
+  explain:
+    one_liner: Dependencies against the layer direction undermine the separation of responsibilities.
+- id: ARCH-007
+  module: be-10
+  status: stable
+  title_template: Module API is bypassed
+  summary_template: Direct access that bypasses the module API turns internal details into public interface.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - parnas1972
+  fix:
+    pattern: route_through_module_api
+    template: 'Route the call through the public interface under {{ api_paths | default("api") }}.'
+  explain:
+    one_liner: Direct access that bypasses the module API turns internal details into public interface.

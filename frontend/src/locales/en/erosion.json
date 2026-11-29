@@ -1,0 +1,117 @@
+{
+  "nav": "Erosion",
+  "title": "Erosion",
+  "subtitle": "Places where the architecture broke – when it happened and how often bug fixes had to work across the break since",
+  "mirrorMissing": "The repository clone is no longer cached – birth commits and bug-fix numbers are not available.",
+  "empty": "No cycles, layer violations or internal-API shortcuts were found – the architecture holds.",
+  "skipped_one": "{{count}} more erosion is not listed here – open it from the findings list.",
+  "skipped_other": "{{count}} more erosions are not listed here – open them from the findings list.",
+  "method": "How to read this: a bug fix counts as “across the break” when it had to change code on both sides of it. The numbers since the break are compared with the period before and with comparable files elsewhere (exact Poisson test, Benjamini-Hochberg). This shows a pattern over time, not proof of a reason.",
+  "summary": {
+    "found": "Erosions",
+    "foundHint_one": "{{count}} more not shown",
+    "foundHint_other": "{{count}} more not shown",
+    "oldest": "Oldest break",
+    "oldestHint": "{{names}}",
+    "fixes": "Bug fixes across breaks",
+    "fixesHint": "since each break appeared",
+    "notable": "Clear patterns",
+    "notableHint": "more often than before or elsewhere"
+  },
+  "list": "Erosions, most noticeable first",
+  "kind": {
+    "module_cycle": "Modules depend on each other",
+    "file_cycle": "Files depend on each other",
+    "layer_violation": "Layer rule broken",
+    "api_bypass": "Internal code used directly"
+  },
+  "kindShort": {
+    "module_cycle": "module cycle",
+    "file_cycle": "file cycle",
+    "layer_violation": "layer violation",
+    "api_bypass": "internal-code shortcut"
+  },
+  "evidence": {
+    "clear": "Clear pattern",
+    "hint": "Noticeable",
+    "numbers": "Too little data",
+    "unclear": "Origin unclear"
+  },
+  "reason": {
+    "strong": "Bug fixes across this break happen clearly more often than before it appeared and than in comparable files.",
+    "moderate": "Bug fixes across this break happen more often than before it appeared or than in comparable files.",
+    "fewFixes": "Fewer than 5 bug fixes crossed this break so far – too few for a comparison.",
+    "notSignificant": "Bug fixes cross this break, but not clearly more often than before or elsewhere.",
+    "noBirth": "The commit that introduced this break could not be determined exactly, so nothing is counted."
+  },
+  "card": {
+    "since": "since {{date}}",
+    "sinceAtLeast": "since at least {{date}}",
+    "fixes_one": "{{count}} bug fix across the break",
+    "fixes_other": "{{count}} bug fixes across the break",
+    "factor": "{{factor}}× as often as before",
+    "noNumbers": "no numbers"
+  },
+  "claim": {
+    "strong": "This line from {{year}} ({{file}}:{{line}}) – since then {{n}} bug fixes had to change code on both sides of it: {{rrBefore}}× as often as before and {{rrControl}}× as often as in comparable files.",
+    "moderate": "Since {{date}}, {{n}} bug fixes had to change code on both sides of this {{kind}} – more often than before or than in comparable files.",
+    "descriptive": "Since {{date}}, {{n}} of {{fixes}} bug fixes on these files changed code on both sides of this {{kind}}.",
+    "unknown": "Exists since at least {{date}}."
+  },
+  "fact": {
+    "appeared": "Appeared",
+    "appearedFirst": "first in a smaller shape",
+    "shape": "Shape",
+    "grew": "grew from {{from}} to {{to}}",
+    "grewUnit": "involved parts",
+    "unchanged": "unchanged since it appeared",
+    "fixes": "Bug fixes across the break",
+    "fixesOf": "of {{count}} bug fixes on these files",
+    "vsBefore": "{{factor}}× vs. before",
+    "vsControl": "{{factor}}× vs. comparable files",
+    "noComparison": "no comparison possible",
+    "unknown": "not determinable"
+  },
+  "timeline": {
+    "title": "Life line",
+    "before": "comparison period",
+    "appeared": "break appeared",
+    "grew": "grew {{label}}",
+    "legendBoundary": "bug fix across the break",
+    "legendOneSided": "bug fix on one side only",
+    "legendAppeared": "break appeared",
+    "legendGrew": "grew",
+    "noBirth": "Without an exact birth commit there is no life line."
+  },
+  "break": {
+    "title": "Where it broke",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "source": "uses",
+    "target": "is used",
+    "crossing_one": "{{count}} bug fix had to change both sides",
+    "crossing_other": "{{count}} bug fixes had to change both sides",
+    "showFiles": "files"
+  },
+  "detail": {
+    "openFinding": "Open finding",
+    "evidence": "What the numbers say",
+    "fixes_one": "{{count}} bug fix since the break",
+    "fixes_other": "{{count}} bug fixes since the break",
+    "noFixes": "No bug fix touched these files since the break.",
+    "boundary": "across the break",
+    "certificates": "Birth certificates",
+    "firstShape": "First appeared",
+    "currentShape": "Current shape since"
+  },
+  "certificate": {
+    "pr": "PR #{{number}}"
+  },
+  "drawer": {
+    "title": "Erosion",
+    "line_one": "{{count}} bug fix across this break since {{date}}",
+    "line_other": "{{count}} bug fixes across this break since {{date}}",
+    "since": "Exists since at least {{date}}",
+    "open": "Open in erosion view"
+  }
+}

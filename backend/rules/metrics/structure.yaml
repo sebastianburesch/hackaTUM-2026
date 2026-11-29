@@ -1,0 +1,458 @@
+# Metric catalog of BE-11 (Abschnitt 13.6). Owned by BE-11. status: draft = pre-created by the backbone.
+- id: propagation_cost
+  module: be-11
+  status: draft
+  name: Propagation cost
+  one_liner: How far does a change spread on average?
+  definition: Share of the file pairs (including self-reference) that depend on each other transitively.
+  formula: "PC = \\frac{\\sum V}{N^2}"
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - file
+  - module
+  - repo
+  literature:
+  - maccormack2006
+  source: maccormack2006
+  tool: networkx
+  fact_template: Propagation Cost {{ value | pct }}
+- id: module_cycle_count
+  module: be-11
+  status: draft
+  name: Module cycles
+  one_liner: How many groups of modules depend on each other in a cycle?
+  definition: Number of strongly connected components with more than one module.
+  unit: cycles
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - martin2002
+  source: martin2002
+- id: cycle_member_count
+  module: be-11
+  status: draft
+  name: Modules in the cycle
+  one_liner: How many modules belong to this cycle?
+  definition: Number of modules of the strongly connected component.
+  unit: modules
+  direction: lower_is_better
+  levels:
+  - module
+  literature:
+  - martin2002
+  source: martin2002
+- id: cut_import_count
+  module: be-11
+  status: draft
+  name: Imports to cut
+  one_liner: How many import sites have to go for the cycle to disappear?
+  definition: Weight of the minimum feedback arc set of the component (cost by stability).
+  unit: imports
+  direction: lower_is_better
+  levels:
+  - module
+  literature:
+  - eades1993
+  source: eades1993
+- id: fan_in
+  module: be-11
+  status: draft
+  name: Incoming dependencies
+  one_liner: How many other parts depend on this one?
+  definition: Number of distinct files or modules with an edge to this node.
+  unit: dependencies
+  direction: neutral
+  levels:
+  - file
+  - module
+  literature:
+  - ck1994
+  source: ck1994
+- id: fan_out
+  module: be-11
+  status: draft
+  name: Outgoing dependencies
+  one_liner: On how many other parts does this part depend?
+  definition: Number of distinct files or modules this node has an edge to.
+  unit: dependencies
+  direction: lower_is_better
+  levels:
+  - file
+  - module
+  literature:
+  - ck1994
+  source: ck1994
+- id: module_cycle_count_product
+  module: be-11
+  name: Runtime module cycles
+  one_liner: Runtime module cycles
+  definition: Runtime module cycles in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: largest_module_cycle
+  module: be-11
+  name: Largest module cycle
+  one_liner: Largest module cycle
+  definition: Largest module cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: file_cycle_count
+  module: be-11
+  name: File cycles
+  one_liner: File cycles
+  definition: File cycles in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: file_cycle_count_product
+  module: be-11
+  name: Runtime file cycles
+  one_liner: Runtime file cycles
+  definition: Runtime file cycles in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: largest_file_cycle
+  module: be-11
+  name: Largest file cycle
+  one_liner: Largest file cycle
+  definition: Largest file cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: file_cycle_members
+  module: be-11
+  name: Files in the cycle
+  one_liner: Files in the cycle
+  definition: Files in the cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: cycle_path
+  module: be-11
+  name: Evidence path of the cycle
+  one_liner: Evidence path of the cycle
+  definition: Evidence path of the cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: product_cycle
+  module: be-11
+  name: Runtime cycle
+  one_liner: Runtime cycle
+  definition: Runtime cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: runtime_cycle_members
+  module: be-11
+  name: Modules in the runtime cycle
+  one_liner: Modules in the runtime cycle
+  definition: Modules in the runtime cycle in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: propagation_cost_file
+  module: be-11
+  name: Propagation cost at file level
+  one_liner: Propagation cost at file level
+  definition: Propagation cost at file level in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: maccormack2006
+- id: propagation_cost_module
+  module: be-11
+  name: Propagation cost at module level
+  one_liner: Propagation cost at module level
+  definition: Propagation cost at module level in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: maccormack2006
+- id: propagation_cost_product
+  module: be-11
+  name: Propagation cost of the runtime dependencies
+  one_liner: Propagation cost of the runtime dependencies
+  definition: Propagation cost of the runtime dependencies in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: maccormack2006
+- id: propagation_cost_product_file
+  module: be-11
+  name: Propagation cost of the production files
+  one_liner: Propagation cost of the production files
+  definition: Propagation cost of the production files in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: maccormack2006
+- id: propagation_cost_product_module
+  module: be-11
+  name: Propagation cost of the production modules
+  one_liner: Propagation cost of the production modules
+  definition: Propagation cost of the production modules in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: maccormack2006
+- id: fan_in_weighted
+  module: be-11
+  name: Weighted incoming dependencies
+  one_liner: Weighted incoming dependencies
+  definition: Weighted incoming dependencies in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: fan_out_weighted
+  module: be-11
+  name: Weighted outgoing dependencies
+  one_liner: Weighted outgoing dependencies
+  definition: Weighted outgoing dependencies in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: pagerank
+  module: be-11
+  name: Weighted importance (PageRank)
+  one_liner: Weighted importance (PageRank)
+  definition: Weighted importance (PageRank) in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: "heuristic:be-11"
+- id: betweenness
+  module: be-11
+  name: Share of shortest dependency paths through the node
+  one_liner: Share of shortest dependency paths through the node
+  definition: Share of shortest dependency paths through the node in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: "heuristic:be-11"
+- id: instability
+  module: be-11
+  name: Instability
+  one_liner: Instability
+  definition: Instability in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: abstractness
+  module: be-11
+  name: Abstractness
+  one_liner: Abstractness
+  definition: Abstractness in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: distance_main_sequence
+  module: be-11
+  name: Distance from the main sequence
+  one_liner: Distance from the main sequence
+  definition: Distance from the main sequence in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: martin2002
+- id: ck_wmc
+  module: be-11
+  name: Number of methods
+  one_liner: Number of methods
+  definition: Number of methods in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: cbo
+  module: be-11
+  name: Coupling to other types
+  one_liner: Coupling to other types
+  definition: Coupling to other types in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: rfc
+  module: be-11
+  name: Methods and statically resolved calls
+  one_liner: Methods and statically resolved calls
+  definition: Methods and statically resolved calls in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: dit
+  module: be-11
+  name: Depth of inheritance
+  one_liner: Depth of inheritance
+  definition: Depth of inheritance in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: noc
+  module: be-11
+  name: Direct subclasses
+  one_liner: Direct subclasses
+  definition: Direct subclasses in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: ck1994
+- id: expected_blast_radius
+  module: be-11
+  name: Expected follow-up changes
+  one_liner: Expected follow-up changes
+  definition: Expected follow-up changes in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: zimmermann2005
+- id: expected_blast_radius_product
+  module: be-11
+  name: Expected follow-up changes in the production graph
+  one_liner: Expected follow-up changes in the production graph
+  definition: Expected follow-up changes in the production graph in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: zimmermann2005
+- id: ami
+  module: be-11
+  name: Adjusted mutual information
+  one_liner: Adjusted mutual information
+  definition: Adjusted mutual information in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: vinh2010
+- id: nmi
+  module: be-11
+  name: Normalized mutual information
+  one_liner: Normalized mutual information
+  definition: Normalized mutual information in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: vinh2010
+- id: misplaced_file_count
+  module: be-11
+  name: Files with another target module
+  one_liner: Files with another target module
+  definition: Files with another target module in the static dependency graph.
+  direction: neutral
+  levels:
+  - class
+  - file
+  - module
+  - repo
+  source: "heuristic:be-11"

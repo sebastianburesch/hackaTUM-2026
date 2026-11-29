@@ -1,0 +1,41 @@
+# Owned by BE-16. Mapping of linter levels to RepoScope severities (heuristic:be-16). Lint findings are style and
+# hygiene signals, so the scale is shifted down: a tool "error" is a medium problem, real defects are lifted per
+# rule below. Rule keys ending with "*" are prefixes.
+levels:            # SARIF levels and Code Climate severities
+  error: medium
+  warning: low
+  note: info
+  none: info
+  info: info
+  style: info
+  minor: low
+  major: medium
+  critical: high
+  blocker: high
+tools:
+  shellcheck: { error: medium, warning: low, info: info, style: info }
+  hadolint: { error: medium, warning: low, info: info, style: info, note: info }
+  editorconfig: { minor: info }
+rules:
+  ruff:
+    F821: high            # undefined name
+    F811: medium          # redefinition of unused name
+    E722: medium          # bare except
+    E9*: high             # syntax/IO errors
+    B006: medium          # mutable default argument
+    B008: low
+  pmd:
+    EmptyCatchBlock: medium
+    AvoidCatchingThrowable: medium
+    ReturnFromFinallyBlock: high
+    UnconditionalIfStatement: medium
+  checkstyle:
+    EqualsHashCode: high
+    EmptyCatchBlock: medium
+    IllegalCatch: low
+  biome:
+    suspicious/noDebugger: medium
+    suspicious/noDoubleEquals: low
+    correctness/*: medium
+  shellcheck:
+    SC2115: high          # rm -rf "$VAR/*" with an empty variable

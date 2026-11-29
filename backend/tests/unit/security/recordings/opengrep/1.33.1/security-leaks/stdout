@@ -1,0 +1,186 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [
+        {
+          "fingerprints": {
+            "matchBasedId/v1": "52c9a611c94565d65d22ba9024bd2b1ca4c9e36b6d53db183fb06816d4bdaad7ba1df742cdd14508f2bed58d9bd68ed0604efec12b9d05bcf9f167c491777bbc_0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 7,
+                  "snippet": {
+                    "text": "    with open(path) as handle:"
+                  },
+                  "startColumn": 10,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\")."
+          },
+          "properties": {},
+          "ruleId": "app.rules.security.opengrep-rules.python.lang.best-practice.unspecified-open-encoding"
+        },
+        {
+          "fingerprints": {
+            "matchBasedId/v1": "fbda78635767f2bd1aa657fb3e055e04a1f877f4eabca1a0987605ae21c3fd379b3d71d51da482917293c7ae949951d96ef0aeca2d5b58836ade6e4552d4d0dc_0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 59,
+                  "endLine": 12,
+                  "snippet": {
+                    "text": "    return subprocess.call('ls ' + user_input, shell=True)"
+                  },
+                  "startColumn": 12,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'."
+          },
+          "properties": {},
+          "ruleId": "app.rules.security.opengrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit"
+        },
+        {
+          "fingerprints": {
+            "matchBasedId/v1": "863b98290fd870721ccc77b1a76f6664ba2fe7276dbe5dd958fad7815c4e15e413de4ba01ec69de11620c132cb6a7657f64bca6fff221e131ee8cef748b3976b_0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 58,
+                  "endLine": 12,
+                  "snippet": {
+                    "text": "    return subprocess.call('ls ' + user_input, shell=True)"
+                  },
+                  "startColumn": 54,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead."
+          },
+          "properties": {},
+          "ruleId": "app.rules.security.opengrep-rules.python.lang.security.audit.subprocess-shell-true"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Opengrep OSS",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\")."
+              },
+              "help": {
+                "markdown": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\").\n\n<b>References:</b>\n - [https://www.python.org/dev/peps/pep-0597/](https://www.python.org/dev/peps/pep-0597/)\n - [https://docs.python.org/3/library/functions.html#open](https://docs.python.org/3/library/functions.html#open)\n",
+                "text": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\")."
+              },
+              "id": "app.rules.security.opengrep-rules.python.lang.best-practice.unspecified-open-encoding",
+              "name": "app.rules.security.opengrep-rules.python.lang.best-practice.unspecified-open-encoding",
+              "properties": {
+                "precision": "very-high",
+                "tags": []
+              },
+              "shortDescription": {
+                "text": "Opengrep Finding: app.rules.security.opengrep-rules.python.lang.best-practice.unspecified-open-encoding"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detected subprocess function '$FUNC' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'."
+              },
+              "help": {
+                "markdown": "Detected subprocess function '$FUNC' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.\n\n<b>References:</b>\n - [https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess](https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess)\n - [https://docs.python.org/3/library/subprocess.html](https://docs.python.org/3/library/subprocess.html)\n - [https://docs.python.org/3/library/shlex.html](https://docs.python.org/3/library/shlex.html)\n - [https://semgrep.dev/docs/cheat-sheets/python-command-injection/](https://semgrep.dev/docs/cheat-sheets/python-command-injection/)\n",
+                "text": "Detected subprocess function '$FUNC' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'."
+              },
+              "id": "app.rules.security.opengrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+              "name": "app.rules.security.opengrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+              "properties": {
+                "precision": "very-high",
+                "tags": [
+                  "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+                  "LOW CONFIDENCE",
+                  "OWASP-A01:2017 - Injection",
+                  "OWASP-A03:2021 - Injection",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Opengrep Finding: app.rules.security.opengrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Found 'subprocess' function '$FUNC' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead."
+              },
+              "help": {
+                "markdown": "Found 'subprocess' function '$FUNC' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.\n\n<b>References:</b>\n - [https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess](https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess)\n - [https://docs.python.org/3/library/subprocess.html](https://docs.python.org/3/library/subprocess.html)\n",
+                "text": "Found 'subprocess' function '$FUNC' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead."
+              },
+              "id": "app.rules.security.opengrep-rules.python.lang.security.audit.subprocess-shell-true",
+              "name": "app.rules.security.opengrep-rules.python.lang.security.audit.subprocess-shell-true",
+              "properties": {
+                "precision": "very-high",
+                "tags": [
+                  "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+                  "MEDIUM CONFIDENCE",
+                  "OWASP-A01:2017 - Injection",
+                  "OWASP-A03:2021 - Injection",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Opengrep Finding: app.rules.security.opengrep-rules.python.lang.security.audit.subprocess-shell-true"
+              }
+            }
+          ],
+          "semanticVersion": "1.33.1"
+        }
+      }
+    }
+  ],
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json"
+}

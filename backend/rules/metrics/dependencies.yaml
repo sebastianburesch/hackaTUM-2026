@@ -1,0 +1,35 @@
+- id: outdated_share
+  module: be-08
+  name: Share with major-version lag
+  one_liner: How many of the checkable direct dependencies lag behind?
+  definition: Share of the directly declared, measurable dependencies that are at least one major version behind.
+  unit: ratio
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-08
+- id: mean_major_lag
+  module: be-08
+  name: Mean major-version lag
+  one_liner: How many major versions are missing on average?
+  definition: Arithmetic mean of the major-version differences of the measurable direct dependencies.
+  unit: versions
+  direction: lower_is_better
+  levels: [repo]
+  source: heuristic:be-08
+- id: major_version_lag
+  module: be-08
+  name: Major-version lag
+  one_liner: Distance to the current major version.
+  definition: Difference to the current major version of the public registry.
+  unit: versions
+  direction: lower_is_better
+  levels: [file]
+  source: heuristic:be-08
+- id: copyleft_license
+  module: be-08
+  name: Copyleft license
+  one_liner: Copyleft license in the component inventory.
+  definition: Copyleft license marker from the statically recognized package metadata.
+  direction: neutral
+  levels: [file]
+  source: heuristic:be-08

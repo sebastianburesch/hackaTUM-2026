@@ -1,0 +1,127 @@
+{
+  "title": "Findings",
+  "facts": "Facts",
+  "code": "Code",
+  "judgement": "Assessment",
+  "total_one": "{{count}} finding",
+  "total_other": "{{count}} findings",
+  "rank": "Rank {{rank}}",
+  "noCode": "No code excerpt available.",
+  "moreOccurrences_one": "{{count}} more occurrence",
+  "moreOccurrences_other": "{{count}} more occurrences",
+  "noJudgement": "No AI assessment yet – the text comes from a reviewed template.",
+  "verdict": {
+    "confirmed": "confirmed",
+    "downgraded": "downgraded",
+    "unclear": "unclear"
+  },
+  "confidence": {
+    "low": "low confidence",
+    "medium": "medium confidence",
+    "high": "high confidence"
+  },
+  "graph": {
+    "title": "Graph",
+    "none": "No graph available.",
+    "isolated": "This element has no dependencies.",
+    "summary": "{{entity}} with {{count}} neighbours; highlighted: {{highlighted}}"
+  },
+  "fix": {
+    "title": "Fix",
+    "pattern": "Pattern",
+    "impact": "Expected impact (simulation):",
+    "overall": "Overall"
+  },
+  "pattern": {
+    "dependency_inversion": "Dependency inversion",
+    "extract_class": "Split class",
+    "extract_module": "Extract module",
+    "move": "Move",
+    "upgrade": "Upgrade",
+    "remove": "Remove"
+  },
+  "action": {
+    "cut_edge": "Cut edge",
+    "split_class": "Class split",
+    "move_file": "Move file",
+    "upgrade": "Upgrade",
+    "extract": "Extract"
+  },
+  "why": {
+    "title": "Why?",
+    "rule": "Rule",
+    "important": "Why it matters",
+    "module": "Module",
+    "tools": "Tool and version",
+    "literature": "Source",
+    "confidence": "Confidence"
+  },
+  "ide": {
+    "vscode": "VS Code",
+    "cursor": "Cursor",
+    "idea": "IntelliJ",
+    "setup": "Set up IDE",
+    "setupHint": "Enter the local clone path in the settings to open files directly in your IDE"
+  },
+  "actions": {
+    "showInGraph": "Show in graph",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "permalink": "Permalink"
+  },
+  "filter": {
+    "search": "Search findings …",
+    "dimension": "Dimension",
+    "severity": "Severity",
+    "allDimensions": "All dimensions",
+    "allSeverities": "All severities",
+    "noCandidates": "Without candidates",
+    "reset": "Reset filters"
+  },
+  "origin": {
+    "title": "Birth certificate",
+    "loading": "Tracing the commit that introduced this finding …",
+    "failed": "The origin could not be determined.",
+    "introducedBy": "Introduced in",
+    "author": "by {{author}}",
+    "mergedIn": "Merged in",
+    "pr": "PR #{{number}}",
+    "between": "Appeared between {{from}} ({{fromDate}}) and {{to}} ({{toDate}})",
+    "sinceStart": "Present since the oldest analysed snapshot {{to}} ({{toDate}})",
+    "candidates": "Commits in this window that touched the code",
+    "noCandidates": "No commit in this window touched the finding's files.",
+    "timeline": "Snapshots without and with the finding",
+    "without": "without",
+    "with": "with",
+    "status": {
+      "exact": "exact",
+      "window": "time window",
+      "predates_history": "Older than the analysed history – the code was already like this in the oldest snapshot.",
+      "not_applicable": "This finding describes the history itself (e.g. hotspots or ownership), so it has no single birth commit.",
+      "unknown": "The commit that introduced this finding could not be determined."
+    },
+    "method": {
+      "snapshot_blame": "snapshot window + git blame",
+      "blame": "git blame at HEAD",
+      "snapshot_window": "snapshot window",
+      "tool": "reported by the scanner"
+    },
+    "confidence": {
+      "low": "low confidence",
+      "medium": "medium confidence",
+      "high": "high confidence"
+    },
+    "note": {
+      "history_derived": "Derived from the commit history, not from a code change.",
+      "mirror_missing": "The repository clone is no longer cached, so only the snapshot window is shown.",
+      "multiple_candidates": "Several commits fit – the window cannot be narrowed further.",
+      "mass_change_only": "Only a mass change (e.g. reformatting) touched these lines.",
+      "renamed_in_window": "A file of this finding was renamed in the window – the finding may be older.",
+      "last_worsened": "Threshold finding: this is the commit that last grew the code, not necessarily the one that crossed the threshold.",
+      "reintroduced": "The finding existed before, disappeared and came back – this is the start of the current occurrence.",
+      "no_pr_in_subject": "Merged without a pull request number in the commit subject."
+    }
+  },
+  "keyboard": "Keyboard: j/k to move, Enter opens, Esc closes.",
+  "empty": "No findings for these filters."
+}

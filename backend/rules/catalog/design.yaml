@@ -1,0 +1,61 @@
+# Finding rules of BE-12 (Abschnitt 13.6, 25). Owned by BE-12.
+# status: draft = pre-created by the backbone from Abschnitt 25; refine templates, severity rules,
+# thresholds_ref and the explanation card, then set status: stable.
+- id: ARCH-009
+  module: be-12
+  status: stable
+  title_template: Data model leaks into the API
+  summary_template: Persistence entities in API signatures couple clients to the database schema.
+  dimension: modularity
+  category: architecture
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - parnas1972
+  explain:
+    one_liner: Persistence entities in API signatures couple clients to the database schema.
+- id: DES-001
+  module: be-12
+  status: stable
+  title_template: God class
+  summary_template: A class that does a lot itself and accesses foreign data is hard to understand and
+    to change.
+  dimension: analysability
+  category: design
+  default_severity: high
+  confidence: 1.0
+  literature:
+  - lanza2006
+  explain:
+    one_liner: A class that does a lot itself and accesses foreign data is hard to understand and to
+      change.
+- id: DES-002
+  module: be-12
+  status: stable
+  title_template: Class falls apart into independent parts
+  summary_template: Method groups without shared fields indicate several classes in one.
+  dimension: analysability
+  category: design
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - hitz1995
+  - bieman1995
+  explain:
+    one_liner: Method groups without shared fields indicate several classes in one.
+  fix:
+    pattern: extract_class
+    template: Split the class along its independent method groups (Extract Class).
+- id: DES-003
+  module: be-12
+  status: stable
+  title_template: Class mixes responsibilities
+  summary_template: A class that touches several technical concerns changes for many reasons.
+  dimension: analysability
+  category: design
+  default_severity: medium
+  confidence: 1.0
+  literature:
+  - lanza2006
+  explain:
+    one_liner: A class that touches several technical concerns changes for many reasons.

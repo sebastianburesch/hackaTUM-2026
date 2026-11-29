@@ -1,0 +1,1 @@
+{"data_snapshots":[],"mean_major_lag":null,"outdated":[],"outdated_share":null,"packages":[{"direct":true,"ecosystem":"maven","licenses":[],"manifest_line":9,"manifest_path":"pom.xml","name":"org.springframework.boot:spring-boot-starter-web","purl":null,"scope":null,"version":"3.2.0"}]}

@@ -1,0 +1,16 @@
+{
+  "name": "reposcope",
+  "private": true,
+  "description": "RepoScope monorepo (frontend, shared packages). The backend lives in backend/ (Python, uv).",
+  "workspaces": ["packages/design-tokens", "packages/api-client", "frontend"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "tokens": "npm run build -w @reposcope/design-tokens && npm run check -w @reposcope/design-tokens",
+    "api-client": "npm run generate -w @reposcope/api-client",
+    "dev": "npm run dev -w @reposcope/frontend",
+    "build": "npm run tokens && npm run build -w @reposcope/frontend",
+    "test": "npm run test -w @reposcope/frontend",
+    "lint": "npm run lint -w @reposcope/frontend",
+    "typecheck": "npm run typecheck -w @reposcope/frontend"
+  }
+}

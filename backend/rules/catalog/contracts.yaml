@@ -1,0 +1,57 @@
+# Finding rules of BE-19 (Abschnitt 13.6, 25). Owned by BE-19.
+# The `is defined` guards keep the templates renderable for the backbone fixture builder, which emits these rules
+# without template variables; the real steps always pass all of them.
+- id: CON-001
+  module: be-19
+  title_template: 'Call without a matching endpoint{% if route is defined %}: {{ method }} {{ route }}{% endif %}'
+  summary_template: '{% if path is defined %}{{ path }} calls {{ method }} {{ route }}, but no known endpoint
+    matches it. {% endif %}The client calls an endpoint that does not exist on the server – the call fails at
+    runtime or hits an outdated API.'
+  dimension: modularity
+  category: contracts
+  default_severity: high
+  severity_rules:
+    - { when: "route is defined and route.startswith('{*}')", severity: medium }
+  confidence: 0.9
+  literature: []
+  fix:
+    pattern: fix_contract
+    template: 'Align the call{% if route is defined %} {{ method }} {{ route }}{% endif %} with the server API
+      (path, method, prefix) or remove it if the endpoint was deliberately retired.'
+  explain:
+    one_liner: The client calls an endpoint that does not exist on the server.
+    why_important: Only reported when endpoints were recognized in the analysed scope at all; calls with an unknown
+      base are compared by suffix (lower severity).
+  status: stable
+- id: CON-002
+  module: be-19
+  title_template: 'Endpoints nobody calls{% if path is defined %}: {{ n }} in {{ path }}{% endif %}'
+  summary_template: '{% if routes is defined %}{{ routes | join(", ") }} {% if n == 1 %}is{% else %}are{% endif %}
+    not called by any known client. {% endif %}Unused endpoints are maintenance effort and attack surface
+    without benefit – or their client lies outside the analysis.'
+  dimension: modularity
+  category: contracts
+  default_severity: low
+  confidence: 0.7
+  candidate: true
+  literature: []
+  explain:
+    one_liner: These endpoints are not called by any known client.
+    why_important: Only reported when client calls were recognized in the analysed scope; external clients are
+      invisible, hence a candidate.
+  status: stable
+- id: CON-003
+  module: be-19
+  title_template: 'Topic without {{ missing | default("consumer or producer") }}{% if topic is defined %}: {{ topic }}{% endif %}'
+  summary_template: '{% if topic is defined %}No {{ missing }} was found for the {{ technology }} topic {{ topic }}.
+    {% endif %}Messages are sent that nobody receives, or expected that nobody sends.'
+  dimension: modularity
+  category: contracts
+  default_severity: medium
+  confidence: 0.8
+  literature: []
+  explain:
+    one_liner: Messages are sent that nobody receives, or expected that nobody sends.
+    why_important: Only reported when topics were recognized on both sides at all (otherwise usually dynamic
+      names).
+  status: stable

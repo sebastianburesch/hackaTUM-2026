@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="{{ p.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ p.product }}">
+<title>{{ p.title }}: {{ p.base.short }} → {{ p.head.short }}</title>
+<style>
+{{ theme_css }}
+{{ css }}
+</style>
+</head>
+<body>
+<div class="page">
+<main class="summary">
+  <header class="head">
+    <span class="score {{ p.head.score_class }}">{{ p.head.score }}</span>
+    <div class="who">
+      <h1>{{ p.title }}: {% if p.compare_link %}<a href="{{ p.compare_link }}">{{ p.base.short }} → {{ p.head.short }}</a>{% else %}{{ p.base.short }} → {{ p.head.short }}{% endif %}</h1>
+      <div class="muted">{{ p.base.date }} ({{ p.base.score }}) → {{ p.head.date }} ({{ p.head.score }})</div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="col">
+      <h2>{{ t('verdict') }}</h2>
+      <p class="verdict {{ 'good' if p.verdict_kind == 'improved' else 'bad' if p.verdict_kind == 'worsened' else '' }}">{{ p.verdict }} <span class="small muted">({{ p.significance }})</span></p>
+      <p>{{ p.reasoning }}</p>
+      <h2>{{ t('waterfall') }}</h2>
+      <p class="small muted">Rating {{ p.rating }}</p>
+      {% for w in p.waterfall %}
+      <div class="wf"><span>{{ w.label }}</span>
+        <span>{% if not w.positive %}<span class="neg" style="display:block; width: {{ w.width }}%"></span>{% endif %}</span>
+        <span>{% if w.positive %}<span class="pos" style="display:block; width: {{ w.width }}%"></span>{% endif %}</span>
+        <span class="num">{{ w.value }}</span></div>
+      {% endfor %}
+    </section>
+    <section class="col">
+      <h2>{{ t('dimensions') }}</h2>
+      <table>
+        <thead><tr><th>{{ t('dimension') }}</th><th class="num">{{ t('before') }}</th><th class="num">{{ t('after') }}</th><th class="num">{{ t('delta') }}</th></tr></thead>
+        <tbody>{% for d in p.dimensions %}<tr><td>{{ d.label }}</td><td class="num">{{ d.base }}</td><td class="num">{{ d.head }}</td><td class="num {{ d.direction or '' }}">{{ d.delta }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <h2 style="margin-top: 3mm">{{ t('findings_delta') }}</h2>
+      {% if p.findings %}
+      <table>
+        <thead><tr><th>{{ t('status') }}</th><th>{{ t('rule') }}</th><th>{{ t('finding') }}</th></tr></thead>
+        <tbody>{% for f in p.findings %}<tr><td class="{{ 'bad' if f.status_kind == 'new' else 'good' if f.status_kind == 'resolved' else '' }}">{{ f.status }}</td><td>{{ f.rule }}</td><td>{{ f.title }}</td></tr>{% endfor %}</tbody>
+      </table>
+      {% else %}<p class="muted">–</p>{% endif %}
+      {% if p.era %}
+      <h2 style="margin-top: 3mm">{{ t('era') }}</h2>
+      <table>
+        <thead><tr><th>{{ t('signal') }}</th><th class="num">{{ t('before') }}</th><th class="num">{{ t('after') }}</th></tr></thead>
+        <tbody>{% for s in p.era %}<tr><td title="{{ s.evidence }}">{{ s.label }}</td><td class="num">{{ s.before }}</td><td class="num {{ 'good' if s.direction == 'better' else 'bad' if s.direction == 'worse' else '' }}">{{ s.after }}</td></tr>{% endfor %}</tbody>
+      </table>
+      {% endif %}
+    </section>
+    <section class="col">
+      <h2>{{ t('arch_diff') }}</h2>
+      <p>{{ t('drift_class') }}: <b>{{ p.drift_class }}</b></p>
+      {% for g in p.arch_groups if g['items'] %}
+        <h3>{{ g.label }} ({{ g['items'] | length + g.more }})</h3>
+        {% for item in g['items'] %}<div class="small">{{ item }}</div>{% endfor %}
+        {% if g.more %}<div class="small muted">… +{{ g.more }}</div>{% endif %}
+      {% endfor %}
+    </section>
+  </div>
+  <footer class="foot"><div>{{ p.product }} · {{ t('no_code_run') }}</div></footer>
+</main>
+</div>
+</body>
+</html>

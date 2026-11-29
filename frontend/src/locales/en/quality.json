@@ -1,0 +1,14 @@
+{
+  "title": "Quality",
+  "subtitle": "Complexity, duplication, lint, coding standard and tests",
+  "none": "No data available.",
+  "metric": {
+    "ccn": "Cyclomatic complexity",
+    "cognitive": "Cognitive complexity",
+    "nloc": "Lines of code",
+    "ccn_sum": "Total CCN",
+    "loc_code": "Lines of code",
+    "test_ratio": "Test ratio",
+    "static_reference_share": "Statically referenced"
+  }
+}

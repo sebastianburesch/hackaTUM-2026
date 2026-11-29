@@ -1,0 +1,159 @@
+# Metric catalog of BE-15 (Abschnitt 13.6). Owned by BE-15.
+- id: truck_factor
+  module: be-15
+  name: Key developers
+  one_liner: How many people could drop out before the knowledge of the code is lost?
+  definition: "Greedy: the person who is author (DOA) of the most files is removed until more than 50% of the files have no\
+    \ author left. Counted are the removed people (per repository and module)."
+  unit: authors
+  direction: higher_is_better
+  levels:
+  - repo
+  - module
+  literature:
+  - avelino2016
+- id: knowledge_loss_share
+  module: be-15
+  name: Knowledge loss
+  one_liner: Which share of the files has no active knowledge holder any more?
+  definition: Share of the files whose DOA authors all made no commit for more than 180 days before the HEAD date.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  - module
+  - file
+  literature:
+  - fritz2014
+  - avelino2016
+- id: module_authors
+  module: be-15
+  name: Knowledge holders in the module
+  one_liner: How many people are author (DOA) of at least one file of the module?
+  definition: Number of distinct people with normalized DOA > 0.75 and absolute DOA ≥ 3.293 in at least one file of the module.
+    People are only counted, never named.
+  unit: authors
+  direction: higher_is_better
+  levels:
+  - module
+  literature:
+  - fritz2014
+- id: top_author_share
+  module: be-15
+  name: Knowledge concentration
+  one_liner: How much of the module does the most important person alone know?
+  definition: Share of the module's files whose DOA author is the person with the most authorships in the module.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - module
+  literature:
+  - avelino2016
+  source: "heuristic:be-15"
+- id: minor_contributors
+  module: be-15
+  name: Minor authors
+  one_liner: How many people only worked on the file occasionally?
+  definition: Number of people with less than 5% of the changes to the file (whole history without merges, bots and mass changes).
+  unit: authors
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - bird2011
+- id: knowledge_island_share
+  module: be-15
+  name: Knowledge island
+  one_liner: Did almost only one person change a hotspot?
+  definition: Change share of the main person on a hotspot candidate; only set if it is above 80%.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - bird2011
+  source: "heuristic:be-15"
+- id: knowledge_islands
+  module: be-15
+  name: Knowledge islands
+  one_liner: How many hotspots does essentially only one person know?
+  definition: Number of hotspot candidates on which one person made more than 80% of the changes.
+  unit: files
+  direction: lower_is_better
+  levels:
+  - repo
+  source: "heuristic:be-15"
+- id: orphaned_hotspots
+  module: be-15
+  name: Orphaned hotspots
+  one_liner: How many hotspots have no active knowledge holder any more?
+  definition: Number of hotspot candidates (evolution.hotspots) whose DOA authors have all been inactive for more than 180
+    days.
+  unit: files
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - fritz2014
+  source: "heuristic:be-15"
+- id: socio_technical_congruence
+  module: be-15
+  name: Socio-technical congruence (proxy)
+  one_liner: Do the people whose code depends on each other coordinate?
+  definition: Share of the necessary coordination pairs (CR = TA·TD·TAᵀ at module level, 365-day window) that worked on the
+    same module within 30 days (proxy for actual coordination).
+  formula: "\\frac{|CR \\wedge CA|}{|CR|}"
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  literature:
+  - cataldo2008
+- id: module_congruence
+  module: be-15
+  name: Congruence per module (proxy)
+  one_liner: How well do the people working on this module or dependent modules coordinate?
+  definition: Socio-technical congruence restricted to the coordination pairs that concern the module.
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - module
+  literature:
+  - cataldo2008
+- id: conway_gaps
+  module: be-15
+  name: Conway gaps
+  one_liner: How many coupled module pairs are worked on by separate groups of people?
+  definition: Dependent module pairs with disjoint author groups of whose necessary coordination pairs less than 50% worked
+    on the same module close in time.
+  unit: pairs
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cataldo2008
+  - conway1968
+  source: "heuristic:be-15"
+- id: changes_window
+  module: be-15
+  name: Changes (window)
+  one_liner: How often was the file changed in the last 365 days?
+  definition: Number of commits (without merges, bots and mass changes) in the window before the HEAD date.
+  unit: commits
+  direction: neutral
+  levels:
+  - file
+  literature:
+  - bird2011
+- id: many_cooks_files
+  module: be-15
+  name: Files with fragmented ownership
+  one_liner: How many frequently changed files have many occasional authors?
+  definition: Files with at least three minor authors (below a 5% share) and at least ten changes in the last 365 days.
+  unit: files
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - bird2011
+  source: "heuristic:be-15"

@@ -1,0 +1,228 @@
+# Metric catalog of BE-18 (Abschnitt 13.6). Owned by BE-18.
+- id: vuln_count
+  module: be-18
+  name: Known vulnerabilities
+  one_liner: How many known vulnerabilities are in the dependencies?
+  definition: Number of OSV advisories (alias groups) for exactly resolved package versions; null if OSV could not be queried.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  source: cvss
+  tool: osv
+- id: vuln_reachable_count
+  module: be-18
+  name: Reachable vulnerabilities
+  one_liner: How many of them affect actually imported packages?
+  definition: Vulnerabilities with reachability imported or symbol_reached.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  source: cvss
+  tool: osv
+- id: vuln_kev_count
+  module: be-18
+  name: Actively exploited vulnerabilities
+  one_liner: How many are listed in the CISA KEV catalog?
+  definition: Vulnerabilities whose CVE is in the Known Exploited Vulnerabilities catalog (data snapshot, see report).
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - kev
+  source: kev
+- id: vuln_priority_max
+  module: be-18
+  name: Highest vulnerability priority
+  one_liner: How urgent is the most urgent vulnerability?
+  definition: "Maximum of the project formula cvss_norm × (0.5 + 0.5·EPSS) × (KEV ? 1.5 : 1) × reachability factor (0.3/0.8/1.0)."
+  unit: score
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cvss
+  - epss
+  - kev
+  source: "heuristic:be-18"
+  formula: "\\frac{cvss}{10} \\cdot (0.5 + 0.5\\,epss) \\cdot (kev\\,?\\,1.5 : 1) \\cdot r"
+- id: vuln_priority
+  module: be-18
+  name: Vulnerability priority
+  one_liner: How urgent is the update of this package?
+  definition: Maximum of the project formula over all advisories of the package.
+  unit: score
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  - epss
+  - kev
+  source: "heuristic:be-18"
+  formula: "\\frac{cvss}{10} \\cdot (0.5 + 0.5\\,epss) \\cdot (kev\\,?\\,1.5 : 1) \\cdot r"
+- id: advisory_count
+  module: be-18
+  name: Advisories per package
+  one_liner: How many advisories affect the package?
+  definition: Number of OSV alias groups for the installed version.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  source: cvss
+- id: cvss_max
+  module: be-18
+  name: Highest CVSS score
+  one_liner: How severe is the most severe vulnerability?
+  definition: Highest CVSS v3 base score (computed from the vector) of the package's advisories.
+  unit: points
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cvss
+  source: cvss
+- id: epss_max
+  module: be-18
+  name: Highest EPSS probability
+  one_liner: How likely is an exploitation in the next 30 days?
+  definition: Highest EPSS value (FIRST) of the package's CVEs.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - epss
+  source: epss
+- id: sast_match_count
+  module: be-18
+  name: Insecure code patterns
+  one_liner: How many insecure code patterns were found?
+  definition: Hits of security-relevant opengrep rules with confidence MEDIUM or HIGH.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - cwe
+  - owasp
+  source: cwe
+  tool: opengrep
+- id: sast_low_confidence_count
+  module: be-18
+  name: Low-confidence code pattern hits
+  one_liner: How many hits were discarded because of low confidence?
+  definition: Hits of security-relevant rules with confidence LOW (never become findings).
+  unit: count
+  direction: neutral
+  levels:
+  - repo
+  literature:
+  - cwe
+  source: cwe
+  tool: opengrep
+- id: sast_matches
+  module: be-18
+  name: Code pattern hits per file
+  one_liner: How often does the rule fire in this file?
+  definition: Hits of an opengrep rule in one file.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature:
+  - cwe
+  source: cwe
+  tool: opengrep
+- id: secret_count
+  module: be-18
+  name: Secrets in the history
+  one_liner: How many secrets are in the Git history?
+  definition: Gitleaks findings grouped by rule and file over the whole history reachable from HEAD.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: "heuristic:be-18"
+  tool: gitleaks
+- id: key_file_count
+  module: be-18
+  name: Committed key files
+  one_liner: How many key files were committed?
+  definition: Keystores (p12, pfx, jks, keystore, bks) and PEM/key files with a private key that gitleaks does not already
+    report.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: "heuristic:be-18"
+- id: secret_in_head_count
+  module: be-18
+  name: Secrets still in the current state
+  one_liner: How many affected files still exist in HEAD?
+  definition: Secret findings whose file still exists in the analysed commit.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: "heuristic:be-18"
+- id: secret_commits
+  module: be-18
+  name: Commits with the secret
+  one_liner: In how many commits does the finding appear?
+  definition: Number of commits with findings of the same rule in the same file.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature: []
+  source: "heuristic:be-18"
+  tool: gitleaks
+- id: misconfig_count
+  module: be-18
+  name: Insecure configurations
+  one_liner: How many configuration checks fail?
+  definition: Failed trivy checks (all severities) for Dockerfiles, Kubernetes, Terraform, Helm, CloudFormation and ARM.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: "heuristic:be-18"
+  tool: trivy
+- id: misconfig_high_count
+  module: be-18
+  name: Severe insecure configurations
+  one_liner: How many of them are HIGH or CRITICAL?
+  definition: Failed trivy checks with severity HIGH or CRITICAL.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - repo
+  literature: []
+  source: "heuristic:be-18"
+  tool: trivy
+- id: misconfig_checks
+  module: be-18
+  name: Failed checks per file
+  one_liner: How often does the check fail in this file?
+  definition: Failed occurrences of a trivy check in one file.
+  unit: count
+  direction: lower_is_better
+  levels:
+  - file
+  literature: []
+  source: "heuristic:be-18"
+  tool: trivy

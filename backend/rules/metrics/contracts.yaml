@@ -1,0 +1,58 @@
+# Metric catalog of BE-19 (Abschnitt 13.6). Owned by BE-19.
+- id: contracts.endpoints
+  module: be-19
+  name: Endpoints
+  one_liner: "How many HTTP endpoints does the code offer?"
+  definition: "Number of recognized endpoints (code and OpenAPI, once per method and normalized route)."
+  unit: count
+  direction: neutral
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.calls
+  module: be-19
+  name: HTTP calls
+  one_liner: "How many outgoing HTTP calls does the code contain?"
+  definition: "Number of recognized client calls (file, line, method, route)."
+  unit: count
+  direction: neutral
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.match_rate
+  module: be-19
+  name: Contract match rate
+  one_liner: "Which share of the assessable calls hits an endpoint?"
+  definition: "Matched calls divided by matched plus broken calls; null when no call can be assessed (no endpoints
+    or only placeholder routes)."
+  unit: ratio
+  direction: higher_is_better
+  levels: [repo, system]
+  source: heuristic:be-19
+- id: contracts.broken_calls
+  module: be-19
+  name: Broken contracts
+  one_liner: "How many calls hit no endpoint?"
+  definition: "Calls without a matching endpoint; null when no endpoints were recognized in the scope."
+  unit: count
+  direction: lower_is_better
+  levels: [file, repo, system]
+  source: heuristic:be-19
+- id: contracts.orphan_endpoints
+  module: be-19
+  name: Orphaned endpoints
+  one_liner: "How many endpoints does no known client call?"
+  definition: "Endpoints without a matched call; null when no client calls were recognized in the scope.
+    Unmatched OpenAPI operations do not count."
+  unit: count
+  direction: lower_is_better
+  levels: [file, repo, system]
+  source: heuristic:be-19
+- id: contracts.unmatched_topics
+  module: be-19
+  name: Topics without counterpart
+  one_liner: "How many topics have only producers or only consumers?"
+  definition: "Topics that are only sent or only received; null when topics were not recognized on both
+    sides."
+  unit: count
+  direction: lower_is_better
+  levels: [repo, system]
+  source: heuristic:be-19

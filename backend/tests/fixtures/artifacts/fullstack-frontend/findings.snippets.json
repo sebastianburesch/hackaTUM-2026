@@ -1,0 +1,1 @@
+{"snippets":[{"commit_sha":"0176639030cdda526e8f3a667710e4b3e405cba6","content":"  constructor(private api: OwnerApiService) {}\n\n  load() {\n    this.api.list().subscribe();\n  }\n}\n","end_line":12,"language":"typescript","path":"src/app/owners/owner-list.component.ts","repo":"","start_line":6}]}

@@ -1,0 +1,71 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 1,
+          "line": 19,
+          "position": 508
+        },
+        "name": "0.java",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "format": "java",
+      "fragment": "package de.example.shop.payment;\n\nimport de.example.shop.inventory.api.InventoryApi;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class PaymentController {\n    private final InventoryApi inventory;\n\n    public PaymentController(InventoryApi inventory) {\n        this.inventory = inventory;\n    }\n\n    @GetMapping(\"/api/payments/stock\")\n    public int stock() {\n        return inventory.stockLevel();\n    }\n}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 19,
+      "secondFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 1,
+          "line": 19,
+          "position": 508
+        },
+        "name": "1.java",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "tokens": 93
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-11-28T15:33:05.157Z",
+    "formats": {
+      "java": {
+        "clones": 1,
+        "duplicatedLines": 19,
+        "duplicatedTokens": 93,
+        "lines": 38,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 50.0,
+        "percentageTokens": 50.0,
+        "sources": 2,
+        "tokens": 186
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 19,
+      "duplicatedTokens": 93,
+      "lines": 38,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 50.0,
+      "percentageTokens": 50.0,
+      "sources": 2,
+      "tokens": 186
+    }
+  }
+}

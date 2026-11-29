@@ -1,0 +1,5 @@
+# Thresholds and rating support points of BE-10 (Abschnitt 13.6, BE-21). Every value needs a source:
+# a literature id, benchmark:<calibration_id> or heuristic:<adr-id>.
+module: be-10
+thresholds: {}
+sub_ratings: []

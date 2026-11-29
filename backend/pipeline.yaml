@@ -1,0 +1,48 @@
+# Pipeline configuration (IMPLEMENTATION_GUIDE_V2.md, Abschnitt 12.4).
+# Every registered step runs by default with the defaults of its Params model. A block under `steps:` only lists
+# overrides: parameter keys replace Params defaults, `enabled: false` disables the step.
+# Part of the config_hash (Abschnitt 9.8): any change invalidates dedupe and caches.
+version: 1
+pipeline_version: "2.0.0"
+snapshots:
+  strategy: adaptive_first_parent    # whole history, adaptive grid, at most max_snapshots points [POC]
+  max_snapshots: 6                   # historic snapshots besides HEAD: per-snapshot steps dominate the run time
+  baseline_months: 12                # baseline = half-yearly points in the year before the cutoff [POC]
+  baseline_step_months: 6            # 2 baselines + the cutoff commit ≥ drift's min_baseline_points (2)
+  include_tags: true
+  pinned_dates: ["2025-03-01"]       # the last commit BEFORE this date is always included (bonus)
+history:
+  window_days: 365                   # default window for hotspots etc., relative to the HEAD date
+  max_changeset_size: 30             # larger commits do not count for co-change [VERIFIZIEREN: code-maat default]
+  exclude_bots: true
+parse:
+  max_file_bytes: 2097152
+  blob_fanout_threshold: 2000        # from this many uncached blobs on → parse_blobs fan-out jobs
+  blob_batch_size: 200
+steps:
+  model.cochange: { min_shared_revisions: 5 }
+  analyze.survival: { sample_files: 400 }
+  analyze.lint.biome: { modes: ["baseline", "repo_config"] }
+  analyze.lint.checkstyle: { modes: ["baseline", "repo_config"] }
+  analyze.lint.editorconfig: { modes: ["baseline", "repo_config"] }
+  analyze.lint.hadolint: { modes: ["baseline", "repo_config"] }
+  analyze.lint.pmd: { modes: ["baseline", "repo_config"] }
+  analyze.lint.ruff: { modes: ["baseline", "repo_config"] }
+  analyze.lint.shellcheck: { modes: ["baseline", "repo_config"] }
+  judge.llm: { top_k: 10, max_input_tokens_per_call: 1500, max_output_tokens: 350, analysis_token_budget: 25000 }
+  judge.select: { top_k: 10 }
+  explain.view.actions: { limit: 100 }
+  explain.rank: { top_n: 5, fix_first_n: 10 }
+grading:
+  scale: [A, B, C, D, E]
+  cap_by_weakest_dimension: true     # [POC] overall grade at most one step better than the weakest dimension
+  weights:
+    app:     { modularity: 0.25, analysability: 0.2, modifiability: 0.2, testability: 0.1, security: 0.15, knowledge: 0.1 }
+    library: { modularity: 0.25, analysability: 0.2, modifiability: 0.15, testability: 0.15, security: 0.15, knowledge: 0.1 }
+ranking:
+  top_n: 5
+  fix_first_n: 10
+  max_same_rule_in_top: 2            # diversity in the top findings
+  max_same_module_in_top: 2          # [POC]
+system:
+  cochange_window_hours: 48

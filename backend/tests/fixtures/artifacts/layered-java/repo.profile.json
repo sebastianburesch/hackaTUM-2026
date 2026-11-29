@@ -1,0 +1,1 @@
+{"build_systems":["maven"],"ci_files":[],"declared_standards":[],"frameworks":["spring"],"has_lockfiles":false,"languages":[{"code_lines":290,"files":17,"language":"java","share":1.0}],"manifests":["pom.xml"],"repo_type":"app","subsystems":[],"test_frameworks":["junit5"]}

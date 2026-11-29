@@ -1,0 +1,237 @@
+# Metric catalog of BE-16 (Abschnitt 13.6). Owned by BE-16.
+- id: lint_violations
+  module: be-16
+  name: Lint violations
+  one_liner: How many violations does the linter report with our fixed configuration?
+  definition: Number of findings in baseline mode (rules/lint/<tool>/), per repository and module; generated and vendored
+    code does not count.
+  unit: violations
+  direction: lower_is_better
+  levels:
+  - module
+  - repo
+  literature:
+  - sarif
+- id: lint_density
+  module: be-16
+  name: Lint density
+  one_liner: How many lint violations are there per 1,000 lines of code?
+  definition: Violations in baseline mode divided by the code lines of the checked files in thousands; not determinable without
+    metrics.loc (null).
+  formula: "\\frac{\\text{violations}}{\\text{LOC}/1000}"
+  unit: per_kloc
+  direction: lower_is_better
+  levels:
+  - repo
+  source: "heuristic:be-16"
+- id: lint_conformance
+  module: be-16
+  name: Lint conformance
+  one_liner: Which share of the checked files has no finding?
+  definition: Files without a violation divided by all checked files (baseline mode); *_repo_config analogously with the repository's
+    configuration.
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-16"
+- id: lint_files_checked
+  module: be-16
+  name: Checked files
+  one_liner: How many files did the linter check?
+  definition: Target files of the linter in baseline mode (by language or file name, without generated and vendored code).
+  unit: files
+  direction: neutral
+  levels:
+  - repo
+- id: lint_rule_violations
+  module: be-16
+  name: Violations per rule
+  one_liner: Which linter rules fire most often?
+  definition: "Number of findings per rule in baseline mode; entity sym:lint:<tool>/<rule>. lint_rule_severity holds the highest\
+    \ severity as a rank (0 = info … 4 = critical)."
+  unit: violations
+  direction: lower_is_better
+  levels:
+  - repo
+- id: lint_rule_severity
+  module: be-16
+  name: Severity per rule
+  one_liner: How severe is the rule?
+  definition: Highest severity of a rule's findings as a rank (0 = info, 1 = low, 2 = medium, 3 = high, 4 = critical) according
+    to rules/lint/severity.yaml.
+  unit: rank
+  direction: neutral
+  levels:
+  - repo
+  source: "heuristic:be-16"
+- id: lint_violations_repo_config
+  module: be-16
+  name: Lint violations (repository configuration)
+  one_liner: How many violations does the linter report with the repository's own configuration?
+  definition: Findings in repo_config mode – only if the tool can read the configuration without plugins or installation;
+    not used for the timeline.
+  unit: violations
+  direction: lower_is_better
+  levels:
+  - repo
+- id: curated_hits
+  module: be-16
+  name: Curated patterns
+  one_liner: How often do known, error-prone patterns occur?
+  definition: "Occurrences of the curated rules from rules/curated/ (e.g. field injection, empty catch), per repository and\
+    \ module; curated_rule_hits per rule (sym:curated:<id>)."
+  unit: occurrences
+  direction: lower_is_better
+  levels:
+  - module
+  - repo
+  source: "heuristic:be-16"
+- id: style_consistency
+  module: be-16
+  name: Style consistency
+  one_liner: Does the code follow a consistent style?
+  definition: Share of the files, weighted by code lines, that follow the dominant style of their language in all style dimensions
+    (indentation, width, line endings, quotes, semicolons, braces).
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - module
+  - repo
+  source: "heuristic:be-16"
+- id: style_deviation_share
+  module: be-16
+  name: Style deviation
+  one_liner: In how many style dimensions does the file deviate?
+  definition: Share of a file's determinable style dimensions that deviate from the dominant style (mixed always counts as
+    a deviation).
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - file
+  source: "heuristic:be-16"
+- id: style_deviating_files
+  module: be-16
+  name: Deviating files
+  one_liner: How many files deviate from the dominant style?
+  definition: Files with at least one deviating style dimension.
+  unit: files
+  direction: lower_is_better
+  levels:
+  - repo
+- id: convention_entropy
+  module: be-16
+  name: Convention entropy
+  one_liner: How inconsistent are the naming conventions?
+  definition: Normalized Shannon entropy of the identifier styles (camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE)
+    per language and kind, weighted by count; one-word lowercase identifiers are ambiguous and do not count.
+  formula: "H = -\\frac{\\sum p_i \\log p_i}{\\log 4}"
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - shannon1948
+- id: naming_conformance
+  module: be-16
+  name: Naming conformance
+  one_liner: Which share of the identifiers follows the dominant style of its kind?
+  definition: Identifiers in the dominant style per (language, kind) divided by all classifiable identifiers.
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-16"
+- id: declared_standards
+  module: be-16
+  name: Declared standards
+  one_liner: Which style and lint configurations are in the repository?
+  definition: Number of configuration files from repo.profile (editorconfig, checkstyle, ruff, eslint, prettier, …); script
+    configurations are only counted as present (declared_standards_unreadable).
+  unit: files
+  direction: neutral
+  levels:
+  - repo
+- id: standard_age_days
+  module: be-16
+  name: Age of the standard
+  one_liner: Since when does the configuration exist?
+  definition: Days between the first commit touching the configuration file (first_commit_with) and HEAD.
+  unit: days
+  direction: neutral
+  levels:
+  - file
+- id: standard_conformance
+  module: be-16
+  name: Conformance to the declared standard
+  one_liner: Does the code follow its own linter configuration?
+  definition: Mean lint conformance in repo_config mode over all linters that could read the repository configuration.
+  unit: ratio
+  direction: higher_is_better
+  levels:
+  - repo
+  source: "heuristic:be-16"
+- id: indent_spaces_share
+  module: be-16
+  name: Share of space indentation
+  one_liner: Is the code indented with spaces or tabs?
+  definition: Files with space indentation divided by files with unambiguous indentation (universal.files).
+  unit: ratio
+  direction: neutral
+  levels:
+  - repo
+- id: indent_width_entropy
+  module: be-16
+  name: Entropy of the indentation width
+  one_liner: How consistent is the indentation width?
+  definition: Normalized Shannon entropy of the indentation widths (2, 4, 8, other) over all files.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  literature:
+  - shannon1948
+- id: line_length_p95
+  module: be-16
+  name: Line length (p95)
+  one_liner: How long are the longest usual lines?
+  definition: 95th percentile (nearest rank) of the length of non-empty lines (tab = 4 characters) over the parsed source
+    files.
+  unit: characters
+  direction: neutral
+  levels:
+  - repo
+- id: conventional_commit_share
+  module: be-16
+  name: Share of conventional commits
+  one_liner: Do the commit messages follow Conventional Commits?
+  definition: Share of the commits (without merges and bots) in the window whose subject follows Conventional Commits 1.0.0;
+    *_last_month for the last month with commits.
+  unit: ratio
+  direction: neutral
+  levels:
+  - repo
+  literature:
+  - convcommits
+- id: dead_code_candidates
+  module: be-16
+  name: Dead code candidates
+  one_liner: How many files seem to be unused?
+  definition: Precisely parsed production files without an incoming edge, without a change in the window, without endpoints/messaging,
+    without an entry-point name and without framework wiring (candidate).
+  unit: files
+  direction: lower_is_better
+  levels:
+  - module
+  - repo
+  source: "heuristic:be-16"
+- id: dead_code_share
+  module: be-16
+  name: Share of dead code (candidates)
+  one_liner: Which share of the considered production files is a dead code candidate?
+  definition: Candidates divided by all precisely parsed production files; dead_code_lines = lines of the candidates.
+  unit: ratio
+  direction: lower_is_better
+  levels:
+  - repo
+  source: "heuristic:be-16"

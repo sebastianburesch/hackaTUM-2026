@@ -1,0 +1,99 @@
+# Finding rules of BE-15 (Abschnitt 13.6, 25). Owned by BE-15.
+# The guards (`default`, `is defined`) keep the templates renderable for the backbone fixture builder; the real
+# steps always pass all variables.
+- id: KNO-001
+  module: be-15
+  title_template: 'Hotspot without active owner: no active developer knows {{ name | default("the file") }} any more'
+  summary_template: '{% if path is defined %}{{ path }} is a hotspot (rank {{ rank }}, {{ revisions }} changes in the
+    window), but all {{ authors }} knowledge holders have been inactive for more than {{ inactive_days }} days{% if days is not none %}
+    (last {{ days }} days ago){% endif %}. {% endif %}Nobody who knows this frequently changed, complex area is
+    still active.'
+  dimension: knowledge
+  category: knowledge
+  default_severity: high
+  confidence: 1.0
+  thresholds_ref: grading/knowledge.yaml#inactive_days
+  literature:
+  - fritz2014
+  - avelino2016
+  fix:
+    pattern: knowledge_transfer
+    template: 'Name a responsible person for {{ name | default("the file") }}, let them secure the file with tests
+      and document the key decisions before further changes are due.'
+  explain:
+    one_liner: Nobody who knows this frequently changed, complex area is still active.
+    why_important: Knowledge holders by degree of authorship (Fritz et al. 2014); inactive means more than 180 days
+      without a commit before the HEAD date.
+- id: KNO-002
+  module: be-15
+  title_template: 'Module {{ name | default("") }} depends on a single person'
+  summary_template: '{% if files is defined %}Key-person dependency: without the most important developer, {{ orphaned | pct(0) }} of
+    the {{ files }} files would have no knowledge holder.{% if inactive %} This person has not been active for more
+    than {{ inactive_days }} days.{% endif %}{% if islands %} {{ islands }} hotspot(s) are knowledge islands (more
+    than 80% of the changes by one person).{% endif %} {% endif %}If one person drops out, nobody knows this module
+    any more.'
+  dimension: knowledge
+  category: knowledge
+  default_severity: medium
+  severity_rules:
+  - { when: "inactive is defined and inactive", severity: high }
+  confidence: 1.0
+  thresholds_ref: grading/knowledge.yaml#truck_factor_coverage
+  literature:
+  - avelino2016
+  fix:
+    pattern: knowledge_transfer
+    template: 'Spread the knowledge of {{ name | default("the module") }}: pair programming, reviews by a second
+      person and small changes by further team members.'
+  explain:
+    one_liner: If one person drops out, nobody knows this module any more.
+    why_important: Key-developer count ("truck factor" after Avelino et al. 2016) (greedy, until more than 50% of the files are orphaned).
+- id: KNO-003
+  module: be-15
+  title_template: 'Team–architecture misalignment: {{ a_name | default("module") }} and {{ b_name | default("module") }} are coupled,
+    the teams are separate'
+  summary_template: '{% if a_authors is defined %}{% if dependencies is not none %}{{ dependencies }} code dependencies
+    connect the modules{% else %}The modules are often changed together{% endif %}, but separate groups of people work
+    on them ({{ a_authors }} and {{ b_authors }} authors). Only {{ coverage | pct(0) }} of the necessary
+    coordination pairs worked on the same module within {{ days }} days (proxy). {% endif %}Coupled modules that
+    separate groups of people work on need a lot of coordination.'
+  dimension: knowledge
+  category: knowledge
+  default_severity: low
+  severity_rules:
+  - { when: "coverage is defined and coverage == 0 and dependencies is not none and dependencies >= 10", severity: medium }
+  confidence: 0.7
+  thresholds_ref: grading/knowledge.yaml#conway_gap_coverage
+  literature:
+  - cataldo2008
+  - conway1968
+  fix:
+    pattern: align_teams
+    template: 'Bring the teams of {{ a_name | default("both modules") }} and {{ b_name | default("") }} together
+      (shared reviews, a clear interface contract) or reduce the coupling between the modules.'
+  explain:
+    one_liner: Coupled modules that separate groups of people work on need a lot of coordination.
+    why_important: Socio-technical congruence after Cataldo et al. 2008; actual coordination is only a proxy here,
+      derived from close-in-time changes to the same module.
+- id: KNO-004
+  module: be-15
+  title_template: 'Fragmented ownership: {{ name | default("the file") }} has many occasional authors'
+  summary_template: '{% if minor is defined %}{{ path }}: {{ minor }} of {{ contributors }} authors each contributed less
+    than 5% of the changes, with {{ revisions }} changes in the last {{ days }} days. {% endif %}Many occasional
+    authors on the same file go along with more defects.'
+  dimension: knowledge
+  category: knowledge
+  default_severity: low
+  severity_rules:
+  - { when: "minor is defined and minor >= 8", severity: medium }
+  confidence: 0.8
+  thresholds_ref: grading/knowledge.yaml#many_cooks_min_minor_authors
+  literature:
+  - bird2011
+  fix:
+    pattern: assign_owner
+    template: 'Define a responsible person (CODEOWNERS) for {{ name | default("the file") }} who reviews the
+      changes.'
+  explain:
+    one_liner: Many occasional authors on the same file go along with more defects.
+    why_important: Bird et al. 2011 found more defects in components with many minor authors (below a 5% share).

@@ -1,0 +1,18 @@
+{
+  "name": "@reposcope/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single source of colours, fonts and sizes for web, PowerPoint, report and VS Code (Abschnitt 17.5).",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind-theme.css": "./dist/tailwind-theme.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./pptx-theme.json": "./dist/pptx-theme.json",
+    "./vscode.json": "./dist/vscode.json"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check-contrast.mjs"
+  }
+}

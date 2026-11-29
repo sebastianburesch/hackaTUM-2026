@@ -1,0 +1,1 @@
+{"layers":[{"file_count":1,"layer":"presentation","modules":["module:owners"],"violations_out":0},{"file_count":1,"layer":"application","modules":["module:owners"],"violations_out":0},{"file_count":0,"layer":"persistence","modules":[],"violations_out":0},{"file_count":0,"layer":"domain","modules":[],"violations_out":0}],"violation_finding_fingerprints":[]}

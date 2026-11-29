@@ -1,0 +1,1 @@
+{"profiles":[{"buckets":[{"code_lines":34,"label":"1-10","lower":1.0,"share":1.0,"upper":10.0},{"code_lines":0,"label":"11-20","lower":11.0,"share":0.0,"upper":20.0},{"code_lines":0,"label":"21-50","lower":21.0,"share":0.0,"upper":50.0},{"code_lines":0,"label":">50","lower":51.0,"share":0.0,"upper":null}],"entity_id":"repo:","is_surrogate":false,"metric_id":"ccn"}]}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="{{ p.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ p.product }}">
+<title>{{ p.title }} – {{ p.subject }}</title>
+<style>
+{{ theme_css }}
+{{ css }}
+</style>
+</head>
+<body>
+<div class="page">
+<main class="summary">
+  <header class="head">
+    <span class="score {{ p.score_class }}" title="{{ t('score') }}">{{ p.score }}<small>/ 100</small></span>
+    <div class="who">
+      <div class="brand">{{ p.product }} · {{ p.title }}</div>
+      <h1>{{ p.subject }}</h1>
+      <div class="muted">
+        {{ t('commit') }}
+        {% for c in p.commits %}{% if p.commit_link and loop.length == 1 %}<a href="{{ p.commit_link }}"><code>{{ c.short }}</code></a>{% else %}<code title="{{ c.sha }}">{{ c.key ~ ' ' if c.key and loop.length > 1 }}{{ c.short }}</code>{% endif %}{{ ', ' if not loop.last }}{% endfor %}
+        · {{ t('date') }} {{ p.date }} · {{ t('score') }} {{ p.score }} / 100
+      </div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="col">
+      <div class="card">
+        <div class="overline">{{ t('summary') }}</div>
+        <p class="verdict">{{ p.verdict }}</p>
+        <p class="muted">{{ p.summary }}</p>
+      </div>
+      <div class="card">
+        <h2>{{ t('dimensions') }}</h2>
+        {% for d in p.dimensions %}
+        <div class="dim">
+          <span>{{ d.label }}{% if d.not_iso %} <span class="badge">{{ t('not_iso') }}</span>{% endif %}</span>
+          <span class="bar {{ d.tone }}"><span style="width: {{ d.width }}%"></span></span>
+          <span class="num score-{{ d.tone }}">{{ d.score }}</span>
+          {% if d.trend != '–' %}<span class="trend">{{ d.trend }}</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="col">
+      <div class="card">
+      <h2>{{ t('actions') }}</h2>
+      {% if p.actions %}
+      <ol class="actions">{% for a in p.actions %}<li><b>{{ a.title }}</b> <span class="badge">{{ a.findings }}</span> <span class="badge">{{ t('effort') }} {{ a.effort }}</span><div class="small muted">{{ a.description }}</div></li>{% endfor %}</ol>
+      {% else %}<p class="muted">{{ t('no_actions') }}</p>{% endif %}
+      </div>
+      <div class="card">
+      <h2>{{ t('top') }}</h2>
+      {% if p.top %}
+      {% set top = p.top[:3] %}
+      {% set show_impact = top | rejectattr('impact', 'equalto', '–') | list | length > 0 %}
+      {% set show_effort = top | rejectattr('effort', 'equalto', '–') | list | length > 0 %}
+      <table>
+        <thead><tr><th>{{ t('rank') }}</th><th>{{ t('finding') }}</th>{% if show_impact %}<th>{{ t('impact') }}</th>{% endif %}{% if show_effort %}<th>{{ t('effort') }}</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for f in top %}
+          <tr>
+            <td class="num">{{ f.rank }}</td>
+            <td>{% if f.link %}<a href="{{ f.link }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}
+              {% if f.candidate %}<span class="badge">{{ t('candidate') }}</span>{% endif %}
+              <div class="small muted">{{ f.rule }} · {{ f.dimension }} · {{ f.location }}</div></td>
+            {% if show_impact %}<td class="num">{{ f.impact }}</td>{% endif %}
+            {% if show_effort %}<td class="num">{{ f.effort }}</td>{% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<p class="muted">{{ t('no_findings') }}</p>{% endif %}
+      </div>
+    </section>
+    <section class="col">
+      <div class="card">
+        <h2>{{ t('map') }}</h2>
+        {% if p.map %}<img class="map" src="{{ p.map }}" alt="{{ t('map') }}">{% else %}<p class="muted">{{ t('map_missing') }}</p>{% endif %}
+        <p class="small muted" style="margin-top: 1.5mm">{{ p.architecture }}</p>
+      </div>
+      <div class="card">
+        <h2>{{ t('drift') }}</h2>
+        {% if p.drift %}<p>{{ p.drift }}</p>{% else %}<p class="muted">{{ t('drift_missing') }}</p>{% endif %}
+      </div>
+    </section>
+  </div>
+  <footer class="foot">
+    <div><b>{{ t('method') }}:</b> {{ p.footer.promise }}</div>
+    <div><b>{{ t('commit') }}:</b> {% for c in p.commits %}<code>{{ c.sha }}</code>{{ ', ' if not loop.last }}{% endfor %}</div>
+    <div><b>{{ t('tools') }}:</b> {{ p.footer.tools }}</div>
+    <div><b>{{ t('data') }}:</b> {{ p.footer.data }}</div>
+    <div><b>{{ t('ai_cost') }}:</b> {{ p.footer.ai }}</div>
+    <div><b>{{ t('coverage') }}:</b> {{ p.footer.coverage }}</div>
+    <div>{{ p.footer.generated }}</div>
+  </footer>
+</main>
+{% if appendix %}
+<div class="appendix">
+  <h1>{{ t('appendix') }}</h1>
+  {% if p.fix_first %}
+  <section class="card">
+    <h2>{{ t('fix_first') }}</h2>
+    <table>
+      <thead><tr><th>{{ t('rank') }}</th><th>{{ t('finding') }}</th><th>{{ t('rule') }}</th><th>{{ t('dimension') }}</th><th>{{ t('severity') }}</th><th class="num">{{ t('bundled') }}</th><th class="num">Prio</th></tr></thead>
+      <tbody>
+      {% for f in p.fix_first %}
+        <tr><td class="num">{{ f.rank }}</td><td>{% if f.link %}<a href="{{ f.link }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</td><td>{{ f.rule }}</td><td>{{ f.dimension }}</td><td class="sev-{{ f.severity }}">{{ f.severity }}</td><td class="num">{{ f.bundled }}</td><td class="num">{{ f.priority }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+  <section class="card">
+    <h2>{{ t('security') }}</h2>
+    {% if p.vulns %}
+    <table>
+      <thead><tr><th>{{ t('package') }}</th><th>{{ t('vuln_id') }}</th><th>{{ t('severity') }}</th><th>{{ t('reach') }}</th><th>{{ t('fixed_in') }}</th></tr></thead>
+      <tbody>
+      {% for v in p.vulns %}
+        <tr><td>{{ v.package }}</td><td>{{ v.id }}</td><td class="sev-{{ v.severity }}">{{ v.severity }}</td><td>{{ v.reach }}</td><td>{{ v.fixed }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">{{ t('no_vulns') }}</p>{% endif %}
+    {% for n in p.security_notes %}<p class="small muted">{{ n }}</p>{% endfor %}
+  </section>
+</div>
+{% endif %}
+</div>
+</body>
+</html>

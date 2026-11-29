@@ -1,0 +1,59 @@
+# Metric catalog of BE-27 (Abschnitt 13.6). Owned by BE-27.
+- id: system.pair_coupling
+  module: be-27
+  name: Coupling per repository pair
+  one_liner: "How many connections run from one repository to another?"
+  definition: "Sum of the individual pieces of evidence of all connection kinds (HTTP, library, messaging, proto,
+    infrastructure, shared changes) from repository A to repository B; entity repo:<a>-><b>."
+  unit: count
+  direction: lower_is_better
+  levels: [system]
+  source: heuristic:be-27
+- id: system.dependents
+  module: be-27
+  name: Dependent repositories
+  one_liner: "How many other repositories depend on this repository?"
+  definition: "Number of repositories with at least one connection (without shared changes) to this repository –
+    high values mark central repositories."
+  unit: count
+  direction: neutral
+  levels: [repo]
+  source: heuristic:be-27
+- id: system.dependencies
+  module: be-27
+  name: Used repositories
+  one_liner: "How many other repositories does this repository depend on?"
+  definition: "Number of repositories to which this repository has at least one connection (without shared changes)."
+  unit: count
+  direction: neutral
+  levels: [repo]
+  source: heuristic:be-27
+- id: system.broken_contracts
+  module: be-27
+  name: Broken contracts across repositories
+  one_liner: "How many calls hit no endpoint in the target repository?"
+  definition: "Cross-repository HTTP calls without a matching endpoint in the repository with the longest common
+    route prefix."
+  unit: count
+  direction: lower_is_better
+  levels: [repo, system]
+  source: heuristic:be-27
+- id: system.orphan_endpoints
+  module: be-27
+  name: Orphaned endpoints in the system
+  one_liner: "How many endpoints does nobody in the whole system call?"
+  definition: "Endpoints without a caller from any repository; null when no client calls were recognized in the
+    system."
+  unit: count
+  direction: lower_is_better
+  levels: [repo, system]
+  source: heuristic:be-27
+- id: system.connections
+  module: be-27
+  name: Connections in the system
+  one_liner: "How many individual pieces of evidence connect the repositories?"
+  definition: "Sum of the individual pieces of evidence of all connections of the system graph."
+  unit: count
+  direction: neutral
+  levels: [system]
+  source: heuristic:be-27
