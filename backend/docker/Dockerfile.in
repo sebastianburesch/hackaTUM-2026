@@ -40,6 +40,8 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/ ./
 RUN uv sync --frozen --no-dev
+# Design tokens: the exports (PPTX, PDF/HTML report) take colours, fonts and sizes from the same source as the UI.
+COPY packages/design-tokens/tokens.json /app/design-tokens/tokens.json
 
 # Tool registry helper and the backbone tool (git). Git hardening is written once at build time so the worker can
 # run with a read-only root filesystem; volumes are created with the right owner (UID 10001).

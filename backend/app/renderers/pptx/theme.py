@@ -58,7 +58,9 @@ class DeckTheme:
 
     def score_token(self, score: float | None, background: bool = False) -> str:
         """Colour token of a 0–100 score: good (≥ 70), fair (≥ 50), poor (same bands as the UI)."""
+        if background:
+            # Like the score badges of the UI: neutral card surface, the band is carried by the text colour.
+            return "surface-subtle"
         if score is None:
             return "drift-neutral"
-        base = "grade-a" if score >= 70 else "grade-c" if score >= 50 else "grade-e"
-        return f"{base}-bg" if background else base
+        return "grade-a" if score >= 70 else "grade-c" if score >= 50 else "grade-e"

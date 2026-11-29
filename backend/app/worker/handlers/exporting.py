@@ -4,6 +4,9 @@ it with theme and images to the module's renderer, store the file in the CAS. Re
 
 import json
 from pathlib import Path
+from typing import Any
+
+import structlog
 
 from app.contracts.artifacts import Key
 from app.contracts.plugins import RenderAssets, Renderer
@@ -13,11 +16,36 @@ from app.domain.models.visual import ImageSet
 from app.ports.metadata import JobRecord
 from app.worker.context import HandlerEnv, HandlerResult, PermanentJobError
 
-THEME_FILE = Path(__file__).resolve().parents[4] / "packages" / "design-tokens" / "dist" / "pptx-theme.json"
+log = structlog.get_logger("export")
+
+_BACKEND = Path(__file__).resolve().parents[3]
+TOKEN_FILES = (
+    _BACKEND.parent / "packages" / "design-tokens" / "tokens.json",  # local checkout
+    Path("/app/design-tokens/tokens.json"),  # container image (COPY in backend/docker/Dockerfile.in)
+)
+
+
+def theme_from_tokens(tokens: dict[str, Any]) -> dict[str, object]:
+    """Same mapping as ``packages/design-tokens/build.mjs`` writes to ``dist/pptx-theme.json``: light colours as
+    opaque ``#RRGGBB``, the UI font and the text sizes in px."""
+    light: dict[str, str] = tokens["color"]["light"]
+    return {
+        "colors": {k: v[:7].upper() for k, v in sorted(light.items())},
+        "fonts": {"sans": "Inter", "mono": "Consolas"},
+        "sizes": {
+            k: float(str(t["size"]).removesuffix("rem")) * 16 for k, t in tokens["font"]["text"].items()
+        },
+    }
 
 
 def load_theme() -> dict[str, object]:
-    return dict(json.loads(THEME_FILE.read_text(encoding="utf-8"))) if THEME_FILE.exists() else {}
+    """The design tokens of the UI for the exports. Without them every export falls back to unstyled defaults,
+    so a missing token file is an error in the logs (the export still renders)."""
+    for path in TOKEN_FILES:
+        if path.exists():
+            return theme_from_tokens(json.loads(path.read_text(encoding="utf-8")))
+    log.error("design_tokens_missing", searched=[str(p) for p in TOKEN_FILES])
+    return {}
 
 
 def comparison_of(job: JobRecord, env: HandlerEnv) -> Comparison:

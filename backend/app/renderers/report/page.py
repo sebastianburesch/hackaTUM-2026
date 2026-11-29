@@ -41,6 +41,14 @@ def _date(value: datetime | None) -> str:
     return "–" if value is None else value.strftime("%Y-%m-%d")
 
 
+def _tools(versions: Mapping[str, str], shown: int = 6) -> str:
+    """Tool versions for the one-page footer: the analysis tools first (language plugins last), then "+ N more" –
+    the full list would push the rest of the footer off the page."""
+    items = sorted(versions.items(), key=lambda kv: (kv[0].startswith("plugin:"), kv[0]))
+    text = ", ".join(f"{k} {v}" for k, v in items[:shown])
+    return f"{text} + {len(items) - shown} more" if len(items) > shown else text or "–"
+
+
 def _score_class(score: float | None) -> str:
     """Colour band of a 0–100 score (same thresholds as the UI)."""
     if score is None:
@@ -171,6 +179,7 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
             "not_iso": not d.dimension.is_iso25010,
             "score": t.score(d.score),
             "width": round(d.score, 1) if d.score is not None else 0,
+            "tone": _score_class(d.score).removeprefix("score-"),
             "trend": _trend(t, d.trend),
         }
         for d in report.dimensions
@@ -244,7 +253,7 @@ def report_page(report: Report, ctx: ReportContext, images: Mapping[str, bytes],
         "drift": _drift(t, ctx.overview),
         "actions": actions,
         "footer": {
-            "tools": ", ".join(f"{k} {v}" for k, v in sorted(meta.tool_versions.items())) or "–",
+            "tools": _tools(meta.tool_versions),
             "data": ", ".join(f"{s.source} {_date(s.fetched_at)}" for s in meta.data_snapshots)
             or t("no_snapshots"),
             "ai": t("ai_value", calls=llm.calls, cost=t.number(llm.cost_eur, 2), provider=llm.provider or "–")

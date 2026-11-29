@@ -41,6 +41,8 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/ ./
 RUN uv sync --frozen --no-dev
+# Design tokens: the exports (PPTX, PDF/HTML report) take colours, fonts and sizes from the same source as the UI.
+COPY packages/design-tokens/tokens.json /app/design-tokens/tokens.json
 
 # Tool registry helper and the backbone tool (git). Git hardening is written once at build time so the worker can
 # run with a read-only root filesystem; volumes are created with the right owner (UID 10001).
@@ -48,7 +50,7 @@ COPY backend/docker/register-tool.py /usr/local/bin/register-tool
 RUN chmod 0755 /usr/local/bin/register-tool \
  && register-tool git /usr/bin/git "$(git --version | cut -d' ' -f3)" \
  && python -c "from pathlib import Path; from app.adapters.git.hardening import install_hardening; install_hardening(Path('/opt/reposcope'))" \
- && mkdir -p /data/artifacts /data/repo-cache/parse-cache /data/workspaces \
+ && mkdir -p /data/artifacts /data/repo-cache /data/workspaces \
  && chown -R 10001:10001 /data
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -579,14 +581,16 @@ RUN apt-get update \
 #
 # WeasyPrint is the declared, hash-locked `pdf` extra of backend/pyproject.toml (uv.lock: weasyprint 70.0). It is a
 # Python library (no ToolRunner binary, hence no register-tool); it needs Pango/HarfBuzz from Debian bookworm, pinned
-# to the bookworm versions (verified against sources.debian.org, 2026-11-28). DejaVu provides the fallback fonts.
+# to the bookworm versions (verified against sources.debian.org, 2026-11-28). Inter is the UI font of the frontend
+# (design tokens), so the PDF report looks like the app; DejaVu provides the fallback fonts.
 # The sync keeps the `analysis` extra of be-03 (uv sync is exact: listing only `pdf` would remove it).
 ARG PANGO_VERSION=1.50.12+ds-1
 ARG FONTS_DEJAVU_VERSION=2.37-6
+ARG FONTS_INTER_VERSION=4.0~beta7+ds-1
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       "libpango-1.0-0=${PANGO_VERSION}" "libpangoft2-1.0-0=${PANGO_VERSION}" \
-      "fonts-dejavu-core=${FONTS_DEJAVU_VERSION}" \
+      "fonts-dejavu-core=${FONTS_DEJAVU_VERSION}" "fonts-inter=${FONTS_INTER_VERSION}" \
  && rm -rf /var/lib/apt/lists/* \
  && uv sync --frozen --no-dev --extra analysis --extra pdf \
  && python -c "import weasyprint; print('weasyprint', weasyprint.__version__)"

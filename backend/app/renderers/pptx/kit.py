@@ -107,10 +107,12 @@ class Deck:
             frame.text = clip(title, TITLE_LIMIT)
             for paragraph in frame.paragraphs:
                 self._style(paragraph, "hero" if layout == "Title" else "title", color="brand-900", bold=True)
-            if layout != "Title":
-                for paragraph in frame.paragraphs:
-                    for run in paragraph.runs:
-                        run.font.size = self._pt(self.theme.size("title"))
+            size = (
+                self.theme.size("title") if layout != "Title" else _hero_size(self.theme.size("hero"), title)
+            )
+            for paragraph in frame.paragraphs:
+                for run in paragraph.runs:
+                    run.font.size = self._pt(size)
         slide.notes_slide.notes_text_frame.text = notes.strip()
         return slide
 
@@ -225,7 +227,11 @@ class Deck:
         for row in table.rows:
             row.height = row_height
         for col, label in enumerate(header):
-            self._cell(table.cell(0, col), Cell(label, fill="brand-900", color="surface", bold=True), role)
+            self._cell(
+                table.cell(0, col),
+                Cell(label, fill="surface-subtle", color="text-secondary", bold=True),
+                role,
+            )
         for r, cells in enumerate(rows, start=1):
             for col, cell in enumerate(cells):
                 fill = cell.fill or ("surface-subtle" if r % 2 == 0 else "surface")
@@ -414,3 +420,10 @@ class Deck:
     def _pt(value: float) -> Any:
 
         return pptx_module("pptx.util").Pt(value)
+
+
+def _hero_size(hero: float, title: str) -> float:
+    """Title-slide size: the full hero size for short names, scaled down for long ones (e.g. ``owner/repository``)
+    so the name stays on one or two lines and never runs into the subtitle; at least 40 pt."""
+    length = len(title.strip())
+    return hero if length <= 18 else max(40.0, round(hero * 18 / length, 1))
