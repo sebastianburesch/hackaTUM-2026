@@ -1,20 +1,30 @@
 /**
- * Erosion forensics (CCR-0142): for cycles, layer violations and API bypasses – when they first appeared, how they grew
- * and how often bug fixes had to change code on both sides since, compared with before and with comparable files.
- * The headline sentence on top; the ranking below; one object opens as detail (`?object=<fingerprint>`).
+ * Erosion (CCR-0142): places where the architecture broke – cycles, layer violations, internal-code shortcuts.
+ *
+ * First glance: four numbers, the most noticeable erosion already opened. Left: every erosion as a card (when it
+ * appeared, how many bug fixes had to work across it, a mini life line). Right: the selected erosion in plain language
+ * – three facts, its life line, where it broke, and what the numbers do and do not say. Selection lives in the URL
+ * (`?object=<fingerprint>`).
  */
-import { ArrowRight, Info, X } from "lucide-react";
+import { ArrowLeftRight, ChevronRight, Info, Layers, Repeat, Unlock } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAnalysisCtx } from "../../app/analysis-context";
 import { cn } from "../../lib/cn";
 import { formatDate, formatNumber } from "../../lib/format";
 import { useDrawerState, useUrlState } from "../../lib/url-state";
-import { Badge, Button, Card, CardHeader, EmptyState, ErrorState, LoadingState, PageHeader, ui } from "../../ui";
+import { Badge, Button, Card, EmptyState, ErrorState, LoadingState, PageHeader } from "../../ui";
 import { birthOf, claimVars, nodeLabel, useErosionObject, useErosionReport, type ErosionObject } from "./api";
-import { Certificate, CommitLink, PrBadge } from "./Certificate";
+import { CommitLink, PrBadge } from "./Certificate";
+import { LifeLine } from "./LifeLine";
+import { EVIDENCE, factsOf, reasonOf, sideNames, timelineOf, type Evidence } from "./story";
 
-const LEVEL_TONE = { strong: "danger", moderate: "warning", descriptive: "neutral", unknown: "outline" } as const;
+const EVIDENCE_TONE: Record<Evidence, "danger" | "warning" | "neutral" | "outline"> = { clear: "danger", hint: "warning", numbers: "neutral", unclear: "outline" };
+const KIND_ICON = { module_cycle: Repeat, file_cycle: Repeat, layer_violation: Layers, api_bypass: Unlock } as const;
+
+const names = (obj: ErosionObject) => obj.nodes.map(nodeLabel).join(" ⇄ ");
+const factor = (value: number) => formatNumber(value, 1);
 
 export default function ErosionPage() {
   const { t } = useTranslation("erosion");
@@ -24,106 +34,125 @@ export default function ErosionPage() {
 
   if (isLoading) return <LoadingState rows={4} />;
   if (error || !data) return <ErrorState error={error} onRetry={() => void refetch()} />;
-  const headline = data.objects.find((o) => o.fingerprint === data.headline);
+  const selected = object ?? data.objects[0]?.fingerprint ?? null;
 
   return (
     <div className="space-y-4">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      {data.mirrorMissing ? <Note text={t("mirrorMissing")} /> : null}
+      {data.mirrorMissing ? <Note>{t("mirrorMissing")}</Note> : null}
       {!data.objects.length ? (
         <EmptyState body={t("empty")} />
       ) : (
         <>
-          <Card>
-            <p className="text-overline uppercase text-fg-secondary">{t("headline")}</p>
-            {headline ? (
-              <button type="button" onClick={() => setUrl({ object: headline.fingerprint })} className="mt-2 block text-left text-h3 text-fg hover:underline">
-                {t(`claim.${headline.claim}`, claimVars(headline, t(`kind.${headline.kind}`)))}
-              </button>
-            ) : (
-              <p className="mt-2 text-body text-fg-secondary">{t("noHeadline")}</p>
-            )}
-            <p className="mt-3 text-caption text-fg-secondary">{t("method")}</p>
-          </Card>
-          <Ranking objects={data.objects} selected={object} onSelect={(fp) => setUrl({ object: fp === object ? null : fp })} />
-          {data.skipped ? <p className="text-caption text-fg-secondary">{t("skipped", { count: data.skipped })}</p> : null}
+          <Summary objects={data.objects} skipped={data.skipped ?? 0} />
+          <div className="grid items-start gap-4 xl:grid-cols-[minmax(20rem,26rem)_1fr]">
+            <section aria-label={t("list")} className="space-y-2">
+              <h2 className="text-overline uppercase text-fg-secondary">{t("list")}</h2>
+              {data.objects.map((o) => (
+                <ErosionCard key={o.fingerprint} obj={o} headDate={ctx.analysis.commitDate} active={o.fingerprint === selected} onSelect={() => setUrl({ object: o.fingerprint }, { replace: true })} />
+              ))}
+              {data.skipped ? <p className="px-1 text-caption text-fg-secondary">{t("skipped", { count: data.skipped })}</p> : null}
+            </section>
+            {selected ? <Detail fingerprint={selected} report={data.objects} headDate={ctx.analysis.commitDate} /> : null}
+          </div>
         </>
       )}
-      {object ? <Detail fingerprint={object} report={data.objects} onClose={() => setUrl({ object: null })} /> : null}
+      <p className="text-caption text-fg-secondary">{t("method")}</p>
     </div>
   );
 }
 
-function Note({ text }: { text: string }) {
+function Note({ children }: { children: ReactNode }) {
   return (
     <p className="flex items-start gap-2 rounded-md border border-border bg-surface-subtle p-3 text-small text-fg-secondary">
       <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-      {text}
+      {children}
     </p>
   );
 }
 
-function factor(value: number | null | undefined): string {
-  return value === null || value === undefined ? "–" : `${formatNumber(value, 1)}×`;
+function Summary({ objects, skipped }: { objects: ErosionObject[]; skipped: number }) {
+  const { t } = useTranslation("erosion");
+  const born = objects.flatMap((o) => {
+    const commit = birthOf(o)?.commit;
+    return commit ? [{ o, date: commit.date }] : [];
+  });
+  const oldest = born.sort((a, b) => a.date.localeCompare(b.date))[0];
+  const fixes = objects.reduce((sum, o) => sum + (o.cost?.boundaryFixesAfter ?? 0), 0);
+  const notable = objects.filter((o) => o.claim === "strong" || o.claim === "moderate").length;
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <Kpi label={t("summary.found")} value={formatNumber(objects.length + skipped)} hint={skipped ? t("summary.foundHint", { count: skipped }) : undefined} />
+      <Kpi label={t("summary.oldest")} value={oldest ? formatDate(oldest.date) : "–"} hint={oldest ? t("summary.oldestHint", { names: names(oldest.o) }) : undefined} />
+      <Kpi label={t("summary.fixes")} value={formatNumber(fixes)} hint={t("summary.fixesHint")} />
+      <Kpi label={t("summary.notable")} value={formatNumber(notable)} hint={t("summary.notableHint")} tone={notable ? "text-danger-text" : undefined} />
+    </div>
+  );
 }
 
-function Ranking({ objects, selected, onSelect }: { objects: ErosionObject[]; selected: string | null; onSelect: (fp: string) => void }) {
-  const { t } = useTranslation("erosion");
+function Kpi({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: string }) {
   return (
-    <Card className="p-0">
-      <ui.Table>
-        <ui.TableHeader>
-          <ui.TableRow>
-            <ui.TableHead>{t("column.kind")}</ui.TableHead>
-            <ui.TableHead>{t("column.nodes")}</ui.TableHead>
-            <ui.TableHead>{t("column.birth")}</ui.TableHead>
-            <ui.TableHead className="text-right">{t("column.fixes")}</ui.TableHead>
-            <ui.TableHead className="text-right">{t("column.rrBefore")}</ui.TableHead>
-            <ui.TableHead className="text-right">{t("column.rrControl")}</ui.TableHead>
-            <ui.TableHead>{t("column.level")}</ui.TableHead>
-          </ui.TableRow>
-        </ui.TableHeader>
-        <ui.TableBody>
-          {objects.map((o) => {
-            const birth = birthOf(o);
-            return (
-              <ui.TableRow
-                key={o.fingerprint}
-                onClick={() => onSelect(o.fingerprint)}
-                aria-selected={selected === o.fingerprint}
-                className={cn("cursor-pointer", selected === o.fingerprint && "bg-surface-subtle")}
-              >
-                <ui.TableCell>{t(`kind.${o.kind}`)}</ui.TableCell>
-                <ui.TableCell className="max-w-64 truncate" title={o.nodes.join(", ")}>
-                  {o.nodes.map(nodeLabel).join(" ⇄ ")}
-                </ui.TableCell>
-                <ui.TableCell>
-                  {birth?.commit ? (
-                    <span className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                      <span className="tabular-nums">{formatDate(birth.commit.date)}</span>
-                      <CommitLink commit={birth.commit} />
-                      {birth.pr ? <PrBadge pr={birth.pr} /> : null}
-                    </span>
-                  ) : (
-                    <span className="text-fg-secondary">{o.claimParams?.date ? t("claim.unknown", { date: formatDate(String(o.claimParams.date)) }) : "–"}</span>
-                  )}
-                </ui.TableCell>
-                <ui.TableCell className="text-right font-semibold tabular-nums">{o.cost ? formatNumber(o.cost.boundaryFixesAfter) : "–"}</ui.TableCell>
-                <ui.TableCell className="text-right tabular-nums">{factor(o.cost?.rrBefore)}</ui.TableCell>
-                <ui.TableCell className="text-right tabular-nums">{factor(o.cost?.rrControl)}</ui.TableCell>
-                <ui.TableCell>
-                  <Badge tone={LEVEL_TONE[o.claim]}>{t(`level.${o.claim}`)}</Badge>
-                </ui.TableCell>
-              </ui.TableRow>
-            );
-          })}
-        </ui.TableBody>
-      </ui.Table>
+    <Card className="p-4">
+      <p className="text-overline uppercase text-fg-secondary">{label}</p>
+      <p className={cn("mt-1 text-kpi tabular-nums text-fg", tone)}>{value}</p>
+      {hint ? (
+        <p className="mt-0.5 truncate text-caption text-fg-secondary" title={hint}>
+          {hint}
+        </p>
+      ) : null}
     </Card>
   );
 }
 
-function Detail({ fingerprint, report, onClose }: { fingerprint: string; report: ErosionObject[]; onClose: () => void }) {
+function ErosionCard({ obj, headDate, active, onSelect }: { obj: ErosionObject; headDate: string | null; active: boolean; onSelect: () => void }) {
+  const { t } = useTranslation("erosion");
+  const facts = factsOf(obj);
+  const timeline = timelineOf(obj, headDate);
+  const Icon = KIND_ICON[obj.kind];
+  const evidence = EVIDENCE[obj.claim];
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={cn(
+        "block w-full rounded-lg border bg-surface p-3 text-left shadow-xs transition-colors hover:bg-surface-subtle",
+        active ? "border-brand-700 ring-2 ring-brand-700/20" : "border-border",
+      )}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5 text-caption text-fg-secondary">
+            <Icon aria-hidden className="size-3.5" />
+            {t(`kind.${obj.kind}`)}
+          </p>
+          <p className="truncate text-small font-semibold text-fg" title={obj.nodes.join(", ")}>
+            {names(obj)}
+          </p>
+        </div>
+        <Badge tone={EVIDENCE_TONE[evidence]}>{t(`evidence.${evidence}`)}</Badge>
+      </div>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-small">
+        {facts.boundaryFixes !== null ? (
+          <span className="font-semibold text-fg">{t("card.fixes", { count: facts.boundaryFixes })}</span>
+        ) : (
+          <span className="text-fg-secondary">{t("card.noNumbers")}</span>
+        )}
+        {facts.rrBefore !== null && facts.rrBefore > 1 ? <span className="text-danger-text">{t("card.factor", { factor: factor(facts.rrBefore) })}</span> : null}
+      </div>
+      <p className="mt-0.5 text-caption text-fg-secondary">
+        {facts.birth ? t("card.since", { date: formatDate(facts.birth.date) }) : facts.sinceAtLeast ? t("card.sinceAtLeast", { date: formatDate(facts.sinceAtLeast) }) : null}
+      </p>
+      {timeline ? (
+        <div className="mt-2">
+          <LifeLine timeline={timeline} size="sm" />
+        </div>
+      ) : null}
+    </button>
+  );
+}
+
+function Detail({ fingerprint, report, headDate }: { fingerprint: string; report: ErosionObject[]; headDate: string | null }) {
   const { t } = useTranslation("erosion");
   const ctx = useAnalysisCtx();
   const drawer = useDrawerState();
@@ -131,114 +160,151 @@ function Detail({ fingerprint, report, onClose }: { fingerprint: string; report:
   const fetched = useErosionObject(ctx.analysisId, inReport ? null : fingerprint);
   const obj = inReport ?? fetched.data;
   if (!obj) return fetched.isLoading ? <LoadingState rows={3} /> : <ErrorState error={fetched.error} />;
+  const facts = factsOf(obj);
+  const timeline = timelineOf(obj, headDate);
+  const evidence = EVIDENCE[obj.claim];
 
   return (
-    <Card>
-      <CardHeader
-        title={`${t(`kind.${obj.kind}`)} · ${obj.nodes.map(nodeLabel).join(" ⇄ ")}`}
-        subtitle={t(`claim.${obj.claim}`, claimVars(obj, t(`kind.${obj.kind}`)))}
-        actions={
-          <div className="flex items-center gap-2">
-            <Button variant="secondary" size="sm" onClick={() => drawer.openFinding(obj.fingerprint)}>
-              {t("detail.openFinding")}
-            </Button>
-            <Button variant="plain" size="icon" onClick={onClose} aria-label={t("detail.close")}>
-              <X aria-hidden />
-            </Button>
-          </div>
-        }
-      />
-      <div className="space-y-5">
-        <div className="grid gap-3 md:grid-cols-2">
-          <Certificate title={t("detail.firstAppeared")} data={obj.lineage ?? obj.currentForm} />
-          {obj.lineage ? (
-            <Certificate title={t("detail.currentShape")} data={obj.currentForm} />
-          ) : (
-            <div className="flex items-center rounded-md border border-dashed border-border p-3 text-small text-fg-secondary">{t("detail.sameShape")}</div>
-          )}
+    <Card className="space-y-5">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <p className="text-caption text-fg-secondary">{t(`kind.${obj.kind}`)}</p>
+          <h2 className="text-h2 text-fg">{names(obj)}</h2>
+          <p className="max-w-3xl text-body text-fg">{t(`claim.${obj.claim}`, claimVars(obj, t(`kindShort.${obj.kind}`)))}</p>
         </div>
+        <Button variant="secondary" size="sm" onClick={() => drawer.openFinding(obj.fingerprint)}>
+          {t("detail.openFinding")}
+          <ChevronRight aria-hidden />
+        </Button>
+      </header>
 
-        {obj.growth.length ? (
-          <section>
-            <h4 className="mb-2 text-overline uppercase text-fg-secondary">{t("detail.growth")}</h4>
-            <ol className="flex flex-wrap items-center gap-2 text-small">
-              {obj.growth.map((g) => (
-                <li key={g.snapshot.sha} className="flex items-center gap-2 rounded-md border border-border px-2 py-1">
-                  <span className="tabular-nums text-fg-secondary">{formatDate(g.snapshot.date)}</span>
-                  <span className="font-semibold">{t("detail.growthStep", { before: g.nodesBefore, after: g.nodesAfter })}</span>
-                  <ArrowRight aria-hidden className="size-3.5 text-fg-secondary" />
+      <div className="grid gap-3 md:grid-cols-3">
+        <Fact label={t("fact.appeared")}>
+          {facts.birth ? (
+            <>
+              <p className="text-h3 tabular-nums text-fg">{formatDate(facts.birth.date)}</p>
+              <p className="flex flex-wrap items-center gap-2 text-caption text-fg-secondary">
+                <CommitLink commit={facts.birth} />
+                {facts.pr ? <PrBadge pr={facts.pr} /> : null}
+              </p>
+              {obj.lineage ? <p className="text-caption text-fg-secondary">{t("fact.appearedFirst")}</p> : null}
+            </>
+          ) : (
+            <p className="text-h3 text-fg-secondary">{facts.sinceAtLeast ? t("card.sinceAtLeast", { date: formatDate(facts.sinceAtLeast) }) : t("fact.unknown")}</p>
+          )}
+        </Fact>
+        <Fact label={t("fact.shape")}>
+          {facts.grew ? (
+            <>
+              <p className="text-h3 text-fg">{t("fact.grew", { from: facts.grew.from, to: facts.grew.to })}</p>
+              <p className="text-caption text-fg-secondary">{t("fact.grewUnit")}</p>
+            </>
+          ) : (
+            <p className="text-h3 text-fg">{t("fact.unchanged")}</p>
+          )}
+        </Fact>
+        <Fact label={t("fact.fixes")}>
+          {facts.boundaryFixes !== null ? (
+            <>
+              <p className="text-h3 tabular-nums text-fg">
+                {formatNumber(facts.boundaryFixes)} <span className="text-small font-normal text-fg-secondary">{t("fact.fixesOf", { count: facts.allFixes ?? 0 })}</span>
+              </p>
+              <p className="text-caption text-fg-secondary">
+                {[facts.rrBefore !== null ? t("fact.vsBefore", { factor: factor(facts.rrBefore) }) : null, facts.rrControl !== null ? t("fact.vsControl", { factor: factor(facts.rrControl) }) : null].filter(Boolean).join(" · ") ||
+                  t("fact.noComparison")}
+              </p>
+            </>
+          ) : (
+            <p className="text-h3 text-fg-secondary">{t("fact.unknown")}</p>
+          )}
+        </Fact>
+      </div>
+
+      <section>
+        <h3 className="mb-2 text-overline uppercase text-fg-secondary">{t("timeline.title")}</h3>
+        {timeline ? <LifeLine timeline={timeline} /> : <p className="text-small text-fg-secondary">{t("timeline.noBirth")}</p>}
+      </section>
+
+      <BreakDiagram obj={obj} />
+
+      <section className="rounded-md border border-border p-3">
+        <h3 className="mb-1.5 flex items-center gap-2 text-overline uppercase text-fg-secondary">
+          {t("detail.evidence")}
+          <Badge tone={EVIDENCE_TONE[evidence]}>{t(`evidence.${evidence}`)}</Badge>
+        </h3>
+        <p className="text-small text-fg">{t(`reason.${reasonOf(obj)}`)}</p>
+      </section>
+
+      {obj.cost ? (
+        <details className="group">
+          <summary className="cursor-pointer text-small font-semibold text-fg">{t("detail.fixes", { count: obj.fixes.length })}</summary>
+          {obj.fixes.length ? (
+            <ul className="mt-2 space-y-1">
+              {obj.fixes.map((f) => (
+                <li key={f.commit.sha} className="flex min-w-0 items-baseline gap-2 text-small">
+                  <CommitLink commit={f.commit} />
+                  <span className="shrink-0 tabular-nums text-caption text-fg-secondary">{formatDate(f.commit.date)}</span>
+                  <span className="truncate text-fg" title={f.commit.subject}>
+                    {f.commit.subject}
+                  </span>
+                  {f.boundary ? <Badge tone="danger">{t("detail.boundary")}</Badge> : null}
                 </li>
               ))}
-            </ol>
-          </section>
-        ) : null}
+            </ul>
+          ) : (
+            <p className="mt-2 text-small text-fg-secondary">{t("detail.noFixes")}</p>
+          )}
+        </details>
+      ) : null}
+    </Card>
+  );
+}
 
-        {obj.cost ? <Rates cost={obj.cost} /> : null}
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="space-y-1 rounded-md border border-border p-3">
+      <p className="text-overline uppercase text-fg-secondary">{label}</p>
+      {children}
+    </div>
+  );
+}
 
-        <section>
-          <h4 className="mb-2 text-overline uppercase text-fg-secondary">{t("detail.sides")}</h4>
-          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-            {obj.sides.map((side, i) => (
-              <ul key={i} className="rounded-md border border-border p-2 font-mono text-caption text-fg-secondary">
-                {side.map((p) => (
+/** The sides of the break as boxes joined by the break, with the number of bug fixes that had to change both. */
+function BreakDiagram({ obj }: { obj: ErosionObject }) {
+  const { t } = useTranslation("erosion");
+  if (!obj.sides.length) return null;
+  const labels = sideNames(obj);
+  const crossing = obj.cost?.boundaryFixesAfter ?? null;
+  return (
+    <section>
+      <h3 className="mb-2 text-overline uppercase text-fg-secondary">{t("break.title")}</h3>
+      <div className="flex flex-wrap items-stretch gap-2">
+        {obj.sides.map((paths, i) => (
+          <div key={i} className="contents">
+            {i > 0 ? (
+              <div className="flex min-w-16 flex-col items-center justify-center px-1 text-danger-text">
+                <ArrowLeftRight aria-hidden className="size-5" />
+              </div>
+            ) : null}
+            <details className="min-w-40 flex-1 rounded-md border-2 border-border bg-surface-subtle p-3">
+              <summary className="cursor-pointer list-none">
+                <span className="block truncate text-small font-semibold text-fg">{labels[i] === "source" || labels[i] === "target" ? t(`break.${labels[i]}`) : labels[i]}</span>
+                <span className="text-caption text-fg-secondary">{t("break.files", { count: paths.length })}</span>
+              </summary>
+              <ul className="mt-2 space-y-0.5 font-mono text-caption text-fg-secondary">
+                {paths.map((p) => (
                   <li key={p} className="truncate" title={p}>
                     {p}
                   </li>
                 ))}
               </ul>
-            ))}
-          </div>
-        </section>
-
-        {obj.cost ? (
-          <section>
-            <h4 className="mb-2 text-overline uppercase text-fg-secondary">{t("detail.fixes")}</h4>
-            {obj.fixes.length ? (
-              <ul className="space-y-1">
-                {obj.fixes.map((f) => (
-                  <li key={f.commit.sha} className="flex min-w-0 items-baseline gap-2 text-small">
-                    <CommitLink commit={f.commit} />
-                    <span className="shrink-0 tabular-nums text-caption text-fg-secondary">{formatDate(f.commit.date)}</span>
-                    <span className="truncate text-fg" title={f.commit.subject}>
-                      {f.commit.subject}
-                    </span>
-                    {f.boundary ? <Badge tone="warning">{t("detail.boundary")}</Badge> : null}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-small text-fg-secondary">{t("detail.noFixes")}</p>
-            )}
-          </section>
-        ) : null}
-      </div>
-    </Card>
-  );
-}
-
-/** Before · since birth · comparable files as three bars on one scale (exposure in the tooltip). */
-function Rates({ cost }: { cost: NonNullable<ErosionObject["cost"]> }) {
-  const { t } = useTranslation("erosion");
-  const rows = [
-    { key: "before", value: cost.rateBefore, exposure: cost.exposureBefore, bar: "bg-chart-prev" },
-    { key: "after", value: cost.rateAfter, exposure: cost.exposureAfter, bar: "bg-brand-700" },
-    { key: "control", value: cost.rateControl, exposure: null, bar: "bg-chart-2" },
-  ];
-  const max = Math.max(...rows.map((r) => r.value ?? 0), 0.0001);
-  return (
-    <section>
-      <h4 className="mb-2 text-overline uppercase text-fg-secondary">{t("detail.rates")}</h4>
-      <div className="space-y-1.5">
-        {rows.map((r) => (
-          <div key={r.key} className="grid grid-cols-[9rem_1fr_4rem] items-center gap-3 text-small" title={r.exposure === null ? undefined : t("detail.exposure", { months: formatNumber(r.exposure, 1) })}>
-            <span className="text-fg-secondary">{t(`detail.${r.key}`)}</span>
-            <span className="h-2.5 rounded-full bg-track">
-              {r.value !== null && r.value !== undefined ? <span className={cn("block h-full rounded-full", r.bar)} style={{ width: `${Math.max(2, (r.value / max) * 100)}%` }} /> : null}
-            </span>
-            <span className="text-right tabular-nums">{r.value === null || r.value === undefined ? t("detail.notAvailable") : formatNumber(r.value, 2)}</span>
+            </details>
           </div>
         ))}
       </div>
+      {crossing !== null ? (
+        <p className={cn("mt-2 text-center text-small", crossing ? "font-semibold text-danger-text" : "text-fg-secondary")}>{t("break.crossing", { count: crossing })}</p>
+      ) : null}
     </section>
   );
 }
