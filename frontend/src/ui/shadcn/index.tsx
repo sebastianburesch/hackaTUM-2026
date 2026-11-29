@@ -17,15 +17,15 @@ import { cn } from "../../lib/cn";
 
 // --- Button ------------------------------------------------------------------------------------------------
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none",
   {
     variants: {
       variant: {
-        default: "bg-brand-700 text-white hover:bg-brand-900",
-        primary: "bg-accent-400 text-brand-900 hover:bg-accent-500",
-        brand: "bg-brand-700 text-white hover:bg-brand-900",
-        secondary: "border border-border bg-surface text-fg hover:bg-surface-subtle",
-        outline: "border border-border bg-transparent text-fg hover:bg-surface-subtle",
+        default: "bg-brand-700 text-brand-50 shadow-xs hover:bg-brand-700/90",
+        primary: "bg-brand-700 text-brand-50 shadow-xs hover:bg-brand-700/90",
+        brand: "bg-brand-700 text-brand-50 shadow-xs hover:bg-brand-700/90",
+        secondary: "border border-border bg-surface text-fg shadow-xs hover:bg-surface-subtle",
+        outline: "border border-border bg-transparent text-fg shadow-xs hover:bg-surface-subtle",
         ghost: "text-fg hover:bg-surface-subtle",
         link: "h-auto px-0 text-link underline-offset-2 hover:underline",
       },
@@ -61,17 +61,17 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
 
 // --- Badge -------------------------------------------------------------------------------------------------
 export const badgeVariants = cva(
-  "inline-flex h-6 items-center gap-1 rounded-sm px-2 text-caption font-semibold whitespace-nowrap [&_svg]:size-3.5",
+  "inline-flex h-6 items-center gap-1 rounded-md border px-2 text-caption font-medium whitespace-nowrap [&_svg]:size-3.5",
   {
     variants: {
       tone: {
-        neutral: "bg-chip text-fg",
-        focus: "bg-accent-400 text-brand-900",
-        info: "bg-info-bg text-info-text",
-        success: "bg-success-bg text-success-text",
-        warning: "bg-warning-bg text-warning-text",
-        danger: "bg-danger-bg text-danger-text",
-        outline: "border border-border text-fg",
+        neutral: "border-transparent bg-chip text-fg",
+        focus: "border-transparent bg-brand-700 text-brand-50",
+        info: "border-border bg-transparent text-fg",
+        success: "border-border bg-transparent text-fg",
+        warning: "border-border bg-transparent text-fg",
+        danger: "border-border bg-transparent text-danger-text",
+        outline: "border-border bg-transparent text-fg",
       },
     },
     defaultVariants: { tone: "neutral" },
@@ -90,7 +90,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-sm px-3 text-small whitespace-nowrap text-fg-secondary transition-colors hover:text-fg data-[state=active]:bg-track-active data-[state=active]:font-semibold data-[state=active]:text-fg data-[state=active]:shadow-sm [&_svg]:size-4",
+        "inline-flex h-8 items-center gap-1.5 rounded-sm px-3 text-small whitespace-nowrap text-fg-secondary transition-colors hover:text-fg data-[state=active]:bg-track-active data-[state=active]:font-medium data-[state=active]:text-fg data-[state=active]:shadow-xs [&_svg]:size-4",
         className,
       )}
       {...props}
@@ -112,7 +112,7 @@ export function Select({ value, onValueChange, options, label, className }: { va
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
       <SelectPrimitive.Trigger
         aria-label={label}
-        className={cn("inline-flex h-9 min-w-40 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-small text-fg", className)}
+        className={cn("inline-flex h-9 min-w-40 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-small text-fg shadow-xs", className)}
       >
         <SelectPrimitive.Value />
         <SelectPrimitive.Icon>
@@ -120,7 +120,7 @@ export function Select({ value, onValueChange, options, label, className }: { va
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
-        <SelectPrimitive.Content position="popper" sideOffset={4} className="z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-surface shadow-lg">
+        <SelectPrimitive.Content position="popper" sideOffset={4} className="z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-surface shadow-md">
           <SelectPrimitive.Viewport className="p-1">
             {options.map((o) => (
               <SelectPrimitive.Item
@@ -159,7 +159,7 @@ export function Switch({ checked, onCheckedChange, label, className }: { checked
         onCheckedChange={onCheckedChange}
         className="inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-border bg-track px-[2px] transition-colors data-[state=checked]:border-control-on data-[state=checked]:bg-control-on"
       >
-        <SwitchPrimitive.Thumb className="block size-3.5 rounded-full bg-fg-secondary shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=checked]:bg-white" />
+        <SwitchPrimitive.Thumb className="block size-3.5 rounded-full bg-fg-secondary shadow-sm transition-transform data-[state=checked]:translate-x-4 data-[state=checked]:bg-brand-50" />
       </SwitchPrimitive.Root>
       {label}
     </label>
@@ -171,7 +171,7 @@ export function Separator({ className, ...props }: ComponentProps<typeof Separat
 }
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn("h-9 w-full rounded-md border border-border bg-surface px-3 text-small text-fg placeholder:text-fg-secondary", className)} {...props} />;
+  return <input className={cn("h-9 w-full rounded-md border border-border bg-surface px-3 text-small text-fg shadow-xs placeholder:text-fg-secondary", className)} {...props} />;
 }
 
 // --- Table -------------------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
 export const TableHeader = (p: ComponentProps<"thead">) => <thead {...p} className={cn("[&_tr]:border-b [&_tr]:border-border", p.className)} />;
 export const TableBody = (p: ComponentProps<"tbody">) => <tbody {...p} className={cn("[&_tr:last-child]:border-0", p.className)} />;
 export const TableRow = (p: ComponentProps<"tr">) => <tr {...p} className={cn("border-b border-border transition-colors hover:bg-surface-subtle/60", p.className)} />;
-export const TableHead = (p: ComponentProps<"th">) => <th {...p} className={cn("h-9 px-3 text-left align-middle text-caption font-semibold text-fg-secondary", p.className)} />;
+export const TableHead = (p: ComponentProps<"th">) => <th {...p} className={cn("h-9 px-3 text-left align-middle text-caption font-medium text-fg-secondary", p.className)} />;
 export const TableCell = (p: ComponentProps<"td">) => <td {...p} className={cn("px-3 py-2 align-middle text-fg", p.className)} />;
 
 // --- Pagination --------------------------------------------------------------------------------------------

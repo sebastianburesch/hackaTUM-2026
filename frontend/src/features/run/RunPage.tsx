@@ -136,12 +136,12 @@ function AnalysisRun({ analysisId, job, primary }: { analysisId: string; job: Jo
 }
 
 const FINISHED_STEP = new Set(["succeeded", "cached", "stubbed", "skipped", "not_applicable", "failed"]);
-const stageBar: Record<StageState, string> = { pending: "bg-track", running: "bg-info-text", done: "bg-success-text", failed: "bg-danger-text" };
+const stageBar: Record<StageState, string> = { pending: "bg-track", running: "bg-brand-700", done: "bg-brand-700", failed: "bg-danger-text" };
 const stageDot: Record<StageState, string> = {
   pending: "border-border bg-surface text-fg-secondary",
-  running: "border-info-text bg-info-bg text-info-text",
-  done: "border-success-text bg-success-text text-white",
-  failed: "border-danger-text bg-danger-text text-white",
+  running: "border-brand-700 bg-surface text-fg",
+  done: "border-brand-700 bg-brand-700 text-brand-50",
+  failed: "border-danger-text bg-surface text-danger-text",
 };
 
 /** The seven stages as a connected pipeline: colour = state, bar = finished steps of the planned steps. */
@@ -158,7 +158,7 @@ function Pipeline({ stages, planned, shown, onSelect, status }: { stages: RunMod
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
-        <ui.Progress value={overall * 100} label={t("stages")} className="h-2.5" indicatorClassName={status === "failed" ? "bg-danger-text" : status === "succeeded" ? "bg-success-text" : "bg-info-text"} />
+        <ui.Progress value={overall * 100} label={t("stages")} className="h-2.5" indicatorClassName={status === "failed" ? "bg-danger-text" : "bg-brand-700"} />
         <span className="w-12 text-right text-small font-semibold tabular-nums text-fg">{formatPercent(overall)}</span>
       </div>
       <ol className="flex items-stretch overflow-x-auto pb-1" aria-label={t("stages")}>
@@ -174,11 +174,11 @@ function Pipeline({ stages, planned, shown, onSelect, status }: { stages: RunMod
                 className={cn("flex w-full flex-col items-center gap-1.5 rounded-md px-1 py-2 text-center", shown === r.stage && "bg-surface-subtle")}
               >
                 <span className="flex w-full items-center">
-                  <span className={cn("h-0.5 flex-1", i === 0 ? "bg-transparent" : rows[i - 1]?.state === "done" ? "bg-success-text" : "bg-border")} />
+                  <span className={cn("h-0.5 flex-1", i === 0 ? "bg-transparent" : rows[i - 1]?.state === "done" ? "bg-brand-700" : "bg-border")} />
                   <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full border-2", stageDot[r.state])}>
                     <Icon aria-hidden className={cn("size-4", r.state === "running" && "animate-spin")} />
                   </span>
-                  <span className={cn("h-0.5 flex-1", i === rows.length - 1 ? "bg-transparent" : r.state === "done" ? "bg-success-text" : "bg-border")} />
+                  <span className={cn("h-0.5 flex-1", i === rows.length - 1 ? "bg-transparent" : r.state === "done" ? "bg-brand-700" : "bg-border")} />
                 </span>
                 <span className="text-small font-semibold text-fg">{t(`common:stage.${r.stage}`)}</span>
                 <span className="h-1.5 w-4/5 rounded-full bg-track">

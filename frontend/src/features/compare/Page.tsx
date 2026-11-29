@@ -92,7 +92,7 @@ export default function ComparePage() {
                 key={p.id}
                 type="button"
                 onClick={() => set({ base: p.baseSha, head: p.headSha }, { replace: true })}
-                className={cn("rounded-full border px-3 py-0.5 text-caption", p.baseSha === base.sha && p.headSha === head.sha ? "border-brand-700 bg-brand-700 text-white" : "border-border text-fg hover:bg-surface-subtle")}
+                className={cn("rounded-full border px-3 py-0.5 text-caption", p.baseSha === base.sha && p.headSha === head.sha ? "border-brand-700 bg-brand-700 text-brand-50" : "border-border text-fg hover:bg-surface-subtle")}
               >
                 {p.label}
               </button>

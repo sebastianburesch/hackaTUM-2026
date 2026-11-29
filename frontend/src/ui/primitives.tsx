@@ -69,7 +69,7 @@ export function SegmentedControl<T extends string>({ value, onChange, options, l
             className={cn(
               "inline-flex items-center gap-1.5 rounded-sm whitespace-nowrap transition-colors [&_svg]:size-4",
               size === "md" ? "px-3 text-small" : "px-2.5 text-caption",
-              active ? "bg-track-active font-semibold text-fg shadow-sm" : "text-fg-secondary hover:text-fg",
+              active ? "bg-track-active font-medium text-fg shadow-xs" : "text-fg-secondary hover:text-fg",
             )}
           >
             {option.label}

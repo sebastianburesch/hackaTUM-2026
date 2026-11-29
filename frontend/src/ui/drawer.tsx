@@ -9,7 +9,7 @@ export function DrawerShell({ open, onClose, title, children, actions }: { open:
   return (
     <Dialog.Root open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-brand-900/30" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
         <Dialog.Content
           aria-describedby={undefined}
           className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[640px] min-w-0 flex-col border-l border-border bg-surface shadow-lg sm:w-[560px]"
