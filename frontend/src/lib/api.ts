@@ -11,6 +11,7 @@ export type ProjectOut = Schemas["ProjectOut"];
 export type FindingOut = Schemas["Finding"];
 export type FindingPage = Schemas["FindingPageOut"];
 export type FindingDetail = Schemas["FindingDetail"];
+export type FindingOrigin = Schemas["FindingOrigin"];
 export type OverviewView = Schemas["OverviewView"];
 export type DimensionScore = Schemas["DimensionScore"];
 export type FindingCardData = Schemas["FindingCardData"];

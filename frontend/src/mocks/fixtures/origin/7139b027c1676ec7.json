@@ -1,0 +1,24 @@
+{
+ "candidates": [],
+ "commit": {
+  "authorId": "author:ff8d9819fc0e",
+  "date": "2024-01-15T09:00:00Z",
+  "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+  "subject": "feat: initial shop skeleton",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/119a28a3b63d055eac6fe50701863deeb56acf56"
+ },
+ "confidence": "medium",
+ "fingerprint": "7139b027c1676ec7",
+ "mergeCommit": {
+  "authorId": "author:ff8d9819fc0e",
+  "date": "2024-01-15T09:00:00Z",
+  "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+  "subject": "feat: initial shop skeleton",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/119a28a3b63d055eac6fe50701863deeb56acf56"
+ },
+ "method": "blame",
+ "notes": [],
+ "pr": null,
+ "status": "exact",
+ "window": null
+}

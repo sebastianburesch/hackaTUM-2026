@@ -1,0 +1,39 @@
+{
+ "candidates": [],
+ "commit": {
+  "authorId": "author:5ff860bf1190",
+  "date": "2024-06-03T14:30:00Z",
+  "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+  "subject": "feat: payments and order service",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+ },
+ "confidence": "high",
+ "fingerprint": "82a52fae16b64c2f",
+ "mergeCommit": {
+  "authorId": "author:5ff860bf1190",
+  "date": "2024-06-03T14:30:00Z",
+  "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+  "subject": "feat: payments and order service",
+  "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+ },
+ "method": "snapshot_blame",
+ "notes": [],
+ "pr": null,
+ "status": "exact",
+ "window": [
+  {
+   "authorId": "author:ff8d9819fc0e",
+   "date": "2024-01-15T09:00:00Z",
+   "sha": "119a28a3b63d055eac6fe50701863deeb56acf56",
+   "subject": "feat: initial shop skeleton",
+   "url": "https://github.com/reposcope-fixtures/layered-java/commit/119a28a3b63d055eac6fe50701863deeb56acf56"
+  },
+  {
+   "authorId": "author:5ff860bf1190",
+   "date": "2024-06-03T14:30:00Z",
+   "sha": "b56b4898c2126817af83a0098c21fdc2f6c55fca",
+   "subject": "feat: payments and order service",
+   "url": "https://github.com/reposcope-fixtures/layered-java/commit/b56b4898c2126817af83a0098c21fdc2f6c55fca"
+  }
+ ]
+}

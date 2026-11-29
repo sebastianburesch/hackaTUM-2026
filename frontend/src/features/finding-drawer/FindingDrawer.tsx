@@ -12,6 +12,7 @@ import { useFinding } from "../../lib/queries";
 import { useDrawerState } from "../../lib/url-state";
 import { Badge, Button, CandidateBadge, CodeExcerpt, EffortChip, ErrorState, FactRow, ImpactChip, LoadingState, PermalinkButton, ProvenanceBadge, SeverityIcon } from "../../ui";
 import { EgoGraph } from "./EgoGraph";
+import { OriginSection } from "./OriginSection";
 import { clonePath, IDES, ideUrl, readIdeSettings } from "../../lib/ide";
 
 type Snippet = FindingDetail["snippets"][number];
@@ -115,6 +116,12 @@ export default function FindingDrawer({ fingerprint, analysisId, sections }: { f
           </ul>
         ) : null}
       </Section>
+
+      {ctx?.kind !== "system" ? (
+        <Section title={t("origin.title")}>
+          <OriginSection analysisId={analysisId} fingerprint={fingerprint} />
+        </Section>
+      ) : null}
 
       <Section title={t("judgement")}>
         <div className="flex flex-wrap items-center gap-2">

@@ -104,6 +104,9 @@ export const handlers = [
   ),
   http.get(`${API}/analyses/:aid/findings`, ({ params, request }) => filterFindings(String(params.aid), new URL(request.url))),
   http.get(`${API}/analyses/:aid/findings/:fp`, ({ params }) => analysisFixture(String(params.aid), `finding/${String(params.fp)}`)),
+  http.get(`${API}/analyses/:aid/findings/:fp/origin`, ({ params }) =>
+    params.aid === "demo-analysis" ? serve(`origin/${String(params.fp)}`) : problem(422, "Validation failed", "finding origins are available for repository analyses"),
+  ),
   http.get(`${API}/analyses/:aid/views/:key`, ({ params }) => {
     const prefix = ANALYSIS_PREFIX[String(params.aid)];
     return serve(prefix === undefined ? undefined : `${prefix}views/${String(params.key)}`);

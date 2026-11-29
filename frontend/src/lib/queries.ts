@@ -5,7 +5,7 @@
  */
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
-import { apiGet, getView, type AnalysisOut, type FindingDetail, type FindingPage, type OverviewView, type ProjectOut } from "./api";
+import { apiGet, getView, type AnalysisOut, type FindingDetail, type FindingOrigin, type FindingPage, type OverviewView, type ProjectOut } from "./api";
 
 export const queryKeys = {
   projects: ["projects"] as const,
@@ -14,6 +14,7 @@ export const queryKeys = {
   view: (aid: string, key: string) => ["view", aid, key] as const,
   findings: (aid: string, params: Record<string, unknown>) => ["findings", aid, params] as const,
   finding: (aid: string, fp: string) => ["finding", aid, fp] as const,
+  findingOrigin: (aid: string, fp: string) => ["finding-origin", aid, fp] as const,
 };
 
 const immutable = { staleTime: Number.POSITIVE_INFINITY, gcTime: 30 * 60_000 } as const;
@@ -70,6 +71,17 @@ export function useFinding(aid: string | undefined, fingerprint: string | null) 
     queryKey: queryKeys.finding(aid ?? "", fingerprint ?? ""),
     queryFn: () => apiGet<FindingDetail>(`/analyses/${aid}/findings/${fingerprint}`),
     enabled: Boolean(aid && fingerprint),
+    ...immutable,
+  });
+}
+
+/** Birth certificate of a finding (computed on request by the backend, CCR-0141); its own query so the drawer never waits for it. */
+export function useFindingOrigin(aid: string | undefined, fingerprint: string | null) {
+  return useQuery({
+    queryKey: queryKeys.findingOrigin(aid ?? "", fingerprint ?? ""),
+    queryFn: () => apiGet<FindingOrigin>(`/analyses/${aid}/findings/${fingerprint}/origin`),
+    enabled: Boolean(aid && fingerprint),
+    retry: false,
     ...immutable,
   });
 }
