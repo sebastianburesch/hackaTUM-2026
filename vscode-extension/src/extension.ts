@@ -1,5 +1,5 @@
 /**
- * RepoScope VS Code extension (EX-04): explore the critical places of the local codebase from analysis results.
+ * RepoMonitor VS Code extension (EX-04): explore the critical places of the local codebase from analysis results.
  * Diagnostics, CodeLens, hover, file decorations, gutter markers, tree view and commands. Reads results only.
  */
 import * as path from "node:path";
@@ -63,7 +63,7 @@ class State {
         const choice = await vscode.window.showInformationMessage(`${error.message}.`, "Projekt anlegen und analysieren");
         if (choice) await vscode.env.openExternal(vscode.Uri.parse(`${this.config().serverUrl.replace(/\/+$/, "")}/projects/new`));
       } else {
-        void vscode.window.showWarningMessage(`RepoScope: ${error instanceof ApiError ? `${error.status} – ${error.message}` : String(error)}`);
+        void vscode.window.showWarningMessage(`RepoMonitor: ${error instanceof ApiError ? `${error.status} – ${error.message}` : String(error)}`);
       }
     }
     this.placed.clear();
@@ -159,7 +159,7 @@ export function activate(context: vscode.ExtensionContext): void {
       placed.map((p) => {
         const range = p.range ?? new vscode.Range(0, 0, 0, 0);
         const d = new vscode.Diagnostic(range, p.stale ? `[veraltet] ${message(p.finding)}` : message(p.finding), p.stale ? vscode.DiagnosticSeverity.Hint : SEVERITY_LEVEL[p.finding.severity]);
-        d.source = "RepoScope";
+        d.source = "RepoMonitor";
         const url = state.reportUrl(p.finding);
         d.code = url ? { value: p.finding.ruleId, target: vscode.Uri.parse(url) } : p.finding.ruleId;
         return d;
@@ -209,7 +209,7 @@ export function activate(context: vscode.ExtensionContext): void {
             if (finding.effort) md.appendMarkdown(` · *Aufwand* ${finding.effort}`);
             if (finding.judgement) md.appendMarkdown(`\n\n> ${finding.judgement}`);
             const url = state.reportUrl(finding);
-            if (url) md.appendMarkdown(`\n\n[Im Report öffnen](${url})`);
+            if (url) md.appendMarkdown(`\n\n[Open in report](${url})`);
             md.appendMarkdown("\n\n---\n\n");
           }
           return new vscode.Hover(md);
@@ -230,7 +230,7 @@ export function activate(context: vscode.ExtensionContext): void {
         const list = byPath(state.visibleFindings()).get(rel);
         if (!list?.length) return undefined;
         const worst = list.map((x) => x.finding.severity).sort((a, b) => ["info", "low", "medium", "high", "critical"].indexOf(b) - ["info", "low", "medium", "high", "critical"].indexOf(a))[0] ?? "low";
-        return { badge: list.length > 9 ? "9+" : String(list.length), tooltip: `RepoScope: ${list.length} Finding(s)`, color: new vscode.ThemeColor(SEVERITY_COLOR[worst]) };
+        return { badge: list.length > 9 ? "9+" : String(list.length), tooltip: `RepoMonitor: ${list.length} finding(s)`, color: new vscode.ThemeColor(SEVERITY_COLOR[worst]) };
       },
     }),
   );
@@ -256,7 +256,7 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand("reposcope.refresh", () => state.refresh()),
     vscode.commands.registerCommand("reposcope.setToken", async () => {
-      const token = await vscode.window.showInputBox({ prompt: "RepoScope API-Token (leer = entfernen)", password: true, ignoreFocusOut: true });
+      const token = await vscode.window.showInputBox({ prompt: "RepoMonitor API token (empty = remove)", password: true, ignoreFocusOut: true });
       if (token === undefined) return;
       if (token) await context.secrets.store(TOKEN_KEY, token);
       else await context.secrets.delete(TOKEN_KEY);
@@ -265,7 +265,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand("reposcope.openReport", async () => {
       const url = state.reportUrl();
       if (url) await vscode.env.openExternal(vscode.Uri.parse(url));
-      else void vscode.window.showInformationMessage("RepoScope: keine Analyse geladen.");
+      else void vscode.window.showInformationMessage("RepoMonitor: no analysis loaded.");
     }),
     vscode.commands.registerCommand("reposcope.showFinding", async (fingerprint?: string) => {
       const findings = state.visibleFindings();
@@ -273,7 +273,7 @@ export function activate(context: vscode.ExtensionContext): void {
       if (!finding) {
         const pick = await vscode.window.showQuickPick(
           findings.map((f) => ({ label: `${f.rank ? `#${f.rank} ` : ""}${f.title}`, description: f.ruleId, detail: f.spans[0] ? `${f.spans[0].path}:${f.spans[0].startLine}` : undefined, f })),
-          { placeHolder: "Finding wählen" },
+          { placeHolder: "Choose a finding" },
         );
         finding = pick?.f;
       }
@@ -285,18 +285,18 @@ export function activate(context: vscode.ExtensionContext): void {
       const range = placed?.range ?? new vscode.Range(span.startLine - 1, 0, span.startLine - 1, 0);
       editor.selection = new vscode.Selection(range.start, range.start);
       editor.revealRange(range, vscode.TextEditorRevealType.InCenter);
-      if (placed?.stale) void vscode.window.showInformationMessage("RepoScope: Die Stelle hat sich seit der Analyse geändert (veraltet).");
+      if (placed?.stale) void vscode.window.showInformationMessage("RepoMonitor: this place changed since the analysis (outdated).");
     }),
     vscode.commands.registerCommand("reposcope.analyzeHead", async () => {
       const s = state.session;
       if (!s?.projectId || !s.repoKey || !s.headSha) {
-        void vscode.window.showInformationMessage("RepoScope: Projekt oder HEAD nicht gefunden.");
+        void vscode.window.showInformationMessage("RepoMonitor: project or HEAD not found.");
         return;
       }
       const api = await state.api();
       const out = await api.post<{ jobIds: string[]; analysisIds: string[] }>(`/projects/${s.projectId}/analyses`, { repoKey: s.repoKey, sha: s.headSha });
       const job = out.jobIds[0];
-      await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "RepoScope analysiert HEAD …", cancellable: false }, async () => {
+      await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "RepoMonitor is analysing HEAD …", cancellable: false }, async () => {
         for (let i = 0; job && i < 900; i += 1) {
           const status = await api.get<{ status: string }>(`/jobs/${job}`);
           if (["succeeded", "failed", "cancelled", "deduplicated"].includes(status.status)) break;

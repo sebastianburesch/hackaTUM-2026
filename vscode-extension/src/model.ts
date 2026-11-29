@@ -41,7 +41,7 @@ export function byPath(findings: EditorFinding[]): Map<string, { finding: Editor
   return map;
 }
 
-/** "RepoScope #3 · Hotspot · Komplexität 34 · Aufwand M" */
+/** "RepoMonitor · #3 · Hotspot · complexity 34 · effort M" */
 export function codeLensTitle(f: EditorFinding): string {
-  return ["RepoScope", f.rank ? `#${f.rank}` : null, f.title, f.facts[0] ?? null, f.effort ? `Aufwand ${f.effort}` : null].filter(Boolean).join(" · ");
+  return ["RepoMonitor", f.rank ? `#${f.rank}` : null, f.title, f.facts[0] ?? null, f.effort ? `effort ${f.effort}` : null].filter(Boolean).join(" · ");
 }

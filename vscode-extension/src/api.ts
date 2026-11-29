@@ -1,4 +1,4 @@
-/** Minimal read-only RepoScope API client (Node `http(s)`, works on VS Code 1.68 / Node 16 without global fetch). */
+/** Minimal read-only RepoMonitor API client (Node `http(s)`, works on VS Code 1.68 / Node 16 without global fetch). */
 import * as http from "node:http";
 import * as https from "node:https";
 

@@ -144,11 +144,22 @@ def stash(
     return value
 
 
+# Lizard writes the full signature of a function into the CSV. In minified or generated bundles one "function" can
+# span the whole file, so a single field exceeds Python's default csv limit (131072) – read it, then cut it.
+CSV_FIELD_LIMIT = 64 * 1024 * 1024
+LONG_NAME_LIMIT = 500
+
+
+def _long_name(value: str) -> str:
+    return value if len(value) <= LONG_NAME_LIMIT else value[: LONG_NAME_LIMIT - 1] + "…"
+
+
 def lizard_rows(ctx: StepContext, files: dict[str, InventoryFile]) -> tuple[FunctionComplexity, ...]:
     # Lizard's documented --input_file takes a newline-separated filename list.
     (ctx.scratch / "inputs.txt").write_text("".join(f"sources/{name}\n" for name in files), encoding="utf-8")
     data = output(ctx, ToolName.LIZARD, ("--csv", "--input_file", "inputs.txt"))
     result = []
+    csv.field_size_limit(max(csv.field_size_limit(), CSV_FIELD_LIMIT))
     for row in csv.reader(io.StringIO(data.decode(errors="replace"))):
         if len(row) < 11 or not row[0].isdigit():
             continue
@@ -158,7 +169,7 @@ def lizard_rows(ctx: StepContext, files: dict[str, InventoryFile]) -> tuple[Func
                 FunctionComplexity(
                     path=entry.path,
                     name=row[7],
-                    long_name=row[8],
+                    long_name=_long_name(row[8]),
                     span=LineSpan(start_line=int(row[9]), end_line=int(row[10])),
                     nloc=int(row[0]),
                     ccn=int(row[1]),
@@ -172,6 +183,7 @@ def lizard_rows(ctx: StepContext, files: dict[str, InventoryFile]) -> tuple[Func
 @register_step
 class Complexity(ParseStep):
     id = "parse.complexity"
+    version = "1.1.0"
     provides = ("complexity.functions",)
     tools = (ToolName.LIZARD,)
 
@@ -186,8 +198,8 @@ class Complexity(ParseStep):
                         "complexity.functions": FunctionComplexityTable(functions=rows, tool_version=version)
                     }
                 )
-            except (ToolError, ValueError):
-                pass
+            except (ToolError, ValueError, csv.Error):
+                pass  # unreadable lizard output: fall back to the text estimate below
 
         def estimate(entry: InventoryFile) -> FunctionComplexityTable:
             text = read_blob(ctx, entry).decode(errors="replace")

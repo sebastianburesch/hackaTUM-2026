@@ -61,7 +61,7 @@ class AnalyzeContractsStep(PipelineStep):
     module_id: ClassVar[str] = "be-19"
     stage = Stage.ANALYZE
     scope = Scope.SNAPSHOT
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
     requires: ClassVar[tuple[str, ...]] = ("contracts.index",)
     optional_requires: ClassVar[tuple[str, ...]] = ("model.modules",)
     provides: ClassVar[tuple[str, ...]] = ("metrics/analyze.contracts", "findings/analyze.contracts")
@@ -79,12 +79,19 @@ class AnalyzeContractsStep(PipelineStep):
             broken = [c for c in broken if likely_target_repo(c, index.endpoints) == c.span.repo]
         per_file = Counter(c.span.path for c in broken)
         if index.endpoints:
-            for call in sorted(broken, key=lambda c: (c.span.sort_key, c.id))[: params.max_broken_findings]:
+            # One finding per (method, route, calling file) – the fingerprint anchor. A file that calls the same missing
+            # endpoint several times (e.g. from several methods of a client service) is ONE finding with every call
+            # site as an occurrence, never several findings with the same fingerprint.
+            by_anchor: dict[str, list[ContractCall]] = defaultdict(list)
+            for call in sorted(broken, key=lambda c: (c.span.sort_key, c.id)):
+                by_anchor[contract_anchor(call.method, call.route, call.span.path)].append(call)
+            for anchor, sites in list(by_anchor.items())[: params.max_broken_findings]:
+                call = sites[0]
                 path = call.span.path
                 fb.add(
                     rule_id="CON-001",
                     entities=(file_id(path),),
-                    occurrences=(call.span,),
+                    occurrences=tuple(c.span for c in sites),
                     facts=(
                         fact(
                             self,
@@ -96,7 +103,7 @@ class AnalyzeContractsStep(PipelineStep):
                         ),
                     ),
                     template_vars={"method": call.method, "route": call.route, "path": path},
-                    anchor=contract_anchor(call.method, call.route, path),
+                    anchor=anchor,
                 )
 
         orphans_by_file: dict[str, list[ContractEndpoint]] = defaultdict(list)

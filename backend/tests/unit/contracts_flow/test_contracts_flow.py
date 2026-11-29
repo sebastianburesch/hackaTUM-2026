@@ -147,6 +147,29 @@ def test_analyze_contracts_reports_con001_to_003(tmp_path: Path) -> None:
     assert [f.rule_id for f in sys_found.findings] == ["CON-003"]
 
 
+def test_repeated_broken_call_in_one_file_is_one_finding(tmp_path: Path) -> None:
+    """Artemis regression: a client file that calls the same missing endpoint twice must not produce two CON-001
+    findings with the same fingerprint (FindingBuildError) but one finding with both call sites."""
+    index = system_index(tmp_path / "idx")
+    broken = next(c for c in index.calls if c.id in index.broken_calls)
+    line = broken.span.end_line + 5
+    second = broken.model_copy(
+        update={
+            "id": f"{broken.id}#2",
+            "span": broken.span.model_copy(update={"start_line": line, "end_line": line}),
+        }
+    )
+    index = index.model_copy(
+        update={"calls": (*index.calls, second), "broken_calls": (*index.broken_calls, second.id)}
+    )
+    step = AnalyzeContractsStep()
+    ctx = make_context(step, "fullstack-backend", tmp=tmp_path / "r", extra_inputs={"contracts.index": index})
+    found = step.run(ctx, ContractsParams())
+    con001 = [f for f in found.findings if f.rule_id == "CON-001"]
+    assert len(con001) == 1
+    assert sorted(o.start_line for o in con001[0].occurrences) == sorted({broken.span.start_line, line})
+
+
 def test_dataflow_follows_entities_to_the_ui(tmp_path: Path) -> None:
     step = DataflowStep()
     flows = step.run(make_context(step, "layered-java", tmp=tmp_path / "lj"), FlowParams()).artifacts[

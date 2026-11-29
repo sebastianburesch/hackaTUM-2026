@@ -43,7 +43,7 @@ test("offline findings.json and SARIF are read; grouping and lens titles", () =>
   });
   const [f] = parseOffline(page);
   assert.equal(f?.rank, 3);
-  assert.equal(codeLensTitle(f!), "RepoScope · #3 · Zyklus · Zyklus über 2 Module · Aufwand M");
+  assert.equal(codeLensTitle(f!), "RepoMonitor · #3 · Zyklus · Zyklus über 2 Module · effort M");
   const sarif = JSON.stringify({ runs: [{ results: [{ ruleId: "SEC-001", level: "error", message: { text: "CVE" }, locations: [{ physicalLocation: { artifactLocation: { uri: "pom.xml" }, region: { startLine: 9 } } }] }] }] });
   const [s] = parseOffline(sarif);
   assert.equal(s?.severity, "high");

@@ -58,7 +58,7 @@ export interface Session {
 
 export class NoProjectError extends Error {
   constructor(readonly remote: string | null) {
-    super(remote ? `Kein RepoScope-Projekt für ${remote}` : "Kein Git-Remote gefunden");
+    super(remote ? `No RepoMonitor project for ${remote}` : "No Git remote found");
   }
 }
 
